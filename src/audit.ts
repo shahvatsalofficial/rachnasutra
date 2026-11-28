@@ -92,11 +92,12 @@ export function validateConfig(o: unknown): string[] {
   const errs: string[] = [];
   if (!o || typeof o !== 'object' || Array.isArray(o)) return ['config must be an object'];
   const c = o as Record<string, unknown>;
-  const known = new Set(['exclude', 'disableRules', 'failOn', 'maxFiles', 'imageBudgetKb']);
+  const known = new Set(['exclude', 'disableRules', 'failOn', 'maxFiles', 'imageBudgetKb', 'baseline']);
   for (const k of Object.keys(c)) if (!known.has(k)) errs.push(`unknown key "${k}"`);
   for (const k of ['exclude', 'disableRules']) {
     if (c[k] !== undefined && !(Array.isArray(c[k]) && (c[k] as unknown[]).every((x) => typeof x === 'string'))) errs.push(`${k} must be a string array`);
   }
+  if (c.baseline !== undefined && !(typeof c.baseline === 'string' && c.baseline)) errs.push('baseline must be a file path');
   if (c.failOn !== undefined && c.failOn !== 'confirmed-critical' && !SEVERITY_ORDER.includes(c.failOn as Severity)) errs.push('failOn must be confirmed-critical|critical|high|medium|low|info');
   for (const k of ['maxFiles', 'imageBudgetKb']) {
     if (c[k] !== undefined && !(typeof c[k] === 'number' && (c[k] as number) > 0)) errs.push(`${k} must be a positive number`);
@@ -115,6 +116,8 @@ export interface AuditOptions {
   config?: AuditConfig;
   /** Restrict to categories (e.g. accessibility). */
   categories?: string[];
+  /** Report every hit. Needed with a baseline, or fixing one hit would reveal a hidden one as new. */
+  uncapped?: boolean;
 }
 
 export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promise<AuditResult> {
@@ -143,9 +146,12 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     }
   }
 
-  const raw = runRules({ docs, assets: corpus.assets, imageBudgetBytes: (config.imageBudgetKb ?? 500) * 1024 })
-    .filter((h) => !config.disableRules.includes(h.rule))
-    .filter((h) => !opts.categories || opts.categories.includes(h.category));
+  const silenced: RawHit[] = [];
+  const wanted = (h: RawHit): boolean => !config.disableRules.includes(h.rule) && (!opts.categories || opts.categories.includes(h.category));
+  const raw = runRules({
+    docs, assets: corpus.assets, imageBudgetBytes: (config.imageBudgetKb ?? 500) * 1024,
+    maxPerRule: opts.uncapped ? Infinity : undefined, suppressed: silenced,
+  }).filter(wanted);
 
   raw.sort((a, b) =>
     SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity) ||
@@ -167,6 +173,15 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
       fingerprint: fp,
     } as Finding);
   }
+
+  const suppressed = silenced.filter(wanted).map((h, i) => ({
+    id: `RS-S${String(i + 1).padStart(4, '0')}`,
+    ...h,
+    title: redact(h.title),
+    platform: 'web',
+    status: h.confidence === 'high' ? 'confirmed' : 'review-required',
+    fingerprint: fingerprint(h),
+  }) as Finding);
 
   const markupN = docs.filter((d) => d.kind === 'markup').length;
   const styleN = docs.filter((d) => d.kind === 'style').length;
@@ -204,9 +219,11 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     skipped: corpus.skipped,
     truncated: corpus.truncated,
     findings,
+    ...(suppressed.length ? { suppressed } : {}),
     coverage,
     tokens,
     limitations: [
+      ...(suppressed.length ? [`${suppressed.length} finding(s) were silenced by rachnasutra-disable comments. The JSON report lists them under "suppressed".`] : []),
       'Static analysis reads source text only. Nothing was rendered, executed or sent over a network.',
       'Findings are review aids. Automated checks cannot establish WCAG conformance; manual testing is required.',
       'CSS frameworks, CSS-in-JS and runtime-injected markup are only partly visible.',

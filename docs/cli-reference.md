@@ -19,6 +19,7 @@
 | `export --format sarif` | SARIF 2.1.0 to stdout | no |
 | `ci` | audit with JSON default, default gate `confirmed-critical` | no |
 | `config validate` | validate `rachnasutra.config.json` | no |
+| `baseline [path]` | accept current findings; a second run only removes fixed ones (`--force` accepts new ones, `--baseline file`, `--dry-run`) | yes, `rachnasutra.baseline.json` |
 
 `audit --mode browser` and `visual baseline` / `visual compare` launch Playwright when it is installed. Exit 3 when Playwright or a browser binary is missing, or when the folder has no `index.html`. No result is invented.
 
@@ -29,6 +30,8 @@ Write a value as `--key value` or `--key=value`. An unknown flag, a missing valu
 - `--out dir` without `--format` writes `md`, `html` and `json`. Several formats need `--out`.
 - `--no-excerpts` replaces source excerpts with `[omitted]` and records only the project folder name. Titles can still quote short source text, such as link wording.
 - `--allow-empty` lets a gate pass when no supported file was found.
+- `--baseline file` (or the `baseline` config key) makes `audit`, `accessibility` and `ci` gate on new findings only. A missing baseline file exits 2.
+- `rachnasutra-disable-next-line`, `-line` and `-file` comments with a rule ID silence a finding. See the user guide.
 
 ## Exit codes
 
@@ -44,4 +47,4 @@ A path that does not exist or is not a directory exits 2.
 { "exclude": ["vendor", "public/legacy"], "disableRules": ["RS-TOK-001"], "failOn": "high", "maxFiles": 5000, "imageBudgetKb": 500 }
 ```
 
-Unknown keys and unknown rule IDs are rejected by `config validate`.
+`baseline` names a baseline file relative to the scan root. Unknown keys and unknown rule IDs are rejected by `config validate`.

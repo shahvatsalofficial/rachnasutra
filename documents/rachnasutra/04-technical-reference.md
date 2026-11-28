@@ -9,7 +9,7 @@
 | Runtime dependencies | None |
 | Dev dependencies | `typescript`, `@types/node`, and optional browser tools `playwright`, `@axe-core/playwright`, `lighthouse` |
 | Entry point | `dist/cli.js` (bin `rachnasutra`) |
-| Tests | `node --test` (runs `test/*.test.mjs`); 152 tests |
+| Tests | `node --test` (runs `test/*.test.mjs`); 155 tests |
 | Build | `npm run build` (`tsc`) |
 
 ## Result model
@@ -132,7 +132,8 @@ Patterns mask AWS access keys, GitHub tokens (`ghp_`, `gho_`, ...), fine-grained
   "disableRules": ["RS-TOK-001"],
   "failOn": "high",
   "maxFiles": 5000,
-  "imageBudgetKb": 500
+  "imageBudgetKb": 500,
+  "baseline": "rachnasutra.baseline.json"
 }
 ```
 

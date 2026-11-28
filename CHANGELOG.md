@@ -4,6 +4,9 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- New `rachnasutra baseline` command, `--baseline` flag and `baseline` config key: gates count new findings only, and a repeated `baseline` run removes fixed entries without adding new ones. SARIF results carry `baselineState`
+- New `rachnasutra-disable-next-line`, `-line` and `-file` comments. A rule ID is required. Silenced findings are counted in reports and listed under `suppressed` in JSON
+
 Behaviour changes. Read these before upgrading a pipeline.
 
 - Unknown flags, missing or bad values, and a path that is not a directory now exit 2. `--base-url`, `--viewport`, `--profile`, `--level` and `--url` did nothing and are now rejected

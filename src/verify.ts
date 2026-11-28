@@ -118,8 +118,10 @@ export async function compareToReport(reportPath: string, root: string): Promise
   if (errors.length) return { errors };
   // re-run with the baseline's scope; browser (axe) results cannot be re-checked statically
   const current = await runAudit(root, { categories: baseline.categories });
+  // a finding silenced by a comment is still there, so it must not count as resolved
+  const present = [...current.findings, ...(current.suppressed ?? [])];
   const checkable = baseline.findings.filter((f) => !f.rule.startsWith('axe/'));
-  const { matched: remaining, unmatched: resolved } = matchByFingerprint(checkable, current.findings);
+  const { matched: remaining, unmatched: resolved } = matchByFingerprint(checkable, present);
   return {
     errors: [],
     current,
@@ -134,15 +136,17 @@ export async function compareToReport(reportPath: string, root: string): Promise
   };
 }
 
+type Pair = { fingerprint: string; line?: number };
+
 /**
  * Pair findings one to one. Two identical lines share a fingerprint, so a count matters:
  * fixing one of two copies must show one resolved. Exact line matches pair first.
  */
-function matchByFingerprint(from: Finding[], against: Finding[]): { matched: Finding[]; unmatched: Finding[] } {
+export function matchByFingerprint<A extends Pair, B extends Pair>(from: A[], against: B[]): { matched: A[]; unmatched: A[] } {
   const pool = new Map<string, (number | null)[]>();
   for (const f of against) pool.set(f.fingerprint, [...(pool.get(f.fingerprint) ?? []), f.line ?? null]);
-  const taken = new Set<Finding>();
-  const take = (f: Finding, sameLine: boolean): void => {
+  const taken = new Set<A>();
+  const take = (f: A, sameLine: boolean): void => {
     const lines = pool.get(f.fingerprint);
     if (!lines?.length || taken.has(f)) return;
     const i = sameLine ? lines.indexOf(f.line ?? null) : 0;
