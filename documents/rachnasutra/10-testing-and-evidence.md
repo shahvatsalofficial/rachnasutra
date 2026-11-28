@@ -9,8 +9,8 @@ This page contains the recorded results of the automated test suite and sample r
 | Command | `npm test` (build, then `node --test test/`) |
 | Node.js | v24 on this machine. CI also runs Node 20, 22, 24 and 26 |
 | Operating system | Windows 11 (Git Bash) |
-| Tests | 152 |
-| Passed | 152 |
+| Tests | 155 |
+| Passed | 155 |
 | Failed | 0 |
 | Skipped | 0 |
 | Duration | about 34 seconds |
@@ -22,7 +22,7 @@ Typecheck (`npm run typecheck`) and package verification (`node dist/cli.js veri
 
 ## What each test proves
 
-Regression tests for flags, gates, redaction, verification, CSS-in-JS lines, the scanner, speed and the browser-mode server are in `test/hardening.test.mjs`.
+Regression tests for flags, gates, redaction, verification, CSS-in-JS lines, the scanner, speed and the browser-mode server are in `test/hardening.test.mjs`. Baseline and disable-comment tests are in `test/baseline.test.mjs`.
 
 | # | Test | Proves |
 |---|---|---|
@@ -117,7 +117,7 @@ node dist/cli.js verify
 node dist/cli.js audit fixtures/intentionally-broken-ui --format json,md,html,sarif --out reports
 ```
 
-Expected: 152 tests pass; `verify` prints only PASS lines; four report files are written.
+Expected: 155 tests pass; `verify` prints only PASS lines; four report files are written.
 
 ## Coverage of the test suite
 

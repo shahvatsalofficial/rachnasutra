@@ -337,6 +337,7 @@ export function renderSarif(r: AuditResult): unknown {
         level: level(f.severity),
         message: { text: `${f.title}. Fix: ${f.recommended_fix}` },
         partialFingerprints: { rachnasutra: f.fingerprint },
+        ...(f.baselineState ? { baselineState: f.baselineState } : {}),
         locations: [{ physicalLocation: { artifactLocation: { uri: f.file }, region: { startLine: f.line ?? 1 } } }],
         properties: { confidence: f.confidence, status: f.status, id: f.id },
       })),

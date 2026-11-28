@@ -133,6 +133,29 @@ export interface RuleCtx {
   docs: Doc[];
   assets: { rel: string; size: number }[];
   imageBudgetBytes: number;
+  /** Findings reported per rule and file. */
+  maxPerRule?: number;
+  /** Receives findings silenced by a comment; they do not use up the per-file limit. */
+  suppressed?: RawHit[];
+}
+
+const DIRECTIVE = /(?:<!--|\/\*|\/\/|\{#|\{\{!-{0,2}|<%#|^[ \t]*#)[ \t]*rachnasutra-disable-(next-line|line|file)[ \t]+((?:RS-[A-Z0-9]+-\d{3}[ \t,]*)+)/gm;
+
+/** Removed from excerpts, so adding the comment does not change a finding's fingerprint. */
+const SAME_LINE_DIRECTIVE = /[ \t]*(?:\{\/\*|<!--|\/\*|\/\/|\{#|\{\{!-{0,2}|<%#|#)[ \t]*rachnasutra-disable-line\b.*?(?:--\}\}|-->|\*\/\}?|#\}|%>|$)/g;
+
+/** `file|rule|line` keys silenced by comments. Line 0 means the whole file. A rule ID is always required. */
+function suppressions(docs: Doc[]): Set<string> {
+  const out = new Set<string>();
+  for (const d of docs) {
+    const text = d.source ?? d.text;
+    for (const m of text.matchAll(DIRECTIVE)) {
+      const at = lineAt(text, m.index);
+      const line = m[1] === 'file' ? 0 : m[1] === 'line' ? at : at + 1;
+      for (const rule of m[2].match(/RS-[A-Z0-9]+-\d{3}/g) ?? []) out.add(`${d.file.rel}|${rule}|${line}`);
+    }
+  }
+  return out;
 }
 
 
@@ -142,7 +165,7 @@ function mk(
   base: Omit<RawHit, 'file' | 'line' | 'evidence'>,
 ): RawHit {
   const line = lineAt(doc.text, index);
-  return { ...base, file: doc.file.rel, line, evidence: [{ path: doc.file.rel, line, excerpt: excerpt(lineText(doc.source ?? doc.text, line)) }] };
+  return { ...base, file: doc.file.rel, line, evidence: [{ path: doc.file.rel, line, excerpt: excerpt(lineText(doc.source ?? doc.text, line).replace(SAME_LINE_DIRECTIVE, '')) }] };
 }
 
 /** Tailwind arbitrary hex utilities and JSX style objects. Named palettes and the cascade are not resolved. */
@@ -188,11 +211,16 @@ function reportUtilityContrast(d: Doc, t: string, push: (h: RawHit) => void): vo
 export function runRules(ctx: RuleCtx): RawHit[] {
   const hits: RawHit[] = [];
   const counts = new Map<string, number>();
+  const silenced = suppressions(ctx.docs);
   const push = (h: RawHit): void => {
+    if (silenced.has(`${h.file}|${h.rule}|0`) || silenced.has(`${h.file}|${h.rule}|${h.line}`)) {
+      ctx.suppressed?.push(h);
+      return;
+    }
     const key = `${h.rule}|${h.file}`;
     const c = (counts.get(key) ?? 0) + 1;
     counts.set(key, c);
-    if (c <= MAX_HITS_PER_RULE_PER_FILE) hits.push(h);
+    if (c <= (ctx.maxPerRule ?? MAX_HITS_PER_RULE_PER_FILE)) hits.push(h);
   };
 
   const markup = ctx.docs.filter((d) => d.kind === 'markup');

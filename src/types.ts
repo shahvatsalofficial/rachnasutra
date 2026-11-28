@@ -39,6 +39,8 @@ export interface Finding {
   limitations: string;
   /** Hash of rule, file and evidence text; survives line-number shifts. Used by `verify --report`. */
   fingerprint: string;
+  /** Set when the run was compared to a baseline file. */
+  baselineState?: 'new' | 'unchanged';
 }
 
 export interface SourceFile {
@@ -82,6 +84,8 @@ export interface TokenInventory {
 export interface AuditConfig {
   exclude: string[];
   disableRules: string[];
+  /** Baseline file, relative to the scan root. */
+  baseline?: string;
   /** `confirmed-critical` fails on confirmed high and confirmed critical. The name is historical. */
   failOn?: Severity | 'confirmed-critical';
   maxFiles?: number;
@@ -94,6 +98,8 @@ export interface AuditResult {
   generatedAt: string;
   root: string;
   mode: 'static';
+  /** Findings silenced by a rachnasutra-disable comment. */
+  suppressed?: Finding[];
   /** Present when the run was limited to some rule categories. */
   categories?: string[];
   filesScanned: number;

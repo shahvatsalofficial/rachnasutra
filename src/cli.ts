@@ -2,6 +2,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { HOSTS, detectHosts, doctor, install, packageRoot, planInstall, uninstall } from './adapters.js';
+import { BASELINE_FILE, applyBaseline, nextBaseline, readBaseline } from './baseline.js';
 import { BrowserMissing, runBrowserAudit, saveScreenshot } from './browser.js';
 import { CONFIG_FILE, SEVERITY_ORDER, UsageError, loadConfig, runAudit, toolVersion, validateConfig } from './audit.js';
 import { exists } from './fsutil.js';
@@ -12,7 +13,7 @@ import { compareToReport, verifyPackage } from './verify.js';
 const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, error: 5 } as const;
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
-const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode']);
+const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline']);
 const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'no-excerpts']);
 const FORMATS = ['json', 'md', 'html', 'sarif'];
 
@@ -36,6 +37,8 @@ Deterministic commands (no AI, no network, read-only unless noted):
   verify --report <file> [path]  re-audit; writes verify.md and verify.html next to the JSON report
   export --format sarif [path]  print SARIF 2.1.0
   ci [path]                   audit with CI exit codes (--fail-on confirmed-critical|<severity>)
+  baseline [path]             accept today's findings in rachnasutra.baseline.json; running it again only
+                              removes fixed ones (--force accepts new ones, --baseline <file> to choose)
   history [dir]               compare saved JSON reports; writes history.md and history.html
   config validate [path]      validate ${CONFIG_FILE}
   install | uninstall         aliases of skills install | uninstall
@@ -48,9 +51,10 @@ Browser mode (real browser, exit 3 only when Playwright is not installed):
 Options:
   --json  --no-report  --dry-run  --force  --host <id>  --target <dir>  --out <dir>  --format <list>
   --fail-on <sev|confirmed-critical>  --allow-empty  --no-excerpts  --report <file>  --mode static|browser
-  --verbose  --version  --help
+  --baseline <file>  --verbose  --version  --help
   Values may be written as --key value or --key=value. Unknown flags are an error.
 
+  --baseline      gate only on findings that are not in this file (config key "baseline" also works)
   --allow-empty   let a gate pass when no supported file was found
   --no-excerpts   leave source excerpts and the absolute project path out of reports
 
@@ -110,10 +114,11 @@ const write = (s: string): void => void process.stdout.write(s.endsWith('\n') ? 
 
 function failCode(res: AuditResult, th: string | undefined): number {
   if (!th) return EXIT.ok;
-  if (th === 'confirmed-critical') return res.findings.some((f) => f.status === 'confirmed' && (f.severity === 'critical' || f.severity === 'high')) ? EXIT.findings : EXIT.ok;
+  const counted = res.findings.filter((f) => f.baselineState !== 'unchanged');
+  if (th === 'confirmed-critical') return counted.some((f) => f.status === 'confirmed' && (f.severity === 'critical' || f.severity === 'high')) ? EXIT.findings : EXIT.ok;
   const i = SEVERITY_ORDER.indexOf(th as Severity);
   if (i < 0) return EXIT.usage;
-  return res.findings.some((f) => SEVERITY_ORDER.indexOf(f.severity) <= i) ? EXIT.findings : EXIT.ok;
+  return counted.some((f) => SEVERITY_ORDER.indexOf(f.severity) <= i) ? EXIT.findings : EXIT.ok;
 }
 
 /** Why a clean result cannot be trusted as a pass, if it cannot. */
@@ -131,7 +136,7 @@ function stripSource(r: AuditResult): void {
   r.limitations = r.limitations.map(local);
   for (const c of r.coverage) c.detail = local(c.detail);
   r.root = path.basename(r.root);
-  for (const f of r.findings) for (const e of f.evidence) e.excerpt = '[omitted]';
+  for (const f of [...r.findings, ...(r.suppressed ?? [])]) for (const e of f.evidence) e.excerpt = '[omitted]';
 }
 
 function textSummary(r: AuditResult): string {
@@ -139,9 +144,11 @@ function textSummary(r: AuditResult): string {
   const lines = [
     `RachnaSutra static audit of ${r.root}`,
     `Scanned ${r.filesScanned} file(s). ${r.findings.length} finding(s): ${by}.`,
-    ...r.findings.slice(0, 40).map((f) => `  ${f.id} [${f.severity}/${f.status}] ${f.rule} ${f.file}${f.line ? `:${f.line}` : ''} - ${f.title}`),
+    ...(r.findings.some((f) => f.baselineState) ? [r.limitations.find((l) => l.startsWith('Baseline:')) ?? ''] : []),
+    ...r.findings.filter((f) => f.baselineState !== 'unchanged').slice(0, 40).map((f) => `  ${f.id} [${f.severity}/${f.status}] ${f.rule} ${f.file}${f.line ? `:${f.line}` : ''} - ${f.title}`),
   ];
-  if (r.findings.length > 40) lines.push(`  ... ${r.findings.length - 40} more (use --format or --json)`);
+  const shown = r.findings.filter((f) => f.baselineState !== 'unchanged').length;
+  if (shown > 40) lines.push(`  ... ${shown - 40} more (use --format or --json)`);
   const notRun = r.coverage.filter((c) => c.state === 'not-run').map((c) => c.category);
   lines.push(notRun.length ? `Not evaluated: ${notRun.join(', ')}.` : 'Every listed coverage category ran.', 'This is not a WCAG conformance statement.');
   return lines.join('\n');
@@ -203,7 +210,8 @@ async function main(): Promise<number> {
   const cmd = args.cmd;
   const sub = ['skills', 'design-system', 'config', 'visual'].includes(cmd) ? args.pos.shift() : undefined;
   const target = path.resolve(args.pos[0] ?? '.');
-  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual'].includes(cmd) || (cmd === 'verify' && args.flags.report);
+  if (args.flags.baseline && !['audit', 'accessibility', 'ci', 'baseline'].includes(cmd)) throw new UsageError(`--baseline does not apply to ${cmd}.`);
+  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline'].includes(cmd) || (cmd === 'verify' && args.flags.report);
   if (readsProject) await requireDir(target);
 
   if (cmd === 'visual' || (cmd === 'audit' && args.flags.mode === 'browser')) {
@@ -306,7 +314,11 @@ async function main(): Promise<number> {
     case 'audit':
     case 'accessibility':
     case 'ci': {
-      const res = await runAudit(target, cmd === 'accessibility' ? { categories: ['accessibility'] } : {});
+      const config = await loadConfig(target);
+      const baselinePath = args.flags.baseline ? path.resolve(String(args.flags.baseline)) : config.baseline ? path.resolve(target, config.baseline) : undefined;
+      const accepted = baselinePath ? await readBaseline(baselinePath) : null;
+      if (baselinePath && !accepted) throw new UsageError(`No baseline at ${baselinePath}. Create it with: rachnasutra baseline`);
+      const res = await runAudit(target, { config, uncapped: Boolean(accepted), ...(cmd === 'accessibility' ? { categories: ['accessibility'] } : {}) });
       if (cmd === 'audit' && args.flags.mode === 'browser') {
         try {
           const out = path.resolve(String(args.flags.out ?? DEFAULT_REPORT_DIR));
@@ -340,6 +352,7 @@ async function main(): Promise<number> {
           throw e;
         }
       }
+      if (accepted) applyBaseline(res, accepted);
       if (args.flags['no-excerpts']) stripSource(res);
       if (cmd === 'ci') {
         if (!args.flags.format && !args.flags.out) args.flags.json = true;
@@ -349,14 +362,33 @@ async function main(): Promise<number> {
         args.flags.out = DEFAULT_REPORT_DIR;
       }
       await emitAudit(res, args);
-      const cfgFail = (await loadConfig(target)).failOn;
-      const threshold = (args.flags['fail-on'] as string | undefined) ?? cfgFail ?? (cmd === 'ci' ? 'confirmed-critical' : undefined);
+      const threshold = (args.flags['fail-on'] as string | undefined) ?? config.failOn ?? (cmd === 'ci' ? 'confirmed-critical' : undefined);
       const code = failCode(res, threshold);
       if (code !== EXIT.ok || !threshold) return code;
       const gap = gateGap(res, Boolean(args.flags['allow-empty']));
       if (!gap) return EXIT.ok;
       process.stderr.write(`rachnasutra: gate not passed. ${gap}\n`);
       return EXIT.error;
+    }
+
+    case 'baseline': {
+      const config = await loadConfig(target);
+      const file = args.flags.baseline ? path.resolve(String(args.flags.baseline)) : path.resolve(target, config.baseline ?? BASELINE_FILE);
+      const previous = args.flags.force ? null : await readBaseline(file);
+      const res = await runAudit(target, { config, uncapped: true });
+      const gap = gateGap(res, Boolean(args.flags['allow-empty']));
+      if (gap) {
+        process.stderr.write(`rachnasutra: baseline not written. ${gap}\n`);
+        return EXIT.error;
+      }
+      const next = nextBaseline(res, previous);
+      if (!dry) await fs.writeFile(file, `${JSON.stringify(next, null, 2)}\n`, 'utf8');
+      const added = res.findings.length - next.entries.length;
+      write([
+        `${dry ? 'Would write' : 'Wrote'} ${file}: ${next.entries.length} accepted finding(s).`,
+        ...(previous ? [`Removed ${previous.entries.length - next.entries.length} fixed. ${added} new finding(s) were not added${added ? '; fix them, or use --force to accept them' : ''}.`] : []),
+      ].join('\n'));
+      return EXIT.ok;
     }
 
     case 'export': {
