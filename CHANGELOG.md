@@ -2,7 +2,9 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org/). Report schema version is tracked separately (`schemaVersion`).
 
-## Unreleased
+## 0.6.0
+
+Upgrading from 0.5.x: some pipelines that passed will now exit 2 or 5. See "Behaviour changes" below. Tag `v0.6.0` publishes this version through `.github/workflows/publish.yml`.
 
 - HTML reports: Auto, Light, Dark and Mix themes, severity and status filters, highlighted code context and print styles. Still no script
 - JSON findings carry `evidence[].context` (redacted source lines). `--no-excerpts` removes it
