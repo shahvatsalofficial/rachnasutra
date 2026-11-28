@@ -136,7 +136,10 @@ function stripSource(r: AuditResult): void {
   r.limitations = r.limitations.map(local);
   for (const c of r.coverage) c.detail = local(c.detail);
   r.root = path.basename(r.root);
-  for (const f of [...r.findings, ...(r.suppressed ?? [])]) for (const e of f.evidence) e.excerpt = '[omitted]';
+  for (const f of [...r.findings, ...(r.suppressed ?? [])]) for (const e of f.evidence) {
+    e.excerpt = '[omitted]';
+    delete e.context;
+  }
 }
 
 function textSummary(r: AuditResult): string {

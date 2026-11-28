@@ -4,7 +4,7 @@
     "name": "rachnasutra",
     "version": "0.5.2"
   },
-  "generatedAt": "2026-11-28T13:43:14.142Z",
+  "generatedAt": "2026-11-28T19:39:09.991Z",
   "root": "<project>\\fixtures\\intentionally-broken-ui",
   "mode": "static",
   "filesScanned": 2,
@@ -41,7 +41,17 @@
         {
           "path": "index.html",
           "line": 11,
-          "excerpt": "<img src=\"hero.jpg\">"
+          "excerpt": "<img src=\"hero.jpg\">",
+          "context": {
+            "start": 9,
+            "lines": [
+              "  <h1>Acme Store</h1>",
+              "  <h3>Featured</h3>",
+              "  <img src=\"hero.jpg\">",
+              "  <div class=\"card\" onclick=\"openCart()\">Open cart</div>",
+              "  <button class=\"icon-btn\"></button>"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -66,7 +76,17 @@
         {
           "path": "index.html",
           "line": 5,
-          "excerpt": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\">"
+          "excerpt": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\">",
+          "context": {
+            "start": 3,
+            "lines": [
+              "<head>",
+              "  <meta charset=\"utf-8\">",
+              "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\">",
+              "  <link rel=\"stylesheet\" href=\"styles.css\">",
+              "</head>"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -91,7 +111,17 @@
         {
           "path": "index.html",
           "line": 13,
-          "excerpt": "<button class=\"icon-btn\"></button>"
+          "excerpt": "<button class=\"icon-btn\"></button>",
+          "context": {
+            "start": 11,
+            "lines": [
+              "  <img src=\"hero.jpg\">",
+              "  <div class=\"card\" onclick=\"openCart()\">Open cart</div>",
+              "  <button class=\"icon-btn\"></button>",
+              "  <a href=\"/sale\">click here</a>",
+              "  <form>"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -116,7 +146,17 @@
         {
           "path": "index.html",
           "line": 16,
-          "excerpt": "<input type=\"email\" placeholder=\"Email\">"
+          "excerpt": "<input type=\"email\" placeholder=\"Email\">",
+          "context": {
+            "start": 14,
+            "lines": [
+              "  <a href=\"/sale\">click here</a>",
+              "  <form>",
+              "    <input type=\"email\" placeholder=\"Email\">",
+              "    <input type=\"text\" tabindex=\"3\" aria-label=\"Name\">",
+              "  </form>"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -141,7 +181,17 @@
         {
           "path": "index.html",
           "line": 12,
-          "excerpt": "<div class=\"card\" onclick=\"openCart()\">Open cart</div>"
+          "excerpt": "<div class=\"card\" onclick=\"openCart()\">Open cart</div>",
+          "context": {
+            "start": 10,
+            "lines": [
+              "  <h3>Featured</h3>",
+              "  <img src=\"hero.jpg\">",
+              "  <div class=\"card\" onclick=\"openCart()\">Open cart</div>",
+              "  <button class=\"icon-btn\"></button>",
+              "  <a href=\"/sale\">click here</a>"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -166,7 +216,16 @@
         {
           "path": "styles.css",
           "line": 2,
-          "excerpt": "button:focus, a:focus { outline: none; }"
+          "excerpt": "button:focus, a:focus { outline: none; }",
+          "context": {
+            "start": 1,
+            "lines": [
+              ".hero { width: 1200px; background: #ffffff; color: #999999; }",
+              "button:focus, a:focus { outline: none; }",
+              ".icon-btn { width: 16px; height: 16px; }",
+              ".note { font-size: 10px; }"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -191,7 +250,17 @@
         {
           "path": "index.html",
           "line": 20,
-          "excerpt": "<p style=\"color:#aaaaaa;background:#ffffff\">Light grey inline text</p>"
+          "excerpt": "<p style=\"color:#aaaaaa;background:#ffffff\">Light grey inline text</p>",
+          "context": {
+            "start": 18,
+            "lines": [
+              "  </form>",
+              "  <p class=\"urgent\">Hurry! Only 3 left in stock.</p>",
+              "  <p style=\"color:#aaaaaa;background:#ffffff\">Light grey inline text</p>",
+              "</body>",
+              "</html>"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -216,7 +285,15 @@
         {
           "path": "styles.css",
           "line": 1,
-          "excerpt": ".hero { width: 1200px; background: #ffffff; color: #999999; }"
+          "excerpt": ".hero { width: 1200px; background: #ffffff; color: #999999; }",
+          "context": {
+            "start": 1,
+            "lines": [
+              ".hero { width: 1200px; background: #ffffff; color: #999999; }",
+              "button:focus, a:focus { outline: none; }",
+              ".icon-btn { width: 16px; height: 16px; }"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -241,7 +318,16 @@
         {
           "path": "index.html",
           "line": 2,
-          "excerpt": "<html>"
+          "excerpt": "<html>",
+          "context": {
+            "start": 1,
+            "lines": [
+              "<!doctype html>",
+              "<html>",
+              "<head>",
+              "  <meta charset=\"utf-8\">"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -266,7 +352,17 @@
         {
           "path": "index.html",
           "line": 17,
-          "excerpt": "<input type=\"text\" tabindex=\"3\" aria-label=\"Name\">"
+          "excerpt": "<input type=\"text\" tabindex=\"3\" aria-label=\"Name\">",
+          "context": {
+            "start": 15,
+            "lines": [
+              "  <form>",
+              "    <input type=\"email\" placeholder=\"Email\">",
+              "    <input type=\"text\" tabindex=\"3\" aria-label=\"Name\">",
+              "  </form>",
+              "  <p class=\"urgent\">Hurry! Only 3 left in stock.</p>"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -291,7 +387,16 @@
         {
           "path": "index.html",
           "line": 2,
-          "excerpt": "<html>"
+          "excerpt": "<html>",
+          "context": {
+            "start": 1,
+            "lines": [
+              "<!doctype html>",
+              "<html>",
+              "<head>",
+              "  <meta charset=\"utf-8\">"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -316,7 +421,17 @@
         {
           "path": "styles.css",
           "line": 3,
-          "excerpt": ".icon-btn { width: 16px; height: 16px; }"
+          "excerpt": ".icon-btn { width: 16px; height: 16px; }",
+          "context": {
+            "start": 1,
+            "lines": [
+              ".hero { width: 1200px; background: #ffffff; color: #999999; }",
+              "button:focus, a:focus { outline: none; }",
+              ".icon-btn { width: 16px; height: 16px; }",
+              ".note { font-size: 10px; }",
+              ".card:hover { background: #eee; }"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -341,7 +456,17 @@
         {
           "path": "index.html",
           "line": 16,
-          "excerpt": "<input type=\"email\" placeholder=\"Email\">"
+          "excerpt": "<input type=\"email\" placeholder=\"Email\">",
+          "context": {
+            "start": 14,
+            "lines": [
+              "  <a href=\"/sale\">click here</a>",
+              "  <form>",
+              "    <input type=\"email\" placeholder=\"Email\">",
+              "    <input type=\"text\" tabindex=\"3\" aria-label=\"Name\">",
+              "  </form>"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -366,7 +491,16 @@
         {
           "path": "styles.css",
           "line": 6,
-          "excerpt": ".fade { transition: opacity 0.4s; animation: spin 2s infinite; }"
+          "excerpt": ".fade { transition: opacity 0.4s; animation: spin 2s infinite; }",
+          "context": {
+            "start": 4,
+            "lines": [
+              ".note { font-size: 10px; }",
+              ".card:hover { background: #eee; }",
+              ".fade { transition: opacity 0.4s; animation: spin 2s infinite; }",
+              ""
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -391,7 +525,15 @@
         {
           "path": "styles.css",
           "line": 1,
-          "excerpt": ".hero { width: 1200px; background: #ffffff; color: #999999; }"
+          "excerpt": ".hero { width: 1200px; background: #ffffff; color: #999999; }",
+          "context": {
+            "start": 1,
+            "lines": [
+              ".hero { width: 1200px; background: #ffffff; color: #999999; }",
+              "button:focus, a:focus { outline: none; }",
+              ".icon-btn { width: 16px; height: 16px; }"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -415,7 +557,15 @@
         {
           "path": "styles.css",
           "line": 1,
-          "excerpt": ".hero { width: 1200px; background: #ffffff; color: #999999; }"
+          "excerpt": ".hero { width: 1200px; background: #ffffff; color: #999999; }",
+          "context": {
+            "start": 1,
+            "lines": [
+              ".hero { width: 1200px; background: #ffffff; color: #999999; }",
+              "button:focus, a:focus { outline: none; }",
+              ".icon-btn { width: 16px; height: 16px; }"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -440,7 +590,17 @@
         {
           "path": "index.html",
           "line": 10,
-          "excerpt": "<h3>Featured</h3>"
+          "excerpt": "<h3>Featured</h3>",
+          "context": {
+            "start": 8,
+            "lines": [
+              "<body>",
+              "  <h1>Acme Store</h1>",
+              "  <h3>Featured</h3>",
+              "  <img src=\"hero.jpg\">",
+              "  <div class=\"card\" onclick=\"openCart()\">Open cart</div>"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -465,7 +625,17 @@
         {
           "path": "index.html",
           "line": 8,
-          "excerpt": "<body>"
+          "excerpt": "<body>",
+          "context": {
+            "start": 6,
+            "lines": [
+              "  <link rel=\"stylesheet\" href=\"styles.css\">",
+              "</head>",
+              "<body>",
+              "  <h1>Acme Store</h1>",
+              "  <h3>Featured</h3>"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -490,7 +660,17 @@
         {
           "path": "index.html",
           "line": 14,
-          "excerpt": "<a href=\"/sale\">click here</a>"
+          "excerpt": "<a href=\"/sale\">click here</a>",
+          "context": {
+            "start": 12,
+            "lines": [
+              "  <div class=\"card\" onclick=\"openCart()\">Open cart</div>",
+              "  <button class=\"icon-btn\"></button>",
+              "  <a href=\"/sale\">click here</a>",
+              "  <form>",
+              "    <input type=\"email\" placeholder=\"Email\">"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -514,7 +694,17 @@
         {
           "path": "index.html",
           "line": 11,
-          "excerpt": "<img src=\"hero.jpg\">"
+          "excerpt": "<img src=\"hero.jpg\">",
+          "context": {
+            "start": 9,
+            "lines": [
+              "  <h1>Acme Store</h1>",
+              "  <h3>Featured</h3>",
+              "  <img src=\"hero.jpg\">",
+              "  <div class=\"card\" onclick=\"openCart()\">Open cart</div>",
+              "  <button class=\"icon-btn\"></button>"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -539,7 +729,17 @@
         {
           "path": "styles.css",
           "line": 4,
-          "excerpt": ".note { font-size: 10px; }"
+          "excerpt": ".note { font-size: 10px; }",
+          "context": {
+            "start": 2,
+            "lines": [
+              "button:focus, a:focus { outline: none; }",
+              ".icon-btn { width: 16px; height: 16px; }",
+              ".note { font-size: 10px; }",
+              ".card:hover { background: #eee; }",
+              ".fade { transition: opacity 0.4s; animation: spin 2s infinite; }"
+            ]
+          }
         }
       ],
       "platform": "web",
@@ -563,7 +763,17 @@
         {
           "path": "index.html",
           "line": 19,
-          "excerpt": "<p class=\"urgent\">Hurry! Only 3 left in stock.</p>"
+          "excerpt": "<p class=\"urgent\">Hurry! Only 3 left in stock.</p>",
+          "context": {
+            "start": 17,
+            "lines": [
+              "    <input type=\"text\" tabindex=\"3\" aria-label=\"Name\">",
+              "  </form>",
+              "  <p class=\"urgent\">Hurry! Only 3 left in stock.</p>",
+              "  <p style=\"color:#aaaaaa;background:#ffffff\">Light grey inline text</p>",
+              "</body>"
+            ]
+          }
         }
       ],
       "platform": "web",

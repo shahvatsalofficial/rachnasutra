@@ -18,6 +18,8 @@ export interface Evidence {
   line?: number;
   /** Redacted excerpt; never contains secret values. */
   excerpt?: string;
+  /** Redacted source lines around `line`, shown in the HTML report. */
+  context?: { start: number; lines: string[] };
 }
 
 export interface Finding {

@@ -120,6 +120,24 @@ export interface AuditOptions {
   uncapped?: boolean;
 }
 
+/** Two redacted lines either side of each finding, for the HTML report. */
+function addContext(findings: Finding[], docs: Doc[]): void {
+  const files = new Map<string, string[]>();
+  for (const d of docs) {
+    const text = d.source ?? d.text;
+    // key material spans lines that the line-based redaction cannot recognise, so such files get no context
+    if (!text.includes('PRIVATE KEY-----')) files.set(d.file.rel, text.split(/\r?\n/));
+  }
+  for (const f of findings) {
+    for (const e of f.evidence) {
+      const lines = files.get(e.path);
+      if (!lines || !e.line) continue;
+      const start = Math.max(1, e.line - 2);
+      e.context = { start, lines: lines.slice(start - 1, e.line + 2).map((l) => redact(l.trimEnd()).slice(0, 160)) };
+    }
+  }
+}
+
 export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promise<AuditResult> {
   const root = path.resolve(rootArg);
   clearTextCache();
@@ -182,6 +200,8 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     status: h.confidence === 'high' ? 'confirmed' : 'review-required',
     fingerprint: fingerprint(h),
   }) as Finding);
+
+  addContext(findings, docs);
 
   const markupN = docs.filter((d) => d.kind === 'markup').length;
   const styleN = docs.filter((d) => d.kind === 'style').length;
