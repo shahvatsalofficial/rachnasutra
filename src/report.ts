@@ -9,21 +9,39 @@ export const escHtml = (s: string): string =>
 /** Escape text for a Markdown table cell or inline span. */
 const escMd = (s: string): string => s.replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ').replace(/`/g, "'");
 
-const PAGE_CSS = `:root{--bg:#fbfaf8;--fg:#1d1b19;--muted:#5b564f;--card:#fff;--line:#d9d4cc;--accent:#8a3b12;--crit:#8f1d1d;--high:#a1400b;--med:#7a5a00;--low:#245c3a;--info:#33506b}
-@media (prefers-color-scheme:dark){:root{--bg:#141210;--fg:#f2eee8;--muted:#b8b0a5;--card:#1d1a17;--line:#3a352f;--accent:#f0a070;--crit:#ff9a9a;--high:#ffb27a;--med:#f0d070;--low:#8fd6a8;--info:#9cc4e8}}
+const LIGHT = 'color-scheme:light;--bg:#fbfaf8;--fg:#1d1b19;--muted:#5b564f;--card:#fff;--line:#d9d4cc;--accent:#8a3b12;--hit:#fbeee4;--crit:#8f1d1d;--high:#a1400b;--med:#7a5a00;--low:#245c3a;--info:#33506b';
+const DARK = 'color-scheme:dark;--bg:#141210;--fg:#f2eee8;--muted:#b8b0a5;--card:#1d1a17;--line:#3a352f;--accent:#f0a070;--hit:#3a2a1f;--crit:#ff9a9a;--high:#ffb27a;--med:#f0d070;--low:#8fd6a8;--info:#9cc4e8';
+const STATUSES = ['confirmed', 'review-required'];
+const THEMES = [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark'], ['mix', 'Mix']];
+
+// Themes and filters are CSS only (:has), so reports stay script-free. The choice is not remembered after a reload.
+const PAGE_CSS = `:root{${LIGHT}}
+@media (prefers-color-scheme:dark){:root{${DARK}}}
+:root:has(#t-light:checked),:root:has(#t-mix:checked){${LIGHT}}
+:root:has(#t-dark:checked),:root:has(#t-mix:checked) .top{${DARK}}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:70rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+main,.top>div{max-width:70rem;margin:0 auto;padding:0 1rem}main{padding-bottom:4rem}
+.top{background:var(--bg);color:var(--fg);border-bottom:1px solid var(--line);padding:1.2rem 0 .8rem}
 h1{font-size:1.75rem;margin:.2rem 0}h2{margin-top:2.2rem;font-size:1.25rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+fieldset{border:0;padding:0;margin:.6rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}legend{float:left;font-weight:600;margin-right:.4rem}
+fieldset label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:var(--card);border-radius:2rem;padding:.25rem .75rem;cursor:pointer}
+fieldset label:has(:checked){border-color:var(--accent)}input{accent-color:var(--accent)}
 .muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.7rem}.stat b{display:block;font-size:1.5rem}
 .tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
-.sev{font-weight:600}.sev-critical{color:var(--crit)}.sev-high{color:var(--high)}.sev-medium{color:var(--med)}.sev-low{color:var(--low)}.sev-info{color:var(--info)}
+.f th{white-space:nowrap}.sev{font-weight:600}.sev-critical{color:var(--crit)}.sev-high{color:var(--high)}.sev-medium{color:var(--med)}.sev-low{color:var(--low)}.sev-info{color:var(--info)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:.8rem 0}.card h3{margin:.1rem 0 .4rem;font-size:1.05rem}
 .note{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem}
+.ctx{border:1px solid var(--line);border-radius:.4rem;padding:.3rem 0;white-space:normal}.ctx>span{display:flex;gap:.8rem;padding:0 .6rem;white-space:pre-wrap}.ctx i{font-style:normal;color:var(--muted);min-width:3ch;text-align:right}.ctx>.hit{background:var(--hit);font-weight:600}
 dt{font-weight:600;margin-top:.5rem}dd{margin:0}code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.88em;white-space:pre-wrap;overflow-wrap:anywhere}pre{margin:.2rem 0}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}`;
+a{color:var(--accent)}a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+${[...SEVERITY_ORDER.map((s) => `s-${s}`), ...STATUSES.map((s) => `st-${s}`)].map((c) => `body:has(#f-${c}:not(:checked)) .f.${c}{display:none}`).join('\n')}
+@media print{:root,:root .top{${LIGHT.replace(/;|$/g, '!important$&')}}
+fieldset,.filter-note{display:none}tr.f.f{display:table-row!important}article.f.f{display:block!important}
+body{font-size:11pt}main,.top>div{max-width:none}.card,tr,.ctx{break-inside:avoid}h2,h3{break-after:avoid}.ctx>.hit{print-color-adjust:exact}}`;
 
 function page(title: string, body: string): string {
+  const themes = THEMES.map(([id, label]) => `<label><input type="radio" name="theme" id="t-${id}"${id === 'auto' ? ' checked' : ''}> ${label}</label>`).join('');
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -35,12 +53,31 @@ ${PAGE_CSS}
 </style>
 </head>
 <body>
+<header class="top"><div>
+<h1>${escHtml(title)}</h1>
+<fieldset><legend>Theme</legend>${themes}</fieldset>
+</div></header>
 <main>
 ${body}
 </main>
 </body>
 </html>
 `;
+}
+
+function contextBlock(e: Finding['evidence'][number]): string {
+  if (!e.context) return e.excerpt ? ` <pre>${escHtml(e.excerpt)}</pre>` : '';
+  const { start, lines } = e.context;
+  return ` <code class="ctx" style="display:block">${lines.map((l, i) => `<span${start + i === e.line ? ' class="hit"' : ''}><i>${start + i}</i>${escHtml(l) || ' '}</span>`).join('')}</code>`;
+}
+
+/** Checkboxes that hide rows and cards. Only values present in this report get one. */
+function filterBar(findings: Finding[]): string {
+  const group = (legend: string, prefix: string, values: string[]): string =>
+    `<fieldset><legend>${legend}</legend>${values.map((v) => `<label><input type="checkbox" id="f-${prefix}-${v}" checked> ${v} (${findings.filter((f) => (prefix === 's' ? f.severity : f.status) === v).length})</label>`).join('')}</fieldset>`;
+  return `${group('Severity', 's', SEVERITY_ORDER.filter((s) => findings.some((f) => f.severity === s)))}
+${group('Status', 'st', STATUSES.filter((s) => findings.some((f) => f.status === s)))}
+<p class="muted filter-note">Filters hide findings in the table and details on this page. Counts and printouts include everything.</p>`;
 }
 
 const HOW_TO_READ_MD = [
@@ -130,15 +167,15 @@ export function renderMarkdown(r: AuditResult): string {
 export function renderHtml(r: AuditResult): string {
   const s = summarize(r);
   const rows = r.findings
-    .map((f) => `<tr id="${escHtml(f.id)}"><th scope="row"><a href="#h-${escHtml(f.id)}">${escHtml(f.id)}</a></th><td><span class="sev sev-${f.severity}">${f.severity}</span></td><td>${escHtml(f.rule)}</td><td>${escHtml(f.title)}</td><td><code>${escHtml(loc(f))}</code></td><td>${f.status}</td></tr>`)
+    .map((f) => `<tr id="${escHtml(f.id)}" class="f s-${f.severity} st-${f.status}"><th scope="row"><a href="#h-${escHtml(f.id)}">${escHtml(f.id)}</a></th><td><span class="sev sev-${f.severity}">${f.severity}</span></td><td>${escHtml(f.rule)}</td><td>${escHtml(f.title)}</td><td><code>${escHtml(loc(f))}</code></td><td>${f.status}</td></tr>`)
     .join('\n');
   const details = r.findings
-    .map((f) => `<article class="card" aria-labelledby="h-${escHtml(f.id)}">
+    .map((f) => `<article class="card f s-${f.severity} st-${f.status}" aria-labelledby="h-${escHtml(f.id)}">
 <h3 id="h-${escHtml(f.id)}">${escHtml(f.id)} &mdash; ${escHtml(f.title)}</h3>
 <dl>
 <dt>Severity / confidence / status</dt><dd>${f.severity} / ${f.confidence} / ${f.status}</dd>
 ${f.criterion ? `<dt>Criterion</dt><dd>${escHtml(f.criterion)}</dd>` : ''}
-<dt>Evidence</dt><dd>${f.evidence.map((e) => `<code>${escHtml(e.path)}${e.line ? `:${e.line}` : ''}</code>${e.excerpt ? ` <pre>${escHtml(e.excerpt)}</pre>` : ''}`).join('')}</dd>
+<dt>Evidence</dt><dd>${f.evidence.map((e) => `<code>${escHtml(e.path)}${e.line ? `:${e.line}` : ''}</code>${contextBlock(e)}`).join('')}</dd>
 <dt>User impact</dt><dd>${escHtml(f.user_impact)}</dd>
 <dt>Recommended fix</dt><dd>${escHtml(f.recommended_fix)}</dd>
 <dt>Verification</dt><dd>${escHtml(f.verification)}</dd>
@@ -146,8 +183,7 @@ ${f.criterion ? `<dt>Criterion</dt><dd>${escHtml(f.criterion)}</dd>` : ''}
 </dl></article>`)
     .join('\n');
   const cov = r.coverage.map((c) => `<tr><th scope="row">${escHtml(c.category)}</th><td>${c.state}</td><td>${escHtml(c.detail)}</td></tr>`).join('\n');
-  return redact(page('RachnaSutra AI audit report', `<h1>RachnaSutra AI audit report</h1>
-<p class="muted">Static mode &middot; read-only &middot; ${escHtml(r.generatedAt)} &middot; ${escHtml(r.tool.name)} ${escHtml(r.tool.version)}</p>
+  return redact(page('RachnaSutra AI audit report', `<p class="muted">Static mode &middot; read-only &middot; ${escHtml(r.generatedAt)} &middot; ${escHtml(r.tool.name)} ${escHtml(r.tool.version)}</p>
 ${HOW_TO_READ_HTML}
 <h2>Summary</h2>
 <div class="grid" role="list">
@@ -163,7 +199,8 @@ ${topFixes(r).length ? `<ol>${topFixes(r).map((f) => `<li><strong>${escHtml(f.ti
 ${cov}
 </tbody></table></div>
 <h2>Findings</h2>
-${r.findings.length ? `<div class="tablewrap"><table><caption class="muted">All findings, most severe first</caption><thead><tr><th scope="col">ID</th><th scope="col">Severity</th><th scope="col">Rule</th><th scope="col">Title</th><th scope="col">Location</th><th scope="col">Status</th></tr></thead><tbody>
+${r.findings.length ? `${filterBar(r.findings)}
+<div class="tablewrap"><table><caption class="muted">All findings, most severe first</caption><thead><tr><th scope="col">ID</th><th scope="col">Severity</th><th scope="col">Rule</th><th scope="col">Title</th><th scope="col">Location</th><th scope="col">Status</th></tr></thead><tbody>
 ${rows}
 </tbody></table></div>
 <h2>Details</h2>
@@ -222,8 +259,7 @@ export function renderFixPlanHtml(findings: Finding[]): string {
 <p><strong>Fix.</strong> ${escHtml(f.recommended_fix)}</p>
 <p><strong>Check.</strong> ${escHtml(f.verification)}</p>
 </article>`).join('\n');
-  return redact(page('RachnaSutra AI fix plan', `<h1>RachnaSutra AI fix plan</h1>
-<p class="note">Proposal only. No source files were changed. Work top to bottom. <strong>Confirmed</strong> items are safe to act on. <strong>Review required</strong> items need a person to look first.</p>
+  return redact(page('RachnaSutra AI fix plan', `<p class="note">Proposal only. No source files were changed. Work top to bottom. <strong>Confirmed</strong> items are safe to act on. <strong>Review required</strong> items need a person to look first.</p>
 <h2>Steps</h2>
 ${order.length ? cards : '<p>No findings in the baseline report.</p>'}
 <p class="muted">Effort labels are rough assumptions, not estimates from your codebase. After the edits, run <code>rachnasutra verify --report &lt;baseline.json&gt;</code>.</p>`));
@@ -255,8 +291,7 @@ export function renderVerifyMarkdown(c: VerifyView): string {
 
 export function renderVerifyHtml(c: VerifyView): string {
   const section = (title: string, items: Finding[]): string => `<h2>${title}</h2>${items.length ? `<ul>${items.map(findingItem).join('')}</ul>` : '<p>None.</p>'}`;
-  return redact(page('RachnaSutra AI fix verification', `<h1>RachnaSutra AI fix verification</h1>
-<div class="grid" role="list">
+  return redact(page('RachnaSutra AI fix verification', `<div class="grid" role="list">
 <div class="stat" role="listitem"><b>${c.baselineTotal}</b>baseline</div>
 <div class="stat" role="listitem"><b>${c.currentTotal}</b>now</div>
 <div class="stat" role="listitem"><b>${c.resolved.length}</b>resolved</div>
@@ -299,8 +334,7 @@ export function renderTokensHtml(t: TokenInventory): string {
     if (!rows.length) return `<h2>${escHtml(title)}</h2><p>None found.</p>`;
     return `<h2>${escHtml(title)}</h2><div class="tablewrap"><table><thead><tr><th scope="col">Value</th><th scope="col">Count</th></tr></thead><tbody>${rows.map((row) => `<tr><td><code>${escHtml(row.value)}</code></td><td>${row.count}</td></tr>`).join('')}</tbody></table></div>`;
   };
-  return redact(page('RachnaSutra AI design token inventory', `<h1>RachnaSutra AI design token inventory</h1>
-<p>What the styles use most often. Use this to decide what to turn into shared tokens.</p>
+  return redact(page('RachnaSutra AI design token inventory', `<p>What the styles use most often. Use this to decide what to turn into shared tokens.</p>
 <div class="grid" role="list">
 <div class="stat" role="listitem"><b>${t.cssVariables}</b>CSS custom properties</div>
 <div class="stat" role="listitem"><b>${Math.round(t.hardcodedColorRatio * 100)}%</b>literal colours</div>

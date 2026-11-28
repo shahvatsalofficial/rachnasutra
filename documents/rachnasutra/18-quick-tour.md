@@ -35,7 +35,7 @@ Read each finding line like this: `RS-0001` is the stable ID, `[high/confirmed]`
 
 ## Step 2. Open the HTML report
 
-Open `rachnasutra-reports/latest.html` in any browser. It is one self-contained file: no scripts, no network, works offline, supports light and dark mode, and is itself built to be accessible.
+Open `rachnasutra-reports/latest.html` in any browser. It is one self-contained file: no scripts, no network, works offline, has Auto, Light, Dark and Mix themes and severity filters, and is itself built to be accessible.
 
 ![The HTML report: how to read it, summary tiles, and the Fix these first list with file and line](images/report-desktop.png "The top of a real report. Start with Fix these first.")
 

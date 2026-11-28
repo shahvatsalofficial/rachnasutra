@@ -56,6 +56,13 @@ By default this writes **Markdown, HTML and JSON** reports to `./rachnasutra-rep
 
 ![The HTML report as seen in a browser](images/report-desktop.png "A real report generated from the sample page.")
 
+In the HTML report:
+
+- **Theme:** Auto follows your system. Mix uses a dark header over a light page. The choice resets when the page reloads, because reports contain no script.
+- **Filters:** untick a severity or status to hide those findings. Counts and printouts still include everything. Filters need a browser that supports CSS `:has`; older browsers show every finding.
+- **Code context:** each finding shows up to two lines before and after, with the finding line highlighted. Secrets are redacted. `--no-excerpts` removes it. A file containing a private key block gets no context.
+- **Print:** prints in the light theme with all findings.
+
 ### Reading a finding
 
 | Field | How to use it |

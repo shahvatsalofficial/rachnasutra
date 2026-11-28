@@ -4,6 +4,8 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- HTML reports: Auto, Light, Dark and Mix themes, severity and status filters, highlighted code context and print styles. Still no script
+- JSON findings carry `evidence[].context` (redacted source lines). `--no-excerpts` removes it
 - New `rachnasutra baseline` command, `--baseline` flag and `baseline` config key: gates count new findings only, and a repeated `baseline` run removes fixed entries without adding new ones. SARIF results carry `baselineState`
 - New `rachnasutra-disable-next-line`, `-line` and `-file` comments. A rule ID is required. Silenced findings are counted in reports and listed under `suppressed` in JSON
 
