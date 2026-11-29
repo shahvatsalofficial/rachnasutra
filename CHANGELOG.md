@@ -2,7 +2,9 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org/). Report schema version is tracked separately (`schemaVersion`).
 
-## Unreleased
+## 0.7.0
+
+Upgrading from 0.6.x: `--no-excerpts` on a command that writes no audit report now exits 2.
 
 - Unknown flags suggest the closest name. `--url`, `--viewport`, `--base-url`, `--profile` and `--level` say "not implemented". `rachnasutra <command> --help` shows that command's options
 - A partial scan is stated in the terminal summary, in every report and as a "scan completeness" coverage row. New `--allow-partial` lets a gate accept it. New `timeBudgetMs` config key
