@@ -347,12 +347,14 @@ ${table('Radii', t.radii)}`));
 }
 
 export function renderSarif(r: AuditResult): unknown {
+  const notices = r.limitations.filter((l) => l.startsWith('Partial scan:') || l.startsWith('Not listed:'));
   const level = (s: string): string => (s === 'critical' || s === 'high' ? 'error' : s === 'medium' ? 'warning' : 'note');
   const used = new Set(r.findings.map((f) => f.rule));
   return {
     $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
     version: '2.1.0',
     runs: [{
+      ...(notices.length ? { invocations: [{ executionSuccessful: true, toolExecutionNotifications: notices.map((text) => ({ level: 'warning', message: { text } })) }] } : {}),
       tool: {
         driver: {
           name: 'RachnaSutra AI',

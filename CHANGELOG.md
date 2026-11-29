@@ -2,6 +2,16 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org/). Report schema version is tracked separately (`schemaVersion`).
 
+## Unreleased
+
+- Unknown flags suggest the closest name. `--url`, `--viewport`, `--base-url`, `--profile` and `--level` say "not implemented". `rachnasutra <command> --help` shows that command's options
+- A partial scan is stated in the terminal summary, in every report and as a "scan completeness" coverage row. New `--allow-partial` lets a gate accept it. New `timeBudgetMs` config key
+- Findings over 15 per rule and file are counted ("+N more") in the summary, every report and the JSON `capped` list
+- A warning is printed when no supported file is scanned
+- New `--redact-paths` replaces file paths in reports with stable placeholders
+- Redaction also covers JSX props such as `apiKey={"..."}`, template literals and `Password=` in connection strings
+- `--no-excerpts` on a command that writes no audit report now exits 2
+
 ## 0.6.1
 
 - Security: unquoted YAML, properties and ini values after a credential name (for example `password: value`) are now redacted. 0.6.0 and earlier left them in reports. Findings on such lines get a new fingerprint once

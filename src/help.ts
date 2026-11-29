@@ -1,0 +1,64 @@
+/** Per-command help and flag spelling suggestions. */
+const FLAG_HELP: Record<string, string> = {
+  json: '--json                 print JSON to the terminal',
+  'no-report': '--no-report            print a summary only, write no report files',
+  out: '--out <dir>            folder for report files (md, html and json unless --format says otherwise)',
+  format: '--format <list>        json,md,html,sarif; several formats need --out',
+  'fail-on': '--fail-on <level>      confirmed-critical|critical|high|medium|low|info',
+  baseline: '--baseline <file>      count only findings that are not in this file',
+  'allow-empty': '--allow-empty          let a gate pass when no supported file was found',
+  'allow-partial': '--allow-partial        let a gate pass when the scan stopped at a limit or a file was unreadable',
+  'no-excerpts': '--no-excerpts          leave source excerpts and the absolute project path out of reports',
+  'redact-paths': '--redact-paths         replace file paths in reports with stable placeholders',
+  mode: '--mode <mode>          static (default) or browser',
+  'dry-run': '--dry-run              show what would be written, write nothing',
+  force: '--force                overwrite conflicts (install) or accept new findings (baseline)',
+  host: '--host <id>            claude, cursor, codex, copilot or gemini',
+  target: '--target <dir>         project to install into',
+  report: '--report <file>        a saved JSON report',
+  verbose: '--verbose              add a stack trace to errors',
+};
+
+const AUDIT_FLAGS = ['json', 'no-report', 'out', 'format', 'fail-on', 'baseline', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths'];
+
+const COMMANDS: Record<string, { usage: string; summary: string; flags: string[] }> = {
+  init: { usage: 'init [path]', summary: 'Detect the project and AI hosts, then propose an install plan. Writes nothing.', flags: [] },
+  doctor: { usage: 'doctor [path]', summary: 'Check Node, hosts, installed files and capabilities.', flags: ['json'] },
+  hosts: { usage: 'hosts', summary: 'List host adapters and their support level.', flags: ['json'] },
+  skills: { usage: 'skills list|install|uninstall', summary: 'List, install or remove the bundled skills.', flags: ['host', 'target', 'dry-run', 'force', 'json'] },
+  install: { usage: 'install', summary: 'Alias of skills install.', flags: ['host', 'target', 'dry-run', 'force'] },
+  uninstall: { usage: 'uninstall', summary: 'Alias of skills uninstall.', flags: ['host', 'target', 'dry-run'] },
+  audit: { usage: 'audit [path]', summary: 'Static UI/UX audit. Writes reports to ./rachnasutra-reports by default.', flags: [...AUDIT_FLAGS, 'mode', 'dry-run'] },
+  accessibility: { usage: 'accessibility [path]', summary: 'Audit limited to the accessibility rules.', flags: [...AUDIT_FLAGS, 'dry-run'] },
+  ci: { usage: 'ci [path]', summary: 'Audit with CI exit codes. Default gate: confirmed-critical.', flags: AUDIT_FLAGS },
+  baseline: { usage: 'baseline [path]', summary: 'Accept current findings. A second run only removes fixed ones.', flags: ['baseline', 'force', 'dry-run', 'allow-empty', 'allow-partial'] },
+  export: { usage: 'export --format sarif [path]', summary: 'Print SARIF 2.1.0.', flags: ['format', 'no-excerpts', 'redact-paths'] },
+  'design-system': { usage: 'design-system inspect [path]', summary: 'Design token inventory.', flags: ['json', 'no-report', 'out', 'dry-run'] },
+  'plan-fixes': { usage: 'plan-fixes --report <file>', summary: 'Ordered fix proposal. Changes no source.', flags: ['report', 'out', 'json', 'no-report', 'dry-run'] },
+  verify: { usage: 'verify [--report <file> [path]]', summary: 'Check the package, or compare the project with a saved report.', flags: ['report', 'out', 'json', 'no-report', 'dry-run'] },
+  history: { usage: 'history [dir]', summary: 'Compare saved JSON reports.', flags: ['out', 'dry-run'] },
+  config: { usage: 'config validate [path]', summary: 'Validate rachnasutra.config.json.', flags: [] },
+  visual: { usage: 'visual baseline|compare [path]', summary: 'Screenshot baseline and byte comparison. Needs Playwright.', flags: ['json'] },
+};
+
+export function commandHelp(cmd: string): string | undefined {
+  const c = Object.hasOwn(COMMANDS, cmd) ? COMMANDS[cmd] : undefined;
+  if (!c) return undefined;
+  return [`Usage: rachnasutra ${c.usage}`, '', c.summary, '', 'Options:', ...[...c.flags, 'verbose'].map((f) => `  ${FLAG_HELP[f]}`), ''].join('\n');
+}
+
+function distance(a: string, b: string): number {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = next;
+  }
+  return row[b.length];
+}
+
+/** The known name closest to a typo, if it is close enough to be useful. */
+export function suggest(word: string, known: Iterable<string>): string | undefined {
+  const [best] = [...known].map((k) => [k, distance(word, k)] as const).sort((x, y) => x[1] - y[1]);
+  return best && best[1] <= Math.max(1, Math.floor(word.length / 3)) ? best[0] : undefined;
+}

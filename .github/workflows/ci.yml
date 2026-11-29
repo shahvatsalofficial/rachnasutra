@@ -47,6 +47,8 @@ jobs:
           set +e
           node dist/cli.js audit fixtures/intentionally-broken-ui --no-report --fail-on high > /dev/null
           test $? -eq 1
+          node dist/cli.js ci fixtures/intentionally-broken-ui --no-report --fail-on=high > /dev/null
+          test $? -eq 1
       - name: Production dependencies must be empty
         run: npm ls --omit=dev --depth=0
       - name: The packed tarball installs and passes verify

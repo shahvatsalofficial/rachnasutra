@@ -30,6 +30,9 @@ Write a value as `--key value` or `--key=value`. An unknown flag, a missing valu
 - `--out dir` without `--format` writes `md`, `html` and `json`. Several formats need `--out`.
 - `--no-excerpts` replaces source excerpts with `[omitted]` and records only the project folder name. Titles can still quote short source text, such as link wording.
 - `--allow-empty` lets a gate pass when no supported file was found.
+- `--allow-partial` lets a gate pass when the scan stopped at a limit or a file was unreadable. Reports always state a partial scan.
+- `--redact-paths` replaces file paths with stable placeholders such as `file-1a2b3c4d.tsx`. Source excerpts can still mention paths, so add `--no-excerpts` to drop them.
+- `rachnasutra <command> --help` lists the options of one command. A mistyped flag suggests the closest name.
 - `--baseline file` (or the `baseline` config key) makes `audit`, `accessibility` and `ci` gate on new findings only. A missing baseline file exits 2.
 - `rachnasutra-disable-next-line`, `-line` and `-file` comments with a rule ID silence a finding. See the user guide.
 
@@ -44,7 +47,7 @@ A path that does not exist or is not a directory exits 2.
 ## Config: `rachnasutra.config.json`
 
 ```json
-{ "exclude": ["vendor", "public/legacy"], "disableRules": ["RS-TOK-001"], "failOn": "high", "maxFiles": 5000, "imageBudgetKb": 500 }
+{ "exclude": ["vendor", "public/legacy"], "disableRules": ["RS-TOK-001"], "failOn": "high", "maxFiles": 5000, "timeBudgetMs": 15000, "imageBudgetKb": 500 }
 ```
 
 `baseline` names a baseline file relative to the scan root. Unknown keys and unknown rule IDs are rejected by `config validate`.
