@@ -2,9 +2,9 @@
   "schemaVersion": "1.0.0",
   "tool": {
     "name": "rachnasutra",
-    "version": "0.6.0"
+    "version": "0.6.1"
   },
-  "generatedAt": "2026-11-28T19:53:45.761Z",
+  "generatedAt": "2026-11-29T08:17:21.189Z",
   "root": "<project>\\fixtures\\good-ui",
   "mode": "static",
   "filesScanned": 2,
