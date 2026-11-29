@@ -51,6 +51,7 @@ By default this writes **Markdown, HTML and JSON** reports to `./rachnasutra-rep
 | A different folder or formats | `--out <dir> --format json,md,html,sarif` |
 | SARIF for code scanning | `rachnasutra export --format sarif .` |
 | A report without source text or local paths | `--no-excerpts` |
+| A report that hides file names too | `--no-excerpts --redact-paths` |
 
 ![Anatomy of the HTML report](diagrams/report-anatomy.svg "The seven parts of every report.")
 
@@ -208,7 +209,8 @@ Name the rule ID. A directive without a rule ID does nothing.
 |---|---|
 | `Scanned 0 file(s)` | The path has no supported files, or they are in an ignored folder. Check the path and `exclude` |
 | `truncated` is true | A limit was hit. Narrow the path or raise `maxFiles`. A gate exits 5 |
-| `gate not passed` (exit 5) | The scan was partial or empty. Check the path; use `--allow-empty` only when no UI files is expected |
+| `gate not passed` (exit 5) | The scan was partial or empty. Raise `maxFiles` or `timeBudgetMs`, or check the path. `--allow-partial` and `--allow-empty` accept it knowingly |
+| `Not listed: N finding(s)` | A report lists 15 findings per rule and file. Fix some and run again, or use a baseline, which lists all |
 | Many `RS-A11Y-005` hits in a component library project | Labels are supplied by wrappers. Treat as review-required |
 | `Blocked: N conflicting file(s)` | You edited installed skills. Use `--dry-run` to inspect, `--force` to overwrite |
 | Exit code 3 | Browser mode could not start: Playwright, a browser or `index.html` is missing |

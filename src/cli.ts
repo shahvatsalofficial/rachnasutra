@@ -6,6 +6,8 @@ import { BASELINE_FILE, applyBaseline, nextBaseline, readBaseline } from './base
 import { BrowserMissing, runBrowserAudit, saveScreenshot } from './browser.js';
 import { CONFIG_FILE, SEVERITY_ORDER, UsageError, loadConfig, runAudit, toolVersion, validateConfig } from './audit.js';
 import { exists } from './fsutil.js';
+import { commandHelp, suggest } from './help.js';
+import { redactPaths } from './privacy.js';
 import { renderFixPlanHtml, renderFixPlanMarkdown, renderHistoryHtml, renderHistoryMarkdown, renderHtml, renderJson, renderMarkdown, renderSarif, renderTokensHtml, renderTokensMarkdown, renderVerifyHtml, renderVerifyMarkdown, type HistoryRow } from './report.js';
 import type { AuditResult, Severity } from './types.js';
 import { compareToReport, verifyPackage } from './verify.js';
@@ -14,7 +16,9 @@ const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, e
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
 const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline']);
-const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'no-excerpts']);
+const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths']);
+/** Named in early plans, never built. Saying so beats "unknown". */
+const PLANNED_FLAGS = new Set(['url', 'viewport', 'base-url', 'profile', 'level']);
 const FORMATS = ['json', 'md', 'html', 'sarif'];
 
 const HELP = `RachnaSutra AI - Design Beautifully. Audit Precisely. Deliver Delight.
@@ -50,13 +54,18 @@ Browser mode (real browser, exit 3 only when Playwright is not installed):
 
 Options:
   --json  --no-report  --dry-run  --force  --host <id>  --target <dir>  --out <dir>  --format <list>
-  --fail-on <sev|confirmed-critical>  --allow-empty  --no-excerpts  --report <file>  --mode static|browser
+  --fail-on <sev|confirmed-critical>  --allow-empty  --allow-partial  --no-excerpts  --redact-paths
+  --report <file>  --mode static|browser
   --baseline <file>  --verbose  --version  --help
   Values may be written as --key value or --key=value. Unknown flags are an error.
 
   --baseline      gate only on findings that are not in this file (config key "baseline" also works)
   --allow-empty   let a gate pass when no supported file was found
+  --allow-partial let a gate pass when the scan was partial
   --no-excerpts   leave source excerpts and the absolute project path out of reports
+  --redact-paths  replace file paths in reports with stable placeholders
+
+Help for one command: rachnasutra <command> --help
 
 Exit codes: 0 ok | 1 findings at/above threshold | 2 usage | 3 not available | 4 verify failed
             5 error, or a gate that could not see the whole project
@@ -86,7 +95,12 @@ function parse(argv: string[]): Args {
     } else if (BOOL_FLAGS.has(key)) {
       if (eq >= 0) throw new UsageError(`--${key} takes no value.`);
       flags[key] = true;
-    } else throw new UsageError(`Unknown flag --${key}. See: rachnasutra --help`);
+    } else if (PLANNED_FLAGS.has(key)) {
+      throw new UsageError(`--${key} is not implemented.`);
+    } else {
+      const close = suggest(key, [...VALUE_FLAGS, ...BOOL_FLAGS]);
+      throw new UsageError(`Unknown flag --${key}.${close ? ` Did you mean --${close}?` : ''} See: rachnasutra --help`);
+    }
   }
   return { cmd: pos.shift(), pos, flags };
 }
@@ -122,10 +136,12 @@ function failCode(res: AuditResult, th: string | undefined): number {
 }
 
 /** Why a clean result cannot be trusted as a pass, if it cannot. */
-function gateGap(r: AuditResult, allowEmpty: boolean): string | undefined {
-  if (r.truncated) return 'The scan stopped at a file or time limit. Raise maxFiles or add exclude entries.';
-  if (r.skipped.unreadable) return `${r.skipped.unreadable} file(s) or folder(s) could not be read.`;
-  if (!r.filesScanned && !allowEmpty) return 'No supported file was scanned. Check the path, or pass --allow-empty.';
+function gateGap(r: AuditResult, flags: Args['flags']): string | undefined {
+  if (!flags['allow-partial']) {
+    if (r.truncated) return 'The scan stopped at a file or time limit. Raise maxFiles or timeBudgetMs, add exclude entries, or pass --allow-partial.';
+    if (r.skipped.unreadable) return `${r.skipped.unreadable} file(s) or folder(s) could not be read. Pass --allow-partial to accept this.`;
+  }
+  if (!r.filesScanned && !flags['allow-empty']) return 'No supported file was scanned. Check the path, or pass --allow-empty.';
   return undefined;
 }
 
@@ -148,6 +164,8 @@ function textSummary(r: AuditResult): string {
     `RachnaSutra static audit of ${r.root}`,
     `Scanned ${r.filesScanned} file(s). ${r.findings.length} finding(s): ${by}.`,
     ...(r.findings.some((f) => f.baselineState) ? [r.limitations.find((l) => l.startsWith('Baseline:')) ?? ''] : []),
+    ...r.limitations.filter((l) => l.startsWith('Partial scan:') || l.startsWith('Not listed:')),
+    ...(r.filesScanned ? [] : ['Warning: no supported file was scanned.']),
     ...r.findings.filter((f) => f.baselineState !== 'unchanged').slice(0, 40).map((f) => `  ${f.id} [${f.severity}/${f.status}] ${f.rule} ${f.file}${f.line ? `:${f.line}` : ''} - ${f.title}`),
   ];
   const shown = r.findings.filter((f) => f.baselineState !== 'unchanged').length;
@@ -205,7 +223,10 @@ async function main(): Promise<number> {
     return EXIT.ok;
   }
   if (!args.cmd || args.flags.help || args.cmd === 'help') {
-    process.stdout.write(HELP);
+    const topic = args.cmd === 'help' ? args.pos[0] : args.cmd;
+    const own = topic ? commandHelp(topic) : undefined;
+    if (topic && !own) throw new UsageError(`Unknown command "${topic}". See: rachnasutra --help`);
+    process.stdout.write(own ?? HELP);
     return args.cmd || args.flags.help ? EXIT.ok : EXIT.usage;
   }
 
@@ -214,6 +235,9 @@ async function main(): Promise<number> {
   const sub = ['skills', 'design-system', 'config', 'visual'].includes(cmd) ? args.pos.shift() : undefined;
   const target = path.resolve(args.pos[0] ?? '.');
   if (args.flags.baseline && !['audit', 'accessibility', 'ci', 'baseline'].includes(cmd)) throw new UsageError(`--baseline does not apply to ${cmd}.`);
+  for (const flag of ['no-excerpts', 'redact-paths']) {
+    if (args.flags[flag] && !['audit', 'accessibility', 'ci', 'export'].includes(cmd)) throw new UsageError(`--${flag} does not apply to ${cmd}.`);
+  }
   const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline'].includes(cmd) || (cmd === 'verify' && args.flags.report);
   if (readsProject) await requireDir(target);
 
@@ -357,6 +381,8 @@ async function main(): Promise<number> {
       }
       if (accepted) applyBaseline(res, accepted);
       if (args.flags['no-excerpts']) stripSource(res);
+      if (args.flags['redact-paths']) redactPaths(res);
+      if (!res.filesScanned) process.stderr.write('rachnasutra: warning: no supported file was scanned.\n');
       if (cmd === 'ci') {
         if (!args.flags.format && !args.flags.out) args.flags.json = true;
       } else if (!args.flags.json && !args.flags.format && !args.flags.out && !args.flags['no-report']) {
@@ -368,7 +394,7 @@ async function main(): Promise<number> {
       const threshold = (args.flags['fail-on'] as string | undefined) ?? config.failOn ?? (cmd === 'ci' ? 'confirmed-critical' : undefined);
       const code = failCode(res, threshold);
       if (code !== EXIT.ok || !threshold) return code;
-      const gap = gateGap(res, Boolean(args.flags['allow-empty']));
+      const gap = gateGap(res, args.flags);
       if (!gap) return EXIT.ok;
       process.stderr.write(`rachnasutra: gate not passed. ${gap}\n`);
       return EXIT.error;
@@ -379,7 +405,7 @@ async function main(): Promise<number> {
       const file = args.flags.baseline ? path.resolve(String(args.flags.baseline)) : path.resolve(target, config.baseline ?? BASELINE_FILE);
       const previous = args.flags.force ? null : await readBaseline(file);
       const res = await runAudit(target, { config, uncapped: true });
-      const gap = gateGap(res, Boolean(args.flags['allow-empty']));
+      const gap = gateGap(res, args.flags);
       if (gap) {
         process.stderr.write(`rachnasutra: baseline not written. ${gap}\n`);
         return EXIT.error;
@@ -397,6 +423,7 @@ async function main(): Promise<number> {
     case 'export': {
       const res = await runAudit(target);
       if (args.flags['no-excerpts']) stripSource(res);
+      if (args.flags['redact-paths']) redactPaths(res);
       if (String(args.flags.format ?? 'sarif') !== 'sarif') {
         process.stderr.write('export supports --format sarif\n');
         return EXIT.usage;

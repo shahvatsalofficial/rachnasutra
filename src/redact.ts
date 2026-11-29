@@ -13,10 +13,13 @@ const PATTERNS: { name: string; re: RegExp; keep?: string }[] = [
   // The patterns below keep the surrounding text and mask only the value.
   { name: 'url-credential', re: /\b([a-z][a-z0-9+.-]*:\/\/[^\s/:@"']*:)[^\s/@"']+(?=@)/gi, keep: '$1[REDACTED]' },
   { name: 'query-credential', re: /([?&](?:access_token|auth_token|token|api[_-]?key|key|secret|password)=)(?!\[)[^&\s"'<>]{8,}/gi, keep: '$1[REDACTED]' },
+  // key=value connection strings: "Server=db;Password=x;..."
+  { name: 'connection-string', re: /(;[ ]*(?:password|pwd)=)(?!\[)[^;"'<>\s]{4,}/gi, keep: '$1[REDACTED]' },
+  { name: 'connection-string-first', re: /\b((?:password|pwd)=)(?!\[)[^;"'<>\s]{4,}(?=;[A-Za-z ]+=)/gi, keep: '$1[REDACTED]' },
   {
     // password = "x", "client_secret": "x", apiKeyProd: 'x'
     name: 'credential-assignment',
-    re: /((?:password|passwd|secret|api[_-]?key|token|access[_-]?key|private[_-]?key)[\w-]{0,40}["']?\s*[:=]\s*)(["'])(?!\[REDACTED)[^"'\s]{8,}\2/gi,
+    re: /((?:password|passwd|secret|api[_-]?key|token|access[_-]?key|private[_-]?key)[\w-]{0,40}["']?\s*[:=]\s*(?:\{\s*)?)(["'`])(?!\[REDACTED)[^"'`\s]{8,}\2/gi,
     keep: '$1$2[REDACTED]$2',
   },
   {

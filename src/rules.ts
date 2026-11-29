@@ -135,6 +135,8 @@ export interface RuleCtx {
   imageBudgetBytes: number;
   /** Findings reported per rule and file. */
   maxPerRule?: number;
+  /** Receives hits over the per-file limit, so the report can say how many it left out. */
+  overflow?: RawHit[];
   /** Receives findings silenced by a comment; they do not use up the per-file limit. */
   suppressed?: RawHit[];
 }
@@ -221,6 +223,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
     const c = (counts.get(key) ?? 0) + 1;
     counts.set(key, c);
     if (c <= (ctx.maxPerRule ?? MAX_HITS_PER_RULE_PER_FILE)) hits.push(h);
+    else ctx.overflow?.push(h);
   };
 
   const markup = ctx.docs.filter((d) => d.kind === 'markup');

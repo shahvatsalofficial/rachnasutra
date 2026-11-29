@@ -91,6 +91,8 @@ export interface AuditConfig {
   /** `confirmed-critical` fails on confirmed high and confirmed critical. The name is historical. */
   failOn?: Severity | 'confirmed-critical';
   maxFiles?: number;
+  /** Wall-clock limit for walking the project. */
+  timeBudgetMs?: number;
   imageBudgetKb?: number;
 }
 
@@ -100,6 +102,8 @@ export interface AuditResult {
   generatedAt: string;
   root: string;
   mode: 'static';
+  /** Findings over the per-rule, per-file limit: counted, not listed. */
+  capped?: { rule: string; file: string; more: number }[];
   /** Findings silenced by a rachnasutra-disable comment. */
   suppressed?: Finding[];
   /** Present when the run was limited to some rule categories. */

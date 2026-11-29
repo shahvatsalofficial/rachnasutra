@@ -92,14 +92,14 @@ export function validateConfig(o: unknown): string[] {
   const errs: string[] = [];
   if (!o || typeof o !== 'object' || Array.isArray(o)) return ['config must be an object'];
   const c = o as Record<string, unknown>;
-  const known = new Set(['exclude', 'disableRules', 'failOn', 'maxFiles', 'imageBudgetKb', 'baseline']);
+  const known = new Set(['exclude', 'disableRules', 'failOn', 'maxFiles', 'timeBudgetMs', 'imageBudgetKb', 'baseline']);
   for (const k of Object.keys(c)) if (!known.has(k)) errs.push(`unknown key "${k}"`);
   for (const k of ['exclude', 'disableRules']) {
     if (c[k] !== undefined && !(Array.isArray(c[k]) && (c[k] as unknown[]).every((x) => typeof x === 'string'))) errs.push(`${k} must be a string array`);
   }
   if (c.baseline !== undefined && !(typeof c.baseline === 'string' && c.baseline)) errs.push('baseline must be a file path');
   if (c.failOn !== undefined && c.failOn !== 'confirmed-critical' && !SEVERITY_ORDER.includes(c.failOn as Severity)) errs.push('failOn must be confirmed-critical|critical|high|medium|low|info');
-  for (const k of ['maxFiles', 'imageBudgetKb']) {
+  for (const k of ['maxFiles', 'timeBudgetMs', 'imageBudgetKb']) {
     if (c[k] !== undefined && !(typeof c[k] === 'number' && (c[k] as number) > 0)) errs.push(`${k} must be a positive number`);
   }
   if (Array.isArray(c.disableRules)) {
@@ -142,7 +142,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   const root = path.resolve(rootArg);
   clearTextCache();
   const config = opts.config ?? (await loadConfig(root));
-  const corpus = await walk(root, { exclude: config.exclude, maxFiles: config.maxFiles });
+  const corpus = await walk(root, { exclude: config.exclude, maxFiles: config.maxFiles, timeBudgetMs: config.timeBudgetMs });
 
   const docs: Doc[] = [];
   const fileTypes: Record<string, number> = {};
@@ -165,10 +165,11 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   }
 
   const silenced: RawHit[] = [];
+  const overflow: RawHit[] = [];
   const wanted = (h: RawHit): boolean => !config.disableRules.includes(h.rule) && (!opts.categories || opts.categories.includes(h.category));
   const raw = runRules({
     docs, assets: corpus.assets, imageBudgetBytes: (config.imageBudgetKb ?? 500) * 1024,
-    maxPerRule: opts.uncapped ? Infinity : undefined, suppressed: silenced,
+    maxPerRule: opts.uncapped ? Infinity : undefined, suppressed: silenced, overflow,
   }).filter(wanted);
 
   raw.sort((a, b) =>
@@ -203,6 +204,15 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
 
   addContext(findings, docs);
 
+  const left = new Map<string, { rule: string; file: string; more: number }>();
+  for (const h of overflow.filter(wanted)) {
+    const key = `${h.rule}|${h.file}`;
+    const entry = left.get(key) ?? { rule: h.rule, file: h.file, more: 0 };
+    entry.more++;
+    left.set(key, entry);
+  }
+  const capped = [...left.values()];
+
   const markupN = docs.filter((d) => d.kind === 'markup').length;
   const styleN = docs.filter((d) => d.kind === 'style').length;
   const rulesIn = (cat: string): number => RULE_CATALOG.filter((r) => r.category === cat).length;
@@ -225,6 +235,21 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     { category: 'Core Web Vitals (lab and field)', state: 'not-run', checks: 0, detail: 'No measurement taken.' },
   ];
 
+  const notes: string[] = [];
+  const gaps = [
+    ...(corpus.truncated ? ['the file or time limit was reached'] : []),
+    ...(corpus.skipped.unreadable ? [`${corpus.skipped.unreadable} file(s) or folder(s) could not be read`] : []),
+  ];
+  if (gaps.length) {
+    const detail = `Partial scan: ${gaps.join(' and ')}. Files that were not read have no findings here.`;
+    notes.push(detail);
+    coverage.unshift({ category: 'scan completeness', state: 'partial', checks: 0, detail });
+  }
+  if (capped.length) {
+    const shown = capped.slice(0, 20).map((c) => `${c.rule} in ${c.file} +${c.more} more`).join('; ');
+    notes.push(`Not listed: ${capped.reduce((n, c) => n + c.more, 0)} finding(s) over the limit per rule and file. ${shown}${capped.length > 20 ? '; and others (see "capped" in JSON)' : ''}.`);
+  }
+
   const tokens = inspectTokens(docs.filter((d) => d.kind === 'style' || d.kind === 'markup'));
 
   return {
@@ -240,9 +265,11 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     truncated: corpus.truncated,
     findings,
     ...(suppressed.length ? { suppressed } : {}),
+    ...(capped.length ? { capped } : {}),
     coverage,
     tokens,
     limitations: [
+      ...notes,
       ...(suppressed.length ? [`${suppressed.length} finding(s) were silenced by rachnasutra-disable comments. The JSON report lists them under "suppressed".`] : []),
       'Static analysis reads source text only. Nothing was rendered, executed or sent over a network.',
       'Findings are review aids. Automated checks cannot establish WCAG conformance; manual testing is required.',
