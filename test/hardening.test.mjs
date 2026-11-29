@@ -71,10 +71,19 @@ test('redaction covers common secret shapes and keeps ordinary code', () => {
     `API_KEY=${secret}`, `export CLIENT_SECRET=${secret}`, `"password": "${secret}"`, `client_secret: '${secret}'`,
     `Authorization: Bearer ${secret}`, `const t = "${jwt}"`, `sk_live_${secret}`, `npm_${secret}${secret}`,
     `postgres://admin:${secret}@db.local/app`, `<a href="/x?access_token=${secret}">`,
-  ]) assert.ok(!redact(line).includes(secret) && !redact(line).includes(jwt), `leaked: ${line} -> ${redact(line)}`);
-  for (const line of ['<input type="password" name="current-password">', 'color: var(--token-primary);', 'Bearer authentication-methods', 'const tokenizer = new Tokenizer();']) {
-    assert.equal(redact(line), line);
+    // unquoted YAML, properties and ini values
+    `password: ${secret}`, `  db_password: ${secret}  # prod`, `- client-secret: ${secret}`, `apiKey: ${secret}`,
+    `"token": ${secret}`, `spring.datasource.password=${secret}`, `password = ${secret}`, `a: 1\r\npasswd: ${secret}\r\nb: 2`,
+    'password: correcthorsebattery', 'password: p@ss,w0rd;x!',
+  ]) {
+    const out = redact(line);
+    assert.ok(![secret, jwt, 'correcthorsebattery', 'w0rd'].some((v) => out.includes(v)), `leaked: ${line} -> ${out}`);
   }
+  for (const line of [
+    '<input type="password" name="current-password">', 'color: var(--token-primary);', 'Bearer authentication-methods', 'const tokenizer = new Tokenizer();',
+    '  password: string;', '  password: string', '  token: tokenValue,', '--token-color: #1a2b3c4d', 'password: ${DB_PASSWORD}',
+    'secret: process.env.SECRET,', 'token: getToken()', 'Password: must be at least 12 characters', 'password: short',
+  ]) assert.equal(redact(line), line);
 });
 
 test('privacy mode drops excerpts and the absolute path', async () => {

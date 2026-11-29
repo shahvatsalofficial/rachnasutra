@@ -39,7 +39,7 @@ When skills run inside an AI IDE, the code the assistant reads is processed by t
 1. **Audited files are never modified.** The only write paths are report files from `audit` and `accessibility`, `skills install` and `skills uninstall`.
 2. **Path containment.** `safeJoin` rejects any resolved path outside the root.
 3. **Bounded work.** Defaults of 5,000 files, 512 KB per file and 15 seconds.
-4. **Redaction patterns.** AWS keys, GitHub tokens (classic and fine-grained), OpenAI-style keys, Slack tokens, Google API keys, private key headers and quoted credential assignments.
+4. **Redaction patterns.** AWS keys, GitHub tokens (classic and fine-grained), OpenAI-style keys, Slack tokens, Google API keys, private key headers, Stripe and npm tokens, JWTs, bearer tokens, passwords in URLs, quoted credential assignments, upper-case environment assignments, and unquoted YAML or properties values after a credential name. Unquoted values that contain spaces, quotes or brackets are not recognised.
 5. **Report safety.** HTML uses no inline scripts and no external requests, so it can be opened offline and emailed safely.
 6. **CI permissions.** The workflow requests `contents: read` only.
 7. **No elevated credentials** are used for pull requests from forks.

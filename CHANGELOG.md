@@ -2,6 +2,10 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org/). Report schema version is tracked separately (`schemaVersion`).
 
+## Unreleased
+
+- Security: unquoted YAML, properties and ini values after a credential name (for example `password: value`) are now redacted. 0.6.0 and earlier left them in reports. Findings on such lines get a new fingerprint once
+
 ## 0.6.0
 
 Upgrading from 0.5.x: some pipelines that passed will now exit 2 or 5. See "Behaviour changes" below. Tag `v0.6.0` publishes this version through `.github/workflows/publish.yml`.

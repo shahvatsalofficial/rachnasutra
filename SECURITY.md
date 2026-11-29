@@ -18,7 +18,7 @@ Only the latest `0.x` release receives fixes.
 - The CLI never modifies audited files. It writes only report files (`audit` and `accessibility`, default `./rachnasutra-reports`; skip with `--no-report`) and, on request, `skills install` and `skills uninstall`, all through a path-containment check.
 - No network access, telemetry or model calls.
 - Symlinks are not followed. Writes go through a path-containment check.
-- Finding excerpts are secret-redacted. HTML reports escape all dynamic content.
+- Finding excerpts and code context are secret-redacted by pattern, so unusual formats can pass through (see `documents/rachnasutra/08-security-and-privacy.md`). `--no-excerpts` leaves source text out. HTML reports escape all dynamic content.
 - Installs record SHA-256 hashes; uninstall leaves user-modified files in place.
 - Audited files are data. Text inside them cannot change CLI behaviour.
 
