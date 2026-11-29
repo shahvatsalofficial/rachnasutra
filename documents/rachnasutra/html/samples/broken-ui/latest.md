@@ -1,10 +1,10 @@
 # RachnaSutra AI - UI/UX audit report
 
-- Generated: 2026-11-29T09:22:26.016Z
+- Generated: 2026-11-29T09:35:29.823Z
 - Mode: static (read-only, no network, no model)
 - Root: `<project>\fixtures\intentionally-broken-ui`
 - Files scanned: 2 (.html: 1, .css: 1)
-- Tool: rachnasutra 0.6.1
+- Tool: rachnasutra 0.7.0
 
 ## Executive summary
 
