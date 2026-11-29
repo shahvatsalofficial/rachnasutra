@@ -20,6 +20,14 @@ const PATTERNS: { name: string; re: RegExp; keep?: string }[] = [
     keep: '$1$2[REDACTED]$2',
   },
   {
+    // YAML, properties and ini: `db_password: x`, `a.secret=x`. The value must be the rest of the line, so
+    // prose, calls and `${VAR}` references are left alone. It over-masks `token: someName` on purpose.
+    // shortcut: values holding spaces, quotes or brackets are missed; parse the file type if that matters.
+    name: 'unquoted-assignment',
+    re: /^([ \t]*(?:-[ \t]+)?["']?[\w.-]{0,40}?(?:password|passwd|secret|api[_-]?key|token|access[_-]?key|private[_-]?key)[\w.-]{0,40}["']?(?::[ \t]+|[ \t]*=[ \t]*))(?![#$]|\[REDACTED|(?:string|number|boolean|undefined|required)\b)[^\s'"(){}<>]{7,}[^\s'"(){}<>,;](?=[ \t]*(?:#.*)?\r?$)/gim,
+    keep: '$1[REDACTED]',
+  },
+  {
     // API_KEY=abc123 (upper-case environment style, no quotes)
     name: 'env-assignment',
     re: /\b([A-Z0-9_]{0,40}(?:PASSWORD|PASSWD|SECRET|API_?KEY|TOKEN|ACCESS_?KEY|PRIVATE_KEY)[A-Z0-9_]{0,40}=)(?!\[)[^\s"'<>;&{}$()]{8,}/g,
