@@ -2,7 +2,7 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org/). Report schema version is tracked separately (`schemaVersion`).
 
-## Unreleased
+## 0.6.1
 
 - Security: unquoted YAML, properties and ini values after a credential name (for example `password: value`) are now redacted. 0.6.0 and earlier left them in reports. Findings on such lines get a new fingerprint once
 
