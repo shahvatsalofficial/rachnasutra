@@ -132,7 +132,7 @@ test('config errors name file, line and column; the schema matches the accepted 
   }
   for (const [text, offset] of [['{"a":1,}', 7], ['[1 2]', 3], ['{"a":', 5], ['{a:1}', 1]]) assert.equal(jsonErrorOffset(text), offset, text);
   const schema = JSON.parse(readFileSync(path.join(REPO, 'schemas', 'config.schema.json'), 'utf8'));
-  const sample = { $schema: 'x', exclude: [], disableRules: [], failOn: 'high', maxFiles: 1, timeBudgetMs: 1, imageBudgetKb: 1, baseline: 'b.json' };
+  const sample = { $schema: 'x', exclude: [], disableRules: [], failOn: 'high', maxFiles: 1, maxFileBytes: 1, maxTotalBytes: 1, timeBudgetMs: 1, fileTimeLimitMs: 1, imageBudgetKb: 1, baseline: 'b.json' };
   assert.deepEqual(Object.keys(schema.properties).sort(), Object.keys(sample).sort());
   assert.deepEqual(validateConfig(sample), []);
   assert.ok((await readFile(path.join(REPO, 'package.json'), 'utf8')).includes('"schemas"'));

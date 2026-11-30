@@ -13,6 +13,7 @@ Behaviour changes. Read these before upgrading.
 
 Security
 
+- The rules stop after `fileTimeLimitMs` (10 s) on one file; the scan is then partial. New limits `maxFileBytes` and `maxTotalBytes` (100 MB)
 - Patterns that took quadratic time on hostile files are bounded; a test scans such inputs. Tag attributes longer than a few thousand characters are no longer read by every rule
 - Deeply nested template literals no longer crash the scan
 - Text from the repository can no longer add HTML or remote images to Markdown reports

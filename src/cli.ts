@@ -169,7 +169,7 @@ async function baselineFile(root: string, configured: string | undefined, flag: 
 /** Why a clean result cannot be trusted as a pass, if it cannot. */
 function gateGap(r: AuditResult, flags: Args['flags']): string | undefined {
   if (!flags['allow-partial']) {
-    if (r.truncated) return 'The scan stopped at a file or time limit. Raise maxFiles or timeBudgetMs, add exclude entries, or pass --allow-partial.';
+    if (r.truncated) return 'The scan stopped at a file, size or time limit. Raise maxFiles, maxTotalBytes, timeBudgetMs or fileTimeLimitMs, add exclude entries, or pass --allow-partial.';
     if (r.skipped.unreadable) return `${r.skipped.unreadable} file(s) or folder(s) could not be read. Pass --allow-partial to accept this.`;
   }
   if (!r.filesScanned && !flags['allow-empty']) return 'No supported file was scanned. Check the path, or pass --allow-empty.';

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtemp, mkdir, writeFile, readFile, readdir, stat } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, readdir, stat, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -41,6 +41,46 @@ for (const seed of HOSTILE) {
     assert.ok(performance.now() - started < 20000, 'scan took too long');
   });
 }
+
+test('a file that exceeds the time limit is named and the scan is partial', async () => {
+  const r = await tmp('slow');
+  await writeFile(path.join(r, 'slow.html'), '<a '.repeat(150000));
+  await writeFile(path.join(r, 'ok.css'), '.a{color:#999;background:#fff}');
+  const res = await runAudit(r, { config: { exclude: [], disableRules: [], fileTimeLimitMs: 20 } });
+  assert.equal(res.truncated, true);
+  assert.match(res.limitations[0], /rules timed out on slow\.html/);
+  assert.ok(res.findings.some((f) => f.file === 'ok.css'), 'other files are still checked');
+});
+
+test('total size limit stops the scan and says so', async () => {
+  const r = await tmp('total');
+  for (const n of ['a', 'b', 'c']) await writeFile(path.join(r, `${n}.html`), 'x'.repeat(1000));
+  const res = await runAudit(r, { config: { exclude: [], disableRules: [], maxTotalBytes: 2000 } });
+  assert.equal(res.truncated, true);
+  assert.equal(res.filesScanned, 2);
+});
+
+test('hostile repository: binary, invalid UTF-8, deep nesting, minified, odd names', async () => {
+  const r = await tmp('hostile');
+  await writeFile(path.join(r, 'binary.html'), Buffer.from([0, 1, 2, 255, 0]));
+  await writeFile(path.join(r, 'bad-utf8.css'), Buffer.from([0x2e, 0x61, 0xff, 0xfe, 0x7b, 0x7d]));
+  await writeFile(path.join(r, 'deep.html'), `${'<div>'.repeat(20000)}${'</div>'.repeat(20000)}`);
+  await writeFile(path.join(r, 'min.css'), '.a{color:#999;background:#fff}'.repeat(8000));
+  await writeFile(path.join(r, "$(touch pwned) ;'&.html"), '<img src="a.png">');
+  const res = await runAudit(r);
+  assert.ok(res.findings.some((f) => f.file === "$(touch pwned) ;'&.html"));
+});
+
+test('a linked folder that leaves the scan root is not followed', async () => {
+  const outside = await tmp('outside');
+  await writeFile(path.join(outside, 'secret.html'), '<img src="a.png">');
+  const r = await tmp('root');
+  // a junction needs no extra rights on Windows; other systems ignore the type
+  await symlink(outside, path.join(r, 'link'), 'junction');
+  const res = await runAudit(r);
+  assert.deepEqual(res.findings, []);
+  assert.equal(res.skipped.symlinks, 1);
+});
 
 async function snapshot(dir) {
   const out = [];

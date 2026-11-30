@@ -32,6 +32,9 @@
         "info"
       ]
     },
+    "maxFileBytes": { "type": "number", "exclusiveMinimum": 0, "description": "Larger files are skipped. Default 524288." },
+    "maxTotalBytes": { "type": "number", "exclusiveMinimum": 0, "description": "The scan stops here. Default 104857600." },
+    "fileTimeLimitMs": { "type": "number", "exclusiveMinimum": 0, "description": "Longest the rules may spend on one file. Default 10000." },
     "maxFiles": {
       "type": "number",
       "exclusiveMinimum": 0
