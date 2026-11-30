@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { createInterface } from 'node:readline/promises';
 import { HOSTS, detectHosts, doctor, install, packageRoot, planInstall, uninstall } from './adapters.js';
 import { BASELINE_FILE, applyBaseline, nextBaseline, readBaseline } from './baseline.js';
 import { BrowserMissing, pageUrls, runBrowserAudit, saveScreenshot } from './browser.js';
 import { CONFIG_FILE, SEVERITY_ORDER, UsageError, assignIds, loadConfig, readConfigJson, runAudit, toolVersion, validateConfig } from './audit.js';
+import { applyFixes, planFixes } from './fix.js';
 import { exists } from './fsutil.js';
 import { commandHelp, suggest } from './help.js';
 import { redactPaths } from './privacy.js';
@@ -16,7 +18,7 @@ const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, e
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
 const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes']);
-const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths']);
+const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
 const FORMATS = ['json', 'md', 'html', 'sarif'];
@@ -37,6 +39,8 @@ Deterministic commands (no AI, no network, read-only unless noted):
   accessibility [path]        static accessibility rules only (WCAG 2.2 AA oriented)
   design-system inspect [path]  token inventory; writes tokens.md and tokens.html to ./rachnasutra-reports
   plan-fixes --report <file>  fix plan as fix-plan.md and fix-plan.html next to the JSON report
+  fix [path]                  show patches for the few fixes with one safe answer (--suggest, the default)
+                              --apply writes them after you confirm (--yes when there is no terminal), then re-audits
   verify                      validate the package: skills, docs, links
   verify --report <file> [path]  re-audit; writes verify.md and verify.html next to the JSON report
   export --format sarif [path]  print SARIF 2.1.0
@@ -57,7 +61,7 @@ Options:
   --json  --no-report  --dry-run  --force  --host <id>  --target <dir>  --out <dir>  --format <list>
   --fail-on <sev|confirmed-critical>  --allow-empty  --allow-partial  --no-excerpts  --redact-paths
   --report <file>  --mode static|browser
-  --baseline [file]  --verbose  --version  --help
+  --suggest  --apply  --yes  --baseline [file]  --verbose  --version  --help
   Values may be written as --key value or --key=value. Unknown flags are an error.
 
   --baseline      gate only on findings that are not in this file (config key "baseline" also works)
@@ -271,7 +275,11 @@ async function main(): Promise<number> {
   for (const flag of ['no-excerpts', 'redact-paths']) {
     if (args.flags[flag] && !['audit', 'accessibility', 'ci', 'export'].includes(cmd)) throw new UsageError(`--${flag} does not apply to ${cmd}.`);
   }
-  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline'].includes(cmd) || (cmd === 'verify' && args.flags.report);
+  for (const flag of ['suggest', 'apply', 'yes']) {
+    if (args.flags[flag] && cmd !== 'fix') throw new UsageError(`--${flag} applies to fix only.`);
+  }
+  if (args.flags.apply && args.flags.suggest) throw new UsageError('Use --suggest or --apply, not both.');
+  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix'].includes(cmd) || (cmd === 'verify' && args.flags.report);
   if (readsProject) await requireDir(target);
 
   if (cmd === 'visual' || (cmd === 'audit' && args.flags.mode === 'browser')) {
@@ -515,6 +523,45 @@ async function main(): Promise<number> {
         ...order.map((f, i) => `${i + 1}. [${f.severity}] ${f.id} ${f.file}${f.line ? `:${f.line}` : ''} - ${f.recommended_fix} (effort ${effort(f.severity)}, ${f.status})`),
         '', 'Effort labels are rough assumptions: S = under an hour, M = a few hours per component.'].join('\n'));
       return EXIT.ok;
+    }
+
+    case 'fix': {
+      const { audit, patches } = await planFixes(target);
+      const count = patches.reduce((n, p) => n + p.findings.length, 0);
+      const rest = audit.findings.length - count;
+      if (!args.flags.apply || dry) {
+        if (json) write(JSON.stringify(patches.map((p) => ({ file: p.file, findings: p.findings.map((f) => f.id), diff: p.diff })), null, 2));
+        else {
+          // the diff alone goes to standard output, so it can be saved and applied by another tool
+          if (patches.length) process.stdout.write(patches.map((p) => p.diff).join(''));
+          process.stderr.write(`${count} finding(s) in ${patches.length} file(s) have a patch. ${rest} need a person. Nothing was written.\n`);
+        }
+        return EXIT.ok;
+      }
+      if (!patches.length) {
+        write(`No finding has a patch. ${rest} need a person. Nothing was written.`);
+        return EXIT.ok;
+      }
+      if (!args.flags.yes) {
+        if (!process.stdin.isTTY) throw new UsageError('--apply needs confirmation. Run it in a terminal, or pass --yes.');
+        process.stderr.write(patches.map((p) => p.diff).join(''));
+        const ask = createInterface({ input: process.stdin, output: process.stderr });
+        const answer = await ask.question(`Apply these changes to ${patches.length} file(s)? Type yes: `);
+        ask.close();
+        if (answer.trim().toLowerCase() !== 'yes') {
+          write('Nothing was written.');
+          return EXIT.ok;
+        }
+      }
+      const done = await applyFixes(target, audit, patches);
+      write([
+        `Changed ${patches.length - done.skipped.length} file(s).`,
+        ...done.skipped.map((f) => `  skipped ${f}: it changed after the patch was made`),
+        `Re-audit: ${done.resolved.length} resolved, ${done.introduced.length} introduced.`,
+        ...done.introduced.map((f) => `  introduced ${f.rule} ${f.file}${f.line ? `:${f.line}` : ''} - ${f.title}`),
+        'Review the diff in version control. Manual checks are still needed.',
+      ].join('\n'));
+      return done.introduced.length || done.skipped.length ? EXIT.verifyFailed : EXIT.ok;
     }
 
     case 'verify': {

@@ -19,6 +19,9 @@ const FLAG_HELP: Record<string, string> = {
   target: '--target <dir>         project to install into',
   report: '--report <file>        a saved JSON report',
   verbose: '--verbose              add a stack trace to errors',
+  suggest: '--suggest              print the patches as a unified diff and write nothing (default)',
+  apply: '--apply                write the patches after confirmation, then re-audit',
+  yes: '--yes                  confirm --apply without a prompt',
 };
 
 const AUDIT_FLAGS = ['json', 'no-report', 'out', 'format', 'fail-on', 'baseline', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths'];
@@ -36,6 +39,7 @@ const COMMANDS: Record<string, { usage: string; summary: string; flags: string[]
   baseline: { usage: 'baseline [path]', summary: 'Accept current findings. A second run only removes fixed ones.', flags: ['baseline', 'force', 'dry-run', 'allow-empty', 'allow-partial'] },
   export: { usage: 'export --format sarif [path]', summary: 'Print SARIF 2.1.0.', flags: ['format', 'no-excerpts', 'redact-paths'] },
   'design-system': { usage: 'design-system inspect [path]', summary: 'Design token inventory.', flags: ['json', 'no-report', 'out', 'dry-run'] },
+  fix: { usage: 'fix [path] [--suggest|--apply]', summary: 'Patch the findings that have one safe fix: zoom blocking, positive tabindex, email and tel autocomplete, empty lang, missing viewport meta.', flags: ['suggest', 'apply', 'yes', 'dry-run', 'json'] },
   'plan-fixes': { usage: 'plan-fixes --report <file>', summary: 'Ordered fix proposal. Changes no source.', flags: ['report', 'out', 'json', 'no-report', 'dry-run'] },
   verify: { usage: 'verify [--report <file> [path]]', summary: 'Check the package, or compare the project with a saved report.', flags: ['report', 'out', 'json', 'no-report', 'dry-run'] },
   history: { usage: 'history [dir]', summary: 'Compare saved JSON reports.', flags: ['out', 'dry-run'] },
