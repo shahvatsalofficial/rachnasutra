@@ -46,10 +46,11 @@
 - Install skills: `npx github:shahvatsalofficial/rachnasutra skills install --host <claude|cursor|codex|copilot|gemini> --target .`
 - Audit: `npx github:shahvatsalofficial/rachnasutra audit . --json`
 - CI gate: `npx github:shahvatsalofficial/rachnasutra ci .` (exit 1 on confirmed high or critical findings)
+- Browser mode: `audit --mode browser [--url <address>] [--routes /,/about]`, overflow checks at five widths.
 - Gates exit 5 on a partial or empty scan (`--allow-partial`, `--allow-empty`). `--no-excerpts --redact-paths` makes a shareable report. `rachnasutra <command> --help` lists options.
 - Read-only by default; no network, telemetry or model calls from the CLI; secrets redacted in reports.
 - Default audit is static and offline. `audit --mode browser` runs when Playwright is installed and exits 3 when it is not. No result is invented.
 - Not a WCAG, ADA or other conformance certification. No quality score is produced.
-- 169 automated tests pass; sample runs and raw outputs are in documents/rachnasutra/evidence/.
+- 177 automated tests pass; sample runs and raw outputs are in documents/rachnasutra/evidence/.
 - Validated against W3C ACT test cases (71% precision, 65% recall after fixes), compared with axe-core (which is more accurate), and audited on 12 public repositories; results and weaknesses are published in benchmarks/results/.
 - AI IDE skill loading has not yet been verified in live hosts.

@@ -12,7 +12,7 @@ npm test
 npm run verify
 ```
 
-Node.js 20 or newer. The CLI has no runtime dependencies; do not add one without discussion.
+Node.js 22 or newer (Node 20 on a best-effort basis). The CLI has no runtime dependencies; do not add one without discussion.
 
 ## Add an audit rule
 

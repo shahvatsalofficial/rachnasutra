@@ -3,8 +3,8 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { HOSTS, detectHosts, doctor, install, packageRoot, planInstall, uninstall } from './adapters.js';
 import { BASELINE_FILE, applyBaseline, nextBaseline, readBaseline } from './baseline.js';
-import { BrowserMissing, runBrowserAudit, saveScreenshot } from './browser.js';
-import { CONFIG_FILE, SEVERITY_ORDER, UsageError, loadConfig, readConfigJson, runAudit, toolVersion, validateConfig } from './audit.js';
+import { BrowserMissing, pageUrls, runBrowserAudit, saveScreenshot } from './browser.js';
+import { CONFIG_FILE, SEVERITY_ORDER, UsageError, assignIds, loadConfig, readConfigJson, runAudit, toolVersion, validateConfig } from './audit.js';
 import { exists } from './fsutil.js';
 import { commandHelp, suggest } from './help.js';
 import { redactPaths } from './privacy.js';
@@ -15,10 +15,10 @@ import { compareToReport, verifyPackage } from './verify.js';
 const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, error: 5 } as const;
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
-const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline']);
+const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes']);
 const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths']);
 /** Named in early plans, never built. Saying so beats "unknown". */
-const PLANNED_FLAGS = new Set(['url', 'viewport', 'base-url', 'profile', 'level']);
+const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
 const FORMATS = ['json', 'md', 'html', 'sarif'];
 
 const HELP = `RachnaSutra AI - Design Beautifully. Audit Precisely. Deliver Delight.
@@ -48,7 +48,8 @@ Deterministic commands (no AI, no network, read-only unless noted):
   install | uninstall         aliases of skills install | uninstall
 
 Browser mode (real browser, exit 3 only when Playwright is not installed):
-  audit --mode browser [path]   screenshot + axe-core + Lighthouse, then the static audit
+  audit --mode browser [path]   screenshot, axe-core, overflow at 320-1440px and Lighthouse, then the static audit
+                                (--url <address> for a running site, --routes /,/about for several pages)
   visual baseline [path]        save .rachnasutra/visual/baseline.png
   visual compare [path]         screenshot again and compare bytes to the baseline
 
@@ -106,6 +107,20 @@ function parse(argv: string[]): Args {
     }
   }
   return { cmd: pos.shift(), pos, flags };
+}
+
+/** --url and --routes for browser mode. */
+function browserOptions(flags: Args['flags']): { url?: string; routes?: string[] } {
+  const url = flags.url ? String(flags.url) : undefined;
+  const routes = flags.routes ? String(flags.routes).split(',').map((r) => r.trim()).filter(Boolean) : undefined;
+  if (url || routes) {
+    try {
+      pageUrls(url ?? 'http://127.0.0.1/', routes);
+    } catch (e) {
+      throw new UsageError((e as Error).message);
+    }
+  }
+  return { url, routes };
 }
 
 /** Reject bad option values before any work is done. */
@@ -247,6 +262,9 @@ async function main(): Promise<number> {
 
   checkValues(args.flags);
   const cmd = args.cmd;
+  if ((args.flags.url || args.flags.routes) && cmd !== 'visual' && !(cmd === 'audit' && args.flags.mode === 'browser')) {
+    throw new UsageError('--url and --routes need audit --mode browser, or visual.');
+  }
   const sub = ['skills', 'design-system', 'config', 'visual'].includes(cmd) ? args.pos.shift() : undefined;
   const target = path.resolve(args.pos[0] ?? '.');
   if (args.flags.baseline && !['audit', 'accessibility', 'ci', 'baseline'].includes(cmd)) throw new UsageError(`--baseline does not apply to ${cmd}.`);
@@ -261,7 +279,7 @@ async function main(): Promise<number> {
       if (cmd === 'visual') {
         const destDir = path.join(target, '.rachnasutra', 'visual');
         const dest = path.join(destDir, sub === 'compare' ? 'current.png' : 'baseline.png');
-        const shot = await saveScreenshot(target, dest);
+        const shot = await saveScreenshot(target, dest, browserOptions(args.flags));
         if (sub === 'compare') {
           const baseline = path.join(destDir, 'baseline.png');
           const [a, b] = await Promise.all([fs.readFile(baseline).catch(() => null), fs.readFile(dest)]);
@@ -361,17 +379,24 @@ async function main(): Promise<number> {
       const accepted = baselinePath ? await readBaseline(baselinePath) : null;
       if (baselinePath && !accepted) throw new UsageError(`No baseline at ${baselinePath}. Create it with: rachnasutra baseline`);
       const res = await runAudit(target, { config, uncapped: Boolean(accepted), ...(cmd === 'accessibility' ? { categories: ['accessibility'] } : {}) });
+      const browserErrors: string[] = [];
       if (cmd === 'audit' && args.flags.mode === 'browser') {
         try {
           const out = path.resolve(String(args.flags.out ?? DEFAULT_REPORT_DIR));
-          const browser = await runBrowserAudit(target, out, res.findings.length + 1);
+          const browser = await runBrowserAudit(target, out, browserOptions(args.flags));
           res.findings.push(...browser.findings);
+          assignIds([...res.findings, ...(res.suppressed ?? [])]);
+          for (const error of browser.errors) {
+            browserErrors.push(error);
+            res.limitations.push(`Browser tool error: ${error}`);
+            process.stderr.write(`rachnasutra: browser tool error: ${error}\n`);
+          }
           res.limitations.push(`Browser ${browser.channel}. Screenshot: ${browser.screenshot}. ${browser.lighthouse}`);
           const runtime = res.coverage.find((c) => c.category === 'browser runtime');
           if (runtime) {
             runtime.state = 'partial';
             runtime.checks = browser.findings.length;
-            runtime.detail = `axe-core ran in ${browser.channel}. Screenshot saved. This is not a full manual test.`;
+            runtime.detail = `${browser.pages} page(s) rendered in ${browser.channel} at five widths. ${browser.errors.length ? 'Some checks did not run; see Limitations.' : 'axe-core ran.'} This is not a full manual test.`;
           }
           const visual = res.coverage.find((c) => c.category === 'visual review');
           if (visual) {
@@ -409,7 +434,7 @@ async function main(): Promise<number> {
       const threshold = (args.flags['fail-on'] as string | undefined) ?? config.failOn ?? (cmd === 'ci' ? 'confirmed-critical' : undefined);
       const code = failCode(res, threshold);
       if (code !== EXIT.ok || !threshold) return code;
-      const gap = gateGap(res, args.flags);
+      const gap = browserErrors.length ? `A browser check did not run: ${browserErrors[0]}` : gateGap(res, args.flags);
       if (!gap) return EXIT.ok;
       process.stderr.write(`rachnasutra: gate not passed. ${gap}\n`);
       return EXIT.error;

@@ -47,7 +47,7 @@ test('broken fixture yields deterministic, evidenced findings', async () => {
   }
   for (const f of a.findings) {
     assert.ok(f.evidence.length && f.evidence[0].path && f.evidence[0].line, `${f.id} lacks file:line evidence`);
-    assert.match(f.id, /^RS-\d{4}$/);
+    assert.match(f.id, /^RS-[0-9a-f]{8}(-\d+)?$/);
   }
   assert.deepEqual(validateReport(a), []);
 });

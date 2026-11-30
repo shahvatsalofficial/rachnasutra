@@ -21,7 +21,7 @@
 | `config validate` | validate `rachnasutra.config.json` | no |
 | `baseline [path]` | accept current findings; a second run only removes fixed ones (`--force` accepts new ones, `--baseline file`, `--dry-run`) | yes, `.rachnasutra/baseline.json` |
 
-`audit --mode browser` and `visual baseline` / `visual compare` launch Playwright when it is installed. Exit 3 when Playwright or a browser binary is missing, or when the folder has no `index.html`. No result is invented.
+`audit --mode browser` and `visual baseline` / `visual compare` launch Playwright when it is installed. `--url` tests a running site and `--routes /,/about` several pages on it. Overflow is measured at 320, 390, 768, 1024 and 1440 px; an axe-core failure is a tool error, not a finding. `visual` takes a screenshot only. Exit 3 when Playwright or a browser binary is missing, or when the folder has no `index.html`. No result is invented.
 
 ## Options
 

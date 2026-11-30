@@ -14,26 +14,32 @@ export class BrowserMissing extends Error {
 
 const INSTALL = 'npm install --save-dev playwright @axe-core/playwright lighthouse && npx playwright install chromium';
 
-const dyn = new Function('s', 'return import(s)') as (specifier: string) => Promise<Record<string, unknown>>;
+/** Loads an optional package at run time; tests pass their own loader. */
+export type Loader = (specifier: string) => Promise<Record<string, unknown>>;
+const dyn: Loader = (specifier) => import(specifier) as Promise<Record<string, unknown>>;
+
+export const VIEWPORTS = [320, 390, 768, 1024, 1440];
 
 type Page = {
   goto: (url: string, opts?: { waitUntil?: 'load' | 'domcontentloaded' | 'networkidle' }) => Promise<unknown>;
   screenshot: (opts: { path: string; fullPage?: boolean }) => Promise<Buffer>;
+  setViewportSize: (size: { width: number; height: number }) => Promise<void>;
+  evaluate: (script: string) => Promise<unknown>;
   close: () => Promise<void>;
 };
 type PwContext = { newPage: () => Promise<Page>; close: () => Promise<void> };
 type PwBrowser = { newContext: () => Promise<PwContext>; close: () => Promise<void> };
 
-async function loadPlaywright(): Promise<{ chromium: { launch: (opts?: Record<string, unknown>) => Promise<PwBrowser> } }> {
+async function loadPlaywright(load: Loader): Promise<{ chromium: { launch: (opts?: Record<string, unknown>) => Promise<PwBrowser> } }> {
   try {
-    return await dyn('playwright') as { chromium: { launch: (opts?: Record<string, unknown>) => Promise<PwBrowser> } };
+    return await load('playwright') as { chromium: { launch: (opts?: Record<string, unknown>) => Promise<PwBrowser> } };
   } catch {
     throw new BrowserMissing(`Playwright is not installed. No browser was launched. Install it with: ${INSTALL}`);
   }
 }
 
-async function launchBrowser(port: number): Promise<{ browser: PwBrowser; channel: string }> {
-  const { chromium } = await loadPlaywright();
+async function launchBrowser(port: number, load: Loader): Promise<{ browser: PwBrowser; channel: string }> {
+  const { chromium } = await loadPlaywright(load);
   const args = [`--remote-debugging-port=${port}`];
   try {
     return { browser: await chromium.launch({ channel: 'msedge', headless: true, args }), channel: 'msedge' };
@@ -85,14 +91,20 @@ export function serve(dir: string): Promise<{ url: string; close: () => Promise<
       res.end();
       return;
     }
-    try {
-      const buf = await readFile(abs);
-      res.setHeader('content-type', MIME[path.extname(abs).toLowerCase()] ?? 'application/octet-stream');
-      res.end(buf);
-    } catch {
-      res.statusCode = 404;
-      res.end();
+    // a client-side route has no file of its own: answer with the app shell
+    const candidates = path.extname(abs) ? [abs] : [abs, path.join(abs, 'index.html'), path.join(root, 'index.html')];
+    for (const file of candidates) {
+      try {
+        const buf = await readFile(file);
+        res.setHeader('content-type', MIME[path.extname(file).toLowerCase()] ?? 'application/octet-stream');
+        res.end(buf);
+        return;
+      } catch {
+        // try the next candidate
+      }
     }
+    res.statusCode = 404;
+    res.end();
   });
   return new Promise((resolve) => {
     server.listen(0, '127.0.0.1', () => {
@@ -103,13 +115,13 @@ export function serve(dir: string): Promise<{ url: string; close: () => Promise<
   });
 }
 
-function finding(n: number, rule: string, title: string, severity: Severity, file: string, excerpt: string): Finding {
+function finding(rule: string, category: Finding['category'], title: string, severity: Severity, file: string, excerpt: string): Finding {
   const fingerprint = createHash('sha256').update(`${rule}|${file}|${excerpt}`).digest('hex').slice(0, 12);
   const shown = redact(excerpt).slice(0, 240);
   return {
-    id: `RS-${String(n).padStart(4, '0')}`,
+    id: '',
     rule,
-    category: 'accessibility',
+    category,
     title: redact(title),
     severity,
     confidence: 'high',
@@ -119,76 +131,123 @@ function finding(n: number, rule: string, title: string, severity: Severity, fil
     line: 1,
     evidence: [{ path: file, line: 1, excerpt: shown }],
     user_impact: 'A rendered-page check reported this. Static source rules cannot see it.',
-    recommended_fix: 'Open the page in a browser and fix the cited element. Re-run with --mode browser.',
+    recommended_fix: category === 'responsive'
+      ? 'Find the element wider than the viewport and let it wrap, shrink or scroll inside its own box.'
+      : 'Open the page in a browser and fix the cited element. Re-run with --mode browser.',
     verification: 'Re-run `rachnasutra audit --mode browser`.',
-    limitations: 'Line number is the page, not the source line. axe-core owns the rule id.',
+    limitations: category === 'responsive'
+      ? 'Measured as page width beyond the viewport at one height. The element causing it is not identified.'
+      : 'Line number is the page, not the source line. axe-core owns the rule id.',
     fingerprint,
   };
 }
 
 const AXE_SEV: Record<string, Severity> = { critical: 'critical', serious: 'high', moderate: 'medium', minor: 'low' };
 
+export interface BrowserOptions {
+  /** A site that is already running. Without it the folder is served locally. */
+  url?: string;
+  /** Paths on that origin, for example ["/", "/about"]. */
+  routes?: string[];
+  /** Only save a screenshot: no axe, viewport sweep or Lighthouse. */
+  screenshotOnly?: boolean;
+  load?: Loader;
+}
+
 export interface BrowserRun {
   channel: string;
   screenshot: string;
   findings: Finding[];
   lighthouse: string;
+  /** Checks that did not run. They are not findings, and a gate must not pass over them. */
+  errors: string[];
+  pages: number;
 }
 
-/** Launch a real browser, save a screenshot, run axe-core, and try Lighthouse. */
-export async function runBrowserAudit(root: string, outDir: string, startId: number): Promise<BrowserRun> {
-  const html = path.join(root, 'index.html');
-  try {
-    await readFile(html);
-  } catch {
-    throw new BrowserMissing(`No index.html in ${root}. Nothing was rendered.`);
+/** Resolve routes against the base address and refuse any that leave its origin. */
+export function pageUrls(base: string, routes: string[] = ['/']): { url: string; route: string }[] {
+  const origin = new URL(base);
+  if (origin.protocol !== 'http:' && origin.protocol !== 'https:') throw new Error(`--url must start with http:// or https://, not "${base}".`);
+  return routes.map((r) => {
+    const url = new URL(r, origin);
+    if (url.origin !== origin.origin) throw new Error(`Route "${r}" is not on ${origin.origin}.`);
+    return { url: url.href, route: url.pathname };
+  });
+}
+
+/** Launch a real browser, save a screenshot, then run axe-core, a viewport sweep and Lighthouse. */
+export async function runBrowserAudit(root: string, outDir: string, opts: BrowserOptions = {}): Promise<BrowserRun> {
+  const load = opts.load ?? dyn;
+  if (!opts.url) {
+    try {
+      await readFile(path.join(root, 'index.html'));
+    } catch {
+      throw new BrowserMissing(`No index.html in ${root}. Nothing was rendered. Use --url for a running site.`);
+    }
   }
   const debugPort = await freePort();
-  const { browser, channel } = await launchBrowser(debugPort);
-  const site = await serve(root);
+  const { browser, channel } = await launchBrowser(debugPort, load);
+  const site = opts.url ? undefined : await serve(root);
+  const pages = pageUrls(opts.url ?? site!.url, opts.routes);
   await mkdir(outDir, { recursive: true });
   const screenshot = path.join(outDir, 'screenshot.png');
   const findings: Finding[] = [];
+  const errors: string[] = [];
   let lighthouse = 'Lighthouse did not run.';
   try {
     const context = await browser.newContext();
     const page = await context.newPage();
-    await page.goto(site.url, { waitUntil: 'load' });
-    await page.screenshot({ path: screenshot, fullPage: true });
-    try {
-      const axeMod = await dyn('@axe-core/playwright') as { AxeBuilder: new (opts: { page: Page }) => { analyze: () => Promise<{ violations: { id: string; impact?: string; help: string; nodes: { html: string }[] }[] }> } };
-      const result = await new axeMod.AxeBuilder({ page }).analyze();
-      let n = startId;
-      for (const v of result.violations) {
-        const excerpt = v.nodes[0]?.html || v.help;
-        findings.push(finding(n++, `axe/${v.id}`, `${v.help} (${v.nodes.length} node${v.nodes.length === 1 ? '' : 's'})`, AXE_SEV[v.impact ?? ''] ?? 'medium', 'index.html', excerpt));
+    for (const [i, target] of pages.entries()) {
+      // without --url or routes the finding keeps pointing at the file that was served
+      const file = opts.url || opts.routes ? target.route : 'index.html';
+      await page.goto(target.url, { waitUntil: 'load' });
+      if (i === 0) await page.screenshot({ path: screenshot, fullPage: true });
+      if (opts.screenshotOnly) break;
+      try {
+        const axeMod = await load('@axe-core/playwright') as { AxeBuilder: new (o: { page: Page }) => { analyze: () => Promise<{ violations: { id: string; impact?: string; help: string; nodes: { html: string }[] }[] }> } };
+        const result = await new axeMod.AxeBuilder({ page }).analyze();
+        for (const v of result.violations) {
+          const excerpt = v.nodes[0]?.html || v.help;
+          findings.push(finding(`axe/${v.id}`, 'accessibility', `${v.help} (${v.nodes.length} node${v.nodes.length === 1 ? '' : 's'})`, AXE_SEV[v.impact ?? ''] ?? 'medium', file, excerpt));
+        }
+      } catch (e) {
+        errors.push(`axe did not run on ${target.route}: ${(e as Error).message.split('\n')[0]}`);
       }
-    } catch (e) {
-      findings.push(finding(startId, 'axe/missing', `axe did not finish: ${(e as Error).message}`, 'info', 'index.html', 'axe did not finish'));
+      for (const width of VIEWPORTS) {
+        await page.setViewportSize({ width, height: 800 });
+        const extra = Number(await page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'));
+        if (extra > 0) {
+          findings.push(finding('browser/overflow', 'responsive', `Page is ${extra}px wider than a ${width}px viewport`, 'medium', file, `horizontal overflow at ${width}px`));
+        }
+      }
+      await page.setViewportSize({ width: 1280, height: 720 });
     }
-    try {
-      const lhMod = await dyn('lighthouse') as { default: (url: string, flags: Record<string, unknown>) => Promise<{ lhr?: { categories?: Record<string, { score: number | null }> } }> };
-      const lh = await Promise.race([
-        lhMod.default(site.url, { logLevel: 'error', output: 'json', port: debugPort, onlyCategories: ['performance', 'accessibility'] }),
-        new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 60_000)),
-      ]);
-      const perf = lh.lhr?.categories?.performance?.score;
-      const a11y = lh.lhr?.categories?.accessibility?.score;
-      lighthouse = `Lighthouse performance ${perf == null ? 'n/a' : Math.round(perf * 100)}, accessibility ${a11y == null ? 'n/a' : Math.round(a11y * 100)}. Lab only. Not a field measurement.`;
-    } catch {
-      lighthouse = 'Lighthouse package is not installed or did not finish. Screenshot and axe still ran.';
+    if (!opts.screenshotOnly) {
+      try {
+        const lhMod = await load('lighthouse') as { default: (url: string, flags: Record<string, unknown>) => Promise<{ lhr?: { categories?: Record<string, { score: number | null }> } }> };
+        let timer: NodeJS.Timeout | undefined;
+        const lh = await Promise.race([
+          lhMod.default(pages[0].url, { logLevel: 'error', output: 'json', port: debugPort, onlyCategories: ['performance', 'accessibility'] }),
+          new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('timeout')), 60_000); }),
+        ]).finally(() => clearTimeout(timer));
+        const perf = lh.lhr?.categories?.performance?.score;
+        const a11y = lh.lhr?.categories?.accessibility?.score;
+        lighthouse = `Lighthouse performance ${perf == null ? 'n/a' : Math.round(perf * 100)}, accessibility ${a11y == null ? 'n/a' : Math.round(a11y * 100)}. Lab only. Not a field measurement.`;
+      } catch {
+        lighthouse = 'Lighthouse package is not installed or did not finish.';
+      }
     }
     await page.close();
     await context.close();
   } finally {
     await browser.close();
-    await site.close();
+    await site?.close();
   }
-  return { channel, screenshot, findings, lighthouse };
+  return { channel, screenshot, findings, lighthouse, errors, pages: opts.screenshotOnly ? 1 : pages.length };
 }
 
-export async function saveScreenshot(root: string, dest: string): Promise<{ channel: string; file: string }> {
-  const run = await runBrowserAudit(root, path.dirname(dest), 1);
+export async function saveScreenshot(root: string, dest: string, opts: BrowserOptions = {}): Promise<{ channel: string; file: string }> {
+  const run = await runBrowserAudit(root, path.dirname(dest), { ...opts, screenshotOnly: true });
   await mkdir(path.dirname(dest), { recursive: true });
   const buf = await readFile(run.screenshot);
   await writeFile(dest, buf);

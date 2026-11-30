@@ -34,7 +34,8 @@ export function validateReport(obj: unknown): string[] {
   const errs: string[] = [];
   const o = obj as Record<string, unknown>;
   if (!o || typeof o !== 'object') return ['not an object'];
-  if (o.schemaVersion !== '1.0.0') errs.push('schemaVersion must be "1.0.0"');
+  // reports saved by earlier releases stay usable as a baseline
+  if (o.schemaVersion !== '1.0.0' && o.schemaVersion !== '1.1.0') errs.push('schemaVersion must be "1.0.0" or "1.1.0"');
   if (!Array.isArray(o.findings)) return [...errs, 'findings must be an array'];
   if (!Array.isArray(o.coverage) || !o.coverage.length) errs.push('coverage must be a non-empty array');
   const sev = new Set(['critical', 'high', 'medium', 'low', 'info']);
@@ -47,7 +48,7 @@ export function validateReport(obj: unknown): string[] {
       if (typeof f[k] !== 'string' || !(f[k] as string).length) errs.push(`${at}.${k} missing`);
     }
     if (typeof f.id === 'string') {
-      if (!/^RS-\d{4}$/.test(f.id)) errs.push(`${at}.id malformed`);
+      if (!/^RS-(\d{4}|[0-9a-f]{8}(-\d+)?)$/.test(f.id)) errs.push(`${at}.id malformed`);
       if (ids.has(f.id)) errs.push(`${at}.id duplicate`);
       ids.add(f.id);
     }

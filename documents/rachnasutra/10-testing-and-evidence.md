@@ -9,8 +9,8 @@ This page contains the recorded results of the automated test suite and sample r
 | Command | `npm test` (build, then `node --test test/`) |
 | Node.js | v24 on this machine. CI also runs Node 20, 22, 24 and 26 |
 | Operating system | Windows 11 (Git Bash) |
-| Tests | 169 |
-| Passed | 169 |
+| Tests | 177 |
+| Passed | 177 |
 | Failed | 0 |
 | Skipped | 0 |
 | Duration | about 34 seconds |
@@ -22,7 +22,7 @@ Typecheck (`npm run typecheck`) and package verification (`node dist/cli.js veri
 
 ## What each test proves
 
-Regression tests for flags, gates, redaction, verification, CSS-in-JS lines, the scanner, speed and the browser-mode server are in `test/hardening.test.mjs`. Baseline and disable-comment tests are in `test/baseline.test.mjs`. HTML report tests are in `test/report-html.test.mjs`. Flag, help, partial-scan, capped-finding and secret canary tests are in `test/acceptance.test.mjs`. Disable-comment, new file type, ignore file, CSS-in-JS shape and config error tests are in `test/batch.test.mjs`.
+Regression tests for flags, gates, redaction, verification, CSS-in-JS lines, the scanner, speed and the browser-mode server are in `test/hardening.test.mjs`. Baseline and disable-comment tests are in `test/baseline.test.mjs`. HTML report tests are in `test/report-html.test.mjs`. Flag, help, partial-scan, capped-finding and secret canary tests are in `test/acceptance.test.mjs`. Disable-comment, new file type, ignore file, CSS-in-JS shape and config error tests are in `test/batch.test.mjs`. Finding-id, version, packaging and browser-mode tests (with a stand-in browser) are in `test/browser-ids.test.mjs`.
 
 | # | Test | Proves |
 |---|---|---|
@@ -63,28 +63,28 @@ Result: **22 findings** (8 high, 8 medium, 5 low, 1 info) in 2 files.
 
 | ID | Severity / status | Rule | Location | Title |
 |---|---|---|---|---|
-| RS-0001 | high / confirmed | RS-A11Y-001 | index.html:11 | Image has no alt attribute |
-| RS-0002 | high / confirmed | RS-A11Y-003 | index.html:5 | Viewport meta disables or limits zoom |
-| RS-0003 | high / confirmed | RS-A11Y-004 | index.html:13 | Button has no accessible name |
-| RS-0004 | high / review-required | RS-A11Y-005 | index.html:16 | Form control has no programmatic label |
-| RS-0005 | high / confirmed | RS-A11Y-007 | index.html:12 | Click handler on non-interactive div without role or tabindex |
-| RS-0006 | high / confirmed | RS-A11Y-010 | styles.css:2 | Focus indicator removed |
-| RS-0007 | high / confirmed | RS-A11Y-013 | index.html:20 | Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff) |
-| RS-0008 | high / confirmed | RS-A11Y-013 | styles.css:1 | Text contrast 2.85:1 is below 4.5:1 (#999999 on #ffffff) |
-| RS-0009 | medium / confirmed | RS-A11Y-002 | index.html:2 | Document has no lang attribute |
-| RS-0010 | medium / confirmed | RS-A11Y-006 | index.html:17 | Positive tabindex overrides natural focus order |
-| RS-0011 | medium / confirmed | RS-A11Y-008 | index.html:2 | Document has no title |
-| RS-0012 | medium / review-required | RS-A11Y-014 | styles.css:3 | Interactive target smaller than 24x24 CSS px |
-| RS-0013 | medium / review-required | RS-A11Y-019 | index.html:16 | email field has no autocomplete attribute |
-| RS-0014 | medium / confirmed | RS-MOT-001 | styles.css:6 | No prefers-reduced-motion handling |
-| RS-0015 | medium / review-required | RS-RESP-002 | styles.css:1 | Fixed width 1200px can overflow narrow viewports |
-| RS-0016 | medium / review-required | RS-RESP-003 | styles.css:1 | No responsive CSS found |
-| RS-0017 | low / review-required | RS-A11Y-009 | index.html:10 | Heading level skips from h1 to h3 |
-| RS-0018 | low / review-required | RS-A11Y-015 | index.html:8 | No main landmark |
-| RS-0019 | low / confirmed | RS-CONT-001 | index.html:14 | Vague link text "click here" |
-| RS-0020 | low / review-required | RS-PERF-001 | index.html:11 | Image has no explicit width and height |
-| RS-0021 | low / confirmed | RS-VIS-001 | styles.css:4 | Very small text (10px) |
-| RS-0022 | info / review-required | RS-TRUST-001 | index.html:19 | Urgency or scarcity wording needs review |
+| RS-aa4b8fdf | high / confirmed | RS-A11Y-001 | index.html:11 | Image has no alt attribute |
+| RS-e0515f76 | high / confirmed | RS-A11Y-003 | index.html:5 | Viewport meta disables or limits zoom |
+| RS-a2af78b0 | high / confirmed | RS-A11Y-004 | index.html:13 | Button has no accessible name |
+| RS-a40e8775 | high / review-required | RS-A11Y-005 | index.html:16 | Form control has no programmatic label |
+| RS-557c2e61 | high / confirmed | RS-A11Y-007 | index.html:12 | Click handler on non-interactive div without role or tabindex |
+| RS-90bf4b7f | high / confirmed | RS-A11Y-010 | styles.css:2 | Focus indicator removed |
+| RS-e89ec01d | high / confirmed | RS-A11Y-013 | index.html:20 | Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff) |
+| RS-e578d80b | high / confirmed | RS-A11Y-013 | styles.css:1 | Text contrast 2.85:1 is below 4.5:1 (#999999 on #ffffff) |
+| RS-a7e19e39 | medium / confirmed | RS-A11Y-002 | index.html:2 | Document has no lang attribute |
+| RS-de39f77c | medium / confirmed | RS-A11Y-006 | index.html:17 | Positive tabindex overrides natural focus order |
+| RS-6fc5c150 | medium / confirmed | RS-A11Y-008 | index.html:2 | Document has no title |
+| RS-76d149b6 | medium / review-required | RS-A11Y-014 | styles.css:3 | Interactive target smaller than 24x24 CSS px |
+| RS-d5a33ed3 | medium / review-required | RS-A11Y-019 | index.html:16 | email field has no autocomplete attribute |
+| RS-cd757553 | medium / confirmed | RS-MOT-001 | styles.css:6 | No prefers-reduced-motion handling |
+| RS-3c2677a9 | medium / review-required | RS-RESP-002 | styles.css:1 | Fixed width 1200px can overflow narrow viewports |
+| RS-9c3dab4b | medium / review-required | RS-RESP-003 | styles.css:1 | No responsive CSS found |
+| RS-99a3c7a7 | low / review-required | RS-A11Y-009 | index.html:10 | Heading level skips from h1 to h3 |
+| RS-5fc1dc51 | low / review-required | RS-A11Y-015 | index.html:8 | No main landmark |
+| RS-ab30e71b | low / confirmed | RS-CONT-001 | index.html:14 | Vague link text "click here" |
+| RS-d1c68f89 | low / review-required | RS-PERF-001 | index.html:11 | Image has no explicit width and height |
+| RS-545e07e3 | low / confirmed | RS-VIS-001 | styles.css:4 | Very small text (10px) |
+| RS-081a88c1 | info / review-required | RS-TRUST-001 | index.html:19 | Urgency or scarcity wording needs review |
 
 Sample reports: [JSON](samples/broken-ui/latest.json), [Markdown](samples/broken-ui/latest.md), [HTML](samples/broken-ui/latest.html), [SARIF](samples/broken-ui/latest.sarif).
 
@@ -117,7 +117,7 @@ node dist/cli.js verify
 node dist/cli.js audit fixtures/intentionally-broken-ui --format json,md,html,sarif --out reports
 ```
 
-Expected: 169 tests pass; `verify` prints only PASS lines; four report files are written.
+Expected: 177 tests pass; `verify` prints only PASS lines; four report files are written.
 
 ## Coverage of the test suite
 

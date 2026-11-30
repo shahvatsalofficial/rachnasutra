@@ -52,7 +52,7 @@ It reads JSX (also inside `.js`), TSX, Vue, Svelte, Astro, MDX and common templa
 
 ### Why does `visual` or `--mode browser` exit with code 3?
 
-They need Playwright, a browser binary and an `index.html`. When one is missing the tool says so instead of producing a fake result.
+They need Playwright, a browser binary, and an `index.html` or `--url`. When one is missing the tool says so instead of producing a fake result.
 
 ### Which AI IDEs are supported?
 

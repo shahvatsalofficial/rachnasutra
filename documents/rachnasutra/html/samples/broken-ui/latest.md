@@ -1,6 +1,6 @@
 # RachnaSutra AI - UI/UX audit report
 
-- Generated: 2026-11-30T07:22:50.793Z
+- Generated: 2026-11-30T18:10:08.936Z
 - Mode: static (read-only, no network, no model)
 - Root: `<project>\fixtures\intentionally-broken-ui`
 - Files scanned: 2 (.html: 1, .css: 1)
@@ -45,7 +45,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 ## Findings
 
-### RS-0001 - Image has no alt attribute
+### RS-aa4b8fdf - Image has no alt attribute
 
 - Rule: RS-A11Y-001 | Category: accessibility | Severity: **high** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 1.1.1 Non-text Content
@@ -56,7 +56,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Re-run 'rachnasutra accessibility', then check the image with a screen reader.
 - Limitations: Whether the alt text is meaningful needs human review.
 
-### RS-0002 - Viewport meta disables or limits zoom
+### RS-e0515f76 - Viewport meta disables or limits zoom
 
 - Rule: RS-A11Y-003 | Category: accessibility | Severity: **high** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 1.4.4 Resize Text
@@ -67,7 +67,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Pinch-zoom the page on a real device or emulator.
 - Limitations: None for the declared value.
 
-### RS-0003 - Button has no accessible name
+### RS-a2af78b0 - Button has no accessible name
 
 - Rule: RS-A11Y-004 | Category: accessibility | Severity: **high** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 4.1.2 Name, Role, Value
@@ -78,7 +78,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Re-run the audit; check the accessible name in the browser accessibility tree.
 - Limitations: Content injected at runtime would not be seen by static analysis.
 
-### RS-0004 - Form control has no programmatic label
+### RS-a40e8775 - Form control has no programmatic label
 
 - Rule: RS-A11Y-005 | Category: accessibility | Severity: **high** | Confidence: medium | Status: review-required
 - Criterion: WCAG 2.2: 1.3.1 Info and Relationships, 3.3.2 Labels or Instructions, 4.1.2
@@ -89,7 +89,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Click the label to focus the field; check the accessible name in the accessibility tree.
 - Limitations: Labels supplied by a component wrapper or at runtime are not visible to a static scan.
 
-### RS-0005 - Click handler on non-interactive <div> without role or tabindex
+### RS-557c2e61 - Click handler on non-interactive <div> without role or tabindex
 
 - Rule: RS-A11Y-007 | Category: accessibility | Severity: **high** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 2.1.1 Keyboard, 4.1.2 Name, Role, Value
@@ -100,7 +100,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Operate the control with Tab, Enter and Space only.
 - Limitations: Delegated key handlers elsewhere are not visible to a static scan.
 
-### RS-0006 - Focus indicator removed (button:focus, a:focus)
+### RS-90bf4b7f - Focus indicator removed (button:focus, a:focus)
 
 - Rule: RS-A11Y-010 | Category: accessibility | Severity: **high** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 2.4.7 Focus Visible
@@ -111,7 +111,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Tab through the control and confirm a visible indicator.
 - Limitations: A replacement style in another rule or file may exist.
 
-### RS-0007 - Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff)
+### RS-e89ec01d - Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff)
 
 - Rule: RS-A11Y-013 | Category: accessibility | Severity: **high** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 1.4.3 Contrast (Minimum)
@@ -122,7 +122,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Re-run the audit; spot-check the rendered colour pair with a contrast tool.
 - Limitations: Measured from literal inline declarations. Large-text exemption is not applied to inline styles.
 
-### RS-0008 - Text contrast 2.85:1 is below 4.5:1 (#999999 on #ffffff)
+### RS-e578d80b - Text contrast 2.85:1 is below 4.5:1 (#999999 on #ffffff)
 
 - Rule: RS-A11Y-013 | Category: accessibility | Severity: **high** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 1.4.3 Contrast (Minimum)
@@ -133,7 +133,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Re-run the audit; spot-check the rendered colour pair with a contrast tool.
 - Limitations: Measured from literal declarations in one rule. Cascade, opacity, gradients and images are not resolved.
 
-### RS-0009 - Document has no lang attribute
+### RS-a7e19e39 - Document has no lang attribute
 
 - Rule: RS-A11Y-002 | Category: accessibility | Severity: **medium** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 3.1.1 Language of Page
@@ -144,7 +144,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Re-run the audit; confirm with a screen reader that pronunciation is correct.
 - Limitations: None for the missing attribute; the right language code is a content decision.
 
-### RS-0010 - Positive tabindex overrides natural focus order
+### RS-de39f77c - Positive tabindex overrides natural focus order
 
 - Rule: RS-A11Y-006 | Category: accessibility | Severity: **medium** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 2.4.3 Focus Order
@@ -155,7 +155,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Tab through the page and confirm the order matches the visual order.
 - Limitations: None for the declared value.
 
-### RS-0011 - Document has no title
+### RS-6fc5c150 - Document has no title
 
 - Rule: RS-A11Y-008 | Category: accessibility | Severity: **medium** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 2.4.2 Page Titled
@@ -166,7 +166,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Re-run the audit and check the browser tab.
 - Limitations: A title may be set at runtime by a script.
 
-### RS-0012 - Interactive target smaller than 24x24 CSS px (.icon-btn)
+### RS-76d149b6 - Interactive target smaller than 24x24 CSS px (.icon-btn)
 
 - Rule: RS-A11Y-014 | Category: accessibility | Severity: **medium** | Confidence: low | Status: review-required
 - Criterion: WCAG 2.2: 2.5.8 Target Size (Minimum)
@@ -177,7 +177,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Measure the rendered bounding box in a browser at the target viewport.
 - Limitations: Padding may enlarge the real target; selector-name match is heuristic.
 
-### RS-0013 - email field has no autocomplete attribute
+### RS-d5a33ed3 - email field has no autocomplete attribute
 
 - Rule: RS-A11Y-019 | Category: accessibility | Severity: **medium** | Confidence: medium | Status: review-required
 - Criterion: WCAG 2.2: 1.3.5 Identify Input Purpose
@@ -188,7 +188,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Re-run the audit, then use the browser autofill menu on the field.
 - Limitations: Only type=email and type=tel are checked. Other personal fields need a human look.
 
-### RS-0014 - Animations or transitions exist but no prefers-reduced-motion handling
+### RS-cd757553 - Animations or transitions exist but no prefers-reduced-motion handling
 
 - Rule: RS-MOT-001 | Category: motion | Severity: **medium** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 2.3.3 Animation from Interactions (AAA, best practice)
@@ -199,7 +199,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Enable "reduce motion" in the OS and confirm motion stops.
 - Limitations: Motion may be handled in JavaScript; only CSS was scanned.
 
-### RS-0015 - Fixed width 1200px can overflow narrow viewports
+### RS-3c2677a9 - Fixed width 1200px can overflow narrow viewports
 
 - Rule: RS-RESP-002 | Category: responsive | Severity: **medium** | Confidence: medium | Status: review-required
 - Criterion: WCAG 2.2: 1.4.10 Reflow
@@ -210,7 +210,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Render at 320x568 and confirm no horizontal scroll.
 - Limitations: A parent container or media query may constrain the element; not rendered.
 
-### RS-0016 - No responsive CSS found (media/container queries, clamp, grid auto-fit, flex-wrap)
+### RS-9c3dab4b - No responsive CSS found (media/container queries, clamp, grid auto-fit, flex-wrap)
 
 - Rule: RS-RESP-003 | Category: responsive | Severity: **medium** | Confidence: medium | Status: review-required
 - Location: `styles.css:1`
@@ -220,7 +220,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Render at 320, 390, 768, 1024 and 1440 widths and review each screenshot.
 - Limitations: CSS frameworks (Tailwind, Bootstrap) supply responsive rules not visible in source CSS.
 
-### RS-0017 - Heading level skips from h1 to h3
+### RS-99a3c7a7 - Heading level skips from h1 to h3
 
 - Rule: RS-A11Y-009 | Category: accessibility | Severity: **low** | Confidence: medium | Status: review-required
 - Criterion: WCAG 2.2: 1.3.1 Info and Relationships
@@ -231,7 +231,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Inspect the heading outline in the browser accessibility tree.
 - Limitations: Heading order across included partials is not visible to a single-file scan.
 
-### RS-0018 - No main landmark
+### RS-5fc1dc51 - No main landmark
 
 - Rule: RS-A11Y-015 | Category: accessibility | Severity: **low** | Confidence: medium | Status: review-required
 - Criterion: WCAG 2.2: 1.3.1 Info and Relationships, 2.4.1 Bypass Blocks
@@ -242,7 +242,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Check landmarks with a screen-reader landmark list or the browser accessibility tree.
 - Limitations: A shared layout file may provide <main> for this page.
 
-### RS-0019 - Vague link text "click here"
+### RS-ab30e71b - Vague link text "click here"
 
 - Rule: RS-CONT-001 | Category: content | Severity: **low** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 2.4.4 Link Purpose (In Context)
@@ -253,7 +253,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Re-run the audit; review the page link list.
 - Limitations: Surrounding context may make the purpose clear to sighted users.
 
-### RS-0020 - Image has no explicit width and height
+### RS-d1c68f89 - Image has no explicit width and height
 
 - Rule: RS-PERF-001 | Category: performance | Severity: **low** | Confidence: medium | Status: review-required
 - Location: `index.html:11`
@@ -263,7 +263,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: Measure CLS in a lab run (Lighthouse) before and after; compare field data if available.
 - Limitations: CSS elsewhere may already reserve the space; not measured at runtime.
 
-### RS-0021 - Very small text (10px)
+### RS-545e07e3 - Very small text (10px)
 
 - Rule: RS-VIS-001 | Category: visual | Severity: **low** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 1.4.4 Resize Text (readability)
@@ -274,7 +274,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Verify: View on a real phone at normal distance.
 - Limitations: Context (legal footers, labels) may justify small text; this is a readability signal.
 
-### RS-0022 - Urgency or scarcity wording needs review
+### RS-081a88c1 - Urgency or scarcity wording needs review
 
 - Rule: RS-TRUST-001 | Category: trust | Severity: **info** | Confidence: low | Status: review-required
 - Location: `index.html:19`

@@ -11,6 +11,8 @@ const FLAG_HELP: Record<string, string> = {
   'no-excerpts': '--no-excerpts          leave source excerpts and the absolute project path out of reports',
   'redact-paths': '--redact-paths         replace file paths in reports with stable placeholders',
   mode: '--mode <mode>          static (default) or browser',
+  url: '--url <address>        browser mode: test a running site (http or https)',
+  routes: '--routes <list>        browser mode: comma-separated paths on the same site',
   'dry-run': '--dry-run              show what would be written, write nothing',
   force: '--force                overwrite conflicts (install) or accept new findings (baseline)',
   host: '--host <id>            claude, cursor, codex, copilot or gemini',
@@ -28,7 +30,7 @@ const COMMANDS: Record<string, { usage: string; summary: string; flags: string[]
   skills: { usage: 'skills list|install|uninstall', summary: 'List, install or remove the bundled skills.', flags: ['host', 'target', 'dry-run', 'force', 'json'] },
   install: { usage: 'install', summary: 'Alias of skills install.', flags: ['host', 'target', 'dry-run', 'force'] },
   uninstall: { usage: 'uninstall', summary: 'Alias of skills uninstall.', flags: ['host', 'target', 'dry-run'] },
-  audit: { usage: 'audit [path]', summary: 'Static UI/UX audit. Writes reports to ./rachnasutra-reports by default.', flags: [...AUDIT_FLAGS, 'mode', 'dry-run'] },
+  audit: { usage: 'audit [path]', summary: 'Static UI/UX audit. Writes reports to ./rachnasutra-reports by default.', flags: [...AUDIT_FLAGS, 'mode', 'url', 'routes', 'dry-run'] },
   accessibility: { usage: 'accessibility [path]', summary: 'Audit limited to the accessibility rules.', flags: [...AUDIT_FLAGS, 'dry-run'] },
   ci: { usage: 'ci [path]', summary: 'Audit with CI exit codes. Default gate: confirmed-critical.', flags: AUDIT_FLAGS },
   baseline: { usage: 'baseline [path]', summary: 'Accept current findings. A second run only removes fixed ones.', flags: ['baseline', 'force', 'dry-run', 'allow-empty', 'allow-partial'] },
@@ -38,7 +40,7 @@ const COMMANDS: Record<string, { usage: string; summary: string; flags: string[]
   verify: { usage: 'verify [--report <file> [path]]', summary: 'Check the package, or compare the project with a saved report.', flags: ['report', 'out', 'json', 'no-report', 'dry-run'] },
   history: { usage: 'history [dir]', summary: 'Compare saved JSON reports.', flags: ['out', 'dry-run'] },
   config: { usage: 'config validate [path]', summary: 'Validate rachnasutra.config.json.', flags: [] },
-  visual: { usage: 'visual baseline|compare [path]', summary: 'Screenshot baseline and byte comparison. Needs Playwright.', flags: ['json'] },
+  visual: { usage: 'visual baseline|compare [path]', summary: 'Screenshot baseline and byte comparison. Needs Playwright.', flags: ['url', 'routes', 'json'] },
 };
 
 export function commandHelp(cmd: string): string | undefined {

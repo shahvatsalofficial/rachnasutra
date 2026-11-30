@@ -259,7 +259,7 @@ export async function detectHosts(target: string): Promise<{ id: string; evidenc
 export async function doctor(target: string): Promise<{ id: string; ok: boolean; message: string; fix?: string }[]> {
   const out: { id: string; ok: boolean; message: string; fix?: string }[] = [];
   const major = Number(process.versions.node.split('.')[0]);
-  out.push({ id: 'node', ok: major >= 20, message: `Node ${process.versions.node}`, fix: major >= 20 ? undefined : 'Install Node.js 20 or newer (LTS).' });
+  out.push({ id: 'node', ok: major >= 20, message: `Node ${process.versions.node}`, fix: major >= 20 ? undefined : 'Install Node.js 22 or newer (LTS). Node 20 works on a best-effort basis.' });
   const tgt = path.resolve(target);
   out.push({ id: 'target', ok: await exists(tgt), message: tgt, fix: 'Pass an existing project directory.' });
   const manifest = await readManifest(tgt);

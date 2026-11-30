@@ -6,7 +6,7 @@ UI/UX ઓડિટ અને Agent Skills. CLI કી વગર ચાલે છ
 
 ## ઇન્સ્ટોલ
 
-Node.js 20 અથવા નવું.
+Node.js 22 અથવા નવું (Node 20 પર શક્ય તેટલો આધાર).
 
 ```bash
 npx rachnasutra audit .

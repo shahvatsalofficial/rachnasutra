@@ -5,7 +5,7 @@
   "type": "object",
   "required": ["schemaVersion", "tool", "generatedAt", "root", "mode", "findings", "coverage", "limitations"],
   "properties": {
-    "schemaVersion": { "const": "1.0.0" },
+    "schemaVersion": { "const": "1.1.0" },
     "tool": { "type": "object", "required": ["name", "version"] },
     "generatedAt": { "type": "string", "format": "date-time" },
     "root": { "type": "string" },
@@ -17,7 +17,7 @@
         "type": "object",
         "required": ["id", "rule", "category", "title", "severity", "confidence", "status", "file", "evidence", "user_impact", "recommended_fix", "verification", "limitations", "fingerprint"],
         "properties": {
-          "id": { "type": "string", "pattern": "^RS-[0-9]{4}$" },
+          "id": { "type": "string", "pattern": "^RS-[0-9a-f]{8}(-[0-9]+)?$" },
           "rule": { "type": "string" },
           "severity": { "enum": ["critical", "high", "medium", "low", "info"] },
           "confidence": { "enum": ["high", "medium", "low"] },
