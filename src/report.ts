@@ -349,7 +349,7 @@ ${table('Radii', t.radii)}`));
 export function renderSarif(r: AuditResult): unknown {
   const notices = r.limitations.filter((l) => l.startsWith('Partial scan:') || l.startsWith('Not listed:'));
   const level = (s: string): string => (s === 'critical' || s === 'high' ? 'error' : s === 'medium' ? 'warning' : 'note');
-  const used = new Set(r.findings.map((f) => f.rule));
+  const used = new Set([...r.findings, ...(r.suppressed ?? [])].map((f) => f.rule));
   return {
     $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
     version: '2.1.0',
@@ -368,7 +368,8 @@ export function renderSarif(r: AuditResult): unknown {
           })),
         },
       },
-      results: r.findings.map((f: Finding) => ({
+      results: [...r.findings, ...(r.suppressed ?? [])].map((f: Finding) => ({
+        ...(r.suppressed?.includes(f) ? { suppressions: [{ kind: 'inSource', ...(f.suppressedReason ? { justification: f.suppressedReason } : {}) }] } : {}),
         ruleId: f.rule,
         level: level(f.severity),
         message: { text: `${f.title}. Fix: ${f.recommended_fix}` },

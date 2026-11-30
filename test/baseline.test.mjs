@@ -23,7 +23,7 @@ test('disable comments silence the named rule only, and are counted', async () =
   await put(r, 'App.jsx', [
     '{/* rachnasutra-disable-next-line RS-A11Y-001 -- decorative, reviewed */}',
     '<img src="a.png">',
-    '<img src="b.png"> {/* rachnasutra-disable-line RS-A11Y-001 */}',
+    '<img src="b.png"> {/* rachnasutra-disable-line RS-A11Y-001 -- spacer */}',
     '<img src="c.png">',
     '<p>rachnasutra-disable-file RS-A11Y-001</p>',
     '// rachnasutra-disable-next-line',
@@ -35,7 +35,7 @@ test('disable comments silence the named rule only, and are counted', async () =
   assert.deepEqual(alt(res.suppressed), [2, 3]);
   assert.ok(res.findings.some((f) => f.rule === 'RS-PERF-001' && f.line === 2), 'other rules still report');
   assert.ok(res.limitations.some((l) => /2 finding\(s\) were silenced/.test(l)));
-  await put(r, 'App.jsx', '// rachnasutra-disable-file RS-A11Y-001, RS-PERF-001\n<img src="a.png">\n');
+  await put(r, 'App.jsx', '// rachnasutra-disable-file RS-A11Y-001, RS-PERF-001 -- fixtures\n<img src="a.png">\n');
   assert.deepEqual((await runAudit(r)).findings.filter((f) => /A11Y-001|PERF-001/.test(f.rule)), []);
 });
 
@@ -44,7 +44,7 @@ test('verify does not call a silenced finding resolved', async () => {
   await put(r, 'a.html', '<img src="a.png">\n');
   const file = path.join(r, 'base.json');
   await writeFile(file, JSON.stringify(await runAudit(r)), 'utf8');
-  await put(r, 'a.html', '<img src="a.png"> <!-- rachnasutra-disable-line RS-A11Y-001 -->\n');
+  await put(r, 'a.html', '<img src="a.png"> <!-- rachnasutra-disable-line RS-A11Y-001 -- reviewed -->\n');
   const { comparison } = await compareToReport(file, r);
   assert.equal(comparison.resolved.filter((f) => f.rule === 'RS-A11Y-001').length, 0);
 });
@@ -52,7 +52,7 @@ test('verify does not call a silenced finding resolved', async () => {
 test('baseline: gate counts new findings only, and the file only shrinks', async () => {
   const r = await tmp('base');
   const cli = (...args) => spawnSync(process.execPath, [CLI, ...args], { encoding: 'utf8', cwd: r });
-  const file = path.join(r, 'rachnasutra.baseline.json');
+  const file = path.join(r, '.rachnasutra', 'baseline.json');
   const lines = (n) => Array.from({ length: n }, (_, i) => `<img src="${i}.png">`).join('\n');
   const count = async () => JSON.parse(await readFile(file, 'utf8')).entries.filter((e) => e.rule === 'RS-A11Y-001').length;
 
@@ -80,9 +80,9 @@ test('baseline: gate counts new findings only, and the file only shrinks', async
   assert.equal(cli('baseline', r, '--force').status, 0);
   assert.equal(await count(), 18);
 
-  await put(r, 'rachnasutra.config.json', '{"baseline":"rachnasutra.baseline.json"}');
+  await put(r, 'rachnasutra.config.json', '{"baseline":".rachnasutra/baseline.json"}');
   assert.equal(cli('ci', r).status, 0, 'config key applies the baseline');
-  await put(r, 'rachnasutra.baseline.json', '{"entries":1}');
+  await put(r, '.rachnasutra/baseline.json', '{"entries":1}');
   assert.equal(cli('ci', r).status, 2);
   assert.equal(cli('baseline', r).status, 2, 'a broken file is not silently replaced');
 });

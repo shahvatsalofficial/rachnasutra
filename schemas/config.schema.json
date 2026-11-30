@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shahvatsalofficial/rachnasutra/main/schemas/config.schema.json",
+  "title": "rachnasutra.config.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "exclude": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Path prefixes to skip, relative to the scan root. * matches within one folder name."
+    },
+    "disableRules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^RS-[A-Z0-9]+-[0-9]{3}$"
+      }
+    },
+    "failOn": {
+      "enum": [
+        "confirmed-critical",
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "info"
+      ]
+    },
+    "maxFiles": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "timeBudgetMs": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "imageBudgetKb": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "baseline": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Baseline file, relative to the scan root."
+    }
+  }
+}

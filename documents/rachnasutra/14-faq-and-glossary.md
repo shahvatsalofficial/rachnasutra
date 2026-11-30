@@ -26,6 +26,10 @@ The gate could not see the whole project: a file or time limit was reached, a fi
 
 Use `--no-excerpts --redact-paths`. Titles can still quote short source text such as link wording, so read it before sending.
 
+### How do I accept a finding I will not fix?
+
+Add a comment with the rule ID and a reason, or save a baseline. See [Adopt on a legacy codebase](20-adopt-legacy.md).
+
 ### Why is there no score?
 
 Most categories are only partly evaluated by static analysis. A score would reward a narrow scan. Coverage is shown instead.
@@ -44,7 +48,7 @@ Not yet. Installation files are validated by tests, but loading the skills in a 
 
 ### Can I run it on a framework like React, Vue or Next.js?
 
-It reads JSX, TSX, Vue, Svelte, Astro and common template files, style files, and styled-components or `css` template strings. It cannot see markup produced at runtime, object styles, or most utility-framework output.
+It reads JSX (also inside `.js`), TSX, Vue, Svelte, Astro, MDX and common template files, style files, and CSS-in-JS templates. It cannot see markup produced at runtime, most object styles, or most utility-framework output.
 
 ### Why does `visual` or `--mode browser` exit with code 3?
 

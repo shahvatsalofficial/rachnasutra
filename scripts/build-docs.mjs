@@ -151,7 +151,7 @@ const JS = readFileSync(path.join(import.meta.dirname, 'docs-script.js'), 'utf8'
 
 // Sidebar groups and reading order. Files are matched by their number prefix.
 const GROUPS = [
-  ['Start here', ['00', '18', '19', '05']],
+  ['Start here', ['00', '18', '19', '05', '20']],
   ['Understand', ['01', '02', '03', '07']],
   ['Reference', ['04', '06', '15', '14']],
   ['Trust and evidence', ['08', '09', '10', '16', '17']],

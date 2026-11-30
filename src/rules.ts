@@ -4,6 +4,7 @@ import { excerpt } from './redact.js';
 import type { Category, Confidence, Evidence, Severity, SourceFile } from './types.js';
 
 export interface RawHit {
+  suppressedReason?: string;
   rule: string;
   category: Category;
   title: string;
@@ -36,8 +37,8 @@ export interface Doc {
   source?: string;
 }
 
-export const MARKUP_EXT = new Set(['.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte', '.astro', '.ejs', '.hbs', '.handlebars', '.njk', '.liquid', '.twig', '.erb', '.cshtml', '.php']);
-export const STYLE_EXT = new Set(['.css', '.scss', '.less', '.pcss', '.postcss']);
+export const MARKUP_EXT = new Set(['.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte', '.astro', '.ejs', '.hbs', '.handlebars', '.njk', '.liquid', '.twig', '.erb', '.cshtml', '.razor', '.php', '.mdx']);
+export const STYLE_EXT = new Set(['.css', '.scss', '.sass', '.styl', '.less', '.pcss', '.postcss']);
 
 const MAX_HITS_PER_RULE_PER_FILE = 15;
 
@@ -139,22 +140,50 @@ export interface RuleCtx {
   overflow?: RawHit[];
   /** Receives findings silenced by a comment; they do not use up the per-file limit. */
   suppressed?: RawHit[];
+  /** Receives every disable comment found, with whether it silenced anything. */
+  directives?: Directive[];
+  /** YYYY-MM-DD used to expire comments. */
+  today?: string;
 }
 
-const DIRECTIVE = /(?:<!--|\/\*|\/\/|\{#|\{\{!-{0,2}|<%#|^[ \t]*#)[ \t]*rachnasutra-disable-(next-line|line|file)[ \t]+((?:RS-[A-Z0-9]+-\d{3}[ \t,]*)+)/gm;
+const DIRECTIVE = /(?:<!--|\/\*|\/\/|\{#|\{\{!-{0,2}|<%#|^[ \t]*#)[ \t]*rachnasutra-disable-(next-line|line|file)[ \t]+((?:RS-[A-Z0-9]+-\d{3}[ \t,]*)+)(.*?)(?=--\}\}|-->|\*\/|#\}|%>|\r?$)/gm;
 
 /** Removed from excerpts, so adding the comment does not change a finding's fingerprint. */
 const SAME_LINE_DIRECTIVE = /[ \t]*(?:\{\/\*|<!--|\/\*|\/\/|\{#|\{\{!-{0,2}|<%#|#)[ \t]*rachnasutra-disable-line\b.*?(?:--\}\}|-->|\*\/\}?|#\}|%>|$)/g;
 
-/** `file|rule|line` keys silenced by comments. Line 0 means the whole file. A rule ID is always required. */
-function suppressions(docs: Doc[]): Set<string> {
-  const out = new Set<string>();
+/** One rule named by one disable comment. */
+export interface Directive {
+  file: string;
+  /** Line of the comment. */
+  at: number;
+  /** Line it silences; 0 means the whole file. */
+  target: number;
+  rule: string;
+  reason?: string;
+  /** Why it silences nothing. */
+  problem?: string;
+  used: boolean;
+}
+
+/** A rule ID and a reason after "--" are required; "until=YYYY-MM-DD" makes the comment expire. */
+function suppressions(docs: Doc[], today: string): Map<string, Directive> {
+  const out = new Map<string, Directive>();
   for (const d of docs) {
     const text = d.source ?? d.text;
     for (const m of text.matchAll(DIRECTIVE)) {
+      // a comment shown as a code sample is documentation, not an instruction
+      if (insideCode(text, m.index)) continue;
       const at = lineAt(text, m.index);
-      const line = m[1] === 'file' ? 0 : m[1] === 'line' ? at : at + 1;
-      for (const rule of m[2].match(/RS-[A-Z0-9]+-\d{3}/g) ?? []) out.add(`${d.file.rel}|${rule}|${line}`);
+      const target = m[1] === 'file' ? 0 : m[1] === 'line' ? at : at + 1;
+      const until = /\buntil=(\S+)/.exec(m[3])?.[1];
+      const reason = /--\s*(.*)$/.exec(m[3].replace(/\buntil=\S+/, ''))?.[1].trim();
+      let problem: string | undefined;
+      if (!reason) problem = 'no reason after "--"';
+      else if (until && (!/^\d{4}-\d{2}-\d{2}$/.test(until) || Number.isNaN(Date.parse(until)))) problem = `"until=${until}" is not a date`;
+      else if (until && until < today) problem = `expired on ${until}`;
+      for (const rule of m[2].match(/RS-[A-Z0-9]+-\d{3}/g) ?? []) {
+        out.set(`${d.file.rel}|${rule}|${target}`, { file: d.file.rel, at, target, rule, reason, problem, used: false });
+      }
     }
   }
   return out;
@@ -199,12 +228,13 @@ function reportUtilityContrast(d: Doc, t: string, push: (h: RawHit) => void): vo
     const bg = bgHex?.[1] ?? (bgName && !bgName[1].includes('/') ? TW_COLOR[bgName[1]] : undefined);
     if (fg && bg) judge(m.index, fg, bg, 'Tailwind utilities on one class string. Opacity modifiers, CSS variables and the cascade are not resolved.');
   }
-  for (const m of t.matchAll(/\bstyle=\{\{([\s\S]*?)\}\}/g)) {
-    if (/\.\.\./.test(m[1])) continue;
-    const fg = /(?:^|[,{])\s*color\s*:\s*['"]([^'"]+)['"]/.exec(m[1]);
-    const bg = /(?:^|[,{])\s*background(?:Color)?\s*:\s*['"]([^'"]+)['"]/.exec(m[1]);
-    if (fg && bg && !/textShadow|opacity|gradient/i.test(m[1])) {
-      judge(m.index, fg[1], bg[1], 'JSX style object with two literal colours. Theme variables and spreads are not resolved.');
+  for (const m of t.matchAll(/\b(?:style|css)=\{\{([\s\S]*?)\}\}|\b(?:styled(?:\.\w+|\([^()]*\))|css)\(\{([^{}]*)\}\)/g)) {
+    const body = m[1] ?? m[2];
+    if (/\.\.\./.test(body)) continue;
+    const fg = /(?:^|[,{])\s*color\s*:\s*['"]([^'"]+)['"]/.exec(body);
+    const bg = /(?:^|[,{])\s*background(?:Color)?\s*:\s*['"]([^'"]+)['"]/.exec(body);
+    if (fg && bg && !/textShadow|opacity|gradient/i.test(body)) {
+      judge(m.index, fg[1], bg[1], 'Style object with two literal colours. Theme variables and spreads are not resolved.');
     }
   }
 }
@@ -213,10 +243,13 @@ function reportUtilityContrast(d: Doc, t: string, push: (h: RawHit) => void): vo
 export function runRules(ctx: RuleCtx): RawHit[] {
   const hits: RawHit[] = [];
   const counts = new Map<string, number>();
-  const silenced = suppressions(ctx.docs);
+  const silenced = suppressions(ctx.docs, ctx.today ?? new Date().toISOString().slice(0, 10));
+  ctx.directives?.push(...silenced.values());
   const push = (h: RawHit): void => {
-    if (silenced.has(`${h.file}|${h.rule}|0`) || silenced.has(`${h.file}|${h.rule}|${h.line}`)) {
-      ctx.suppressed?.push(h);
+    const comment = [silenced.get(`${h.file}|${h.rule}|${h.line}`), silenced.get(`${h.file}|${h.rule}|0`)].find((d) => d && !d.problem);
+    if (comment) {
+      comment.used = true;
+      ctx.suppressed?.push({ ...h, suppressedReason: comment.reason });
       return;
     }
     const key = `${h.rule}|${h.file}`;

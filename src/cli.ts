@@ -4,7 +4,7 @@ import path from 'node:path';
 import { HOSTS, detectHosts, doctor, install, packageRoot, planInstall, uninstall } from './adapters.js';
 import { BASELINE_FILE, applyBaseline, nextBaseline, readBaseline } from './baseline.js';
 import { BrowserMissing, runBrowserAudit, saveScreenshot } from './browser.js';
-import { CONFIG_FILE, SEVERITY_ORDER, UsageError, loadConfig, runAudit, toolVersion, validateConfig } from './audit.js';
+import { CONFIG_FILE, SEVERITY_ORDER, UsageError, loadConfig, readConfigJson, runAudit, toolVersion, validateConfig } from './audit.js';
 import { exists } from './fsutil.js';
 import { commandHelp, suggest } from './help.js';
 import { redactPaths } from './privacy.js';
@@ -41,7 +41,7 @@ Deterministic commands (no AI, no network, read-only unless noted):
   verify --report <file> [path]  re-audit; writes verify.md and verify.html next to the JSON report
   export --format sarif [path]  print SARIF 2.1.0
   ci [path]                   audit with CI exit codes (--fail-on confirmed-critical|<severity>)
-  baseline [path]             accept today's findings in rachnasutra.baseline.json; running it again only
+  baseline [path]             accept today's findings in .rachnasutra/baseline.json; running it again only
                               removes fixed ones (--force accepts new ones, --baseline <file> to choose)
   history [dir]               compare saved JSON reports; writes history.md and history.html
   config validate [path]      validate ${CONFIG_FILE}
@@ -56,7 +56,7 @@ Options:
   --json  --no-report  --dry-run  --force  --host <id>  --target <dir>  --out <dir>  --format <list>
   --fail-on <sev|confirmed-critical>  --allow-empty  --allow-partial  --no-excerpts  --redact-paths
   --report <file>  --mode static|browser
-  --baseline <file>  --verbose  --version  --help
+  --baseline [file]  --verbose  --version  --help
   Values may be written as --key value or --key=value. Unknown flags are an error.
 
   --baseline      gate only on findings that are not in this file (config key "baseline" also works)
@@ -88,7 +88,10 @@ function parse(argv: string[]): Args {
     }
     const eq = a.indexOf('=');
     const key = a.slice(2, eq < 0 ? undefined : eq);
-    if (VALUE_FLAGS.has(key)) {
+    // "--baseline" alone means the default or configured file; a separate value must be a .json path
+    if (key === 'baseline' && eq < 0 && !argv[i + 1]?.endsWith('.json')) {
+      flags[key] = true;
+    } else if (VALUE_FLAGS.has(key)) {
       const value = eq < 0 ? argv[++i] : a.slice(eq + 1);
       if (!value || value.startsWith('--')) throw new UsageError(`--${key} needs a value.`);
       flags[key] = value;
@@ -135,6 +138,15 @@ function failCode(res: AuditResult, th: string | undefined): number {
   return counted.some((f) => SEVERITY_ORDER.indexOf(f.severity) <= i) ? EXIT.findings : EXIT.ok;
 }
 
+/** The flag, then the config key, then the default. 0.6 and 0.7 wrote the file at the project root. */
+async function baselineFile(root: string, configured: string | undefined, flag: string | boolean | undefined): Promise<string> {
+  if (typeof flag === 'string') return path.resolve(flag);
+  if (configured) return path.resolve(root, configured);
+  const current = path.join(root, BASELINE_FILE);
+  const old = path.join(root, 'rachnasutra.baseline.json');
+  return !(await exists(current)) && (await exists(old)) ? old : current;
+}
+
 /** Why a clean result cannot be trusted as a pass, if it cannot. */
 function gateGap(r: AuditResult, flags: Args['flags']): string | undefined {
   if (!flags['allow-partial']) {
@@ -152,6 +164,9 @@ function stripSource(r: AuditResult): void {
   r.limitations = r.limitations.map(local);
   for (const c of r.coverage) c.detail = local(c.detail);
   r.root = path.basename(r.root);
+  // a reason is text from the source file
+  r.limitations = r.limitations.map((l) => (l.startsWith('Silenced: ') ? l.replace(/ \(reason: .*\)$/, '') : l));
+  for (const f of r.suppressed ?? []) delete f.suppressedReason;
   for (const f of [...r.findings, ...(r.suppressed ?? [])]) for (const e of f.evidence) {
     e.excerpt = '[omitted]';
     delete e.context;
@@ -164,7 +179,7 @@ function textSummary(r: AuditResult): string {
     `RachnaSutra static audit of ${r.root}`,
     `Scanned ${r.filesScanned} file(s). ${r.findings.length} finding(s): ${by}.`,
     ...(r.findings.some((f) => f.baselineState) ? [r.limitations.find((l) => l.startsWith('Baseline:')) ?? ''] : []),
-    ...r.limitations.filter((l) => l.startsWith('Partial scan:') || l.startsWith('Not listed:')),
+    ...r.limitations.filter((l) => l.startsWith('Partial scan:') || l.startsWith('Not listed:') || l.startsWith('Suppression:')),
     ...(r.filesScanned ? [] : ['Warning: no supported file was scanned.']),
     ...r.findings.filter((f) => f.baselineState !== 'unchanged').slice(0, 40).map((f) => `  ${f.id} [${f.severity}/${f.status}] ${f.rule} ${f.file}${f.line ? `:${f.line}` : ''} - ${f.title}`),
   ];
@@ -342,7 +357,7 @@ async function main(): Promise<number> {
     case 'accessibility':
     case 'ci': {
       const config = await loadConfig(target);
-      const baselinePath = args.flags.baseline ? path.resolve(String(args.flags.baseline)) : config.baseline ? path.resolve(target, config.baseline) : undefined;
+      const baselinePath = args.flags.baseline || config.baseline ? await baselineFile(target, config.baseline, args.flags.baseline) : undefined;
       const accepted = baselinePath ? await readBaseline(baselinePath) : null;
       if (baselinePath && !accepted) throw new UsageError(`No baseline at ${baselinePath}. Create it with: rachnasutra baseline`);
       const res = await runAudit(target, { config, uncapped: Boolean(accepted), ...(cmd === 'accessibility' ? { categories: ['accessibility'] } : {}) });
@@ -402,7 +417,7 @@ async function main(): Promise<number> {
 
     case 'baseline': {
       const config = await loadConfig(target);
-      const file = args.flags.baseline ? path.resolve(String(args.flags.baseline)) : path.resolve(target, config.baseline ?? BASELINE_FILE);
+      const file = await baselineFile(target, config.baseline, args.flags.baseline);
       const previous = args.flags.force ? null : await readBaseline(file);
       const res = await runAudit(target, { config, uncapped: true });
       const gap = gateGap(res, args.flags);
@@ -411,7 +426,10 @@ async function main(): Promise<number> {
         return EXIT.error;
       }
       const next = nextBaseline(res, previous);
-      if (!dry) await fs.writeFile(file, `${JSON.stringify(next, null, 2)}\n`, 'utf8');
+      if (!dry) {
+        await fs.mkdir(path.dirname(file), { recursive: true });
+        await fs.writeFile(file, `${JSON.stringify(next, null, 2)}\n`, 'utf8');
+      }
       const added = res.findings.length - next.entries.length;
       write([
         `${dry ? 'Would write' : 'Wrote'} ${file}: ${next.entries.length} accepted finding(s).`,
@@ -548,9 +566,9 @@ async function main(): Promise<number> {
       }
       let errs: string[];
       try {
-        errs = validateConfig(JSON.parse(await fs.readFile(p, 'utf8')) as unknown);
+        errs = validateConfig(await readConfigJson(p));
       } catch (e) {
-        errs = [`invalid JSON: ${(e as Error).message}`];
+        errs = [(e as Error).message];
       }
       write(errs.length ? `INVALID ${p}\n${errs.map((e) => `  - ${e}`).join('\n')}` : `OK ${p}`);
       return errs.length ? EXIT.usage : EXIT.ok;

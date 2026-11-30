@@ -5,6 +5,7 @@
 ## Start here
 - [Live documentation](https://shahvatsalofficial.github.io/rachnasutra/): searchable HTML site
 - [README](README.md): overview, install, CLI, proof, FAQ, limits
+- [Adopt on a legacy codebase](documents/rachnasutra/20-adopt-legacy.md): baseline, ratchet, disable comments with reasons
 - [Five-minute tour](documents/rachnasutra/18-quick-tour.md): run, read, fix, verify with real output
 - [Real-world scenarios](documents/rachnasutra/19-real-world-scenarios.md): launch week, PR gate, client report, legacy site, design system, AI IDE, browser sign-off
 - [Documentation overview](documents/rachnasutra/00-overview.md): index of the full documentation set
@@ -49,6 +50,6 @@
 - Read-only by default; no network, telemetry or model calls from the CLI; secrets redacted in reports.
 - Default audit is static and offline. `audit --mode browser` runs when Playwright is installed and exits 3 when it is not. No result is invented.
 - Not a WCAG, ADA or other conformance certification. No quality score is produced.
-- 163 automated tests pass; sample runs and raw outputs are in documents/rachnasutra/evidence/.
+- 169 automated tests pass; sample runs and raw outputs are in documents/rachnasutra/evidence/.
 - Validated against W3C ACT test cases (71% precision, 65% recall after fixes), compared with axe-core (which is more accurate), and audited on 12 public repositories; results and weaknesses are published in benchmarks/results/.
 - AI IDE skill loading has not yet been verified in live hosts.

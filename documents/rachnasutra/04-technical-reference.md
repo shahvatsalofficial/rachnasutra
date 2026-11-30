@@ -9,7 +9,7 @@
 | Runtime dependencies | None |
 | Dev dependencies | `typescript`, `@types/node`, and optional browser tools `playwright`, `@axe-core/playwright`, `lighthouse` |
 | Entry point | `dist/cli.js` (bin `rachnasutra`) |
-| Tests | `node --test` (runs `test/*.test.mjs`); 163 tests |
+| Tests | `node --test` (runs `test/*.test.mjs`); 169 tests |
 | Build | `npm run build` (`tsc`) |
 
 ## Result model
@@ -45,7 +45,9 @@ Defined in `src/types.ts`.
 
 - Always ignores: `node_modules`, `.git`, `.venv`, `venv`, `__pycache__`, `.next`, `.nuxt`, `.svelte-kit`, `.idea`, `.vscode`, `.rachnasutra`, `rachnasutra-reports`, `graphify-out`.
 - Ignores `dist`, `build`, `out`, `target`, `vendor`, `coverage` and `reports` only at the scan root or beside a project file (`package.json`, `pom.xml`, `Cargo.toml`, `composer.json`, `go.mod`, `build.gradle`). Elsewhere, such as `src/reports`, they are source folders.
-- Markup files: `.html`, `.htm`, `.jsx`, `.tsx`, `.vue`, `.svelte`, `.astro`, `.ejs`, `.hbs`, `.handlebars`, `.njk`, `.liquid`, `.twig`, `.erb`, `.cshtml`, `.php`. Style files: `.css`, `.scss`, `.less`, `.pcss`, `.postcss`.
+- Markup files: `.html`, `.htm`, `.jsx`, `.tsx`, `.vue`, `.svelte`, `.astro`, `.ejs`, `.hbs`, `.handlebars`, `.njk`, `.liquid`, `.twig`, `.erb`, `.cshtml`, `.razor`, `.php`, `.mdx`, and `.js`, `.mjs` or `.cjs` files that contain JSX. Style files: `.css`, `.scss`, `.sass`, `.styl`, `.less`, `.pcss`, `.postcss`. JSX in plain JavaScript is detected by a heuristic; list a misread file in `.rachnasutraignore`. Indented Sass and Stylus are converted line by line; multi-line selectors and mixins are read loosely.
+- A folder name listed in the root `.gitignore` marks an output folder as generated wherever it sits. `.rachnasutraignore` lists further path prefixes. Reports list the folders that were skipped.
+- The configuration schema is `schemas/config.schema.json`.
 - Symlinks are counted and skipped.
 - User `exclude` entries match a path or a path prefix.
 - Image files (png, jpg, gif, webp, avif, svg) are measured for size; raster images are not read as text.
@@ -134,7 +136,7 @@ Patterns mask AWS access keys, GitHub tokens (`ghp_`, `gho_`, ...), fine-grained
   "maxFiles": 5000,
   "timeBudgetMs": 15000,
   "imageBudgetKb": 500,
-  "baseline": "rachnasutra.baseline.json"
+  "baseline": ".rachnasutra/baseline.json"
 }
 ```
 

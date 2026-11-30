@@ -5,7 +5,7 @@ const FLAG_HELP: Record<string, string> = {
   out: '--out <dir>            folder for report files (md, html and json unless --format says otherwise)',
   format: '--format <list>        json,md,html,sarif; several formats need --out',
   'fail-on': '--fail-on <level>      confirmed-critical|critical|high|medium|low|info',
-  baseline: '--baseline <file>      count only findings that are not in this file',
+  baseline: '--baseline [file]      count only new findings (default file .rachnasutra/baseline.json)',
   'allow-empty': '--allow-empty          let a gate pass when no supported file was found',
   'allow-partial': '--allow-partial        let a gate pass when the scan stopped at a limit or a file was unreadable',
   'no-excerpts': '--no-excerpts          leave source excerpts and the absolute project path out of reports',

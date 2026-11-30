@@ -172,36 +172,9 @@ A report with zero findings means the static rules found nothing. It does **not*
 
 The WCAG checklist is in `skills/rachnasutra-access/references/wcag-22-aa-checklist.md`.
 
-## Adopt on an existing project: baseline
+## Adopt on an existing project
 
-A first audit of an old project can report hundreds of findings. A baseline accepts today's findings so the gate fails only on new ones.
-
-```bash
-rachnasutra baseline .                                        # writes rachnasutra.baseline.json
-rachnasutra ci . --baseline rachnasutra.baseline.json         # fails on new findings only
-```
-
-Commit the baseline file, or set `"baseline": "rachnasutra.baseline.json"` in `rachnasutra.config.json`. The file holds rule IDs, file paths, line numbers and fingerprints, with no source text.
-
-Running `rachnasutra baseline .` again is a ratchet: it removes fixed findings and never adds new ones. `--force` rewrites the file and accepts everything found now. With a baseline, the 15 findings per rule and file limit does not apply.
-
-A finding is matched by rule, file and line text. Renaming a file, or editing the offending line, makes it new again.
-
-## Silence one finding: comments
-
-Name the rule ID. A directive without a rule ID does nothing.
-
-```html
-<!-- rachnasutra-disable-next-line RS-A11Y-001 -- decorative, reviewed -->
-<img src="swirl.png">
-<img src="dot.png"> <!-- rachnasutra-disable-line RS-A11Y-001 -->
-```
-
-```css
-/* rachnasutra-disable-file RS-VIS-001 -- legal small print, approved */
-```
-
-`next-line` and `line` refer to the line the finding reports, which is where the tag or declaration starts. Silenced findings do not fail a gate. They are counted in every report and listed under `suppressed` in the JSON report.
+Save a baseline with `rachnasutra baseline .`, then gate on new findings with `rachnasutra ci . --baseline`. Silence a reviewed finding with a comment that names the rule and gives a reason. See [Adopt on a legacy codebase](20-adopt-legacy.md).
 
 ## Troubleshooting
 
