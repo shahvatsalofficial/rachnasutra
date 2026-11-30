@@ -2,7 +2,7 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org/). Report schema version is tracked separately (`schemaVersion`).
 
-## Unreleased
+## 0.9.0
 
 Behaviour changes. Read these before upgrading.
 
