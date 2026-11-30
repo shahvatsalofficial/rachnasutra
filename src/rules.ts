@@ -1,4 +1,4 @@
-import { contrastRatio, parseColor } from './color.js';
+import { composite, contrastRatio, parseColor, type Rgb } from './color.js';
 import { TW_COLOR } from './tw-color.js';
 import { excerpt } from './redact.js';
 import type { Category, Confidence, Evidence, Severity, SourceFile } from './types.js';
@@ -134,6 +134,9 @@ function contentName(inner: string): 'named' | 'unknown' | 'empty' | 'no-text' {
 /** An unclosed block runs to the end of the file, so it is read once instead of once per opening tag. */
 export const STYLE_BLOCK = /<style\b[^<>]{0,2000}>([\s\S]*?)(?:<\/style>|$(?![\s\S]))/gi;
 
+/** Text between two elements that shows they can sit in different branches of one condition. */
+const BRANCH = /\)\s*:\s*[(<]|>\s*:\s*[(<]|\{%-?\s*(?:else|elsif|elif|when)\b|\{\{\s*else\b|\{:else|@else|<%-?\s*(?:else|elsif)\b|<\?php\s+else|\bv-else(?:-if)?\b|\*ngIf|@case\b|\belse\s*[{(:]|\breturn\s*[(<]/;
+
 export interface RuleCtx {
   docs: Doc[];
   assets: { rel: string; size: number }[];
@@ -148,6 +151,8 @@ export interface RuleCtx {
   directives?: Directive[];
   /** YYYY-MM-DD used to expire comments. */
   today?: string;
+  /** Receives one entry per text colour pair that could not be measured. */
+  unmeasured?: string[];
 }
 
 const DIRECTIVE = /(?:<!--|\/\*|\/\/|\{#|\{\{!-{0,2}|<%#|^[ \t]*#)[ \t]*rachnasutra-disable-(next-line|line|file)[ \t]+((?:RS-[A-Z0-9]+-\d{3}[ \t,]*)+)(.*?)(?=--\}\}|-->|\*\/|#\}|%>|\r?$)/gm;
@@ -210,13 +215,67 @@ function mk(
   return { ...base, file: doc.file.rel, line, evidence: [{ path: doc.file.rel, line, excerpt: lineExcerpt(lineText(doc.source ?? doc.text, line)) }] };
 }
 
+/**
+ * Custom properties a static scan can trust: declared in :root, html or * with one value everywhere.
+ * A name that a theme or media query redefines has no single value, so it stays unresolved.
+ */
+function rootVariables(blocks: { text: string }[]): Map<string, string> {
+  const seen = new Map<string, Set<string>>();
+  const everywhere = new Map<string, Set<string>>();
+  for (const b of blocks) {
+    for (const rule of b.text.matchAll(/(?<![^{}])([^{}]+)\{([^{}]*)\}/g)) {
+      const root = /^(?::root|html|\*)(?:\s*,\s*(?::root|html|\*))*$/.test(cleanSelector(rule[1]));
+      for (const d of rule[2].matchAll(/(?<![\w-])(--[\w-]{1,100})\s*:\s*([^;]{1,200})/g)) {
+        for (const map of root ? [seen, everywhere] : [everywhere]) {
+          if (!map.has(d[1])) map.set(d[1], new Set());
+          map.get(d[1])?.add(d[2].trim().toLowerCase());
+        }
+      }
+    }
+  }
+  return new Map([...seen].filter(([name]) => everywhere.get(name)?.size === 1).map(([name, v]) => [name, [...v][0]]));
+}
+
+/** Replace var(--x, fallback) with the known value or the fallback. */
+function resolveVars(value: string, vars: Map<string, string>, depth = 0): string {
+  if (depth > 5 || !value.includes('var(')) return value;
+  const next = value.replace(/var\(\s*(--[\w-]{1,100})\s*(?:,\s*((?:[^()]|\([^()]{0,100}\)){0,200}))?\)/g,
+    (all, name: string, fallback?: string) => vars.get(name) ?? fallback?.trim() ?? all);
+  return next === value ? value : resolveVars(next, vars, depth + 1);
+}
+
+/** The colour a declaration value paints. The background shorthand may put other words after it. */
+function colorValue(raw: string, vars: Map<string, string>): Rgb | null {
+  const v = resolveVars(raw.replace(/!\s*important/i, '').trim(), vars);
+  return parseColor(v) ?? parseColor(/^(?:#[0-9a-fA-F]+|[a-zA-Z-]+\([^()]{0,100}\)|[a-zA-Z]+)(?=\s|$)/.exec(v)?.[0] ?? '');
+}
+
+/** Text over background, or null when either cannot be measured. See-through text is blended first. */
+function textRatio(fg: string, bg: string, vars: Map<string, string>): number | null {
+  const f = colorValue(fg, vars);
+  const g = colorValue(bg, vars);
+  // what shows through a see-through background is unknown
+  if (!f || !g || g.a !== undefined) return null;
+  return contrastRatio(composite(f, g), g);
+}
+
+/** WCAG 1.4.3 exempts text of inactive controls. */
+const isDisabled = (attrs: string): boolean => /(^|[\s"'}])disabled(?=[\s=/>]|$)|\baria-disabled\s*=\s*["'{]?\s*true/i.test(attrs);
+/** The opening tag around an attribute. */
+const tagAround = (t: string, index: number): string => {
+  const start = t.lastIndexOf('<', index);
+  return t.slice(Math.max(start, index - 2000), index) + t.slice(index, index + 500).split(/>(?=\s*(?:<|$))/)[0];
+};
+const DISABLED_SELECTOR = /:disabled|\[disabled|\[aria-disabled\s*=\s*["']?true|[.-](?:is-)?disabled\b/i;
+const disabledSelector = (selector: string): boolean =>
+  selector.split(',').every((part) => DISABLED_SELECTOR.test(part.replace(/:not\([^()]{0,100}\)/g, '')));
+
 /** Tailwind arbitrary hex utilities and JSX style objects. Named palettes and the cascade are not resolved. */
-function reportUtilityContrast(d: Doc, t: string, push: (h: RawHit) => void): void {
+function reportUtilityContrast(d: Doc, t: string, vars: Map<string, string>, push: (h: RawHit) => void, unmeasured: (what: string) => void): void {
   const judge = (index: number, fgRaw: string, bgRaw: string, where: string): void => {
-    const f = parseColor(fgRaw);
-    const g = parseColor(bgRaw);
-    if (!f || !g) return;
-    const ratio = contrastRatio(f, g);
+    if (isDisabled(tagAround(t, index))) return;
+    const ratio = textRatio(fgRaw, bgRaw, vars);
+    if (ratio === null) return unmeasured(`${d.file.rel}:${lineAt(t, index)}`);
     if (ratio >= 4.5) return;
     push(mk(d, index, {
       rule: 'RS-A11Y-013', category: 'accessibility',
@@ -271,6 +330,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
   };
 
   const markup = ctx.docs.filter((d) => d.kind === 'markup');
+  const unmeasured = (what: string): void => void ctx.unmeasured?.push(what);
   const styleBlocks: { doc: Doc; text: string; offset: number; selector?: string }[] = [];
   for (const d of ctx.docs) {
     if (d.kind === 'style') styleBlocks.push({ doc: d, text: d.text, offset: 0 });
@@ -280,6 +340,8 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       }
     }
   }
+
+  const vars = rootVariables(styleBlocks);
 
   // ---- markup rules ----
   for (const d of markup) {
@@ -335,8 +397,10 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       const id = m[1];
       const prev = seenIds.get(id);
       if (prev !== undefined) {
+        // only one branch of a condition renders, so a person has to decide
+        const branched = !d.isHtmlDoc && BRANCH.test(t.slice(Math.max(prev, m.index - 2000), m.index));
         push(mk(d, m.index, {
-          rule: 'RS-A11Y-016', category: 'accessibility', title: `Duplicate id "${id}"`, severity: 'high', confidence: 'high',
+          rule: 'RS-A11Y-016', category: 'accessibility', title: `Duplicate id "${id}"${branched ? ' (maybe in separate branches)' : ''}`, severity: branched ? 'low' : 'high', confidence: branched ? 'low' : 'high',
           criterion: 'WCAG 2.2: 4.1.1 Parsing (obsolete) and 1.3.1, 4.1.2',
           user_impact: 'Labels, skip links and aria-labelledby can point at the wrong element.',
           recommended_fix: 'Give every id in the file a unique value.',
@@ -413,7 +477,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       }));
     }
 
-    reportUtilityContrast(d, t, push);
+    reportUtilityContrast(d, t, vars, push, unmeasured);
 
     if (d.isHtmlDoc) {
       for (const m of t.matchAll(/<html\b([^>]{0,2000})>/gi)) {
@@ -543,16 +607,17 @@ export function runRules(ctx: RuleCtx): RawHit[] {
     }
 
     // form controls without labels
-    const hasHtmlFor = /htmlFor/.test(t);
-    const labelFor = new Set([...t.matchAll(/<label\b[^>]{0,2000}\bfor\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1]));
+    const bare = (v: string): string => v.trim().replace(/^(["'`])(.*)\1$/, '$2');
+    const labelFor = new Set([...t.matchAll(/<label\b[^>]{0,2000}?\b(?:for|htmlFor)\s*=\s*(?:"([^"]*)"|'([^']*)'|\{(`[^`]*`|[^{}]*)\})/gi)].map((m) => bare(m[1] ?? m[2] ?? m[3])));
     for (const m of t.matchAll(tagRe('input|select|textarea'))) {
       const a = m[2];
       const type = (attrVal(a, 'type') ?? 'text').toLowerCase();
       if (m[1].toLowerCase() === 'input' && ['hidden', 'submit', 'button', 'reset', 'image'].includes(type)) continue;
       if (hasSpread(a) || isHidden(a) || nonEmptyAttr(a, 'aria-label') || nonEmptyAttr(a, 'aria-labelledby') || nonEmptyAttr(a, 'title')) continue;
       const id = attrVal(a, 'id');
-      if (id && labelFor.has(id)) continue;
-      if (id && hasHtmlFor) continue;
+      // an id built by a template literal holds braces, which attrVal cannot read
+      const key = id ?? /\bid\s*=\s*\{(`[^`]*`)\}/.exec(a)?.[1];
+      if (key && labelFor.has(bare(key))) continue;
       if (lastBefore(t, /<[Ll]abel/g, m.index) > lastBefore(t, /<\/[Ll]abel/g, m.index)) continue;
       // a control nested in a button or summary is named by that element's content
       if (lastBefore(t, /<(?:button|summary)/g, m.index) > lastBefore(t, /<\/(?:button|summary)/g, m.index)) continue;
@@ -671,13 +736,13 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       if (/^@/.test(selector) && !/^@media|^@supports|^@container/.test(selector)) continue;
 
       // contrast
-      const fg = /(?:^|[;\s])color\s*:\s*(#[0-9a-fA-F]{3,6}\b|rgb\([^)]*\)|[a-zA-Z]+)\s*(?:!important)?\s*(?:;|$)/.exec(body);
-      const bg = /(?:^|[;\s])background(?:-color)?\s*:\s*(#[0-9a-fA-F]{3,6}\b|rgb\([^)]*\)|(?:white|black|red|gray|grey|silver|yellow|lightgray|lightgrey|orange|blue|green)\b)/.exec(body);
-      if (fg && bg && !/text-shadow|opacity|gradient|filter|mix-blend|background-image/i.test(body)) {
-        const f = parseColor(fg[1]);
-        const g = parseColor(bg[1]);
-        if (f && g) {
-          const ratio = contrastRatio(f, g);
+      const fg = /(?:^|[;\s])color\s*:\s*([^;]{1,200})/.exec(body);
+      const bg = /(?:^|[;\s])background(?:-color)?\s*:\s*([^;]{1,200})/.exec(body);
+      if (fg && bg && !disabledSelector(selector)) {
+        const ratio = /text-shadow|opacity|gradient|filter|mix-blend|background-image/i.test(body) ? null : textRatio(fg[1], bg[1], vars);
+        if (ratio === null) unmeasured(`${b.doc.file.rel}: ${selector.slice(0, 40)}`);
+        else {
+          const shown = (v: string): string => v.replace(/!\s*important/i, '').trim();
           const fs = /font-size\s*:\s*(\d+(?:\.\d+)?)px/.exec(body);
           const bold = /font-weight\s*:\s*(bold|[6-9]00)/.test(body);
           const size = fs ? parseFloat(fs[1]) : 16;
@@ -686,24 +751,24 @@ export function runRules(ctx: RuleCtx): RawHit[] {
           if (ratio < need) {
             hit(bodyAt + body.search(/color\s*:/), {
               rule: 'RS-A11Y-013', category: 'accessibility',
-              title: `Text contrast ${ratio.toFixed(2)}:1 is below ${need}:1 (${fg[1]} on ${bg[1]})`,
+              title: `Text contrast ${ratio.toFixed(2)}:1 is below ${need}:1 (${shown(fg[1])} on ${shown(bg[1])})`,
               severity: ratio < 3 ? 'high' : 'medium', confidence: 'high',
               criterion: 'WCAG 2.2: 1.4.3 Contrast (Minimum)',
               user_impact: 'Low-vision users and anyone in bright light may be unable to read this text.',
               recommended_fix: `Darken the text or lighten the background until the ratio is at least ${need}:1.`,
               verification: 'Re-run the audit; spot-check the rendered colour pair with a contrast tool.',
-              limitations: 'Measured from literal declarations in one rule. Cascade, opacity, gradients and images are not resolved.',
+              limitations: 'Measured from the declarations in one rule, with custom properties that have a single value on :root. Cascade, opacity, gradients and images are not resolved.',
             });
           }
         }
       }
 
       const borderPaint = /(?:^|[;\s])border-color\s*:\s*(#[0-9a-fA-F]{3,6}\b|white|black|red|gray|grey|silver)\b|border\s*:\s*[^;{}]{0,200}?\s(#[0-9a-fA-F]{3,6}\b|white|black|red|gray|grey|silver)\b/.exec(body);
-      if (bg && borderPaint && /button|input|select|textarea|(^|[\s.#])a($|[\s:.,])|btn/i.test(selector) && !/text-shadow|opacity|gradient|filter|mix-blend/i.test(body)) {
+      if (bg && borderPaint && !disabledSelector(selector) && /button|input|select|textarea|(^|[\s.#])a($|[\s:.,])|btn/i.test(selector) && !/text-shadow|opacity|gradient|filter|mix-blend/i.test(body)) {
         const edge = parseColor(borderPaint[1] ?? borderPaint[2]);
-        const fill = parseColor(bg[1]);
-        if (edge && fill) {
-          const ratio = contrastRatio(edge, fill);
+        const fill = colorValue(bg[1], vars);
+        if (edge && fill && fill.a === undefined) {
+          const ratio = contrastRatio(composite(edge, fill), fill);
           if (ratio < 3) {
             hit(bodyAt + body.search(/border/), {
               rule: 'RS-A11Y-021', category: 'accessibility',
@@ -827,13 +892,14 @@ export function runRules(ctx: RuleCtx): RawHit[] {
   for (const d of markup) {
     for (const m of d.text.matchAll(/\bstyle\s*=\s*"([^"]*)"/gi)) {
       const body = m[1];
-      const fg = /(?:^|;)\s*color\s*:\s*(#[0-9a-fA-F]{3,6}\b|rgb\([^)]*\))/.exec(body);
-      const bg = /(?:^|;)\s*background(?:-color)?\s*:\s*(#[0-9a-fA-F]{3,6}\b|rgb\([^)]*\))/.exec(body);
-      if (!fg || !bg || /text-shadow|opacity|gradient|filter|mix-blend|background-image/i.test(body)) continue;
-      const f = parseColor(fg[1]);
-      const g = parseColor(bg[1]);
-      if (!f || !g) continue;
-      const ratio = contrastRatio(f, g);
+      const fg = /(?:^|;)\s*color\s*:\s*([^;]{1,200})/.exec(body);
+      const bg = /(?:^|;)\s*background(?:-color)?\s*:\s*([^;]{1,200})/.exec(body);
+      if (!fg || !bg || isDisabled(tagAround(d.text, m.index))) continue;
+      const ratio = /text-shadow|opacity|gradient|filter|mix-blend|background-image/i.test(body) ? null : textRatio(fg[1], bg[1], vars);
+      if (ratio === null) {
+        unmeasured(`${d.file.rel}:${lineAt(d.text, m.index)}`);
+        continue;
+      }
       if (ratio < 4.5) {
         push(mk(d, m.index, {
           rule: 'RS-A11Y-013', category: 'accessibility', title: `Text contrast ${ratio.toFixed(2)}:1 is below 4.5:1 (${fg[1]} on ${bg[1]})`,

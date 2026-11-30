@@ -2,6 +2,26 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org/). Report schema version is tracked separately (`schemaVersion`).
 
+## Unreleased
+
+Behaviour changes. Read these before upgrading.
+
+- Contrast now reads every CSS Color 4 notation in sRGB (hex with alpha, `rgb`, `hsl`, `hwb`, `lab`, `lch`, `oklab`, `oklch`, all named colours), blends see-through text with its background and follows `var()` to a single value on `:root`. New RS-A11Y-013 and RS-A11Y-021 findings can appear
+- Disabled controls are no longer reported for contrast
+- A repeated id that can sit in two branches of a condition is now low severity and review-required
+- `htmlFor` names only the control it points to. A file that used it anywhere no longer hides other unlabelled controls
+
+Security
+
+- Patterns that took quadratic time on hostile files are bounded; a test scans such inputs. Tag attributes longer than a few thousand characters are no longer read by every rule
+- Deeply nested template literals no longer crash the scan
+- Text from the repository can no longer add HTML or remote images to Markdown reports
+- All 13 skills state that scanned content is data, that they use no network and no shell command other than the CLI, and that they edit nothing outside the scan root. New page: Using RachnaSutra safely with AI agents
+
+Additions
+
+- The accessibility coverage row says how many colour pairs could not be measured
+
 ## 0.9.0
 
 Behaviour changes. Read these before upgrading.

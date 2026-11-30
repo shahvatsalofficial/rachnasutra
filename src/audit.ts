@@ -204,9 +204,10 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   const overflow: RawHit[] = [];
   const directives: Directive[] = [];
   const wanted = (h: RawHit): boolean => !config.disableRules.includes(h.rule) && (!opts.categories || opts.categories.includes(h.category));
+  const unmeasured: string[] = [];
   const raw = runRules({
     docs, assets: corpus.assets, imageBudgetBytes: (config.imageBudgetKb ?? 500) * 1024,
-    maxPerRule: opts.uncapped ? Infinity : undefined, suppressed: silenced, overflow, directives,
+    maxPerRule: opts.uncapped ? Infinity : undefined, suppressed: silenced, overflow, directives, unmeasured,
   }).filter(wanted);
 
   raw.sort((a, b) =>
@@ -257,7 +258,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   const rulesIn = (cat: string): number => RULE_CATALOG.filter((r) => r.category === cat).length;
   const coverage: CoverageEntry[] = [
     { category: 'accessibility (static)', state: markupN + styleN ? 'partial' : 'not-applicable', checks: rulesIn('accessibility'),
-      detail: 'Source patterns and measured literal colour contrast only. Keyboard, screen-reader and axe runtime checks were not run.' },
+      detail: `Source patterns and measured literal colour contrast only.${unmeasured.length ? ` ${unmeasured.length} colour pair(s) could not be measured.` : ''} Keyboard, screen-reader and axe runtime checks were not run.` },
     { category: 'responsive (static)', state: markupN + styleN ? 'partial' : 'not-applicable', checks: rulesIn('responsive'),
       detail: 'Viewport meta, fixed widths and responsive CSS presence. No viewport was rendered.' },
     { category: 'design system', state: styleN || markupN ? 'partial' : 'not-applicable', checks: rulesIn('design-system'),

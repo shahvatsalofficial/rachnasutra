@@ -36,7 +36,7 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 
 ### RS-A11Y-005 Form control has no programmatic label
 
-- **Trigger:** `input` (except hidden, submit, button, reset, image), `select` or `textarea` with no `aria-label`, `aria-labelledby`, `title`, matching `<label for>` or wrapping `<label>`.
+- **Trigger:** `input` (except hidden, submit, button, reset, image), `select` or `textarea` with no `aria-label`, `aria-labelledby`, `title`, matching `<label for>` or `<label htmlFor>`, or wrapping `<label>`.
 - **Why:** unnamed fields cannot be identified by assistive technology or voice control (1.3.1, 3.3.2, 4.1.2).
 - **Fix:** add a visible label associated by `for`/`id`.
 - **Cannot see:** labels supplied by wrapper components. **Confidence:** medium (review).
@@ -83,11 +83,11 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 
 ### RS-A11Y-013 Text contrast below minimum (measured)
 
-- **Trigger:** a rule block, or an inline style, with literal text and background colours whose ratio is below 4.5:1 (3:1 for large text).
+- **Trigger:** a rule block, or an inline style, with literal text and background colours whose ratio is below 4.5:1 (3:1 for large text). CSS Color 4 notations in sRGB are read, see-through text is blended with the background, and `var()` is followed when the name has one value on `:root`. Disabled controls are exempt.
 - **Why:** low-vision users cannot read the text (1.4.3).
 - **Fix:** darken text or lighten background to reach the threshold.
 - **Skipped when** the same rule has `text-shadow`, `opacity`, a gradient, `filter`, `mix-blend-mode` or a background image, because the real contrast then differs from the declared pair.
-- **Cannot see:** the cascade, inherited colours, CSS variables. **Confidence:** high for the declared pair.
+- **Cannot see:** the cascade, inherited colours, variables that a theme redefines, `color-mix()`, wide-gamut colours and see-through backgrounds. The coverage row counts the pairs that could not be measured. **Confidence:** high for the declared pair.
 
 ### RS-A11Y-014 Interactive target smaller than 24x24 CSS px
 
@@ -104,7 +104,7 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 ### RS-A11Y-016 Duplicate id
 
 - **Trigger:** the same `id` value appears twice in one file, outside code samples and template placeholders.
-- **Why:** labels and `aria-labelledby` can point at the wrong element (1.3.1, 4.1.2). **Confidence:** high.
+- **Why:** labels and `aria-labelledby` can point at the wrong element (1.3.1, 4.1.2). **Confidence:** high. In template and JSX files, a repeat that can sit in another branch of a condition is low severity and review-required.
 - **Cannot see:** the same id split across included files.
 
 ### RS-A11Y-017 Frame has no title
