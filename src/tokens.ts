@@ -1,4 +1,4 @@
-import type { Doc } from './rules.js';
+import { STYLE_BLOCK, type Doc } from './rules.js';
 import type { TokenInventory } from './types.js';
 
 function tally(map: Map<string, number>, limit = 12): { value: string; count: number }[] {
@@ -15,7 +15,7 @@ export function inspectTokens(docs: Doc[]): TokenInventory {
   let varUses = 0;
 
   const scan = (text: string): void => {
-    cssVariables += (text.match(/--[a-zA-Z0-9-]+\s*:/g) ?? []).length;
+    cssVariables += (text.match(/(?<![\w-])--[a-zA-Z0-9-]+\s*:/g) ?? []).length;
     varUses += (text.match(/var\(--/g) ?? []).length;
     for (const m of text.matchAll(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g)) colors.set(m[0].toLowerCase(), (colors.get(m[0].toLowerCase()) ?? 0) + 1);
     for (const m of text.matchAll(/font-size\s*:\s*([\d.]+(?:px|rem|em))/g)) sizes.set(m[1], (sizes.get(m[1]) ?? 0) + 1);
@@ -25,7 +25,7 @@ export function inspectTokens(docs: Doc[]): TokenInventory {
 
   for (const d of docs) {
     if (d.kind === 'style') scan(d.text);
-    else for (const m of d.text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) scan(m[1]);
+    else for (const m of d.text.matchAll(STYLE_BLOCK)) scan(m[1]);
   }
 
   const literal = [...colors.values()].reduce((a, b) => a + b, 0);

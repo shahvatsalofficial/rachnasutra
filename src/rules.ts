@@ -86,8 +86,9 @@ function lineText(text: string, line: number): string {
   return lineMemo.lines[line - 1] ?? '';
 }
 
+// Open-ended repeats after a tag name are bounded: unbounded ones make a hostile file take quadratic time.
 /** Attribute-aware tag matcher: tolerates `>` inside quoted values and JSX braces. */
-const ATTRS = `((?:"[^"]*"|'[^']*'|\\{[^{}]*\\}|[^>"'{}])*)`;
+const ATTRS = `((?:"[^"]*"|'[^']*'|\\{[^{}]*\\}|[^>"'{}]){0,500})`;
 const tagRe = (names: string): RegExp => new RegExp(`<(${names})\\b${ATTRS}>`, 'g');
 
 const hasAttr = (attrs: string, name: string): boolean => new RegExp(`(^|[\\s"'}])${name}\\s*(=|(?=[\\s/>]|$))`, 'i').test(attrs);
@@ -121,14 +122,17 @@ function cleanSelector(raw: string): string {
 function contentName(inner: string): 'named' | 'unknown' | 'empty' | 'no-text' {
   if (TEMPLATED.test(inner) || /data-l10n|data-i18n|\bi18n\b|\bv-t\b/i.test(inner)) return 'unknown';
   if (/\{[^{}]*\}/.test(inner) || /<[A-Z][A-Za-z0-9.]*/.test(inner)) return 'unknown';
-  const imgs = [...inner.matchAll(/<img\b([^>]*)>/gi)];
+  const imgs = [...inner.matchAll(/<img\b([^>]{0,2000})>/gi)];
   if (imgs.some((m) => nonEmptyAttr(m[1], 'alt') || nonEmptyAttr(m[1], 'aria-label') || nonEmptyAttr(m[1], 'title'))) return 'named';
-  if (/<svg\b[^>]*aria-label\s*=\s*["'][^"']+["']/i.test(inner) || /<svg\b[\s\S]*?<title\b[^>]*>\s*[^<\s]/i.test(inner)) return 'named';
+  if (/<svg\b[^>]{0,2000}aria-label\s*=\s*["'][^"']+["']/i.test(inner) || /<svg\b[\s\S]*?<title\b[^>]{0,2000}>\s*[^<\s]/i.test(inner)) return 'named';
   if (/\baria-label\s*=\s*["'][^"']+["']/i.test(inner)) return 'named';
-  const text = inner.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, '').replace(/&nbsp;|\s/g, '');
+  const text = inner.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]{0,2000}>/g, '').replace(/&nbsp;|\s/g, '');
   if (text) return 'named';
   return /<[a-z]/i.test(inner) ? 'no-text' : 'empty';
 }
+
+/** An unclosed block runs to the end of the file, so it is read once instead of once per opening tag. */
+export const STYLE_BLOCK = /<style\b[^<>]{0,2000}>([\s\S]*?)(?:<\/style>|$(?![\s\S]))/gi;
 
 export interface RuleCtx {
   docs: Doc[];
@@ -190,13 +194,20 @@ function suppressions(docs: Doc[], today: string): Map<string, Directive> {
 }
 
 
+/** Cached, and cut before the patterns run: a long minified line with many hits must not be rescanned in full. */
+let excerptMemo: { line: string; out: string } | undefined;
+function lineExcerpt(line: string): string {
+  if (excerptMemo?.line !== line) excerptMemo = { line, out: excerpt(line.slice(0, 4000).replace(SAME_LINE_DIRECTIVE, '')) };
+  return excerptMemo.out;
+}
+
 function mk(
   doc: Doc,
   index: number,
   base: Omit<RawHit, 'file' | 'line' | 'evidence'>,
 ): RawHit {
   const line = lineAt(doc.text, index);
-  return { ...base, file: doc.file.rel, line, evidence: [{ path: doc.file.rel, line, excerpt: excerpt(lineText(doc.source ?? doc.text, line).replace(SAME_LINE_DIRECTIVE, '')) }] };
+  return { ...base, file: doc.file.rel, line, evidence: [{ path: doc.file.rel, line, excerpt: lineExcerpt(lineText(doc.source ?? doc.text, line)) }] };
 }
 
 /** Tailwind arbitrary hex utilities and JSX style objects. Named palettes and the cascade are not resolved. */
@@ -228,7 +239,7 @@ function reportUtilityContrast(d: Doc, t: string, push: (h: RawHit) => void): vo
     const bg = bgHex?.[1] ?? (bgName && !bgName[1].includes('/') ? TW_COLOR[bgName[1]] : undefined);
     if (fg && bg) judge(m.index, fg, bg, 'Tailwind utilities on one class string. Opacity modifiers, CSS variables and the cascade are not resolved.');
   }
-  for (const m of t.matchAll(/\b(?:style|css)=\{\{([\s\S]*?)\}\}|\b(?:styled(?:\.\w+|\([^()]*\))|css)\(\{([^{}]*)\}\)/g)) {
+  for (const m of t.matchAll(/\b(?:style|css)=\{\{([\s\S]{0,2000}?)\}\}|\b(?:styled(?:\.\w+|\([^()]{0,500}\))|css)\(\{([^{}]*)\}\)/g)) {
     const body = m[1] ?? m[2];
     if (/\.\.\./.test(body)) continue;
     const fg = /(?:^|[,{])\s*color\s*:\s*['"]([^'"]+)['"]/.exec(body);
@@ -264,7 +275,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
   for (const d of ctx.docs) {
     if (d.kind === 'style') styleBlocks.push({ doc: d, text: d.text, offset: 0 });
     if (d.kind === 'markup') {
-      for (const m of d.text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+      for (const m of d.text.matchAll(STYLE_BLOCK)) {
         styleBlocks.push({ doc: d, text: m[1], offset: m.index + m[0].indexOf(m[1]) });
       }
     }
@@ -375,7 +386,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       }));
     }
 
-    for (const m of t.matchAll(/<h([1-6])\b([^>]*)>([\s\S]*?)<\/h\1>/gi)) {
+    for (const m of t.matchAll(/<h([1-6])\b([^>]{0,2000})>([\s\S]{0,2000}?)<\/h\1>/gi)) {
       if (insideCode(t, m.index) || hasSpread(m[2])) continue;
       const name = contentName(m[3]);
       if (name === 'empty' || name === 'no-text') {
@@ -390,7 +401,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       }
     }
 
-    for (const m of t.matchAll(/<(?!html\b)([a-zA-Z][\w:-]*)\b([^>]*?)\slang\s*=\s*(["'])\s*\3/gi)) {
+    for (const m of t.matchAll(/<(?!html\b)([a-zA-Z][\w:-]*)\b([^<>]{0,2000}?)\slang\s*=\s*(["'])\s*\3/gi)) {
       if (insideCode(t, m.index)) continue;
       push(mk(d, m.index, {
         rule: 'RS-A11Y-022', category: 'accessibility', title: `<${m[1]}> has an empty lang attribute`, severity: 'medium', confidence: 'high',
@@ -405,7 +416,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
     reportUtilityContrast(d, t, push);
 
     if (d.isHtmlDoc) {
-      for (const m of t.matchAll(/<html\b([^>]*)>/gi)) {
+      for (const m of t.matchAll(/<html\b([^>]{0,2000})>/gi)) {
         if (insideCode(t, m.index)) continue;
         if (!hasAttr(m[1], 'lang') || attrVal(m[1], 'lang')?.trim() === '') {
           push(mk(d, m.index, {
@@ -424,7 +435,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       const headEnd = t.search(/<\/head>/i);
       const headRegion = t.slice(0, headEnd >= 0 ? headEnd : bodyAt >= 0 ? bodyAt : t.length);
       const templatedHead = TEMPLATED.test(headRegion);
-      if (shell && !templatedHead && !/<title\b[^>]*>\s*[^<\s][\s\S]*?<\/title>/i.test(headRegion)) {
+      if (shell && !templatedHead && !/<title\b[^>]{0,2000}>\s*[^<\s][\s\S]{0,2000}?<\/title>/i.test(headRegion)) {
         const idx = Math.max(0, t.search(/<head\b|<html\b/i));
         push(mk(d, idx, {
           rule: 'RS-A11Y-008', category: 'accessibility', title: 'Document has no title', severity: 'medium', confidence: 'high',
@@ -435,7 +446,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
           limitations: 'A title may be set at runtime by a script.',
         }));
       }
-      if (/<head\b/i.test(t) && !templatedHead && !/<meta\b[^>]*name\s*=\s*["']viewport["']/i.test(t)) {
+      if (/<head\b/i.test(t) && !templatedHead && !/<meta\b[^>]{0,2000}name\s*=\s*["']viewport["']/i.test(t)) {
         const idx = Math.max(0, t.search(/<head\b/i));
         push(mk(d, idx, {
           rule: 'RS-RESP-001', category: 'responsive', title: 'No viewport meta tag', severity: 'medium', confidence: 'high',
@@ -473,7 +484,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       }
     }
 
-    for (const m of t.matchAll(/<meta\b([^>]*)>/gi)) {
+    for (const m of t.matchAll(/<meta\b([^>]{0,2000})>/gi)) {
       if (!/name\s*=\s*["']viewport["']/i.test(m[1])) continue;
       const content = /content\s*=\s*["']([^"']*)["']/i.exec(m[1])?.[1] ?? '';
       const maxScale = /maximum-scale\s*=\s*([\d.]+)/i.exec(content);
@@ -489,8 +500,8 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       }
     }
 
-    const labelledIds = new Set([...t.matchAll(/<label\b[^>]*\b(?:for|htmlFor)\s*=\s*["']([^"']+)["']/gi)].map((x) => x[1]));
-    for (const m of t.matchAll(/<button\b([^>]*)>([\s\S]{0,2000}?)<\/button>/gi)) {
+    const labelledIds = new Set([...t.matchAll(/<label\b[^>]{0,2000}\b(?:for|htmlFor)\s*=\s*["']([^"']+)["']/gi)].map((x) => x[1]));
+    for (const m of t.matchAll(/<button\b([^>]{0,2000})>([\s\S]{0,2000}?)<\/button>/gi)) {
       if (labelledIds.has(attrVal(m[1], 'id') ?? '\u0000') || hasSpread(m[1]) || isHidden(m[1]) || nonEmptyAttr(m[1], 'aria-label') || nonEmptyAttr(m[1], 'aria-labelledby') || nonEmptyAttr(m[1], 'title')) continue;
       const cn = contentName(m[2]);
       if (cn === 'named' || cn === 'unknown') continue;
@@ -503,7 +514,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
         limitations: 'Content injected at runtime would not be seen by static analysis.',
       }));
     }
-    for (const m of t.matchAll(/<a\b([^>]*)>([\s\S]{0,2000}?)<\/a>/gi)) {
+    for (const m of t.matchAll(/<a\b([^>]{0,2000})>([\s\S]{0,2000}?)<\/a>/gi)) {
       if (!hasAttr(m[1], 'href') || hasSpread(m[1]) || isHidden(m[1]) || nonEmptyAttr(m[1], 'aria-label') || nonEmptyAttr(m[1], 'aria-labelledby') || nonEmptyAttr(m[1], 'title')) continue;
       const cn = contentName(m[2]);
       if (cn === 'named' || cn === 'unknown') continue;
@@ -518,7 +529,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
     }
 
     // vague link text
-    for (const m of t.matchAll(/<a\b[^>]*>\s*([^<>{}]{1,30}?)\s*<\/a>/gi)) {
+    for (const m of t.matchAll(/<a\b[^>]{0,2000}>\s*([^<>{}]{1,30}?)\s*<\/a>/gi)) {
       if (/^(click here|here|read more|more|link|learn more)$/i.test(m[1].trim()) && !/aria-label/i.test(m[0])) {
         push(mk(d, m.index, {
           rule: 'RS-CONT-001', category: 'content', title: `Vague link text "${m[1].trim()}"`, severity: 'low', confidence: 'high',
@@ -533,7 +544,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
 
     // form controls without labels
     const hasHtmlFor = /htmlFor/.test(t);
-    const labelFor = new Set([...t.matchAll(/<label\b[^>]*\bfor\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1]));
+    const labelFor = new Set([...t.matchAll(/<label\b[^>]{0,2000}\bfor\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1]));
     for (const m of t.matchAll(tagRe('input|select|textarea'))) {
       const a = m[2];
       const type = (attrVal(a, 'type') ?? 'text').toLowerCase();
@@ -606,7 +617,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
         limitations: 'May be an intentional fixture or story.',
       }));
     }
-    for (const m of t.matchAll(/only\s+\d+\s+(left|remaining)|act now|hurry[, !]|limited[- ]time offer|\d+\s+people (are )?(viewing|watching)/gi)) {
+    for (const m of t.matchAll(/only\s+\d+\s+(left|remaining)|act now|hurry[, !]|limited[- ]time offer|(?<!\d)\d+\s+people (are )?(viewing|watching)/gi)) {
       push(mk(d, m.index, {
         rule: 'RS-TRUST-001', category: 'trust', title: 'Urgency or scarcity wording needs review', severity: 'info', confidence: 'low',
         user_impact: 'False scarcity or urgency is a dark pattern that manipulates users.',
@@ -646,7 +657,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       const m = /(^|[\s;{])(animation|transition)(-[a-z]+)?\s*:|@keyframes/.exec(b.text);
       if (m) firstMotion = { doc: b.doc, index: abs(m.index) };
     }
-    cssVars += (b.text.match(/--[a-z0-9-]+\s*:/gi) ?? []).length;
+    cssVars += (b.text.match(/(?<![\w-])--[a-z0-9-]+\s*:/gi) ?? []).length;
     for (const m of b.text.matchAll(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g)) {
       const k = m[0].toLowerCase();
       colors.set(k, (colors.get(k) ?? 0) + 1);
@@ -687,7 +698,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
         }
       }
 
-      const borderPaint = /(?:^|[;\s])border-color\s*:\s*(#[0-9a-fA-F]{3,6}\b|white|black|red|gray|grey|silver)\b|border\s*:\s*[^;{}]*?\s(#[0-9a-fA-F]{3,6}\b|white|black|red|gray|grey|silver)\b/.exec(body);
+      const borderPaint = /(?:^|[;\s])border-color\s*:\s*(#[0-9a-fA-F]{3,6}\b|white|black|red|gray|grey|silver)\b|border\s*:\s*[^;{}]{0,200}?\s(#[0-9a-fA-F]{3,6}\b|white|black|red|gray|grey|silver)\b/.exec(body);
       if (bg && borderPaint && /button|input|select|textarea|(^|[\s.#])a($|[\s:.,])|btn/i.test(selector) && !/text-shadow|opacity|gradient|filter|mix-blend/i.test(body)) {
         const edge = parseColor(borderPaint[1] ?? borderPaint[2]);
         const fill = parseColor(bg[1]);
