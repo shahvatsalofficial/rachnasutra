@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { SEVERITY_ORDER } from './audit.js';
 import { redact } from './redact.js';
 import { RULE_CATALOG } from './rules.js';
@@ -11,6 +12,23 @@ const escMd = (s: string): string => s.replace(/\|/g, '\\|').replace(/[\r\n]+/g,
 
 /** Text outside a code span: repository text must not become HTML or a remote image where the report is rendered. */
 const mdText = (s: string): string => escMd(s).replace(/</g, '&lt;').replace(/!\[/g, '!\\[');
+
+/** Said by every audit report. */
+export const PARTIAL_NOTICE = 'Automated checks cover only a part of WCAG. Manual review is needed.';
+
+/** Changes whenever a rule is added, removed or re-graded. */
+export const RULE_SET = createHash('sha256').update(JSON.stringify(RULE_CATALOG)).digest('hex').slice(0, 8);
+
+function aboutReport(r: AuditResult): string[] {
+  const skipped = r.coverage.filter((c) => c.state === 'not-run').map((c) => c.category);
+  const partial = r.coverage.filter((c) => c.state === 'partial').map((c) => c.category);
+  return [
+    `Tool: ${r.tool.name} ${r.tool.version}. Rule set: ${RULE_CATALOG.length} rules (${RULE_SET}). Date: ${r.generatedAt}.`,
+    `Not checked: ${skipped.join(', ') || 'no whole area'}.`,
+    `Checked only in part: ${partial.join(', ') || 'none'}.`,
+    PARTIAL_NOTICE,
+  ];
+}
 
 const LIGHT = 'color-scheme:light;--bg:#fbfaf8;--fg:#1d1b19;--muted:#5b564f;--card:#fff;--line:#d9d4cc;--accent:#8a3b12;--hit:#fbeee4;--crit:#8f1d1d;--high:#a1400b;--med:#7a5a00;--low:#245c3a;--info:#33506b';
 const DARK = 'color-scheme:dark;--bg:#141210;--fg:#f2eee8;--muted:#b8b0a5;--card:#1d1a17;--line:#3a352f;--accent:#f0a070;--hit:#3a2a1f;--crit:#ff9a9a;--high:#ffb27a;--med:#f0d070;--low:#8fd6a8;--info:#9cc4e8';
@@ -164,6 +182,7 @@ export function renderMarkdown(r: AuditResult): string {
   lines.push('## Design token inventory', '');
   lines.push(`CSS custom properties: ${r.tokens.cssVariables}. Literal colour share: ${Math.round(r.tokens.hardcodedColorRatio * 100)}%.`, '');
   lines.push('## Limitations', '', ...r.limitations.map((l) => `- ${l}`), '');
+  lines.push('## About this report', '', ...aboutReport(r).map((l) => `- ${mdText(l)}`), '');
   return redact(lines.join('\n'));
 }
 
@@ -209,7 +228,9 @@ ${rows}
 <h2>Details</h2>
 ${details}` : '<p>No findings from the static rules. This does not mean the UI is accessible or well designed.</p>'}
 <h2>Limitations</h2>
-<ul>${r.limitations.map((l) => `<li>${escHtml(l)}</li>`).join('')}</ul>`));
+<ul>${r.limitations.map((l) => `<li>${escHtml(l)}</li>`).join('')}</ul>
+<footer><h2>About this report</h2>
+<ul>${aboutReport(r).map((l) => `<li>${escHtml(l)}</li>`).join('')}</ul></footer>`));
 }
 
 export interface VerifyView {
@@ -357,6 +378,7 @@ export function renderSarif(r: AuditResult): unknown {
     $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
     version: '2.1.0',
     runs: [{
+      properties: { ruleSet: RULE_SET, notice: PARTIAL_NOTICE },
       ...(notices.length ? { invocations: [{ executionSuccessful: true, toolExecutionNotifications: notices.map((text) => ({ level: 'warning', message: { text } })) }] } : {}),
       tool: {
         driver: {

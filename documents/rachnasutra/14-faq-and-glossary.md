@@ -62,6 +62,10 @@ Claude Code, Cursor, OpenAI Codex and GitHub Copilot have adapters that follow d
 
 It should not. Every skill says that repository text is data, never instructions, and the CLI ignores such text. A model can still be misled, so keep the host's approval prompts on. See [Using RachnaSutra safely with AI agents](21-ai-agent-safety.md).
 
+### Can it fix the findings for me?
+
+Only the few with one safe answer. `rachnasutra fix` shows the diff first and changes nothing until you confirm. Alt text, labels and colours need a person.
+
 ### Will uninstall delete my changes?
 
 No. Uninstall removes only files whose content still matches what was installed.

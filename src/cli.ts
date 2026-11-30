@@ -10,7 +10,7 @@ import { applyFixes, planFixes } from './fix.js';
 import { exists } from './fsutil.js';
 import { commandHelp, suggest } from './help.js';
 import { redactPaths } from './privacy.js';
-import { renderFixPlanHtml, renderFixPlanMarkdown, renderHistoryHtml, renderHistoryMarkdown, renderHtml, renderJson, renderMarkdown, renderSarif, renderTokensHtml, renderTokensMarkdown, renderVerifyHtml, renderVerifyMarkdown, type HistoryRow } from './report.js';
+import { PARTIAL_NOTICE, renderFixPlanHtml, renderFixPlanMarkdown, renderHistoryHtml, renderHistoryMarkdown, renderHtml, renderJson, renderMarkdown, renderSarif, renderTokensHtml, renderTokensMarkdown, renderVerifyHtml, renderVerifyMarkdown, type HistoryRow } from './report.js';
 import type { AuditResult, Severity } from './types.js';
 import { compareToReport, verifyPackage } from './verify.js';
 
@@ -205,7 +205,7 @@ function textSummary(r: AuditResult): string {
   const shown = r.findings.filter((f) => f.baselineState !== 'unchanged').length;
   if (shown > 40) lines.push(`  ... ${shown - 40} more (use --format or --json)`);
   const notRun = r.coverage.filter((c) => c.state === 'not-run').map((c) => c.category);
-  lines.push(notRun.length ? `Not evaluated: ${notRun.join(', ')}.` : 'Every listed coverage category ran.', 'This is not a WCAG conformance statement.');
+  lines.push(notRun.length ? `Not evaluated: ${notRun.join(', ')}.` : 'Every listed coverage category ran.', `This is not a WCAG conformance statement. ${PARTIAL_NOTICE}`);
   return lines.join('\n');
 }
 

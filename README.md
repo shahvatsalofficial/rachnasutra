@@ -175,6 +175,8 @@ Fails the job on confirmed high or critical findings. A scan that stopped at a l
 
 **Does it send my code anywhere?** The CLI makes no network requests and has no telemetry.
 
+**What data leaves my machine?** Nothing in static mode. See [PRIVACY.md](PRIVACY.md).
+
 **Will it make my site WCAG compliant?** No tool can promise that. It finds common issues with evidence; conformance needs manual testing.
 
 **Can I share a report without exposing my code?** Use `--no-excerpts --redact-paths`. Reports then keep rule, line and fix, with placeholder file names and no source text.

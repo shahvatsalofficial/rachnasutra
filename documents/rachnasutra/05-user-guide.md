@@ -204,3 +204,13 @@ The source audit of the folder still runs. Routes must stay on the same site. If
 ## Getting help
 
 Open an issue at https://github.com/shahvatsalofficial/rachnasutra/issues. Include the command, Node version, operating system and a minimal snippet. Do not post secrets or private code.
+
+## Apply the safe fixes
+
+```bash
+rachnasutra fix .
+rachnasutra fix . --apply
+```
+
+The first command prints a unified diff and writes nothing. The second shows the diff, asks you to type `yes`, writes the files and audits again. Without a terminal, add `--yes`. Only five rules have a patch: RS-A11Y-003 (zoom blocking), RS-A11Y-006 (positive tabindex), RS-A11Y-019 (email and tel autocomplete), RS-A11Y-022 (empty lang) and RS-RESP-001 (missing viewport meta). Silenced findings and files that are not valid UTF-8 are left alone. Setting tabindex to 0 can change the focus order, so test it with the keyboard.
+
