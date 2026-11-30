@@ -36,8 +36,10 @@ export function safeJoin(root: string, rel: string): string {
 
 function matchesExclude(rel: string, patterns: string[]): boolean {
   return patterns.some((p) => {
-    const clean = p.replace(/\/+$/, '');
-    return rel === clean || rel.startsWith(`${clean}/`);
+    const clean = p.replace(/^\//, '').replace(/\/+$/, '');
+    if (!clean.includes('*')) return rel === clean || rel.startsWith(`${clean}/`);
+    const re = clean.split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[^/]*');
+    return new RegExp(`^${re}(?:/|$)`).test(rel);
   });
 }
 
@@ -46,7 +48,12 @@ export async function walk(root: string, opts: WalkOptions = {}): Promise<Corpus
   const maxFiles = opts.maxFiles ?? 5000;
   const maxFileBytes = opts.maxFileBytes ?? 512 * 1024;
   const timeBudgetMs = opts.timeBudgetMs ?? 15000;
-  const exclude = opts.exclude ?? [];
+  const lines = async (name: string): Promise<string[]> =>
+    (await fs.readFile(path.join(path.resolve(root), name), 'utf8').catch(() => '')).split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  const exclude = [...(opts.exclude ?? []), ...(await lines('.rachnasutraignore'))];
+  // plain folder names from the root .gitignore mark an output folder as generated wherever it sits
+  const gitignored = new Set((await lines('.gitignore')).map((l) => /^\/?([\w.-]+)\/?$/.exec(l)?.[1]).filter(Boolean));
+  const skippedDirs: string[] = [];
   const start = Date.now();
   const files: SourceFile[] = [];
   const assets: Asset[] = [];
@@ -78,11 +85,13 @@ export async function walk(root: string, opts: WalkOptions = {}): Promise<Corpus
         continue;
       }
       if (matchesExclude(rel, exclude)) {
+        if (e.isDirectory()) skippedDirs.push(rel);
         skipped.excluded++;
         continue;
       }
       if (e.isDirectory()) {
-        if (IGNORED_DIRS.has(e.name) || (projectRoot && OUTPUT_DIRS.has(e.name))) {
+        if (IGNORED_DIRS.has(e.name) || (OUTPUT_DIRS.has(e.name) && (projectRoot || gitignored.has(e.name)))) {
+          skippedDirs.push(rel);
           skipped.ignoredDirs++;
           continue;
         }
@@ -112,7 +121,7 @@ export async function walk(root: string, opts: WalkOptions = {}): Promise<Corpus
   }
 
   await visit(absRoot);
-  return { root: absRoot, files, assets, skipped, truncated };
+  return { root: absRoot, files, assets, skipped, skippedDirs, truncated };
 }
 
 const textCache = new Map<string, string | null>();

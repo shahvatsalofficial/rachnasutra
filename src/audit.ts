@@ -3,17 +3,19 @@ import { promises as fs, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { packageRoot } from './adapters.js';
 import { redact } from './redact.js';
+import { indentedToCss, jsonErrorOffset, lineColumn, looksLikeJsx, stripMdxCode } from './syntax.js';
 import { exists, readText, walk, clearTextCache } from './fsutil.js';
-import { MARKUP_EXT, RULE_CATALOG, STYLE_EXT, runRules, type Doc, type RawHit } from './rules.js';
+import { MARKUP_EXT, RULE_CATALOG, STYLE_EXT, runRules, type Directive, type Doc, type RawHit } from './rules.js';
 import { inspectTokens } from './tokens.js';
 import type { AuditConfig, AuditResult, CoverageEntry, Finding, Severity } from './types.js';
 
 export const SEVERITY_ORDER: Severity[] = ['critical', 'high', 'medium', 'low', 'info'];
 
 const CODE_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
+const JS_EXT = new Set(['.js', '.mjs', '.cjs']);
 const SERVER_TAG_EXT = new Set(['.php', '.erb', '.ejs', '.cshtml']);
 
-const CSS_IN_JS = /\b(?:styled(?:\.[A-Za-z0-9]+|\([^()]*\))(?:\.attrs\((?:[^()]|\([^()]*\))*\))?|css|createGlobalStyle|injectGlobal)(?:<(?:[^`<>]|<[^`<>]*>)*>)?`/g;
+const CSS_IN_JS = /\b(?:styled(?:\.[A-Za-z0-9]+|\([^()]*\))(?:\.attrs\((?:[^()]|\([^()]*\))*\))?|css|createGlobalStyle|injectGlobal|keyframes)(?:<(?:[^`<>]|<[^`<>]*>)*>)?`/g;
 
 /** Index of the closing backtick of a template starting at `from`, plus the `${...}` ranges inside it. */
 function scanTemplate(text: string, from: number): { end: number; holes: [number, number][] } {
@@ -50,6 +52,11 @@ export function extractCssInJs(text: string): string {
     out ??= text.replace(/[^\r\n]/g, ' ').split('');
     for (let i = start; i < end; i++) out[i] = text[i];
     for (const [a, b] of holes) for (let i = a; i < b; i++) if (text[i] !== '\n' && text[i] !== '\r') out[i] = 'X';
+    if (m[0].startsWith('keyframes')) {
+      // "keyframes`" and "@keyframes" are both ten characters, so the motion rules see an ordinary at-rule
+      for (let i = 0; i < 10; i++) out[m.index + i] = '@keyframes'[i];
+      continue;
+    }
     const own = out.slice(start, end).join('');
     if (!own.includes('{')) {
       // flat declarations need a selector: it goes into the blanked characters before and after the body
@@ -77,22 +84,33 @@ export async function loadConfig(root: string): Promise<AuditConfig> {
   const p = path.join(root, CONFIG_FILE);
   const def: AuditConfig = { exclude: [], disableRules: [] };
   if (!(await exists(p))) return def;
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(await fs.readFile(p, 'utf8'));
-  } catch (e) {
-    throw new UsageError(`${p} is not readable JSON: ${(e as Error).message}`);
-  }
+  const parsed = await readConfigJson(p);
   const errs = validateConfig(parsed);
   if (errs.length) throw new UsageError(`${CONFIG_FILE} invalid: ${errs.join('; ')}`);
   return { ...def, ...(parsed as Partial<AuditConfig>) };
+}
+
+/** Parse the config file; a mistake is reported with file, line and column. */
+export async function readConfigJson(p: string): Promise<unknown> {
+  let text: string;
+  try {
+    text = (await fs.readFile(p, 'utf8')).replace(/^\uFEFF/, '');
+  } catch (e) {
+    throw new UsageError(`${p} is not readable JSON: ${(e as Error).message}`);
+  }
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    const { line, column } = lineColumn(text, jsonErrorOffset(text));
+    throw new UsageError(`${p}:${line}:${column} is not readable JSON: unexpected text at line ${line}, column ${column}.`);
+  }
 }
 
 export function validateConfig(o: unknown): string[] {
   const errs: string[] = [];
   if (!o || typeof o !== 'object' || Array.isArray(o)) return ['config must be an object'];
   const c = o as Record<string, unknown>;
-  const known = new Set(['exclude', 'disableRules', 'failOn', 'maxFiles', 'timeBudgetMs', 'imageBudgetKb', 'baseline']);
+  const known = new Set(['exclude', 'disableRules', 'failOn', 'maxFiles', 'timeBudgetMs', 'imageBudgetKb', 'baseline', '$schema']);
   for (const k of Object.keys(c)) if (!known.has(k)) errs.push(`unknown key "${k}"`);
   for (const k of ['exclude', 'disableRules']) {
     if (c[k] !== undefined && !(Array.isArray(c[k]) && (c[k] as unknown[]).every((x) => typeof x === 'string'))) errs.push(`${k} must be a string array`);
@@ -147,15 +165,18 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   const docs: Doc[] = [];
   const fileTypes: Record<string, number> = {};
   for (const f of corpus.files) {
-    const isMarkup = MARKUP_EXT.has(f.ext);
+    let isMarkup = MARKUP_EXT.has(f.ext);
     const isStyle = STYLE_EXT.has(f.ext);
     if (!isMarkup && !isStyle && !CODE_EXT.has(f.ext)) continue;
     const text = await readText(f);
     if (text === null) continue;
+    isMarkup ||= JS_EXT.has(f.ext) && looksLikeJsx(text);
     if (isMarkup || isStyle) {
       fileTypes[f.ext] = (fileTypes[f.ext] ?? 0) + 1;
       // server tags (<?php ?>, <% %>) become same-length filler so their ">" cannot cut an HTML tag short
-      const scanned = SERVER_TAG_EXT.has(f.ext) ? text.replace(/<[?%][\s\S]*?[?%]>/g, (x) => x.replace(/[^\r\n]/g, 'T')) : text;
+      const scanned = SERVER_TAG_EXT.has(f.ext) ? text.replace(/<[?%][\s\S]*?[?%]>/g, (x) => x.replace(/[^\r\n]/g, 'T'))
+        : f.ext === '.mdx' ? stripMdxCode(text)
+          : f.ext === '.sass' || f.ext === '.styl' ? indentedToCss(text) : text;
       docs.push({ file: f, text: scanned, source: text, kind: isMarkup ? 'markup' : 'style', isHtmlDoc: f.ext === '.html' || f.ext === '.htm' });
     }
     const extracted = extractCssInJs(text);
@@ -166,10 +187,11 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
 
   const silenced: RawHit[] = [];
   const overflow: RawHit[] = [];
+  const directives: Directive[] = [];
   const wanted = (h: RawHit): boolean => !config.disableRules.includes(h.rule) && (!opts.categories || opts.categories.includes(h.category));
   const raw = runRules({
     docs, assets: corpus.assets, imageBudgetBytes: (config.imageBudgetKb ?? 500) * 1024,
-    maxPerRule: opts.uncapped ? Infinity : undefined, suppressed: silenced, overflow,
+    maxPerRule: opts.uncapped ? Infinity : undefined, suppressed: silenced, overflow, directives,
   }).filter(wanted);
 
   raw.sort((a, b) =>
@@ -197,6 +219,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     id: `RS-S${String(i + 1).padStart(4, '0')}`,
     ...h,
     title: redact(h.title),
+    ...(h.suppressedReason ? { suppressedReason: redact(h.suppressedReason) } : {}),
     platform: 'web',
     status: h.confidence === 'high' ? 'confirmed' : 'review-required',
     fingerprint: fingerprint(h),
@@ -250,6 +273,17 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     notes.push(`Not listed: ${capped.reduce((n, c) => n + c.more, 0)} finding(s) over the limit per rule and file. ${shown}${capped.length > 20 ? '; and others (see "capped" in JSON)' : ''}.`);
   }
 
+  // a comment for a rule that did not run this time cannot be called unused
+  const ran = (id: string): boolean => !config.disableRules.includes(id) && (!opts.categories || RULE_CATALOG.some((r) => r.id === id && opts.categories?.includes(r.category)));
+  const suppressionWarnings = directives
+    .filter((d) => d.problem || (!d.used && ran(d.rule)))
+    .map((d) => ({ file: d.file, line: d.at, message: d.problem ? `${d.rule}: ${d.problem}, so nothing is silenced` : `${d.rule}: unused, no finding matches` }));
+  for (const w of suppressionWarnings.slice(0, 20)) notes.push(`Suppression: ${w.file}:${w.line} ${w.message}.`);
+  if (suppressionWarnings.length > 20) notes.push(`Suppression: ${suppressionWarnings.length - 20} more warning(s) under "suppressionWarnings" in JSON.`);
+  for (const f of suppressed.slice(0, 50)) notes.push(`Silenced: ${f.rule} ${f.file}:${f.line} (reason: ${f.suppressedReason})`);
+  const folders = corpus.skippedDirs;
+  if (folders.length) notes.push(`Skipped folders: ${folders.slice(0, 20).join(', ')}${folders.length > 20 ? ` (+${folders.length - 20} more)` : ''}.`);
+
   const tokens = inspectTokens(docs.filter((d) => d.kind === 'style' || d.kind === 'markup'));
 
   return {
@@ -266,6 +300,8 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     findings,
     ...(suppressed.length ? { suppressed } : {}),
     ...(capped.length ? { capped } : {}),
+    ...(suppressionWarnings.length ? { suppressionWarnings } : {}),
+    ...(folders.length ? { skippedFolders: folders } : {}),
     coverage,
     tokens,
     limitations: [

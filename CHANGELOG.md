@@ -2,6 +2,22 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org/). Report schema version is tracked separately (`schemaVersion`).
 
+## Unreleased
+
+Behaviour changes. Read these before upgrading.
+
+- A disable comment now needs a reason after `--`. Comments without one silence nothing and are reported
+- The default baseline file is `.rachnasutra/baseline.json`. An existing `rachnasutra.baseline.json` is still read
+- Plain `.js` files that contain JSX, and `.mdx`, `.razor`, `.sass` and `.styl` files, are now scanned, so new findings can appear
+
+Additions
+
+- Disable comments accept `until=YYYY-MM-DD`; unused, expired and incomplete comments are reported. Every report lists silenced findings with reasons, and SARIF marks them as suppressed in source
+- `--baseline` works without a value
+- `.rachnasutraignore` (path prefixes, `*` inside one folder name). Output folder names listed in the root `.gitignore` are skipped wherever they sit. Reports list skipped folders
+- CSS-in-JS: `keyframes` templates, `css={{...}}` props and flat `styled.x({...})` or `css({...})` objects in markup files
+- Config errors give file, line and column. `schemas/config.schema.json` describes `rachnasutra.config.json`
+
 ## 0.7.0
 
 Upgrading from 0.6.x: `--no-excerpts` on a command that writes no audit report now exits 2.

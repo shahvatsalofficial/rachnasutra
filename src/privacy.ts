@@ -11,7 +11,7 @@ const placeholder = (file: string): string => `file-${createHash('sha256').updat
  */
 export function redactPaths(r: AuditResult): void {
   const all = [...r.findings, ...(r.suppressed ?? [])];
-  const names = [...new Set([...all.flatMap((f) => [f.file, ...f.evidence.map((e) => e.path)]), ...(r.capped ?? []).map((c) => c.file)])]
+  const names = [...new Set([...all.flatMap((f) => [f.file, ...f.evidence.map((e) => e.path)]), ...(r.capped ?? []).map((c) => c.file), ...(r.suppressionWarnings ?? []).map((w) => w.file)])]
     .sort((a, b) => b.length - a.length);
   const root = r.root;
   const hide = (text: string): string =>
@@ -22,7 +22,9 @@ export function redactPaths(r: AuditResult): void {
     for (const e of f.evidence) e.path = placeholder(e.path);
   }
   for (const c of r.capped ?? []) c.file = placeholder(c.file);
-  r.limitations = r.limitations.map(hide);
+  for (const w of r.suppressionWarnings ?? []) w.file = placeholder(w.file);
+  r.limitations = r.limitations.map((l) => (l.startsWith('Skipped folders:') ? `Skipped folders: ${r.skippedFolders?.length ?? 0} (names hidden).` : hide(l)));
+  delete r.skippedFolders;
   for (const c of r.coverage) c.detail = hide(c.detail);
   r.root = '[redacted]';
 }

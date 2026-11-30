@@ -43,6 +43,8 @@ export interface Finding {
   fingerprint: string;
   /** Set when the run was compared to a baseline file. */
   baselineState?: 'new' | 'unchanged';
+  /** The reason given in the comment that silenced this finding. */
+  suppressedReason?: string;
 }
 
 export interface SourceFile {
@@ -62,6 +64,8 @@ export interface Corpus {
   files: SourceFile[];
   assets: Asset[];
   skipped: { ignoredDirs: number; tooLarge: number; binary: number; symlinks: number; overBudget: number; excluded: number; unreadable: number };
+  /** Relative paths of the folders that were not entered. */
+  skippedDirs: string[];
   truncated: boolean;
 }
 
@@ -104,6 +108,10 @@ export interface AuditResult {
   mode: 'static';
   /** Findings over the per-rule, per-file limit: counted, not listed. */
   capped?: { rule: string; file: string; more: number }[];
+  /** Disable comments that silence nothing: no reason, expired, or unused. */
+  suppressionWarnings?: { file: string; line: number; message: string }[];
+  /** Folders the scan did not enter. */
+  skippedFolders?: string[];
   /** Findings silenced by a rachnasutra-disable comment. */
   suppressed?: Finding[];
   /** Present when the run was limited to some rule categories. */

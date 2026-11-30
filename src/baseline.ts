@@ -3,7 +3,7 @@ import { UsageError, toolVersion } from './audit.js';
 import type { AuditResult } from './types.js';
 import { matchByFingerprint } from './verify.js';
 
-export const BASELINE_FILE = 'rachnasutra.baseline.json';
+export const BASELINE_FILE = '.rachnasutra/baseline.json';
 
 export interface BaselineEntry {
   rule: string;
