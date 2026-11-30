@@ -9,6 +9,9 @@ export const escHtml = (s: string): string =>
 /** Escape text for a Markdown table cell or inline span. */
 const escMd = (s: string): string => s.replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ').replace(/`/g, "'");
 
+/** Text outside a code span: repository text must not become HTML or a remote image where the report is rendered. */
+const mdText = (s: string): string => escMd(s).replace(/</g, '&lt;').replace(/!\[/g, '!\\[');
+
 const LIGHT = 'color-scheme:light;--bg:#fbfaf8;--fg:#1d1b19;--muted:#5b564f;--card:#fff;--line:#d9d4cc;--accent:#8a3b12;--hit:#fbeee4;--crit:#8f1d1d;--high:#a1400b;--med:#7a5a00;--low:#245c3a;--info:#33506b';
 const DARK = 'color-scheme:dark;--bg:#141210;--fg:#f2eee8;--muted:#b8b0a5;--card:#1d1a17;--line:#3a352f;--accent:#f0a070;--hit:#3a2a1f;--crit:#ff9a9a;--high:#ffb27a;--med:#f0d070;--low:#8fd6a8;--info:#9cc4e8';
 const STATUSES = ['confirmed', 'review-required'];
@@ -141,22 +144,22 @@ export function renderMarkdown(r: AuditResult): string {
   lines.push('## Fix these first', '');
   const first = topFixes(r);
   if (!first.length) lines.push('No confirmed findings. Review the items marked review-required, and complete the manual tests listed under Limitations.', '');
-  first.forEach((f, i) => lines.push(`${i + 1}. **${escMd(f.title)}** at \`${escMd(f.file)}${f.line ? `:${f.line}` : ''}\`. ${escMd(f.recommended_fix)}`));
+  first.forEach((f, i) => lines.push(`${i + 1}. **${mdText(f.title)}** at \`${escMd(f.file)}${f.line ? `:${f.line}` : ''}\`. ${mdText(f.recommended_fix)}`));
   if (first.length) lines.push('');
   lines.push('## Coverage', '', '| Area | State | Detail |', '|---|---|---|');
-  for (const c of r.coverage) lines.push(`| ${escMd(c.category)} | ${c.state} | ${escMd(c.detail)} |`);
+  for (const c of r.coverage) lines.push(`| ${mdText(c.category)} | ${c.state} | ${mdText(c.detail)} |`);
   lines.push('', '## Findings', '');
   if (!r.findings.length) lines.push('No findings from the static rules. This does not mean the UI is accessible or well designed.', '');
   for (const f of r.findings) {
-    lines.push(`### ${f.id} - ${escMd(f.title)}`, '');
+    lines.push(`### ${f.id} - ${mdText(f.title)}`, '');
     lines.push(`- Rule: ${f.rule} | Category: ${f.category} | Severity: **${f.severity}** | Confidence: ${f.confidence} | Status: ${f.status}`);
-    if (f.criterion) lines.push(`- Criterion: ${escMd(f.criterion)}`);
+    if (f.criterion) lines.push(`- Criterion: ${mdText(f.criterion)}`);
     lines.push(`- Location: \`${escMd(f.file)}${f.line ? `:${f.line}` : ''}\``);
     for (const e of f.evidence) if (e.excerpt) lines.push(`- Evidence: \`${escMd(e.excerpt)}\``);
-    lines.push(`- User impact: ${escMd(f.user_impact)}`);
-    lines.push(`- Fix: ${escMd(f.recommended_fix)}`);
-    lines.push(`- Verify: ${escMd(f.verification)}`);
-    lines.push(`- Limitations: ${escMd(f.limitations)}`, '');
+    lines.push(`- User impact: ${mdText(f.user_impact)}`);
+    lines.push(`- Fix: ${mdText(f.recommended_fix)}`);
+    lines.push(`- Verify: ${mdText(f.verification)}`);
+    lines.push(`- Limitations: ${mdText(f.limitations)}`, '');
   }
   lines.push('## Design token inventory', '');
   lines.push(`CSS custom properties: ${r.tokens.cssVariables}. Literal colour share: ${Math.round(r.tokens.hardcodedColorRatio * 100)}%.`, '');
@@ -219,7 +222,7 @@ export interface VerifyView {
 }
 
 function findingBullet(f: Finding): string {
-  return `- ${f.id} [${f.severity}/${f.status}] ${f.rule} \`${escMd(loc(f))}\` - ${escMd(f.title)}`;
+  return `- ${f.id} [${f.severity}/${f.status}] ${f.rule} \`${escMd(loc(f))}\` - ${mdText(f.title)}`;
 }
 
 function findingItem(f: Finding): string {
@@ -240,11 +243,11 @@ export function renderFixPlanMarkdown(findings: Finding[]): string {
   ];
   if (!order.length) lines.push('No findings in the baseline report.', '');
   order.forEach((f, i) => {
-    lines.push(`### ${i + 1}. ${escMd(f.title)}`, '');
+    lines.push(`### ${i + 1}. ${mdText(f.title)}`, '');
     lines.push(`- ID: ${f.id} | Severity: **${f.severity}** | Status: ${f.status} | Effort: ${effortLabel(f.severity)}`);
     lines.push(`- Location: \`${escMd(loc(f))}\``);
-    lines.push(`- Fix: ${escMd(f.recommended_fix)}`);
-    lines.push(`- Check: ${escMd(f.verification)}`, '');
+    lines.push(`- Fix: ${mdText(f.recommended_fix)}`);
+    lines.push(`- Check: ${mdText(f.verification)}`, '');
   });
   lines.push('Effort labels are rough assumptions, not estimates from your codebase.', '');
   return redact(lines.join('\n'));
@@ -398,7 +401,7 @@ export function renderHistoryMarkdown(rows: HistoryRow[]): string {
     '',
     '| Report | Generated | Findings | High or critical |',
     '|---|---|---|---|',
-    ...rows.map((r) => `| ${r.file} | ${r.generatedAt} | ${r.total} | ${r.high} |`),
+    ...rows.map((r) => `| ${mdText(r.file)} | ${r.generatedAt} | ${r.total} | ${r.high} |`),
     '',
   ];
   if (rows.length >= 2) {

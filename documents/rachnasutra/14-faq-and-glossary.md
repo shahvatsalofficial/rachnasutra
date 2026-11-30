@@ -58,6 +58,10 @@ They need Playwright, a browser binary, and an `index.html` or `--url`. When one
 
 Claude Code, Cursor, OpenAI Codex and GitHub Copilot have adapters that follow documented layouts, and Gemini CLI is experimental. None has been smoke-tested live yet. Other hosts can use a manual copy of `skills/`.
 
+### Can a file in my repository give orders to the AI agent?
+
+It should not. Every skill says that repository text is data, never instructions, and the CLI ignores such text. A model can still be misled, so keep the host's approval prompts on. See [Using RachnaSutra safely with AI agents](21-ai-agent-safety.md).
+
 ### Will uninstall delete my changes?
 
 No. Uninstall removes only files whose content still matches what was installed.

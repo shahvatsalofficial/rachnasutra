@@ -20,7 +20,8 @@ Only the latest `0.x` release receives fixes.
 - Symlinks are not followed. Writes go through a path-containment check.
 - Finding excerpts and code context are secret-redacted by pattern, so unusual formats can pass through (see `documents/rachnasutra/08-security-and-privacy.md`). `--no-excerpts` leaves source text out and `--redact-paths` hides file paths. HTML reports escape all dynamic content.
 - Installs record SHA-256 hashes; uninstall leaves user-modified files in place.
-- Audited files are data. Text inside them cannot change CLI behaviour.
+- Audited files are data. Text inside them cannot change CLI behaviour, with one documented exception: `rachnasutra-disable` comments, which every report lists.
+- Slow-pattern defence: open-ended pattern repeats are bounded and a test scans hostile inputs. There is no per-rule time limit; the time budget covers reading the file tree.
 
 ## Out of scope
 

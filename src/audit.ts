@@ -15,10 +15,10 @@ const CODE_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
 const JS_EXT = new Set(['.js', '.mjs', '.cjs']);
 const SERVER_TAG_EXT = new Set(['.php', '.erb', '.ejs', '.cshtml']);
 
-const CSS_IN_JS = /\b(?:styled(?:\.[A-Za-z0-9]+|\([^()]*\))(?:\.attrs\((?:[^()]|\([^()]*\))*\))?|css|createGlobalStyle|injectGlobal|keyframes)(?:<(?:[^`<>]|<[^`<>]*>)*>)?`/g;
+const CSS_IN_JS = /\b(?:styled(?:\.[A-Za-z0-9]+|\([^()]*\))(?:\.attrs\((?:[^()]|\([^()]{0,500}\)){0,2000}\))?|css|createGlobalStyle|injectGlobal|keyframes)(?:<(?:[^`<>]|<[^`<>]*>)*>)?`/g;
 
 /** Index of the closing backtick of a template starting at `from`, plus the `${...}` ranges inside it. */
-function scanTemplate(text: string, from: number): { end: number; holes: [number, number][] } {
+function scanTemplate(text: string, from: number, nested = 0): { end: number; holes: [number, number][] } {
   const holes: [number, number][] = [];
   for (let i = from; i < text.length; i++) {
     if (text[i] === '\\') i++;
@@ -28,8 +28,12 @@ function scanTemplate(text: string, from: number): { end: number; holes: [number
       const open = i;
       let depth = 0;
       for (i += 1; i < text.length; i++) {
-        if (text[i] === '`') i = scanTemplate(text, i + 1).end;
-        else if (text[i] === '{') depth++;
+        if (text[i] === '`') {
+          // a hostile file can nest templates thousands deep, or leave one open
+          const inner = nested < 50 ? scanTemplate(text, i + 1, nested + 1).end : -1;
+          if (inner < 0) return { end: -1, holes };
+          i = inner;
+        } else if (text[i] === '{') depth++;
         else if (text[i] === '}' && --depth === 0) break;
       }
       holes.push([open, i + 1]);
@@ -151,7 +155,7 @@ function addContext(findings: Finding[], docs: Doc[]): void {
       const lines = files.get(e.path);
       if (!lines || !e.line) continue;
       const start = Math.max(1, e.line - 2);
-      e.context = { start, lines: lines.slice(start - 1, e.line + 2).map((l) => redact(l.trimEnd()).slice(0, 160)) };
+      e.context = { start, lines: lines.slice(start - 1, e.line + 2).map((l) => redact(l.slice(0, 4000).trimEnd()).slice(0, 160)) };
     }
   }
 }
@@ -200,9 +204,10 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   const overflow: RawHit[] = [];
   const directives: Directive[] = [];
   const wanted = (h: RawHit): boolean => !config.disableRules.includes(h.rule) && (!opts.categories || opts.categories.includes(h.category));
+  const unmeasured: string[] = [];
   const raw = runRules({
     docs, assets: corpus.assets, imageBudgetBytes: (config.imageBudgetKb ?? 500) * 1024,
-    maxPerRule: opts.uncapped ? Infinity : undefined, suppressed: silenced, overflow, directives,
+    maxPerRule: opts.uncapped ? Infinity : undefined, suppressed: silenced, overflow, directives, unmeasured,
   }).filter(wanted);
 
   raw.sort((a, b) =>
@@ -253,7 +258,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   const rulesIn = (cat: string): number => RULE_CATALOG.filter((r) => r.category === cat).length;
   const coverage: CoverageEntry[] = [
     { category: 'accessibility (static)', state: markupN + styleN ? 'partial' : 'not-applicable', checks: rulesIn('accessibility'),
-      detail: 'Source patterns and measured literal colour contrast only. Keyboard, screen-reader and axe runtime checks were not run.' },
+      detail: `Source patterns and measured literal colour contrast only.${unmeasured.length ? ` ${unmeasured.length} colour pair(s) could not be measured.` : ''} Keyboard, screen-reader and axe runtime checks were not run.` },
     { category: 'responsive (static)', state: markupN + styleN ? 'partial' : 'not-applicable', checks: rulesIn('responsive'),
       detail: 'Viewport meta, fixed widths and responsive CSS presence. No viewport was rendered.' },
     { category: 'design system', state: styleN || markupN ? 'partial' : 'not-applicable', checks: rulesIn('design-system'),

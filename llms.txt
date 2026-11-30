@@ -6,6 +6,7 @@
 - [Live documentation](https://shahvatsalofficial.github.io/rachnasutra/): searchable HTML site
 - [README](README.md): overview, install, CLI, proof, FAQ, limits
 - [Adopt on a legacy codebase](documents/rachnasutra/20-adopt-legacy.md): baseline, ratchet, disable comments with reasons
+- [Using RachnaSutra safely with AI agents](documents/rachnasutra/21-ai-agent-safety.md): prompt injection, least privilege, limits
 - [Five-minute tour](documents/rachnasutra/18-quick-tour.md): run, read, fix, verify with real output
 - [Real-world scenarios](documents/rachnasutra/19-real-world-scenarios.md): launch week, PR gate, client report, legacy site, design system, AI IDE, browser sign-off
 - [Documentation overview](documents/rachnasutra/00-overview.md): index of the full documentation set

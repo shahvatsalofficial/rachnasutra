@@ -33,6 +33,17 @@ test('ids come from fingerprints, stay stable and number identical findings', as
   assert.deepEqual(validateReport(first), []);
 });
 
+test('verify counts identical findings: three, fix two, two resolved and one remaining', async () => {
+  const r = await tmp('multi');
+  await writeFile(path.join(r, 'App.jsx'), '<img src="a.png">\n'.repeat(3));
+  const report = path.join(await tmp('base'), 'base.json');
+  await writeFile(report, JSON.stringify(await runAudit(r)));
+  await writeFile(path.join(r, 'App.jsx'), '<img src="a.png">\n');
+  const { comparison } = await compareToReport(report, r);
+  const alt = (list) => list.filter((f) => f.rule === 'RS-A11Y-001').length;
+  assert.deepEqual([alt(comparison.resolved), alt(comparison.remaining), alt(comparison.introduced)], [2, 1, 0]);
+});
+
 test('a report saved by an earlier release still verifies', async () => {
   const r = await tmp('old');
   await writeFile(path.join(r, 'a.html'), '<img src="a.png">\n');

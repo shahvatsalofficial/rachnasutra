@@ -2,7 +2,7 @@
 
 const blank = (s: string): string => s.replace(/[^\r\n]/g, ' ');
 
-const STRINGS_AND_COMMENTS = /'(?:\\.|[^'\\\r\n])*'|"(?:\\.|[^"\\\r\n])*"|`(?:\\.|[^`\\])*`|\/\/[^\r\n]*|\/\*[\s\S]*?\*\//g;
+const STRINGS_AND_COMMENTS = /'(?:\\.|[^'\\\r\n])*'|"(?:\\.|[^"\\\r\n])*"|`(?:\\.|[^`\\])*`|\/\/[^\r\n]*|\/\*[\s\S]*?(?:\*\/|$(?![\s\S]))/g;
 
 /** Plain .js files count as markup only when they clearly contain JSX. HTML inside strings does not count. */
 export function looksLikeJsx(source: string): boolean {

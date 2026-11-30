@@ -27,12 +27,14 @@ When skills run inside an AI IDE, the code the assistant reads is processed by t
 | T3 | Path traversal through flags or config | `safeJoin`; output and install targets resolved and contained | "security: traversal rejected..." |
 | T4 | Symlink escape | Symlinks are never followed | Walk implementation; counted in `skipped.symlinks` |
 | T5 | Secret leakage into reports | Redaction on excerpts and rendered text | "redact masks secrets; excerpts never leak them" |
-| T6 | Script injection in HTML report | All dynamic values escaped; no scripts; no remote assets | "malicious content is escaped in HTML and Markdown reports" |
+| T6 | Script injection in HTML or Markdown report | All dynamic values escaped; no scripts; no remote assets | "repository text cannot add HTML or remote images to any report" |
 | T7 | Table or markup breakage in Markdown | Cell escaping | Same test |
 | T8 | Overwriting user-edited files | Hash manifest, conflict detection, backup, `--force` | "install/uninstall: dry-run, hash tracking, conflict, preserve edits" |
 | T9 | Resource exhaustion on huge repositories | File, size and time budgets; hit caps per rule and file | "walk skips node_modules, respects file limit and flags truncation" |
 | T10 | Supply-chain compromise | Zero runtime dependencies; dev dependencies pinned by lockfile; CI uses read-only permissions | `npm ls --omit=dev` in CI |
 | T11 | Silent success on unavailable features | Exit code 3 and message | "CLI: exit codes, json, not-available honesty..." |
+| T12 | A hostile file hangs or crashes the scan | Bounded pattern repeats and template nesting | "hostile input does not hang the scan" |
+| T13 | An audit changes the audited folder | No write path outside the report folder | "read-only guarantee: an audit changes nothing in the audited folder" |
 
 ## Controls in detail
 
@@ -45,16 +47,16 @@ When skills run inside an AI IDE, the code the assistant reads is processed by t
 6. **CI permissions.** The workflow requests `contents: read` only.
 7. **No elevated credentials** are used for pull requests from forks.
 
-## Planned browser mode requirements
+## Browser mode requirements not yet met
 
-Not implemented. When added it must require explicit authorization, an origin allowlist, blocked cloud-metadata and internal addresses in server mode, credentials from a user-managed secret store, screenshot masking, and must run isolated from the repository.
+Browser mode exists and runs only when asked for. Before any server use it still needs explicit authorization, an origin allowlist, blocked cloud-metadata and internal addresses in server mode, credentials from a user-managed secret store, screenshot masking, and must run isolated from the repository.
 
 ## Residual risks
 
 | Risk | Note |
 |---|---|
 | Redaction is pattern-based | Unusual secret formats can pass through. Do not publish reports without review |
-| Regex parsing | Crafted input could cause slow matching; time and file limits bound this |
+| Regex parsing | Open-ended repeats are bounded and fuzzed with repeated input. Inputs not yet tried could still be slow, and there is no per-rule time limit |
 | AI host behaviour | Skills reduce but cannot eliminate prompt-injection risk in a model |
 | HTML and JSON reports include two source lines either side of each finding | Redacted by the same patterns; omitted with `--no-excerpts` |
 | Report files contain code excerpts | Treat reports as sensitive as source, or run with `--no-excerpts` (titles can still quote short source text) |
