@@ -13,7 +13,7 @@ The format follows the open Agent Skills specification (https://agentskills.io/s
 | `rachnasutra-prime` | Orchestrator: detect capabilities, set scope, pick specialists, manage consent | Any UI/UX audit, redesign, accessibility or design-system request |
 | `rachnasutra-vision` | Visual hierarchy, typography, spacing, colour, brand consistency | "Does this page guide users to the main action?" |
 | `rachnasutra-flow` | Journeys, information architecture, forms, empty/loading/error states, heuristics | "Why do users drop off in sign-up?" |
-| `rachnasutra-canvas` | Implement approved changes in the repo's framework with minimal diffs | "Apply fixes RS-0003 and RS-0007" |
+| `rachnasutra-canvas` | Implement approved changes in the repo's framework with minimal diffs | "Apply fixes RS-aa4b8fdf and RS-e89ec01d" |
 | `rachnasutra-access` | WCAG 2.2 AA evidence and manual-test guidance | "Is the checkout dialog keyboard accessible?" |
 | `rachnasutra-adapt` | Responsive, touch, desktop density, foldables, TV 10-foot | "Will it work on a 390 px phone and a 1080p TV?" |
 | `rachnasutra-tokens` | Design tokens, theming, naming, migration | "Consolidate 40 hard-coded greys" |

@@ -27,7 +27,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 1.1.1.
 </html>
 ```
 
-**Result:** `RS-0001` [high/confirmed] Image has no alt attribute at `index.html:10`
+**Result:** `RS-9f1ad3ba` [high/confirmed] Image has no alt attribute at `index.html:10`
 
 **Passing input**
 
@@ -65,7 +65,7 @@ Category: accessibility. Default severity: medium. Criterion: WCAG 3.1.1.
 </html>
 ```
 
-**Result:** `RS-0001` [medium/confirmed] Document has no lang attribute at `index.html:2`
+**Result:** `RS-a7e19e39` [medium/confirmed] Document has no lang attribute at `index.html:2`
 
 **Passing input**
 
@@ -111,7 +111,7 @@ x
 </html>
 ```
 
-**Result:** `RS-0001` [high/confirmed] Viewport meta disables or limits zoom at `index.html:5`
+**Result:** `RS-e0515f76` [high/confirmed] Viewport meta disables or limits zoom at `index.html:5`
 
 **Passing input**
 
@@ -157,7 +157,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2, 2.4.4.
 </html>
 ```
 
-**Result:** `RS-0001` [high/confirmed] Button has no accessible name at `index.html:10`
+**Result:** `RS-6697c336` [high/confirmed] Button has no accessible name at `index.html:10`
 
 **Passing input**
 
@@ -203,7 +203,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2, 2.4.4.
 </html>
 ```
 
-**Result:** `RS-0001` [high/confirmed] Link has no accessible name at `index.html:10`
+**Result:** `RS-6d807061` [high/confirmed] Link has no accessible name at `index.html:10`
 
 **Passing input**
 
@@ -249,7 +249,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 1.3.1, 3.3.2, 4
 </html>
 ```
 
-**Result:** `RS-0001` [high/review-required] Form control has no programmatic label at `index.html:10`
+**Result:** `RS-77b69499` [high/review-required] Form control has no programmatic label at `index.html:10`
 
 **Passing input**
 
@@ -295,7 +295,7 @@ Category: accessibility. Default severity: medium. Criterion: WCAG 2.4.3.
 </html>
 ```
 
-**Result:** `RS-0001` [medium/confirmed] Positive tabindex overrides natural focus order at `index.html:10`
+**Result:** `RS-f0994944` [medium/confirmed] Positive tabindex overrides natural focus order at `index.html:10`
 
 **Passing input**
 
@@ -341,7 +341,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 2.1.1, 4.1.2.
 </html>
 ```
 
-**Result:** `RS-0001` [high/confirmed] Click handler on non-interactive <div> without role or tabindex at `index.html:10`
+**Result:** `RS-b590319f` [high/confirmed] Click handler on non-interactive <div> without role or tabindex at `index.html:10`
 
 **Passing input**
 
@@ -379,7 +379,7 @@ Category: accessibility. Default severity: medium. Criterion: WCAG 2.4.2.
 </html>
 ```
 
-**Result:** `RS-0001` [medium/confirmed] Document has no title at `index.html:2`
+**Result:** `RS-cf6cd1f4` [medium/confirmed] Document has no title at `index.html:2`
 
 **Passing input**
 
@@ -426,7 +426,7 @@ Category: accessibility. Default severity: low. Criterion: WCAG 1.3.1.
 </html>
 ```
 
-**Result:** `RS-0001` [low/review-required] Heading level skips from h1 to h3 at `index.html:11`
+**Result:** `RS-39f7f435` [low/review-required] Heading level skips from h1 to h3 at `index.html:11`
 
 **Passing input**
 
@@ -461,7 +461,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 2.4.7.
 a:focus { outline: none; }
 ```
 
-**Result:** `RS-0001` [high/confirmed] Focus indicator removed (a:focus) at `a.css:1`
+**Result:** `RS-c2ada6dd` [high/confirmed] Focus indicator removed (a:focus) at `a.css:1`
 
 **Passing input**
 
@@ -483,7 +483,7 @@ Category: accessibility. Default severity: medium. Criterion: WCAG 2.4.7.
 a:hover { color: #b00020; }
 ```
 
-**Result:** `RS-0001` [medium/review-required] :hover styles exist but no :focus or :focus-visible styles at `a.css:1`
+**Result:** `RS-3b124d62` [medium/review-required] :hover styles exist but no :focus or :focus-visible styles at `a.css:1`
 
 **Passing input**
 
@@ -518,7 +518,7 @@ Category: accessibility. Default severity: medium. Criterion: WCAG 1.4.2.
 </html>
 ```
 
-**Result:** `RS-0001` [medium/review-required] Media autoplays without muted or controls at `index.html:10`
+**Result:** `RS-70c4324c` [medium/review-required] Media autoplays without muted or controls at `index.html:10`
 
 **Passing input**
 
@@ -552,7 +552,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 1.4.3.
 .note { color: #999999; background: #ffffff; }
 ```
 
-**Result:** `RS-0001` [high/confirmed] Text contrast 2.85:1 is below 4.5:1 (#999999 on #ffffff) at `a.css:1`
+**Result:** `RS-05148d03` [high/confirmed] Text contrast 2.85:1 is below 4.5:1 (#999999 on #ffffff) at `a.css:1`
 
 **Passing input**
 
@@ -574,7 +574,7 @@ Category: accessibility. Default severity: medium. Criterion: WCAG 2.5.8.
 .icon-btn { width: 16px; height: 16px; }
 ```
 
-**Result:** `RS-0001` [medium/review-required] Interactive target smaller than 24x24 CSS px (.icon-btn) at `a.css:1`
+**Result:** `RS-e6dce7b3` [medium/review-required] Interactive target smaller than 24x24 CSS px (.icon-btn) at `a.css:1`
 
 **Passing input**
 
@@ -600,7 +600,7 @@ Category: accessibility. Default severity: low. Criterion: WCAG 1.3.1, 2.4.1.
 </html>
 ```
 
-**Result:** `RS-0001` [low/review-required] No main landmark at `index.html:4`
+**Result:** `RS-4c2d7d31` [low/review-required] No main landmark at `index.html:4`
 
 **Passing input**
 
@@ -646,7 +646,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 1.1.1.
 </html>
 ```
 
-**Result:** `RS-0001` [high/confirmed] Element with role="img" has no accessible name at `index.html:10`
+**Result:** `RS-933deb95` [high/confirmed] Element with role="img" has no accessible name at `index.html:10`
 
 **Passing input**
 
@@ -680,7 +680,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 1.4.3.
 export const Card = () => <p className="text-[#cccccc] bg-[#ffffff]">Price</p>;
 ```
 
-**Result:** `RS-0001` [high/review-required] Text contrast 1.61:1 is below 4.5:1 (#cccccc on #ffffff) at `Card.tsx:1`
+**Result:** `RS-e79c5863` [high/review-required] Text contrast 1.61:1 is below 4.5:1 (#cccccc on #ffffff) at `Card.tsx:1`
 
 **Passing input**
 
@@ -702,7 +702,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 1.4.3.
 export const Card = () => <p style={{ color: "#cccccc", backgroundColor: "#ffffff" }}>Price</p>;
 ```
 
-**Result:** `RS-0001` [high/review-required] Text contrast 1.61:1 is below 4.5:1 (#cccccc on #ffffff) at `Card.tsx:1`
+**Result:** `RS-cfa42b4b` [high/review-required] Text contrast 1.61:1 is below 4.5:1 (#cccccc on #ffffff) at `Card.tsx:1`
 
 **Passing input**
 
@@ -724,7 +724,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 1.4.3.
 export const Card = () => <p className="text-gray-400 bg-white">Price</p>;
 ```
 
-**Result:** `RS-0001` [high/review-required] Text contrast 2.54:1 is below 4.5:1 (#9ca3af on #ffffff) at `Card.tsx:1`
+**Result:** `RS-de2a9317` [high/review-required] Text contrast 2.54:1 is below 4.5:1 (#9ca3af on #ffffff) at `Card.tsx:1`
 
 **Passing input**
 
@@ -746,7 +746,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 1.4.3.
 .price { color: #cccccc; background: #ffffff; }
 ```
 
-**Result:** `RS-0001` [high/confirmed] Text contrast 1.61:1 is below 4.5:1 (#cccccc on #ffffff) at `button.module.css:1`
+**Result:** `RS-2f6dfa01` [high/confirmed] Text contrast 1.61:1 is below 4.5:1 (#cccccc on #ffffff) at `button.module.css:1`
 
 **Passing input**
 
@@ -768,7 +768,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 1.4.3.
 const B = styled.button`color: #cccccc; background: #ffffff;`;
 ```
 
-**Result:** `RS-0001` [high/confirmed] Text contrast 1.61:1 is below 4.5:1 (#cccccc on #ffffff) at `Button.tsx:2`
+**Result:** `RS-71ceb55b` [high/confirmed] Text contrast 1.61:1 is below 4.5:1 (#cccccc on #ffffff) at `Button.tsx:1`
 
 **Passing input**
 
@@ -802,7 +802,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2, 1.3.1.
 </html>
 ```
 
-**Result:** `RS-0001` [high/confirmed] Duplicate id "a" at `index.html:10`
+**Result:** `RS-ac9c3da6` [high/confirmed] Duplicate id "a" at `index.html:10`
 
 **Passing input**
 
@@ -848,7 +848,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2, 2.4.1.
 </html>
 ```
 
-**Result:** `RS-0001` [high/confirmed] Frame has no title at `index.html:10`
+**Result:** `RS-2475382e` [high/confirmed] Frame has no title at `index.html:10`
 
 **Passing input**
 
@@ -894,7 +894,7 @@ Category: accessibility. Default severity: medium. Criterion: WCAG 2.4.1.
 </html>
 ```
 
-**Result:** `RS-0001` [medium/review-required] Navigation with no skip link at `index.html:10`
+**Result:** `RS-19a51c8f` [medium/review-required] Navigation with no skip link at `index.html:10`
 
 **Passing input**
 
@@ -940,7 +940,7 @@ Category: accessibility. Default severity: medium. Criterion: WCAG 1.3.5.
 </html>
 ```
 
-**Result:** `RS-0001` [medium/review-required] email field has no autocomplete attribute at `index.html:10`
+**Result:** `RS-8ae0202e` [medium/review-required] email field has no autocomplete attribute at `index.html:10`
 
 **Passing input**
 
@@ -986,7 +986,7 @@ Category: accessibility. Default severity: medium. Criterion: WCAG 2.4.6, 1.3.1.
 </html>
 ```
 
-**Result:** `RS-0001` [medium/review-required] Heading h2 has no text at `index.html:10`
+**Result:** `RS-6bc55da4` [medium/review-required] Heading h2 has no text at `index.html:10`
 
 **Passing input**
 
@@ -1020,7 +1020,7 @@ Category: accessibility. Default severity: medium. Criterion: WCAG 1.4.11.
 button { background: #ffffff; border: 1px solid #dddddd; color: #1a1a1a; }
 ```
 
-**Result:** `RS-0001` [medium/review-required] Control border contrast 1.36:1 is below 3:1 at `a.css:1`
+**Result:** `RS-0cc71c7c` [medium/review-required] Control border contrast 1.36:1 is below 3:1 at `a.css:1`
 
 **Passing input**
 
@@ -1054,7 +1054,7 @@ Category: accessibility. Default severity: medium. Criterion: WCAG 3.1.2.
 </html>
 ```
 
-**Result:** `RS-0001` [medium/confirmed] <p> has an empty lang attribute at `index.html:10`
+**Result:** `RS-0a6c3b66` [medium/confirmed] <p> has an empty lang attribute at `index.html:10`
 
 **Passing input**
 
@@ -1092,7 +1092,7 @@ Category: responsive. Default severity: medium. Criterion: WCAG 1.4.10.
 </html>
 ```
 
-**Result:** `RS-0001` [medium/confirmed] No viewport meta tag at `index.html:3`
+**Result:** `RS-77d02043` [medium/confirmed] No viewport meta tag at `index.html:3`
 
 **Passing input**
 
@@ -1126,7 +1126,7 @@ Category: responsive. Default severity: medium. Criterion: WCAG 1.4.10.
 .hero { width: 1200px; }
 ```
 
-**Result:** `RS-0001` [medium/review-required] Fixed width 1200px can overflow narrow viewports at `a.css:1`
+**Result:** `RS-9d4b2eed` [medium/review-required] Fixed width 1200px can overflow narrow viewports at `a.css:1`
 
 **Passing input**
 
@@ -1164,7 +1164,7 @@ x
 .a { color: #222222; }
 ```
 
-**Result:** `RS-0001` [medium/review-required] No responsive CSS found (media/container queries, clamp, grid auto-fit, flex-wrap) at `a.css:1`
+**Result:** `RS-209e44a3` [medium/review-required] No responsive CSS found (media/container queries, clamp, grid auto-fit, flex-wrap) at `a.css:1`
 
 **Passing input**
 
@@ -1203,7 +1203,7 @@ Category: visual. Default severity: low.
 .legal { font-size: 10px; }
 ```
 
-**Result:** `RS-0001` [low/confirmed] Very small text (10px) at `a.css:1`
+**Result:** `RS-94befa71` [low/confirmed] Very small text (10px) at `a.css:1`
 
 **Passing input**
 
@@ -1237,7 +1237,7 @@ Category: performance. Default severity: low.
 </html>
 ```
 
-**Result:** `RS-0001` [low/review-required] Image has no explicit width and height at `index.html:10`
+**Result:** `RS-6953893a` [low/review-required] Image has no explicit width and height at `index.html:10`
 
 **Passing input**
 
@@ -1287,7 +1287,7 @@ x
 (binary file, 614400 bytes)
 ```
 
-**Result:** `RS-0001` [medium/confirmed] Image is 600 KB (budget 500 KB) at `big.png`
+**Result:** `RS-d3c51716` [medium/confirmed] Image is 600 KB (budget 500 KB) at `big.png`
 
 **Passing input**
 
@@ -1325,7 +1325,7 @@ Category: motion. Default severity: medium. Criterion: WCAG 2.3.3.
 .fade { transition: opacity .3s; }
 ```
 
-**Result:** `RS-0001` [medium/confirmed] Animations or transitions exist but no prefers-reduced-motion handling at `a.css:1`
+**Result:** `RS-b5647c1e` [medium/confirmed] Animations or transitions exist but no prefers-reduced-motion handling at `a.css:1`
 
 **Passing input**
 
@@ -1360,7 +1360,7 @@ Category: design-system. Default severity: low.
 .c12{border-color:#dddddd}
 ```
 
-**Result:** `RS-0001` [low/review-required] 13 distinct hard-coded colours and no CSS custom properties at `a.css:1`
+**Result:** `RS-bf423376` [low/review-required] 13 distinct hard-coded colours and no CSS custom properties at `a.css:1`
 
 **Passing input**
 
@@ -1407,7 +1407,7 @@ Category: content. Default severity: low. Criterion: WCAG 2.4.4.
 </html>
 ```
 
-**Result:** `RS-0001` [low/confirmed] Vague link text "click here" at `index.html:10`
+**Result:** `RS-4e15f71d` [low/confirmed] Vague link text "click here" at `index.html:10`
 
 **Passing input**
 
@@ -1453,7 +1453,7 @@ Category: content. Default severity: low.
 </html>
 ```
 
-**Result:** `RS-0001` [low/confirmed] Placeholder text present at `index.html:10`
+**Result:** `RS-91e8960c` [low/confirmed] Placeholder text present at `index.html:10`
 
 **Passing input**
 
@@ -1499,7 +1499,7 @@ Category: trust. Default severity: info.
 </html>
 ```
 
-**Result:** `RS-0001` [info/review-required] Urgency or scarcity wording needs review at `index.html:10`
+**Result:** `RS-4db871d4` [info/review-required] Urgency or scarcity wording needs review at `index.html:10`
 
 **Passing input**
 
@@ -1537,7 +1537,7 @@ Category: accessibility. Default severity: medium. Criterion: WCAG 3.1.1.
 </html>
 ```
 
-**Result:** `RS-0001` [medium/confirmed] Document has no lang attribute at `index.html:2`
+**Result:** `RS-38b07eee` [medium/confirmed] Document has no lang attribute at `index.html:2`
 
 **Passing input**
 
@@ -1574,7 +1574,7 @@ Category: accessibility. Default severity: medium. Criterion: WCAG 2.4.2.
 </html>
 ```
 
-**Result:** `RS-0001` [medium/confirmed] Document has no title at `index.html:2`
+**Result:** `RS-cf6cd1f4` [medium/confirmed] Document has no title at `index.html:2`
 
 **Passing input**
 
@@ -1612,7 +1612,7 @@ Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2, 2.4.4.
 </html>
 ```
 
-**Result:** `RS-0001` [high/review-required] Link has no accessible name at `index.html:10`
+**Result:** `RS-c1132e64` [high/review-required] Link has no accessible name at `index.html:10`
 
 **Passing input**
 

@@ -32,6 +32,8 @@ jobs:
       - run: npm ci
       - name: Use an npm CLI that supports trusted publishing
         run: npm install -g npm@11
+      - name: Software bill of materials for the package
+        run: npm sbom --sbom-format cyclonedx --omit dev > sbom.cdx.json
       - name: Publish to npm
         run: |
           set -euo pipefail

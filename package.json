@@ -42,7 +42,6 @@
   "files": [
     "dist",
     "skills",
-    "templates",
     "schemas",
     "docs",
     "assets/logo.svg",
@@ -64,10 +63,11 @@
     "ROADMAP.md",
     "CITATION.cff",
     "llms.txt",
+    "sbom.cdx.json",
     "CHANGELOG.md"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

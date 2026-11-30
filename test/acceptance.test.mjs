@@ -50,7 +50,7 @@ test('typos get a suggestion, planned flags say so, commands have their own help
   assert.equal(typo.status, 2);
   assert.match(typo.stderr, /Did you mean --fail-on\?/);
   assert.doesNotMatch(cli('audit', GOOD, '--zzzzzz').stderr, /Did you mean/);
-  for (const flag of ['url', 'viewport', 'base-url', 'profile', 'level']) {
+  for (const flag of ['viewport', 'base-url', 'profile', 'level']) {
     const r = cli('audit', GOOD, `--${flag}=x`);
     assert.equal(r.status, 2);
     assert.match(r.stderr, new RegExp(`--${flag} is not implemented`));

@@ -156,6 +156,17 @@ function addContext(findings: Finding[], docs: Doc[]): void {
   }
 }
 
+/** An id stays the same between runs: it comes from the fingerprint, numbered when two findings share one. */
+export function assignIds(findings: Finding[]): void {
+  const seen = new Map<string, number>();
+  for (const f of findings) {
+    const short = f.fingerprint.slice(0, 8);
+    const n = (seen.get(short) ?? 0) + 1;
+    seen.set(short, n);
+    f.id = n > 1 ? `RS-${short}-${n}` : `RS-${short}`;
+  }
+}
+
 export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promise<AuditResult> {
   const root = path.resolve(rootArg);
   clearTextCache();
@@ -206,7 +217,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     if (seen.has(key)) continue;
     seen.add(key);
     findings.push({
-      id: `RS-${String(findings.length + 1).padStart(4, '0')}`,
+      id: '',
       ...h,
       title: redact(h.title),
       platform: 'web',
@@ -215,8 +226,8 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     } as Finding);
   }
 
-  const suppressed = silenced.filter(wanted).map((h, i) => ({
-    id: `RS-S${String(i + 1).padStart(4, '0')}`,
+  const suppressed = silenced.filter(wanted).map((h) => ({
+    id: '',
     ...h,
     title: redact(h.title),
     ...(h.suppressedReason ? { suppressedReason: redact(h.suppressedReason) } : {}),
@@ -225,6 +236,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     fingerprint: fingerprint(h),
   }) as Finding);
 
+  assignIds([...findings, ...suppressed]);
   addContext(findings, docs);
 
   const left = new Map<string, { rule: string; file: string; more: number }>();
@@ -287,7 +299,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   const tokens = inspectTokens(docs.filter((d) => d.kind === 'style' || d.kind === 'markup'));
 
   return {
-    schemaVersion: '1.0.0',
+    schemaVersion: '1.1.0',
     tool: { name: 'rachnasutra', version: toolVersion() },
     generatedAt: new Date().toISOString(),
     root,

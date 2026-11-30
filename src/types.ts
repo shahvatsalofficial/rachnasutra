@@ -101,7 +101,8 @@ export interface AuditConfig {
 }
 
 export interface AuditResult {
-  schemaVersion: '1.0.0';
+  /** 1.1.0 derives finding ids from fingerprints. */
+  schemaVersion: '1.1.0';
   tool: { name: 'rachnasutra'; version: string };
   generatedAt: string;
   root: string;

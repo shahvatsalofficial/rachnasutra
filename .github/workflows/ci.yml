@@ -55,6 +55,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          npm sbom --sbom-format cyclonedx --omit dev > sbom.cdx.json
+          grep -q '"bomFormat": *"CycloneDX"' sbom.cdx.json
           npm pack --pack-destination "$RUNNER_TEMP"
           mkdir "$RUNNER_TEMP/consumer"
           cd "$RUNNER_TEMP/consumer"

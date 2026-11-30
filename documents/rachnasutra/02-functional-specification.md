@@ -47,7 +47,7 @@ These personas are **assumed**, not the result of user research.
 | NFR-01 | Privacy | No network, telemetry or model calls; secret redaction in excerpts |
 | NFR-02 | Safety | Audited files are never modified; writes only report files, install and uninstall; path containment |
 | NFR-03 | Determinism | Rules are pure functions of file contents; output is sorted; test asserts identical results across runs |
-| NFR-04 | Portability | Node.js 20 or newer; no shell dependencies; CI matrix for Windows, macOS, Linux |
+| NFR-04 | Portability | Node.js 22 or newer, Node 20 on a best-effort basis; no shell dependencies; CI matrix for Windows, macOS, Linux |
 | NFR-05 | Resource bounds | Limits on file count, file size and time; truncation is reported |
 | NFR-06 | Accessibility of the report | HTML report uses semantic tables, captions, scoped headers, focus styles, light and dark themes |
 | NFR-07 | Honesty | Documented limitations in every report; no numeric score |
@@ -84,7 +84,7 @@ These personas are **assumed**, not the result of user research.
 
 ## Report content requirements
 
-Each finding has: ID (`RS-0001` style), rule ID, category, title, severity, confidence, status, platform, file, line, evidence (with redacted excerpt), WCAG criterion where relevant, user impact, recommended fix, verification step, limitations and a fingerprint. Each report has: tool and version, timestamp, mode, files scanned, skipped counts, truncation flag, coverage table, token inventory and limitations. The machine-readable contract is `schemas/report.schema.json`.
+Each finding has: ID (`RS-1a2b3c4d`, from the fingerprint, stable between runs), rule ID, category, title, severity, confidence, status, platform, file, line, evidence (with redacted excerpt), WCAG criterion where relevant, user impact, recommended fix, verification step, limitations and a fingerprint. Each report has: tool and version, timestamp, mode, files scanned, skipped counts, truncation flag, coverage table, token inventory and limitations. The machine-readable contract is `schemas/report.schema.json`.
 
 ## Behavioural rules
 
@@ -107,7 +107,7 @@ Each finding has: ID (`RS-0001` style), rule ID, category, title, severity, conf
 | JSON, Markdown, HTML reports validate and show coverage | Met: JSON validated against the contract in tests; coverage in every format |
 | Generated skill files are valid | Met: 13 of 13 pass `verify` |
 | No source changes or network use in default mode | Met: test asserts files unchanged and no reports directory created |
-| Unit, integration and security tests pass | Met: 169 of 169 on the recorded run |
+| Unit, integration and security tests pass | Met: 177 of 177 on the recorded run |
 | README, contributor docs, security policy, licence present | Met |
 | Accurate creator attribution, no fake endorsements | Met |
 | One example reproduces a finding and its fix verification | Met: fix verification test and user guide journey 2 |

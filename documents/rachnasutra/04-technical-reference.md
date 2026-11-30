@@ -5,11 +5,11 @@
 | Item | Value |
 |---|---|
 | Language | TypeScript 5.9 compiled to ES2022 modules |
-| Runtime | Node.js 20 or newer |
+| Runtime | Node.js 22 or newer (Node 20 on a best-effort basis) |
 | Runtime dependencies | None |
 | Dev dependencies | `typescript`, `@types/node`, and optional browser tools `playwright`, `@axe-core/playwright`, `lighthouse` |
 | Entry point | `dist/cli.js` (bin `rachnasutra`) |
-| Tests | `node --test` (runs `test/*.test.mjs`); 169 tests |
+| Tests | `node --test` (runs `test/*.test.mjs`); 177 tests |
 | Build | `npm run build` (`tsc`) |
 
 ## Result model
@@ -35,7 +35,7 @@ Defined in `src/types.ts`.
 
 ### AuditResult
 
-`schemaVersion` (`1.0.0`), `tool`, `generatedAt`, `root`, `mode` (`static`), `filesScanned`, `fileTypes`, `skipped` counters, `truncated`, `findings`, `coverage`, `tokens`, `limitations`. The JSON report adds a `summary` object with counts.
+`schemaVersion` (`1.1.0`; reports saved as `1.0.0` still work with `verify`), `tool`, `generatedAt`, `root`, `mode` (`static`), `filesScanned`, `fileTypes`, `skipped` counters, `truncated`, `findings`, `coverage`, `tokens`, `limitations`. The JSON report adds a `summary` object with counts.
 
 ### Coverage entry
 

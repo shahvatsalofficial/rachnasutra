@@ -51,4 +51,4 @@ Read-only by default. No file edits, installs, network requests, credential use 
 
 ## Example
 
-“Apply fixes RS-0003 and RS-0007 from the audit report.”
+“Apply fixes RS-aa4b8fdf and RS-e89ec01d from the audit report.”

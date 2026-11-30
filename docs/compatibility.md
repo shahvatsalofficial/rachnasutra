@@ -9,8 +9,8 @@
 | Gemini CLI | experimental | `.gemini/skills/` | path unconfirmed | https://github.com/google-gemini/gemini-cli |
 | Windsurf, Kiro, others | unsupported | copy `skills/` manually | - | - |
 | Headless Linux / CI | CLI works | - | JSON output, exit codes | - |
-| Windows / Linux | CLI works (Node 20+), tested in blocking CI | - | `.github/workflows/ci.yml` | - |
-| macOS | CLI should work (Node 20+). Not run in CI | - | GitHub cancels queued macOS jobs before any step. No result is claimed | - |
+| Windows / Linux | CLI works (Node 22+; 20 best effort), tested in blocking CI | - | `.github/workflows/ci.yml` | - |
+| macOS | CLI should work (Node 22+). Not run in CI | - | GitHub cancels queued macOS jobs before any step. No result is claimed | - |
 
 Support labels: `adapter` = files follow the vendor's documented layout; `experimental` = layout unconfirmed; `unsupported` = no adapter. Nothing is marked "verified" because live-host smoke tests have not been done yet.
 

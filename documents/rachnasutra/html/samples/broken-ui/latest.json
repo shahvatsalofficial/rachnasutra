@@ -1,10 +1,10 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "tool": {
     "name": "rachnasutra",
     "version": "0.8.0"
   },
-  "generatedAt": "2026-11-30T07:22:50.793Z",
+  "generatedAt": "2026-11-30T18:10:08.936Z",
   "root": "<project>\\fixtures\\intentionally-broken-ui",
   "mode": "static",
   "filesScanned": 2,
@@ -24,7 +24,7 @@
   "truncated": false,
   "findings": [
     {
-      "id": "RS-0001",
+      "id": "RS-aa4b8fdf",
       "rule": "RS-A11Y-001",
       "category": "accessibility",
       "title": "Image has no alt attribute",
@@ -59,7 +59,7 @@
       "fingerprint": "aa4b8fdf43dd"
     },
     {
-      "id": "RS-0002",
+      "id": "RS-e0515f76",
       "rule": "RS-A11Y-003",
       "category": "accessibility",
       "title": "Viewport meta disables or limits zoom",
@@ -94,7 +94,7 @@
       "fingerprint": "e0515f76498a"
     },
     {
-      "id": "RS-0003",
+      "id": "RS-a2af78b0",
       "rule": "RS-A11Y-004",
       "category": "accessibility",
       "title": "Button has no accessible name",
@@ -129,7 +129,7 @@
       "fingerprint": "a2af78b04a0e"
     },
     {
-      "id": "RS-0004",
+      "id": "RS-a40e8775",
       "rule": "RS-A11Y-005",
       "category": "accessibility",
       "title": "Form control has no programmatic label",
@@ -164,7 +164,7 @@
       "fingerprint": "a40e87751661"
     },
     {
-      "id": "RS-0005",
+      "id": "RS-557c2e61",
       "rule": "RS-A11Y-007",
       "category": "accessibility",
       "title": "Click handler on non-interactive <div> without role or tabindex",
@@ -199,7 +199,7 @@
       "fingerprint": "557c2e61c09b"
     },
     {
-      "id": "RS-0006",
+      "id": "RS-90bf4b7f",
       "rule": "RS-A11Y-010",
       "category": "accessibility",
       "title": "Focus indicator removed (button:focus, a:focus)",
@@ -233,7 +233,7 @@
       "fingerprint": "90bf4b7fe8dc"
     },
     {
-      "id": "RS-0007",
+      "id": "RS-e89ec01d",
       "rule": "RS-A11Y-013",
       "category": "accessibility",
       "title": "Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff)",
@@ -268,7 +268,7 @@
       "fingerprint": "e89ec01d75d2"
     },
     {
-      "id": "RS-0008",
+      "id": "RS-e578d80b",
       "rule": "RS-A11Y-013",
       "category": "accessibility",
       "title": "Text contrast 2.85:1 is below 4.5:1 (#999999 on #ffffff)",
@@ -301,7 +301,7 @@
       "fingerprint": "e578d80b06cd"
     },
     {
-      "id": "RS-0009",
+      "id": "RS-a7e19e39",
       "rule": "RS-A11Y-002",
       "category": "accessibility",
       "title": "Document has no lang attribute",
@@ -335,7 +335,7 @@
       "fingerprint": "a7e19e3900af"
     },
     {
-      "id": "RS-0010",
+      "id": "RS-de39f77c",
       "rule": "RS-A11Y-006",
       "category": "accessibility",
       "title": "Positive tabindex overrides natural focus order",
@@ -370,7 +370,7 @@
       "fingerprint": "de39f77cae81"
     },
     {
-      "id": "RS-0011",
+      "id": "RS-6fc5c150",
       "rule": "RS-A11Y-008",
       "category": "accessibility",
       "title": "Document has no title",
@@ -404,7 +404,7 @@
       "fingerprint": "6fc5c1505df4"
     },
     {
-      "id": "RS-0012",
+      "id": "RS-76d149b6",
       "rule": "RS-A11Y-014",
       "category": "accessibility",
       "title": "Interactive target smaller than 24x24 CSS px (.icon-btn)",
@@ -439,7 +439,7 @@
       "fingerprint": "76d149b63700"
     },
     {
-      "id": "RS-0013",
+      "id": "RS-d5a33ed3",
       "rule": "RS-A11Y-019",
       "category": "accessibility",
       "title": "email field has no autocomplete attribute",
@@ -474,7 +474,7 @@
       "fingerprint": "d5a33ed3df42"
     },
     {
-      "id": "RS-0014",
+      "id": "RS-cd757553",
       "rule": "RS-MOT-001",
       "category": "motion",
       "title": "Animations or transitions exist but no prefers-reduced-motion handling",
@@ -508,7 +508,7 @@
       "fingerprint": "cd7575536288"
     },
     {
-      "id": "RS-0015",
+      "id": "RS-3c2677a9",
       "rule": "RS-RESP-002",
       "category": "responsive",
       "title": "Fixed width 1200px can overflow narrow viewports",
@@ -541,7 +541,7 @@
       "fingerprint": "3c2677a99757"
     },
     {
-      "id": "RS-0016",
+      "id": "RS-9c3dab4b",
       "rule": "RS-RESP-003",
       "category": "responsive",
       "title": "No responsive CSS found (media/container queries, clamp, grid auto-fit, flex-wrap)",
@@ -573,7 +573,7 @@
       "fingerprint": "9c3dab4b3bd7"
     },
     {
-      "id": "RS-0017",
+      "id": "RS-99a3c7a7",
       "rule": "RS-A11Y-009",
       "category": "accessibility",
       "title": "Heading level skips from h1 to h3",
@@ -608,7 +608,7 @@
       "fingerprint": "99a3c7a78030"
     },
     {
-      "id": "RS-0018",
+      "id": "RS-5fc1dc51",
       "rule": "RS-A11Y-015",
       "category": "accessibility",
       "title": "No main landmark",
@@ -643,7 +643,7 @@
       "fingerprint": "5fc1dc510c8b"
     },
     {
-      "id": "RS-0019",
+      "id": "RS-ab30e71b",
       "rule": "RS-CONT-001",
       "category": "content",
       "title": "Vague link text \"click here\"",
@@ -678,7 +678,7 @@
       "fingerprint": "ab30e71ba71e"
     },
     {
-      "id": "RS-0020",
+      "id": "RS-d1c68f89",
       "rule": "RS-PERF-001",
       "category": "performance",
       "title": "Image has no explicit width and height",
@@ -712,7 +712,7 @@
       "fingerprint": "d1c68f89d33e"
     },
     {
-      "id": "RS-0021",
+      "id": "RS-545e07e3",
       "rule": "RS-VIS-001",
       "category": "visual",
       "title": "Very small text (10px)",
@@ -747,7 +747,7 @@
       "fingerprint": "545e07e35298"
     },
     {
-      "id": "RS-0022",
+      "id": "RS-081a88c1",
       "rule": "RS-TRUST-001",
       "category": "trust",
       "title": "Urgency or scarcity wording needs review",

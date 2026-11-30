@@ -2,6 +2,19 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org/). Report schema version is tracked separately (`schemaVersion`).
 
+## Unreleased
+
+Behaviour changes. Read these before upgrading.
+
+- Finding ids now come from fingerprints (`RS-1a2b3c4d`) and stay the same between runs. Report `schemaVersion` is `1.1.0`; saved `1.0.0` reports still work with `verify` and `plan-fixes`
+- The package asks for Node.js 22 or newer. Node 20 stays in CI on a best-effort basis
+- Browser mode reports an axe-core failure as a tool error instead of a finding, and a gate then exits 5
+
+Additions
+
+- Browser mode: `--url` for a running site, `--routes` for several pages, sideways-overflow checks at 320, 390, 768, 1024 and 1440 px, and a client-side route fallback in the local server. `visual` takes a screenshot without running axe-core or Lighthouse
+- The published package includes a CycloneDX bill of materials (`sbom.cdx.json`). The unused `templates` entry is gone, and no code is built from strings
+
 ## 0.8.0
 
 Behaviour changes. Read these before upgrading.

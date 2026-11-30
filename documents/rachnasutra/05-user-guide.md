@@ -4,7 +4,7 @@
 
 ## Requirements
 
-- Node.js 20 or newer (`node --version`).
+- Node.js 22 or newer (Node 20 on a best-effort basis) (`node --version`).
 - A project containing front-end source (HTML, JSX, TSX, Vue, Svelte, Astro, CSS, SCSS, LESS).
 - No account, API key or internet connection is needed to run the CLI once it is installed.
 
@@ -31,7 +31,7 @@ node dist/cli.js audit fixtures/intentionally-broken-ui
 
 ```text
 Scanned 2 file(s). 22 finding(s): 0 critical, 8 high, 8 medium, 5 low, 1 info.
-  RS-0001 [high/confirmed] RS-A11Y-001 index.html:11 - Image has no alt attribute
+  RS-aa4b8fdf [high/confirmed] RS-A11Y-001 index.html:11 - Image has no alt attribute
 ```
 
 Each line shows the ID, `[severity/status]`, rule, location and title. The last lines remind you what was not evaluated.
@@ -175,6 +175,17 @@ The WCAG checklist is in `skills/rachnasutra-access/references/wcag-22-aa-checkl
 ## Adopt on an existing project
 
 Save a baseline with `rachnasutra baseline .`, then gate on new findings with `rachnasutra ci . --baseline`. Silence a reviewed finding with a comment that names the rule and gives a reason. See [Adopt on a legacy codebase](20-adopt-legacy.md).
+
+## Check a rendered page
+
+Browser mode needs Playwright, axe-core and a Chromium browser. It renders each page, runs axe-core and measures sideways overflow at 320, 390, 768, 1024 and 1440 pixels. Lighthouse runs on the first page.
+
+```bash
+rachnasutra audit . --mode browser                                   # serves ./index.html
+rachnasutra audit . --mode browser --url http://localhost:3000 --routes /,/about
+```
+
+The source audit of the folder still runs. Routes must stay on the same site. If axe-core cannot run, the report says so as a tool error and a gate exits 5.
 
 ## Troubleshooting
 

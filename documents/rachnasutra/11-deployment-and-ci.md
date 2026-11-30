@@ -95,7 +95,7 @@ The HTML documentation is live at <https://shahvatsalofficial.github.io/rachnasu
 
 ## Release and distribution
 
-Install from npm. Node 20 or newer. No API key.
+Install from npm. Node 22 or newer (20 best effort). No API key.
 
 ```bash
 npx rachnasutra audit .
@@ -124,7 +124,7 @@ Unpublish is only available for 72 hours, and only if nothing else depends on th
 
 ## Operations checklist
 
-- [ ] Node 20 or newer on runners
+- [ ] Node 22 or newer on runners
 - [ ] `reports/` ignored or uploaded as a private artifact
 - [ ] SARIF upload permission limited to the job
 - [ ] Baseline report updated on a schedule you control
