@@ -13,6 +13,7 @@ Behaviour changes. Read these before upgrading.
 
 Security
 
+- The rules stop after `fileTimeLimitMs` (10 s) on one file; the scan is then partial. New limits `maxFileBytes` and `maxTotalBytes` (100 MB)
 - Patterns that took quadratic time on hostile files are bounded; a test scans such inputs. Tag attributes longer than a few thousand characters are no longer read by every rule
 - Deeply nested template literals no longer crash the scan
 - Text from the repository can no longer add HTML or remote images to Markdown reports
@@ -21,6 +22,9 @@ Security
 Additions
 
 - The accessibility coverage row says how many colour pairs could not be measured
+- New `rachnasutra fix` command: a unified diff for five rules with one safe fix (zoom blocking, positive tabindex, email and tel autocomplete, empty lang, missing viewport meta). `--apply` writes after confirmation (`--yes` without a terminal) and re-audits
+- `PRIVACY.md`, with tests that static mode reaches no network and that reports and the docs site load nothing remote
+- Markdown and HTML reports end with the tool version, rule set, date and what was not checked; SARIF carries the same notice
 
 ## 0.9.0
 

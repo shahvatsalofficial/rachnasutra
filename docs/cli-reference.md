@@ -52,3 +52,7 @@ A path that does not exist or is not a directory exits 2.
 ```
 
 `baseline` names a baseline file relative to the scan root. Editors can validate the file with `"$schema"` pointing to [config.schema.json](../schemas/config.schema.json). Unknown keys and unknown rule IDs are rejected by `config validate`.
+
+## fix
+
+`rachnasutra fix [path] [--suggest|--apply] [--yes] [--json]`. Prints patches (default) or applies them after confirmation and re-audits. Exit 2 when `--apply` has no terminal and no `--yes`; exit 4 when the re-audit shows new findings or a file changed under the patch.

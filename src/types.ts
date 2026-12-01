@@ -95,6 +95,9 @@ export interface AuditConfig {
   /** `confirmed-critical` fails on confirmed high and confirmed critical. The name is historical. */
   failOn?: Severity | 'confirmed-critical';
   maxFiles?: number;
+  maxFileBytes?: number;
+  maxTotalBytes?: number;
+  fileTimeLimitMs?: number;
   /** Wall-clock limit for walking the project. */
   timeBudgetMs?: number;
   imageBudgetKb?: number;

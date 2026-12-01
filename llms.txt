@@ -47,6 +47,8 @@
 - Install skills: `npx github:shahvatsalofficial/rachnasutra skills install --host <claude|cursor|codex|copilot|gemini> --target .`
 - Audit: `npx github:shahvatsalofficial/rachnasutra audit . --json`
 - CI gate: `npx github:shahvatsalofficial/rachnasutra ci .` (exit 1 on confirmed high or critical findings)
+- Fix command: `fix [path]` prints patches for five rules; `--apply` writes them after confirmation, then re-audits.
+- Privacy: no telemetry; static mode sends nothing. See PRIVACY.md.
 - Browser mode: `audit --mode browser [--url <address>] [--routes /,/about]`, overflow checks at five widths.
 - Gates exit 5 on a partial or empty scan (`--allow-partial`, `--allow-empty`). `--no-excerpts --redact-paths` makes a shareable report. `rachnasutra <command> --help` lists options.
 - Read-only by default; no network, telemetry or model calls from the CLI; secrets redacted in reports.

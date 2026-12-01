@@ -134,6 +134,9 @@ Patterns mask AWS access keys, GitHub tokens (`ghp_`, `gho_`, ...), fine-grained
   "disableRules": ["RS-TOK-001"],
   "failOn": "high",
   "maxFiles": 5000,
+  "maxFileBytes": 524288,
+  "maxTotalBytes": 104857600,
+  "fileTimeLimitMs": 10000,
   "timeBudgetMs": 15000,
   "imageBudgetKb": 500,
   "baseline": ".rachnasutra/baseline.json"

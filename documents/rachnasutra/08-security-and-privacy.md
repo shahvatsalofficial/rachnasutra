@@ -40,7 +40,7 @@ When skills run inside an AI IDE, the code the assistant reads is processed by t
 
 1. **Audited files are never modified.** The only write paths are report files from `audit` and `accessibility`, `skills install` and `skills uninstall`.
 2. **Path containment.** `safeJoin` rejects any resolved path outside the root.
-3. **Bounded work.** Defaults of 5,000 files, 512 KB per file and 15 seconds.
+3. **Bounded work.** Defaults of 5,000 files, 512 KB per file, 100 MB in total, 15 seconds to read the tree and 10 seconds of rule time per file. A file that times out makes the scan partial, so a gate does not pass.
 4. **Redaction patterns.** AWS keys, GitHub tokens (classic and fine-grained), OpenAI-style keys, Slack tokens, Google API keys, private key headers, Stripe and npm tokens, JWTs, bearer tokens, passwords in URLs and connection strings, quoted credential assignments, upper-case environment assignments, and unquoted YAML or properties values after a credential name. Unquoted values that contain spaces, quotes or brackets are not recognised.
    `--no-excerpts` leaves source text out. `--redact-paths` replaces file paths with placeholders; excerpts can still mention paths, so use both before sharing outside your team. A test places marker secrets in a sample project and fails if one appears in any output file.
 5. **Report safety.** HTML uses no inline scripts and no external requests, so it can be opened offline and emailed safely.
@@ -56,7 +56,7 @@ Browser mode exists and runs only when asked for. Before any server use it still
 | Risk | Note |
 |---|---|
 | Redaction is pattern-based | Unusual secret formats can pass through. Do not publish reports without review |
-| Regex parsing | Open-ended repeats are bounded and fuzzed with repeated input. Inputs not yet tried could still be slow, and there is no per-rule time limit |
+| Regex parsing | Open-ended repeats are bounded and fuzzed with repeated input. Inputs not yet tried could still be slow, and a file that exceeds the time limit is stopped and named |
 | AI host behaviour | Skills reduce but cannot eliminate prompt-injection risk in a model |
 | HTML and JSON reports include two source lines either side of each finding | Redacted by the same patterns; omitted with `--no-excerpts` |
 | Report files contain code excerpts | Treat reports as sensitive as source, or run with `--no-excerpts` (titles can still quote short source text) |

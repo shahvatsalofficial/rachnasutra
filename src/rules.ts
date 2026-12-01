@@ -1,3 +1,4 @@
+import { createContext, Script } from 'node:vm';
 import { composite, contrastRatio, parseColor, type Rgb } from './color.js';
 import { TW_COLOR } from './tw-color.js';
 import { excerpt } from './redact.js';
@@ -153,7 +154,16 @@ export interface RuleCtx {
   today?: string;
   /** Receives one entry per text colour pair that could not be measured. */
   unmeasured?: string[];
+  /** Longest the rules may spend on one file. */
+  fileTimeLimitMs?: number;
+  /** Receives the files on which the rules were stopped. */
+  timedOut?: Set<string>;
 }
+
+// the only use of vm: its timeout can stop a pattern that is already running. No file content is evaluated.
+const sandbox: { work?: () => void } = {};
+createContext(sandbox);
+const CALL = new Script('work()');
 
 const DIRECTIVE = /(?:<!--|\/\*|\/\/|\{#|\{\{!-{0,2}|<%#|^[ \t]*#)[ \t]*rachnasutra-disable-(next-line|line|file)[ \t]+((?:RS-[A-Z0-9]+-\d{3}[ \t,]*)+)(.*?)(?=--\}\}|-->|\*\/|#\}|%>|\r?$)/gm;
 
@@ -331,6 +341,18 @@ export function runRules(ctx: RuleCtx): RawHit[] {
 
   const markup = ctx.docs.filter((d) => d.kind === 'markup');
   const unmeasured = (what: string): void => void ctx.unmeasured?.push(what);
+  const guard = (file: string, work: () => void): void => {
+    if (ctx.timedOut?.has(file)) return;
+    sandbox.work = work;
+    try {
+      CALL.runInContext(sandbox, { timeout: ctx.fileTimeLimitMs ?? 10000 });
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== 'ERR_SCRIPT_EXECUTION_TIMEOUT') throw e;
+      ctx.timedOut?.add(file);
+    } finally {
+      sandbox.work = undefined;
+    }
+  };
   const styleBlocks: { doc: Doc; text: string; offset: number; selector?: string }[] = [];
   for (const d of ctx.docs) {
     if (d.kind === 'style') styleBlocks.push({ doc: d, text: d.text, offset: 0 });
@@ -344,7 +366,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
   const vars = rootVariables(styleBlocks);
 
   // ---- markup rules ----
-  for (const d of markup) {
+  for (const d of markup) guard(d.file.rel, () => {
     const t = d.text;
 
     for (const m of t.matchAll(tagRe('img'))) {
@@ -691,7 +713,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
         limitations: 'Wording alone does not prove the claim is false.',
       }));
     }
-  }
+  });
 
   // ---- style rules ----
   const reducedMotion = styleBlocks.some((b) => /prefers-reduced-motion/.test(b.text));
@@ -704,7 +726,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
   const colors = new Map<string, number>();
   let cssVars = 0;
 
-  for (const b of styleBlocks) {
+  for (const b of styleBlocks) guard(b.doc.file.rel, () => {
     anyStyle = true;
     const base = b.offset;
     const abs = (i: number): number => base + i;
@@ -844,7 +866,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
         }
       }
     }
-  }
+  });
 
   const styleDocs = styleBlocks.length > 0;
   if (styleDocs && firstMotion && !reducedMotion) {
@@ -889,7 +911,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
   }
 
   // inline style attribute contrast (markup)
-  for (const d of markup) {
+  for (const d of markup) guard(d.file.rel, () => {
     for (const m of d.text.matchAll(/\bstyle\s*=\s*"([^"]*)"/gi)) {
       const body = m[1];
       const fg = /(?:^|;)\s*color\s*:\s*([^;]{1,200})/.exec(body);
@@ -912,7 +934,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
         }));
       }
     }
-  }
+  });
 
   // oversized images
   for (const a of ctx.assets) {

@@ -20,6 +20,7 @@ const BINARY_EXT = new Set([
 export interface WalkOptions {
   maxFiles?: number;
   maxFileBytes?: number;
+  maxTotalBytes?: number;
   timeBudgetMs?: number;
   exclude?: string[];
 }
@@ -48,6 +49,8 @@ export async function walk(root: string, opts: WalkOptions = {}): Promise<Corpus
   const maxFiles = opts.maxFiles ?? 5000;
   const maxFileBytes = opts.maxFileBytes ?? 512 * 1024;
   const timeBudgetMs = opts.timeBudgetMs ?? 15000;
+  const maxTotalBytes = opts.maxTotalBytes ?? 100 * 1024 * 1024;
+  let totalBytes = 0;
   const lines = async (name: string): Promise<string[]> =>
     (await fs.readFile(path.join(path.resolve(root), name), 'utf8').catch(() => '')).split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
   const exclude = [...(opts.exclude ?? []), ...(await lines('.rachnasutraignore'))];
@@ -116,6 +119,12 @@ export async function walk(root: string, opts: WalkOptions = {}): Promise<Corpus
         skipped.tooLarge++;
         continue;
       }
+      if (totalBytes + size > maxTotalBytes) {
+        truncated = true;
+        skipped.overBudget++;
+        return;
+      }
+      totalBytes += size;
       files.push({ rel, abs, size, ext });
     }
   }
