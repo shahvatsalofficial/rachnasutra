@@ -26,6 +26,14 @@ Additions
 - `PRIVACY.md`, with tests that static mode reaches no network and that reports and the docs site load nothing remote
 - Markdown and HTML reports end with the tool version, rule set, date and what was not checked; SARIF carries the same notice
 
+Repository checks
+
+- New workflows: CodeQL (`security-and-quality`), dependency review on pull requests, `npm audit` with signature check, zizmor, actionlint and a test coverage floor
+- Development dependency `glob` is 14.0.7 (GHSA-qxr8-q827-836c). It is not shipped in the package
+- Publishing runs on Node 24 with its bundled npm, without a dependency cache; write permissions are granted per job and checkouts keep no token
+- The container base image is pinned by digest; Dependabot also watches it and waits 7 days before proposing a new release
+- TypeScript also rejects unused locals and parameters, missing returns and switch fallthrough
+
 ## 0.9.0
 
 Behaviour changes. Read these before upgrading.

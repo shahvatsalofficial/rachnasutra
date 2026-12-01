@@ -93,6 +93,19 @@ The tool is single-threaded and uses memory proportional to the largest files it
 
 The HTML documentation is live at <https://shahvatsalofficial.github.io/rachnasutra/>. `.github/workflows/pages.yml` uploads `documents/rachnasutra/html/` with GitHub Pages. A push to `main` that changes the docs deploys it. `workflow_dispatch` can deploy the current `main` without a docs edit.
 
+## Checks on this repository
+
+| Workflow | Runs on | What fails it |
+|---|---|---|
+| `ci.yml` | pull request, `main` | typecheck, tests, verify, stale HTML docs, broken package. Required to merge |
+| `codeql.yml` | pull request, `main`, weekly | the analysis cannot run. Findings go to the Security tab |
+| `security.yml` | pull request, `main`, weekly | a new dependency or a locked one with a known moderate or worse vulnerability, or a bad registry signature. zizmor findings go to the Security tab |
+| `quality.yml` | pull request, `main` | an actionlint error, or test coverage under 90% lines, 80% branches or 85% functions |
+| `scorecard.yml` | `main`, weekly | the analysis cannot run |
+| `browser.yml`, `docker.yml` | `main`, manual | browser mode or the image build breaks |
+
+Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates.
+
 ## Release and distribution
 
 Install from npm. Node 22 or newer (20 best effort). No API key.

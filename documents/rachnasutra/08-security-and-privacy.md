@@ -44,7 +44,7 @@ When skills run inside an AI IDE, the code the assistant reads is processed by t
 4. **Redaction patterns.** AWS keys, GitHub tokens (classic and fine-grained), OpenAI-style keys, Slack tokens, Google API keys, private key headers, Stripe and npm tokens, JWTs, bearer tokens, passwords in URLs and connection strings, quoted credential assignments, upper-case environment assignments, and unquoted YAML or properties values after a credential name. Unquoted values that contain spaces, quotes or brackets are not recognised.
    `--no-excerpts` leaves source text out. `--redact-paths` replaces file paths with placeholders; excerpts can still mention paths, so use both before sharing outside your team. A test places marker secrets in a sample project and fails if one appears in any output file.
 5. **Report safety.** HTML uses no inline scripts and no external requests, so it can be opened offline and emailed safely.
-6. **CI permissions.** The workflow requests `contents: read` only.
+6. **CI permissions.** Workflows start with read access; a job that needs to write (publishing, Pages, security results) asks for it itself. [Checks on this repository](11-deployment-and-ci.md#checks-on-this-repository) lists the scans.
 7. **No elevated credentials** are used for pull requests from forks.
 
 ## Browser mode requirements not yet met
