@@ -33,6 +33,7 @@ Repository checks
 - Publishing runs on Node 24 with its bundled npm, without a dependency cache; write permissions are granted per job and checkouts keep no token
 - The container base image is pinned by digest; Dependabot also watches it and waits 7 days before proposing a new release
 - TypeScript also rejects unused locals and parameters, missing returns and switch fallthrough
+- Agents must delete a file in the same change once nothing still needs it. The README and the docs site keep the logo. The README no longer shows a frozen test count
 
 ## 0.9.0
 

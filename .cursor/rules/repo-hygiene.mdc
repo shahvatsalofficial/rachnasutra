@@ -1,0 +1,11 @@
+---
+description: Delete unused files and keep the logo on the README and the docs site
+alwaysApply: true
+---
+
+Follow the repository hygiene section in `AGENTS.md` and `.agents/skills/repo-hygiene/SKILL.md`.
+
+- Delete a file in the same change once the build, the tests and the docs no longer need it.
+- Do not commit scratch, tmp, reports, coverage, dist or env files.
+- `README.md` and the GitHub Pages HTML keep `assets/logo.svg`.
+- Do not hard-code a test count you did not just measure.
