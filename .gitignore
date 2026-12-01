@@ -9,3 +9,9 @@ rachnasutra-reports/
 .env.*
 !.env.example
 coverage/
+
+# Agent scratch. Delete these. Never commit them.
+scratch/
+tmp/
+*.tmp
+.playwright-mcp/
