@@ -22,9 +22,10 @@ const FLAG_HELP: Record<string, string> = {
   suggest: '--suggest              print the patches as a unified diff and write nothing (default)',
   apply: '--apply                write the patches after confirmation, then re-audit',
   yes: '--yes                  confirm --apply without a prompt',
+  quiet: '--quiet                print no summary; reports, --json and errors still print',
 };
 
-const AUDIT_FLAGS = ['json', 'no-report', 'out', 'format', 'fail-on', 'baseline', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths'];
+const AUDIT_FLAGS = ['json', 'no-report', 'out', 'format', 'fail-on', 'baseline', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'quiet'];
 
 const COMMANDS: Record<string, { usage: string; summary: string; flags: string[] }> = {
   init: { usage: 'init [path]', summary: 'Detect the project and AI hosts, then propose an install plan. Writes nothing.', flags: [] },
@@ -44,8 +45,12 @@ const COMMANDS: Record<string, { usage: string; summary: string; flags: string[]
   verify: { usage: 'verify [--report <file> [path]]', summary: 'Check the package, or compare the project with a saved report.', flags: ['report', 'out', 'json', 'no-report', 'dry-run'] },
   history: { usage: 'history [dir]', summary: 'Compare saved JSON reports.', flags: ['out', 'dry-run'] },
   config: { usage: 'config validate [path]', summary: 'Validate rachnasutra.config.json.', flags: [] },
+  completion: { usage: 'completion bash|zsh|fish|powershell', summary: 'Print a tab-completion script for a shell.', flags: [] },
   visual: { usage: 'visual baseline|compare [path]', summary: 'Screenshot baseline and byte comparison. Needs Playwright.', flags: ['url', 'routes', 'json'] },
 };
+
+/** Flags of every command, for shell completion. */
+export const commandFlags = (): Record<string, string[]> => Object.fromEntries(Object.entries(COMMANDS).map(([name, c]) => [name, [...c.flags, 'verbose']]));
 
 export function commandHelp(cmd: string): string | undefined {
   const c = Object.hasOwn(COMMANDS, cmd) ? COMMANDS[cmd] : undefined;

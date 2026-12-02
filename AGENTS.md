@@ -20,3 +20,7 @@ These rules bind Claude, Cursor, Antigravity, Kiro, Codex, Copilot and any other
 - The public README and the GitHub Pages site both show `assets/logo.svg`. The site copies it to `documents/rachnasutra/html/images/logo.svg` during `npm run docs`. Do not drop the mark, the favicon or the social image.
 - Do not hard-code a test count, a Node version or a score in the README or the docs unless that same change measured it. The CI badge is the live test result.
 - Before you finish, `git status` shows only files the change needs. Delete the rest. Do not leave them "for later".
+
+## Releases
+
+The release steps are in [docs/release.md](docs/release.md) and are the same for every tool. Publishing goes through the GitHub Actions `Publish` workflow on a `vX.Y.Z` tag, only when the maintainer asked. Never publish from a laptop, never add an npm token, never enable auto-merge.

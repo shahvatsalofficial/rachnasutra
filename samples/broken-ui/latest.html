@@ -43,7 +43,7 @@ body{font-size:11pt}main,.top>div{max-width:none}.card,tr,.ctx{break-inside:avoi
 <fieldset><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked> Auto</label><label><input type="radio" name="theme" id="t-light"> Light</label><label><input type="radio" name="theme" id="t-dark"> Dark</label><label><input type="radio" name="theme" id="t-mix"> Mix</label></fieldset>
 </div></header>
 <main>
-<p class="muted">Static mode &middot; read-only &middot; 2026-11-30T19:42:06.550Z &middot; rachnasutra 0.9.0</p>
+<p class="muted">Static mode &middot; read-only &middot; 2026-12-02T14:57:59.393Z &middot; rachnasutra 0.9.0</p>
 <h2>How to read this</h2>
 <ul>
 <li><strong>Confirmed</strong> means the tool saw this in the file. Fix it.</li>
@@ -192,7 +192,7 @@ body{font-size:11pt}main,.top>div{max-width:none}.card,tr,.ctx{break-inside:avoi
 <dt>User impact</dt><dd>Low-vision users and anyone in bright light may be unable to read this text.</dd>
 <dt>Recommended fix</dt><dd>Darken the text or lighten the background until the ratio is at least 4.5:1.</dd>
 <dt>Verification</dt><dd>Re-run the audit; spot-check the rendered colour pair with a contrast tool.</dd>
-<dt>Limitations</dt><dd>Measured from literal declarations in one rule. Cascade, opacity, gradients and images are not resolved.</dd>
+<dt>Limitations</dt><dd>Measured from the declarations in one rule, with custom properties that have a single value on :root. Cascade, opacity, gradients and images are not resolved.</dd>
 </dl></article>
 <article class="card f s-medium st-confirmed" aria-labelledby="h-RS-a7e19e39">
 <h3 id="h-RS-a7e19e39">RS-a7e19e39 &mdash; Document has no lang attribute</h3>
@@ -350,6 +350,8 @@ body{font-size:11pt}main,.top>div{max-width:none}.card,tr,.ctx{break-inside:avoi
 </dl></article>
 <h2>Limitations</h2>
 <ul><li>Static analysis reads source text only. Nothing was rendered, executed or sent over a network.</li><li>Findings are review aids. Automated checks cannot establish WCAG conformance; manual testing is required.</li><li>CSS frameworks, CSS-in-JS and runtime-injected markup are only partly visible.</li><li>No numeric quality score is given because category coverage is partial.</li></ul>
+<footer><h2>About this report</h2>
+<ul><li>Tool: rachnasutra 0.9.0. Rule set: 33 rules (44a4867b). Date: 2026-12-02T14:57:59.393Z.</li><li>Not checked: browser runtime, visual review, screen-reader and keyboard testing, Core Web Vitals (lab and field).</li><li>Checked only in part: accessibility (static), responsive (static), design system, content, performance (static), motion.</li><li>Automated checks cover only a part of WCAG. Manual review is needed.</li></ul></footer>
 </main>
 </body>
 </html>

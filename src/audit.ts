@@ -82,7 +82,11 @@ export function toolVersion(): string {
 }
 
 /** A user mistake (bad path or config), reported as a usage error instead of a crash. */
-export class UsageError extends Error {}
+export class UsageError extends Error {
+  constructor(message: string, readonly code: 'RS-E001' | 'RS-E002' | 'RS-E003' = 'RS-E001') {
+    super(message);
+  }
+}
 
 export async function loadConfig(root: string): Promise<AuditConfig> {
   const p = path.join(root, CONFIG_FILE);
@@ -90,7 +94,7 @@ export async function loadConfig(root: string): Promise<AuditConfig> {
   if (!(await exists(p))) return def;
   const parsed = await readConfigJson(p);
   const errs = validateConfig(parsed);
-  if (errs.length) throw new UsageError(`${CONFIG_FILE} invalid: ${errs.join('; ')}`);
+  if (errs.length) throw new UsageError(`${CONFIG_FILE} invalid: ${errs.join('; ')}`, 'RS-E002');
   return { ...def, ...(parsed as Partial<AuditConfig>) };
 }
 
@@ -100,13 +104,13 @@ export async function readConfigJson(p: string): Promise<unknown> {
   try {
     text = (await fs.readFile(p, 'utf8')).replace(/^\uFEFF/, '');
   } catch (e) {
-    throw new UsageError(`${p} is not readable JSON: ${(e as Error).message}`);
+    throw new UsageError(`${p} is not readable JSON: ${(e as Error).message}`, 'RS-E002');
   }
   try {
     return JSON.parse(text) as unknown;
   } catch {
     const { line, column } = lineColumn(text, jsonErrorOffset(text));
-    throw new UsageError(`${p}:${line}:${column} is not readable JSON: unexpected text at line ${line}, column ${column}.`);
+    throw new UsageError(`${p}:${line}:${column} is not readable JSON: unexpected text at line ${line}, column ${column}.`, 'RS-E002');
   }
 }
 

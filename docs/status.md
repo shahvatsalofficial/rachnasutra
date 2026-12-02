@@ -4,14 +4,19 @@ Last updated for 0.9.0. Statuses: **implemented** (code + test), **adapter** (fi
 
 | Area | Status | Notes |
 |---|---|---|
-| Static audit CLI, 33 rules | implemented | 177 tests; failing and passing case per rule in `fixtures/rule-cases.mjs` |
+| Static audit CLI, 33 rules | implemented | Tests run in CI; failing and passing case per rule in `fixtures/rule-cases.mjs` |
 | Validation: ACT, axe-core, 12 real repositories, case study | implemented | `benchmarks/`, `documents/rachnasutra/16-validation-and-benchmarks.md` |
 | Live host smoke tests | not done | `documents/rachnasutra/17-host-smoke-tests.md` |
 | Measured contrast (literal CSS pairs, inline styles) | implemented | cascade, gradients, images not resolved |
 | JSON / Markdown / HTML / SARIF reports | implemented | HTML escaping tested |
 | Report schema + validation | implemented | `schemas/report.schema.json`, `validateReport` |
 | Token inventory (`design-system inspect`) | implemented | literal CSS values only |
-| Fix planning, baseline verification | implemented | fingerprint-based comparison |
+| Fix planning, baseline verification | implemented | fingerprint-based comparison. Finding ids come from fingerprints and stay the same between runs |
+| `fix --suggest` and `fix --apply` | implemented | five rules with one safe fix; `--apply` asks first |
+| Baseline gate, disable comments with reasons | implemented | `.rachnasutra/baseline.json`; a reason is required |
+| Error codes, `--quiet`, `completion` | implemented | `RS-E###` on every error; bash, zsh, fish and PowerShell scripts. No colour or cursor codes are ever printed |
+| Privacy and hostile-file limits | implemented | no network in static mode (tested); per-file time limit; size and total limits; partial scans never pass a gate |
+| CodeQL, dependency review, audit, zizmor, actionlint, coverage floor | implemented | `.github/workflows/`; only the eight `test` jobs are required to merge |
 | 13 Agent Skills | implemented | structure validated by `verify` |
 | Install / uninstall adapters | implemented | hash-tracked, backup on conflict |
 | Claude Code, Cursor, Codex, Copilot hosts | adapter | not smoke-tested in live hosts |

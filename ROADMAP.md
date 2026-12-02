@@ -1,34 +1,29 @@
 # Roadmap
 
-Status of each item is tracked in [docs/status.md](docs/status.md). Dates are intentionally absent; items ship when tested.
+What each feature does today is in [docs/status.md](docs/status.md). This page lists what shipped and what comes next. Dates are left out on purpose: an item ships when it is tested. Every change is in [CHANGELOG.md](CHANGELOG.md).
 
-## Done in 0.5.0
-- 33 static rules, including `role="img"`, duplicate ids, frame titles, skip links, email/tel autocomplete, empty headings, non-text border contrast, empty `lang`, Tailwind arbitrary hex and JSX style colours
-- `history` counts for saved JSON reports, a static-CLI Dockerfile, a short Gujarati README, and doctor NOTE lines
-- Browser mode (screenshot, axe-core, Lighthouse lab) when Playwright is installed
-- Named Tailwind colours, CSS modules, and styled-component template strings
-- 140 tests
+## Shipped
 
-## Done in 0.2.0
-- A failing and a passing test for every rule (111 tests); generated rule examples
-- Validation against W3C ACT test cases, axe-core and 12 real repositories, with a before/after case study; rule defects found by that work were fixed
-- OpenSSF Scorecard workflow, Dependabot, CODEOWNERS, logo and social preview artwork
+- **0.9.0:** stable finding ids, Node 22, a software bill of materials, browser mode for a running site (`--url`, `--routes`) with five viewport widths
+- **0.8.0:** reasons on disable comments, more file types, CSS-in-JS shapes, a JSON schema for the config file
+- **0.7.0:** per-command help, partial-scan reporting, `--redact-paths`
+- **0.6.x:** gating that cannot pass by accident, a baseline, report themes, redaction of unquoted credentials
+- **0.5.0 and before:** 33 rules, JSON, Markdown, HTML and SARIF reports, 13 agent skills, host adapters, Playwright browser mode, validation against W3C ACT test cases, axe-core and 12 public repositories
 
-## Done in 0.1.0
-- Static UI/UX audit CLI with 26 deterministic rules, measured contrast, token inventory
-- JSON, Markdown, accessible HTML and SARIF 2.1.0 reports
-- 13 Agent Skills, host adapters for Claude Code, Cursor, Codex, Copilot (adapter) and Gemini CLI (experimental)
-- Fix planning and baseline-vs-current fix verification
+Merged but not yet released: `--quiet`, error codes (`RS-E001` and so on) with a page of causes and fixes, `completion` for bash, zsh, fish and PowerShell, a written release process, the `fix` command, `PRIVACY.md` with a no-network test, a per-file time limit, hardening of the scanner against hostile files, safer skill wording, and the security and quality workflows in `.github/workflows`.
 
 ## Next
-1. Optional Playwright browser audit (viewport screenshots, focus path) behind explicit authorization
-2. Optional axe-core integration with the same finding schema
-3. Screenshot privacy controls (masks, exclusion selectors) and visual baseline comparison
-4. Smoke-test each host adapter in the live host and upgrade support labels (protocol: documents/rachnasutra/17-host-smoke-tests.md)
-4a. Blind re-test of the rules on new repositories, with independent labelling
-5. JSX style-object and CSS-in-JS contrast analysis
-6. Optional Lighthouse integration with lab-vs-field separation
-7. macOS CI, when GitHub assigns a runner. Linux and Windows already run in `.github/workflows/ci.yml`. A macOS job was removed after GitHub cancelled it with zero steps.
+
+1. Rule quality: more precise contrast, published precision and recall for every rule, a maturity label on each rule
+2. Explain pages for every rule and a plain-language FAQ
+3. A programmatic Node API and stable, versioned output
+4. Report design: remembered theme, filters, a compare view
+5. A GitHub Action and a pre-commit hook
+6. Live smoke tests of each host adapter, then upgraded support labels
+7. Framework-aware parsing for Vue, Svelte, Angular and Astro
+
+The order can change. Suggestions are welcome as issues with a small example.
 
 ## Not planned
-Telemetry, hosted accounts, mandatory API keys, automatic global installs.
+
+Telemetry, hosted accounts, mandatory API keys, automatic global installs, a single "accessibility score", and any claim of legal compliance.

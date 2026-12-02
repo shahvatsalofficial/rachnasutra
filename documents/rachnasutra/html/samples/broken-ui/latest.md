@@ -1,6 +1,6 @@
 # RachnaSutra AI - UI/UX audit report
 
-- Generated: 2026-11-30T19:42:06.550Z
+- Generated: 2026-12-02T14:57:59.393Z
 - Mode: static (read-only, no network, no model)
 - Root: `<project>\fixtures\intentionally-broken-ui`
 - Files scanned: 2 (.html: 1, .css: 1)
@@ -25,7 +25,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 1. **Image has no alt attribute** at `index.html:11`. Add a meaningful alt, or alt="" when the image is purely decorative.
 2. **Viewport meta disables or limits zoom** at `index.html:5`. Remove user-scalable=no and any maximum-scale below 2 from the viewport meta.
 3. **Button has no accessible name** at `index.html:13`. Add visible text or an aria-label describing the action.
-4. **Click handler on non-interactive <div> without role or tabindex** at `index.html:12`. Use a real <button> (or <a href>); if impossible, add role, tabindex="0" and key handlers.
+4. **Click handler on non-interactive &lt;div> without role or tabindex** at `index.html:12`. Use a real &lt;button> (or &lt;a href>); if impossible, add role, tabindex="0" and key handlers.
 5. **Focus indicator removed (button:focus, a:focus)** at `styles.css:2`. Keep the default outline or provide a clearly visible :focus-visible style with 3:1 contrast.
 
 ## Coverage
@@ -85,18 +85,18 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Location: `index.html:16`
 - Evidence: `<input type="email" placeholder="Email">`
 - User impact: Screen-reader and voice-control users cannot identify the field; a placeholder alone disappears on input.
-- Fix: Associate a visible <label for> (or wrap the control), or add aria-label when no visible label is possible.
+- Fix: Associate a visible &lt;label for> (or wrap the control), or add aria-label when no visible label is possible.
 - Verify: Click the label to focus the field; check the accessible name in the accessibility tree.
 - Limitations: Labels supplied by a component wrapper or at runtime are not visible to a static scan.
 
-### RS-557c2e61 - Click handler on non-interactive <div> without role or tabindex
+### RS-557c2e61 - Click handler on non-interactive &lt;div> without role or tabindex
 
 - Rule: RS-A11Y-007 | Category: accessibility | Severity: **high** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 2.1.1 Keyboard, 4.1.2 Name, Role, Value
 - Location: `index.html:12`
 - Evidence: `<div class="card" onclick="openCart()">Open cart</div>`
 - User impact: Keyboard and assistive-technology users cannot reach or activate the control.
-- Fix: Use a real <button> (or <a href>); if impossible, add role, tabindex="0" and key handlers.
+- Fix: Use a real &lt;button> (or &lt;a href>); if impossible, add role, tabindex="0" and key handlers.
 - Verify: Operate the control with Tab, Enter and Space only.
 - Limitations: Delegated key handlers elsewhere are not visible to a static scan.
 
@@ -131,7 +131,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - User impact: Low-vision users and anyone in bright light may be unable to read this text.
 - Fix: Darken the text or lighten the background until the ratio is at least 4.5:1.
 - Verify: Re-run the audit; spot-check the rendered colour pair with a contrast tool.
-- Limitations: Measured from literal declarations in one rule. Cascade, opacity, gradients and images are not resolved.
+- Limitations: Measured from the declarations in one rule, with custom properties that have a single value on :root. Cascade, opacity, gradients and images are not resolved.
 
 ### RS-a7e19e39 - Document has no lang attribute
 
@@ -140,7 +140,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Location: `index.html:2`
 - Evidence: `<html>`
 - User impact: Screen readers may pronounce content with the wrong language rules.
-- Fix: Add lang to the <html> element, for example <html lang="en">.
+- Fix: Add lang to the &lt;html> element, for example &lt;html lang="en">.
 - Verify: Re-run the audit; confirm with a screen reader that pronunciation is correct.
 - Limitations: None for the missing attribute; the right language code is a content decision.
 
@@ -162,7 +162,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Location: `index.html:2`
 - Evidence: `<html>`
 - User impact: Users cannot tell tabs, history entries or search results apart.
-- Fix: Add a unique, descriptive <title> in <head>.
+- Fix: Add a unique, descriptive &lt;title> in &lt;head>.
 - Verify: Re-run the audit and check the browser tab.
 - Limitations: A title may be set at runtime by a script.
 
@@ -238,9 +238,9 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Location: `index.html:8`
 - Evidence: `<body>`
 - User impact: Keyboard and screen-reader users cannot jump straight to the primary content.
-- Fix: Wrap the primary content in <main> and add a skip link if there is repeated navigation.
+- Fix: Wrap the primary content in &lt;main> and add a skip link if there is repeated navigation.
 - Verify: Check landmarks with a screen-reader landmark list or the browser accessibility tree.
-- Limitations: A shared layout file may provide <main> for this page.
+- Limitations: A shared layout file may provide &lt;main> for this page.
 
 ### RS-ab30e71b - Vague link text "click here"
 
@@ -294,3 +294,10 @@ CSS custom properties: 0. Literal colour share: 100%.
 - Findings are review aids. Automated checks cannot establish WCAG conformance; manual testing is required.
 - CSS frameworks, CSS-in-JS and runtime-injected markup are only partly visible.
 - No numeric quality score is given because category coverage is partial.
+
+## About this report
+
+- Tool: rachnasutra 0.9.0. Rule set: 33 rules (44a4867b). Date: 2026-12-02T14:57:59.393Z.
+- Not checked: browser runtime, visual review, screen-reader and keyboard testing, Core Web Vitals (lab and field).
+- Checked only in part: accessibility (static), responsive (static), design system, content, performance (static), motion.
+- Automated checks cover only a part of WCAG. Manual review is needed.
