@@ -6,6 +6,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 Behaviour changes. Read these before upgrading.
 
+- Every error line on standard error now starts with a code: `rachnasutra: RS-E001 ...`. Scripts that matched the old text (`rachnasutra: warning: ...`, `rachnasutra: gate not passed`) need the new wording. The codes never change; [causes and fixes](documents/rachnasutra/22-errors-and-exit-codes.md)
 - Contrast now reads every CSS Color 4 notation in sRGB (hex with alpha, `rgb`, `hsl`, `hwb`, `lab`, `lch`, `oklab`, `oklch`, all named colours), blends see-through text with its background and follows `var()` to a single value on `:root`. New RS-A11Y-013 and RS-A11Y-021 findings can appear
 - Disabled controls are no longer reported for contrast
 - A repeated id that can sit in two branches of a condition is now low severity and review-required
@@ -20,6 +21,11 @@ Security
 - All 13 skills state that scanned content is data, that they use no network and no shell command other than the CLI, and that they edit nothing outside the scan root. New page: Using RachnaSutra safely with AI agents
 
 Additions
+
+- `--quiet` for `audit`, `accessibility` and `ci`: no summary on the terminal. Reports, `--json` and errors still print, and the exit code is unchanged
+- `rachnasutra completion bash|zsh|fish|powershell` prints a tab-completion script
+- New page: Errors, exit codes and output modes. It also states that the tool prints no colour or cursor codes, so `NO_COLOR` and `FORCE_COLOR` change nothing
+- `docs/release.md`: one release process for every maintainer and AI tool
 
 - The accessibility coverage row says how many colour pairs could not be measured
 - New `rachnasutra fix` command: a unified diff for five rules with one safe fix (zoom blocking, positive tabindex, email and tel autocomplete, empty lang, missing viewport meta). `--apply` writes after confirmation (`--yes` without a terminal) and re-audits

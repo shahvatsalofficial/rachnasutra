@@ -43,6 +43,12 @@ Write a value as `--key value` or `--key=value`. An unknown flag, a missing valu
 
 A path that does not exist or is not a directory exits 2.
 
+Every error line starts with a code such as `RS-E001`. Causes and fixes: [Errors, exit codes and output modes](../documents/rachnasutra/22-errors-and-exit-codes.md). Output has no colour, spinner or cursor codes, so `NO_COLOR` and `FORCE_COLOR` change nothing. `--quiet` (audit, accessibility, ci) prints no summary; a report on standard output and errors still print.
+
+## completion
+
+`rachnasutra completion bash|zsh|fish|powershell` prints a tab-completion script for command names and flags.
+
 `--fail-on` accepts `critical|high|medium|low|info` or `confirmed-critical` (any confirmed finding with severity critical or high).
 
 ## Config: `rachnasutra.config.json`

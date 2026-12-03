@@ -4,7 +4,7 @@
     "name": "rachnasutra",
     "version": "0.9.0"
   },
-  "generatedAt": "2026-11-30T19:42:06.550Z",
+  "generatedAt": "2026-12-02T14:57:59.393Z",
   "root": "<project>\\fixtures\\intentionally-broken-ui",
   "mode": "static",
   "filesScanned": 2,
@@ -278,7 +278,7 @@
       "user_impact": "Low-vision users and anyone in bright light may be unable to read this text.",
       "recommended_fix": "Darken the text or lighten the background until the ratio is at least 4.5:1.",
       "verification": "Re-run the audit; spot-check the rendered colour pair with a contrast tool.",
-      "limitations": "Measured from literal declarations in one rule. Cascade, opacity, gradients and images are not resolved.",
+      "limitations": "Measured from the declarations in one rule, with custom properties that have a single value on :root. Cascade, opacity, gradients and images are not resolved.",
       "file": "styles.css",
       "line": 1,
       "evidence": [

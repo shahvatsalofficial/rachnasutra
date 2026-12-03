@@ -8,6 +8,8 @@ import { BrowserMissing, pageUrls, runBrowserAudit, saveScreenshot } from './bro
 import { CONFIG_FILE, SEVERITY_ORDER, UsageError, assignIds, loadConfig, readConfigJson, runAudit, toolVersion, validateConfig } from './audit.js';
 import { applyFixes, planFixes } from './fix.js';
 import { exists } from './fsutil.js';
+import { completionScript, SHELLS } from './completion.js';
+import { errorLine } from './errors.js';
 import { commandHelp, suggest } from './help.js';
 import { redactPaths } from './privacy.js';
 import { PARTIAL_NOTICE, renderFixPlanHtml, renderFixPlanMarkdown, renderHistoryHtml, renderHistoryMarkdown, renderHtml, renderJson, renderMarkdown, renderSarif, renderTokensHtml, renderTokensMarkdown, renderVerifyHtml, renderVerifyMarkdown, type HistoryRow } from './report.js';
@@ -18,7 +20,7 @@ const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, e
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
 const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes']);
-const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes']);
+const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
 const FORMATS = ['json', 'md', 'html', 'sarif'];
@@ -54,6 +56,7 @@ Deterministic commands (no AI, no network, read-only unless noted):
 Browser mode (real browser, exit 3 only when Playwright is not installed):
   audit --mode browser [path]   screenshot, axe-core, overflow at 320-1440px and Lighthouse, then the static audit
                                 (--url <address> for a running site, --routes /,/about for several pages)
+  completion <shell>            print a tab-completion script: bash, zsh, fish or powershell
   visual baseline [path]        save .rachnasutra/visual/baseline.png
   visual compare [path]         screenshot again and compare bytes to the baseline
 
@@ -61,7 +64,7 @@ Options:
   --json  --no-report  --dry-run  --force  --host <id>  --target <dir>  --out <dir>  --format <list>
   --fail-on <sev|confirmed-critical>  --allow-empty  --allow-partial  --no-excerpts  --redact-paths
   --report <file>  --mode static|browser
-  --suggest  --apply  --yes  --baseline [file]  --verbose  --version  --help
+  --suggest  --apply  --yes  --baseline [file]  --quiet  --verbose  --version  --help
   Values may be written as --key value or --key=value. Unknown flags are an error.
 
   --baseline      gate only on findings that are not in this file (config key "baseline" also works)
@@ -69,6 +72,10 @@ Options:
   --allow-partial let a gate pass when the scan was partial
   --no-excerpts   leave source excerpts and the absolute project path out of reports
   --redact-paths  replace file paths in reports with stable placeholders
+  --quiet         print no summary (audit, accessibility, ci); reports, --json and errors still print
+
+Output is plain text with no colour, spinner or cursor codes, so NO_COLOR and FORCE_COLOR change nothing.
+Every error starts with a code, RS-E001 and so on. Causes and fixes: documents/rachnasutra/22-errors-and-exit-codes.md
 
 Help for one command: rachnasutra <command> --help
 
@@ -218,7 +225,7 @@ async function emitAudit(res: AuditResult, args: Args): Promise<void> {
     else if (formats.includes('md')) write(renderMarkdown(res));
     else if (formats.includes('sarif')) write(JSON.stringify(renderSarif(res), null, 2));
     else if (formats.includes('html')) write(renderHtml(res));
-    else write(textSummary(res));
+    else if (!args.flags.quiet) write(textSummary(res));
     return;
   }
   const files: Record<string, string> = {
@@ -233,7 +240,7 @@ async function emitAudit(res: AuditResult, args: Args): Promise<void> {
   }
   const html = written.find((w) => w.endsWith('.html'));
   const hint = html && !args.flags['dry-run'] ? `\n\nOpen the report in your browser: ${html}` : '';
-  write(`${args.flags['dry-run'] ? 'Would write' : 'Wrote'}:\n${written.map((w) => `  ${w}`).join('\n')}\n${textSummary(res)}${hint}`);
+  if (!args.flags.quiet) write(`${args.flags['dry-run'] ? 'Would write' : 'Wrote'}:\n${written.map((w) => `  ${w}`).join('\n')}\n${textSummary(res)}${hint}`);
 }
 
 async function writeReadable(dir: string, base: string, md: string, html: string, dry: boolean): Promise<void> {
@@ -275,6 +282,7 @@ async function main(): Promise<number> {
   for (const flag of ['no-excerpts', 'redact-paths']) {
     if (args.flags[flag] && !['audit', 'accessibility', 'ci', 'export'].includes(cmd)) throw new UsageError(`--${flag} does not apply to ${cmd}.`);
   }
+  if (args.flags.quiet && !['audit', 'accessibility', 'ci'].includes(cmd)) throw new UsageError(`--quiet does not apply to ${cmd}.`);
   for (const flag of ['suggest', 'apply', 'yes']) {
     if (args.flags[flag] && cmd !== 'fix') throw new UsageError(`--${flag} applies to fix only.`);
   }
@@ -385,7 +393,7 @@ async function main(): Promise<number> {
       const config = await loadConfig(target);
       const baselinePath = args.flags.baseline || config.baseline ? await baselineFile(target, config.baseline, args.flags.baseline) : undefined;
       const accepted = baselinePath ? await readBaseline(baselinePath) : null;
-      if (baselinePath && !accepted) throw new UsageError(`No baseline at ${baselinePath}. Create it with: rachnasutra baseline`);
+      if (baselinePath && !accepted) throw new UsageError(`No baseline at ${baselinePath}. Create it with: rachnasutra baseline`, 'RS-E003');
       const res = await runAudit(target, { config, uncapped: Boolean(accepted), ...(cmd === 'accessibility' ? { categories: ['accessibility'] } : {}) });
       const browserErrors: string[] = [];
       if (cmd === 'audit' && args.flags.mode === 'browser') {
@@ -397,7 +405,7 @@ async function main(): Promise<number> {
           for (const error of browser.errors) {
             browserErrors.push(error);
             res.limitations.push(`Browser tool error: ${error}`);
-            process.stderr.write(`rachnasutra: browser tool error: ${error}\n`);
+            process.stderr.write(errorLine('RS-E022', `Browser tool error: ${error}`));
           }
           res.limitations.push(`Browser ${browser.channel}. Screenshot: ${browser.screenshot}. ${browser.lighthouse}`);
           const runtime = res.coverage.find((c) => c.category === 'browser runtime');
@@ -430,7 +438,7 @@ async function main(): Promise<number> {
       if (accepted) applyBaseline(res, accepted);
       if (args.flags['no-excerpts']) stripSource(res);
       if (args.flags['redact-paths']) redactPaths(res);
-      if (!res.filesScanned) process.stderr.write('rachnasutra: warning: no supported file was scanned.\n');
+      if (!res.filesScanned) process.stderr.write(errorLine('RS-E030', 'Warning: no supported file was scanned.'));
       if (cmd === 'ci') {
         if (!args.flags.format && !args.flags.out) args.flags.json = true;
       } else if (!args.flags.json && !args.flags.format && !args.flags.out && !args.flags['no-report']) {
@@ -444,7 +452,7 @@ async function main(): Promise<number> {
       if (code !== EXIT.ok || !threshold) return code;
       const gap = browserErrors.length ? `A browser check did not run: ${browserErrors[0]}` : gateGap(res, args.flags);
       if (!gap) return EXIT.ok;
-      process.stderr.write(`rachnasutra: gate not passed. ${gap}\n`);
+      process.stderr.write(errorLine('RS-E020', `Gate not passed. ${gap}`));
       return EXIT.error;
     }
 
@@ -455,7 +463,7 @@ async function main(): Promise<number> {
       const res = await runAudit(target, { config, uncapped: true });
       const gap = gateGap(res, args.flags);
       if (gap) {
-        process.stderr.write(`rachnasutra: baseline not written. ${gap}\n`);
+        process.stderr.write(errorLine('RS-E021', `Baseline not written. ${gap}`));
         return EXIT.error;
       }
       const next = nextBaseline(res, previous);
@@ -568,7 +576,7 @@ async function main(): Promise<number> {
       if (args.flags.report) {
         const { errors, comparison } = await compareToReport(path.resolve(String(args.flags.report)), target);
         if (errors.length || !comparison) {
-          process.stderr.write(`Report invalid:\n${errors.map((e) => `  - ${e}`).join('\n')}\n`);
+          process.stderr.write(`rachnasutra: RS-E040 Report invalid:\n${errors.map((e) => `  - ${e}`).join('\n')}\n`);
           return EXIT.verifyFailed;
         }
         const c = comparison;
@@ -646,6 +654,13 @@ async function main(): Promise<number> {
       return errs.length ? EXIT.usage : EXIT.ok;
     }
 
+    case 'completion': {
+      const script = completionScript(args.pos[0] ?? '');
+      if (!script) throw new UsageError(`completion needs a shell: ${SHELLS.join(', ')}.`);
+      process.stdout.write(script);
+      return EXIT.ok;
+    }
+
     default:
       if (NOT_AVAILABLE.includes(cmd)) return EXIT.notAvailable;
       process.stderr.write(`Unknown command "${cmd}".\n${HELP}`);
@@ -656,7 +671,7 @@ async function main(): Promise<number> {
 main().then(
   (code) => process.exit(code),
   (e: Error) => {
-    process.stderr.write(`rachnasutra: ${e.message}\n`);
+    process.stderr.write(errorLine(e instanceof UsageError ? e.code : 'RS-E010', e.message));
     if (process.argv.includes('--verbose')) process.stderr.write(`${e.stack}\n`);
     process.exit(e instanceof UsageError ? EXIT.usage : EXIT.error);
   },

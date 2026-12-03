@@ -32,7 +32,9 @@
 | Container image | implemented | `Dockerfile`, static CLI, no browser. Built on GitHub Actions Ubuntu. Not built on the maintainer PC |
 | API or local-model provider modes | planned | Skills use the host model today |
 | Report viewer dashboard | partial | One HTML report per run, plus `history` counts |
-| Rule examples and per-rule tests | implemented | 33 rules, 177 tests |
+| Rule examples and per-rule tests | implemented | 33 rules, 259 tests |
+| `fix`, baseline gate, disable comments with reasons, privacy modes | implemented | see [User guide](05-user-guide.md) |
+| Error codes, `--quiet`, shell completion | implemented | [Errors, exit codes and output modes](22-errors-and-exit-codes.md) |
 | `history` command | implemented | Markdown and HTML counts of saved JSON reports |
 | Dockerfile | implemented | Static CLI only |
 | Gujarati README | implemented | `README.gu.md` |
@@ -44,31 +46,29 @@
 
 ### Next: rule depth and confidence
 
-1. ~~Dedicated true-positive and false-positive tests for every rule~~ (done in 0.2.0).
-2. JSX style-object and basic CSS-in-JS contrast analysis.
-3. CSS variable resolution within a file for contrast.
-4. Honour `failOn` from config in gating commands (done; tested).
-5. Tagged releases and a published package.
+1. Maturity label and published precision and recall for every rule.
+2. Explain pages for every rule.
+3. A programmatic Node API and a semver policy for output.
 
 ### Evidence and trust
 
 1. A blind re-test on repositories not used to tune the rules, and independent labelling of findings.
 2. Live smoke tests of each host adapter.
-3. Rules for `role="img"` elements, CSS-variable contrast and JSX style objects, informed by the ACT misses.
+3. Dogfooding: the tool's own reports and site checked with its own rules and with manual screen-reader tests.
 
 ### Then: runtime evidence
 
-1. Optional Playwright module: viewport screenshots, keyboard path, focus order. Requires explicit authorization, origin allowlist and screenshot masking.
-2. Optional axe-core integration mapped to the same finding schema.
-3. Visual baseline and comparison with environment-specific snapshots; missing baseline is an error, not a pass.
-4. Optional Lighthouse integration with lab and field data kept apart.
+1. Browser mode v2: keyboard walk, zoom, emulation, annotated evidence.
+2. Visual comparison with a perceptual diff instead of a byte compare.
+3. Lighthouse lab data kept apart from field data.
 
 ### Later: platform and community
 
-1. Live smoke tests for each host adapter and upgrade of support labels.
+1. A GitHub Action, a pre-commit hook and an editor extension.
 2. Windsurf and Kiro adapters.
-3. Dockerfile and server mode documentation.
-4. Rule contributions from the community with a stable rule-change log.
+3. Framework-aware parsing, monorepo support and a watch mode.
+
+The same list, with the reasons, is in [ROADMAP.md](../../ROADMAP.md).
 
 ## Non-goals
 
@@ -78,11 +78,11 @@ Telemetry, hosted accounts, mandatory API keys, automatic global installs, numer
 
 Semantic versioning. The report `schemaVersion` changes independently. Rule additions are minor changes; changing a rule's default severity or removing a rule is called out in `CHANGELOG.md`.
 
-## Known gaps in 0.2.0
+## Known gaps
 
 | Gap | Impact | Plan |
 |---|---|---|
-| Cross-platform results | Local runs: Windows with Node 20, 22, 24 and 26. Linux is in the blocking CI matrix. macOS is not run: GitHub cancels the job before a runner starts | Do not claim a macOS result |
+| Cross-platform results | Windows and Linux with Node 20, 22, 24 and 26 run in the blocking CI matrix. macOS is not run: GitHub cancels the job before a runner starts | Do not claim a macOS result |
 | Spec folders (`packages/`, `workflows/`, `rules/`, `adapters/`) not created | None functionally; avoids empty modules | Split when browser module lands |
 | Social preview image must be uploaded in the GitHub UI | Link previews show the default image until then | `assets/social-preview.png` is ready to upload |
 | Host adapters unverified live | Install may need path tweaks for some hosts | Live smoke tests |

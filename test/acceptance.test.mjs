@@ -93,7 +93,7 @@ test('findings over the per-file limit are counted in the summary and every repo
   const json = JSON.parse(await readFile(path.join(out, 'latest.json'), 'utf8'));
   assert.equal(json.capped.find((c) => c.rule === 'RS-A11Y-001').more, 3);
   const empty = await tmp('none');
-  assert.match(cli('audit', empty, '--no-report').stderr, /warning: no supported file/);
+  assert.match(cli('audit', empty, '--no-report').stderr, /RS-E030 Warning: no supported file/);
 });
 
 async function everyFile(dir) {

@@ -3,6 +3,10 @@
   "version": "2.1.0",
   "runs": [
     {
+      "properties": {
+        "ruleSet": "44a4867b",
+        "notice": "Automated checks cover only a part of WCAG. Manual review is needed."
+      },
       "tool": {
         "driver": {
           "name": "RachnaSutra AI",
