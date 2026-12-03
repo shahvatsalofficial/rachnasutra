@@ -1,8 +1,20 @@
-# Five-minute tour
+# Tutorial: your first 15 minutes
 
-This page takes you from nothing to a fixed, verified page in about five minutes. Every command and every output below was run for real on the sample pages in this repository; nothing is mocked. You need Node.js 20 or newer. You do **not** need an account, an API key or a network connection after the first download.
+This page takes you from nothing to a fixed, verified page in about 15 minutes. Every command and every output below was run for real on the sample pages in this repository; nothing is mocked. You need Node.js 22 or newer. You do **not** need an account, an API key or a network connection after the first download.
 
 ![How RachnaSutra works end to end: your project is audited into reports, you read and fix, verify proves the fix, and a CI gate keeps it fixed](diagrams/how-it-works.svg "The whole loop in one picture. Steps 1 to 4 take minutes; 5 to 8 are the habit that keeps a site accessible.")
+
+## Step 0. Get the sample project
+
+Practise on a small page with known problems. It ships inside the package. Run these in an empty folder:
+
+```bash
+npm install rachnasutra
+node -e "require('fs').cpSync('node_modules/rachnasutra/fixtures/intentionally-broken-ui','sample',{recursive:true})"
+cd sample
+```
+
+To check your own project instead, skip this step and run the commands in your project folder.
 
 ## Step 1. Run the audit
 
@@ -100,8 +112,10 @@ Four fixed, nothing new broken (`Introduced: 0`). If a change introduces a new f
 Add one line to your CI so a confirmed high-severity problem can never be merged again:
 
 ```bash
-npx rachnasutra ci .
+npx rachnasutra ci . > rachnasutra.json
 ```
+
+`ci` prints the JSON report, so this saves it to a file. On the sample it exits with code 1, because confirmed high problems are left.
 
 ![CI gate: a pull request runs rachnasutra ci; exit 0 allows the merge, exit 1 blocks it](diagrams/ci-gate.svg "Only confirmed, deterministic findings fail the build by default, never opinions.")
 

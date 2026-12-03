@@ -78,6 +78,8 @@ Output is plain text with no colour, spinner or cursor codes, so NO_COLOR and FO
 Every error starts with a code, RS-E001 and so on. Causes and fixes: documents/rachnasutra/22-errors-and-exit-codes.md
 
 Help for one command: rachnasutra <command> --help
+Questions in plain words: https://shahvatsalofficial.github.io/rachnasutra/14-faq-and-glossary.html
+Something not working: https://shahvatsalofficial.github.io/rachnasutra/24-troubleshooting.html
 
 Exit codes: 0 ok | 1 findings at/above threshold | 2 usage | 3 not available | 4 verify failed
             5 error, or a gate that could not see the whole project

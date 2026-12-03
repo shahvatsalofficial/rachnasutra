@@ -4,6 +4,11 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- Plain-language FAQ (32 questions, one source for the README, the docs site and `faq.json`), a glossary page, guides by role, a troubleshooting page, and the tour rewritten as a first-15-minutes tutorial with a sample project
+- Tests keep the FAQ short, readable and free of unexplained short forms
+- `rachnasutra --help` links to the FAQ and troubleshooting
+- Fixed: the tour named Node.js 20; the tool needs Node.js 22 or newer
+
 ## 0.10.0
 
 Behaviour changes. Read these before upgrading.

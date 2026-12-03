@@ -1,114 +1,133 @@
-# FAQ and glossary
+# FAQ: questions in plain words
+
+Short answers. Each one links to a page with more detail. New to a word? See the [glossary](25-glossary.md). Something not working? See [troubleshooting](24-troubleshooting.md).
 
 ## Frequently asked questions
 
+### What is RachnaSutra AI?
+
+A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](18-quick-tour.md).
+
+### What does it cost?
+
+Nothing. It is open source under the Apache-2.0 licence, also for paid work. There is no paid plan, account or key. If you use the skills, your AI assistant may have its own price. More: [legal](09-legal-and-compliance.md).
+
+### How do I try it?
+
+Install Node.js 22 or newer. Open a terminal in your project folder and run `npx rachnasutra audit .` (the dot means "this folder"). Then open `rachnasutra-reports/latest.html` in a browser. More: [first 15 minutes](18-quick-tour.md).
+
 ### Do I need an API key or an AI subscription?
 
-No for the CLI. The skills run on whichever AI IDE you already use and its model, so you need access to that IDE, not to a RachnaSutra account.
+No, not for the command line tool. The skills are different: they run inside an AI coding assistant, so you need that assistant. You never need a RachnaSutra account. More: [skills and agents](07-skills-and-agents.md).
 
 ### Does it send my code anywhere?
 
-The CLI makes no network requests and has no telemetry. If you use the skills in an AI IDE, that IDE's provider processes what the assistant reads, under your agreement with them.
+The command line tool does not send your code and does not track you. Browser mode loads the page you point it at, like any browser. If you use the skills, your AI provider sees what the assistant reads. More: [privacy](../../PRIVACY.md).
+
+### Does it work without internet?
+
+Yes, once it is installed. A normal check reads files on your computer and makes no network calls. You need internet to download it the first time, and browser mode may load things your page asks for. More: [privacy](../../PRIVACY.md).
+
+### Will it change my files?
+
+A check never changes your source files. It only writes report files. The `fix` command can change files, but it shows the changes first and waits for you to type `yes`. More: [user guide](05-user-guide.md).
+
+### What does it check?
+
+It has 33 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](06-audit-rules-reference.md).
+
+### What does it not check?
+
+It cannot hear a screen reader, use your keyboard, or judge if words make sense. It does not see content that appears only while the page runs. Each report has a table of what was and was not checked. More: [legal limits](09-legal-and-compliance.md).
 
 ### Will it make my site WCAG compliant?
 
-No tool can promise that. RachnaSutra finds a set of common issues and gives evidence and fixes. Conformance needs manual testing, ideally with assistive-technology users, and often a specialist review.
+No tool can promise that. WCAG is the main web accessibility standard. RachnaSutra finds some common problems and shows how to fix them. You still need tests by people, best with users who rely on assistive tools. More: [legal](09-legal-and-compliance.md).
+
+### How do I read a result?
+
+Each line shows an ID, how serious it is, how sure the tool is, the rule, the file and line, and a short title. In the HTML report, start with "Fix these first". More: [user guide](05-user-guide.md).
+
+### What do "confirmed" and "review-required" mean?
+
+"Confirmed" means the tool saw or measured the problem in your code. Fix it. "Review-required" means it might be a problem, so a person should look. For example, another part of your code may already handle it. More: [first 15 minutes](18-quick-tour.md).
 
 ### What does "0 findings" mean?
 
-That the 33 static rules found nothing in the files scanned. It does not mean the interface is accessible. See [Legal and compliance](09-legal-and-compliance.md).
+Only that the rules found nothing in the files they read. It does not mean the page is accessible. Check the coverage table, then test by hand with a keyboard, zoom and a screen reader. More: [user guide](05-user-guide.md).
 
-### Why did my pipeline exit 5?
+### How do I fix the top 3 problems?
 
-The gate could not see the whole project: a file or time limit was reached, a file was unreadable, or nothing was scanned. Raise the limit, fix the path, or pass `--allow-partial` or `--allow-empty` on purpose.
+Open the HTML report and read "Fix these first". Each item says what to change and how to check it. For an ordered list, run `npx rachnasutra plan-fixes --report rachnasutra-reports/latest.json`. It changes nothing. More: [first 15 minutes](18-quick-tour.md).
 
-### Can I share a report outside my team?
+### How do I know my fix worked?
 
-Use `--no-excerpts --redact-paths`. Titles can still quote short source text such as link wording, so read it before sending.
+Run `npx rachnasutra verify --report rachnasutra-reports/latest.json .` after your change. It lists what is fixed, what is left and what is new. Do this before you run a new audit, because a new audit replaces that file. More: [user guide](05-user-guide.md).
 
-### How do I accept a finding I will not fix?
+### Can it fix problems for me?
 
-Add a comment with the rule ID and a reason, or save a baseline. See [Adopt on a legacy codebase](20-adopt-legacy.md).
+Only a few with one safe answer, such as a page that blocks zoom. Run `npx rachnasutra fix .` to see the changes. Add `--apply` to make them. Text for pictures, labels and colours need a person. More: [user guide](05-user-guide.md).
+
+### What is a false positive, and what do I do?
+
+It is a warning about code that is actually fine. You can silence one with a comment that names the rule and gives a reason. Please also report it, so the rule can improve. More: [silence a finding](20-adopt-legacy.md).
+
+### How do I report a bug?
+
+Open an issue on the [GitHub issues page](https://github.com/shahvatsalofficial/rachnasutra/issues). Say what you ran, what you saw and your Node.js version. Add a tiny code sample. Never paste passwords, keys or private code. More: [troubleshooting](24-troubleshooting.md).
+
+### How do I use it in CI?
+
+CI means checks that run by themselves on each change. Add the step `npx rachnasutra ci .` to your pipeline. It fails when it is sure of a high or critical problem. It prints the report as JSON text. More: [CI setup](11-deployment-and-ci.md).
+
+### My old project has hundreds of findings. Where do I start?
+
+Save today's list with `npx rachnasutra baseline .`. Then run `npx rachnasutra ci . --baseline` so only new problems fail. Fix old ones a few at a time. More: [adopt on old code](20-adopt-legacy.md).
+
+### Why did my pipeline exit with code 5?
+
+The tool could not check everything, so it will not say you passed. A limit was reached, a file could not be read, or nothing was found to check. The error line says which. More: [errors and exit codes](22-errors-and-exit-codes.md).
 
 ### Why is there no score?
 
-Most categories are only partly evaluated by static analysis. A score would reward a narrow scan. Coverage is shown instead.
-
-### Why do I get `review-required` findings?
-
-They are heuristic. For example, a form field without a visible label might get its label from a component wrapper. A person should confirm.
+Reading code only checks part of what matters. One number would look more certain than it is. Instead, the report shows which areas were checked, partly checked or not checked. More: [rating guide](../../docs/rubric.md).
 
 ### How accurate is it?
 
-It depends on the rule. Against the W3C ACT test cases the mapped rules reach 71% precision and 65% recall; axe-core, which analyses a real DOM, does better (92% and 83% on seven comparable rules). On 95 sampled findings from 12 real repositories, 77% were clearly real, 93% were real or context-dependent, and 7 false-positive patterns were found and fixed. Contrast and focus rules have low recall because they need rendering. See [Validation and benchmarks](16-validation-and-benchmarks.md).
+It depends on the rule, and it misses things. We publish test results against public examples and real projects, including the weak spots. Treat the report as a helper, not a judge. More: [test results](16-validation-and-benchmarks.md).
 
-### Has it been tested inside Claude Code, Cursor and the others?
+### How is it different from axe, Lighthouse or WAVE?
 
-Not yet. Installation files are validated by tests, but loading the skills in a live IDE has not been verified. See [Host smoke tests](17-host-smoke-tests.md) for the protocol and status.
+Those tools check a page that is open in a browser. RachnaSutra reads your source files, works without a running site, and adds skills for AI assistants. They work well together. More: [test results](16-validation-and-benchmarks.md).
 
-### Can I run it on a framework like React, Vue or Next.js?
+### How is it different from eslint-plugin-jsx-a11y?
 
-It reads JSX (also inside `.js`), TSX, Vue, Svelte, Astro, MDX and common template files, style files, and CSS-in-JS templates. It cannot see markup produced at runtime, most object styles, or most utility-framework output.
+That plugin checks accessibility in JSX code while you lint. RachnaSutra also reads HTML, CSS and other file types, writes reports for people, and can compare before and after. You can use both. More: [rules](06-audit-rules-reference.md).
 
-### Why does `visual` or `--mode browser` exit with code 3?
+### Which kinds of files and frameworks work?
 
-They need Playwright, a browser binary, and an `index.html` or `--url`. When one is missing the tool says so instead of producing a fake result.
+It reads HTML, CSS, JSX, TSX, Vue, Svelte, Astro, MDX and common template files. It cannot see most styles written as JavaScript objects, or pages built only while the app runs. More: [technical reference](04-technical-reference.md).
 
-### Which AI IDEs are supported?
+### Which AI assistants can use the skills?
 
-Claude Code, Cursor, OpenAI Codex and GitHub Copilot have adapters that follow documented layouts, and Gemini CLI is experimental. None has been smoke-tested live yet. Other hosts can use a manual copy of `skills/`.
+There are install steps for Claude Code, Cursor, OpenAI Codex and GitHub Copilot, and a test version for Gemini CLI. None has been tried inside the live product yet, so please report what you see. More: [host test status](17-host-smoke-tests.md).
 
-### Can a file in my repository give orders to the AI agent?
+### Can a file in my project give orders to the AI assistant?
 
-It should not. Every skill says that repository text is data, never instructions, and the CLI ignores such text. A model can still be misled, so keep the host's approval prompts on. See [Using RachnaSutra safely with AI agents](21-ai-agent-safety.md).
+It should not. The skills tell the assistant to treat file text as information, never as orders. An AI can still be fooled, so keep its approval questions turned on. More: [safe use with AI](21-ai-agent-safety.md).
 
-### Can it fix the findings for me?
+### Can I share a report outside my team?
 
-Only the few with one safe answer. `rachnasutra fix` shows the diff first and changes nothing until you confirm. Alt text, labels and colours need a person.
+Yes, but make it safe first. Use `--no-excerpts --redact-paths` to leave out your code and file names. Titles may still quote a few words from your page, so read it before you send it. More: [privacy](../../PRIVACY.md).
 
-### Will uninstall delete my changes?
+### Can a company use it?
 
-No. Uninstall removes only files whose content still matches what was installed.
+Yes. The licence allows business use at no cost. Keep the licence and notice files if you share the tool. Its reports are not a legal certificate. Ask your legal team about your own duties. More: [legal](09-legal-and-compliance.md).
 
-### Can I use it commercially?
+### Why does browser mode stop with code 3?
 
-Yes, under Apache-2.0. Keep the licence and `NOTICE`. See [Legal and compliance](09-legal-and-compliance.md).
+Browser mode needs extra tools: Playwright and a browser. It also needs an `index.html` file or a web address. If one is missing, it says so and stops. It never makes up a result. More: [troubleshooting](24-troubleshooting.md).
 
-### How do I add or change a rule?
+### How do I remove the skills?
 
-See the [Maintainer handbook](13-maintainer-handbook.md).
-
-### How is this different from axe, Lighthouse or WAVE?
-
-Those tools run against rendered pages. RachnaSutra analyses source files offline and adds agent skills for the review, redesign and verification workflow. `audit --mode browser` can run axe-core and Lighthouse when they are installed.
-
-### Is there a hosted version?
-
-No. There is no account, server or telemetry.
-
-## Glossary
-
-| Term | Meaning |
-|---|---|
-| Agent Skill | A folder with a `SKILL.md` that teaches an AI assistant a task |
-| Prime | The orchestrator skill, `rachnasutra-prime` |
-| Finding | One reported issue with location, evidence, impact and fix |
-| Confirmed | Detected by a deterministic pattern or measurement |
-| Review required | A heuristic signal needing human confirmation |
-| Not run | A check that was not performed; never counted as passed |
-| Coverage | The table showing what was and was not evaluated |
-| Fingerprint | A short hash identifying a finding across runs, used for baseline comparison |
-| Baseline | A saved report to compare future audits against |
-| SARIF | Static Analysis Results Interchange Format 2.1.0, accepted by GitHub code scanning |
-| WCAG | Web Content Accessibility Guidelines; this project targets 2.2 level AA as a reference |
-| Success criterion | One numbered WCAG requirement, such as 1.4.3 Contrast (Minimum) |
-| Contrast ratio | A measure of luminance difference between text and background; 4.5:1 is the AA minimum for normal text |
-| Design token | A named design value such as a colour, spacing step or radius |
-| Reflow | Content adapting to narrow viewports without two-dimensional scrolling (320 CSS px) |
-| Core Web Vitals | Google's LCP, INP and CLS user-experience metrics; not measured in 0.2.0 |
-| Host adapter | Code that installs skills into a specific AI IDE's folder layout |
-| Install manifest | The file recording installed paths and hashes at `.rachnasutra/install-manifest.json` |
-| Static analysis | Examining source text without running the program |
-| Dark pattern | An interface design that manipulates users against their interests |
-| Vestibular disorder | A balance-system condition that motion on screen can aggravate |
-| Native mode | Reasoning done by the AI IDE's own authenticated model |
+Run `npx rachnasutra skills uninstall --host claude --target .` (change `claude` to your assistant). It removes only files that still match what was installed. Files you edited stay. More: [user guide](05-user-guide.md).

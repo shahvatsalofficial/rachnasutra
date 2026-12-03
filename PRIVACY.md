@@ -37,6 +37,8 @@ Reports hold file paths and short source excerpts. Known secret patterns are mas
 
 A test runs the command line with every outgoing connection, DNS lookup and `fetch` made to fail. Another test checks that the reports and the documentation site load nothing from another server. These tests do not cover browser mode, whose traffic depends on the page you test, or the AI host that runs the skills.
 
+Questions in plain words: [FAQ](documents/rachnasutra/14-faq-and-glossary.md).
+
 ## Claims
 
 RachnaSutra AI does not say that a product is compliant with WCAG, the ADA, Section 508 or EN 301 549. Automated checks cover only a part of WCAG, and manual review is needed.

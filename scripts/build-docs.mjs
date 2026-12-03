@@ -2,6 +2,7 @@
 // Usage: node scripts/build-docs.mjs
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
+import { parseFaq, withFaq, faqJson } from './faq.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const srcDir = path.join(root, 'documents', 'rachnasutra');
@@ -149,11 +150,19 @@ function convert(md) {
 const CSS = readFileSync(path.join(import.meta.dirname, 'docs-style.css'), 'utf8');
 const JS = readFileSync(path.join(import.meta.dirname, 'docs-script.js'), 'utf8');
 
+// Each question becomes a <details> block, so the FAQ opens and closes without JavaScript.
+function faqDetails(md) {
+  const [head, rest] = md.replace(/\r\n/g, '\n').split(/^## Frequently asked questions$/m);
+  const blocks = parseFaq(md).map((f) => `<details id="${slug(f.question)}"><summary>${inline(f.question)}</summary><p>${inline(f.answer)}</p></details>`);
+  const after = /^## /m.exec(rest);
+  return `${head}## Frequently asked questions\n\n${blocks.join('\n\n')}\n\n${after ? rest.slice(after.index) : ''}`;
+}
+
 // Sidebar groups and reading order. Files are matched by their number prefix.
 const GROUPS = [
-  ['Start here', ['00', '18', '19', '05', '20']],
+  ['Start here', ['00', '18', '23', '19', '05', '20', '24']],
   ['Understand', ['01', '02', '03', '07']],
-  ['Reference', ['04', '06', '15', '14']],
+  ['Reference', ['04', '06', '15', '22', '14', '25']],
   ['Trust and evidence', ['08', '09', '10', '16', '17']],
   ['Operate and contribute', ['11', '12', '13']],
 ];
@@ -162,8 +171,8 @@ const loaded = files.map((f) => {
   const md = readFileSync(path.join(srcDir, f), 'utf8');
   const title = /^#\s+(.*)$/m.exec(md)?.[1].replace(/`/g, '') ?? f;
   const desc = (md.split('\n').find((l) => l.trim() && !l.startsWith('#') && !l.startsWith('>') && !l.startsWith('|') && !l.startsWith('-') && !l.startsWith('!')) ?? '').replace(/[*`[\]]/g, '').replace(/\(([^)]+)\)/g, '').slice(0, 200);
-  const { html, toc } = convert(md);
-  return { num: f.slice(0, 2), file: f, out: f.replace(/\.md$/, '.html'), title, desc, html, toc, text: md.replace(/[#*`|>\-]/g, ' ').replace(/\s+/g, ' ') };
+  const { html, toc } = convert(f.startsWith('14-') ? faqDetails(md) : md);
+  return { num: f.slice(0, 2), file: f, out: f.replace(/\.md$/, '.html'), title, desc, html, toc, text: md.replace(/\]\([^)]*\)/g, ' ').replace(/[#*`|>\-[\]]/g, ' ').replace(/\s+/g, ' ') };
 });
 const listed = new Set(GROUPS.flatMap(([, n]) => n));
 const groups = GROUPS.map(([name, nums]) => ({ name, items: nums.map((n) => loaded.find((d) => d.num === n)).filter(Boolean) }));
@@ -188,7 +197,7 @@ const home = existsSync(homePath)
   ? { file: 'home.html', out: 'index.html', home: true, group: '', title: 'RachnaSutra AI: UI/UX audit and accessibility agent skills for Claude Code, Cursor, Codex, Copilot and Gemini CLI', desc: 'Open-source UI/UX and accessibility auditor. One command writes Markdown, HTML and JSON reports with file and line evidence, a fix-and-verify loop, a CI gate, and 13 agent skills. No API key, no telemetry.', html: fill(readFileSync(homePath, 'utf8')), toc: [], text: fill(readFileSync(homePath, 'utf8')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') }
   : null;
 
-const searchIndex = [...(home ? [home] : []), ...docs].map((d) => ({ t: d.title.length > 80 ? 'RachnaSutra AI home' : d.title, u: d.out, x: d.text.slice(0, 6000) }));
+const searchIndex = [...(home ? [home] : []), ...docs].map((d) => ({ t: d.title.length > 80 ? 'RachnaSutra AI home' : d.title, u: d.out, x: d.text.slice(0, d.file?.startsWith('14-') ? 20000 : 6000) }));
 
 const THEME_INIT = "try{var t=localStorage.getItem('rs-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}";
 const TOPNAV = [['Docs', '00-overview.html'], ['Tour', '18-quick-tour.html'], ['Scenarios', '19-real-world-scenarios.html'], ['Rules', '06-audit-rules-reference.html'], ['Trust', '16-validation-and-benchmarks.html']];
@@ -260,7 +269,7 @@ ${body}
 <footer class="site-foot">
 <div class="foot-in">
 <div class="foot-brand"><a class="brand" href="index.html"><img class="logo" src="images/logo.svg" alt="" width="32" height="32"><span>RachnaSutra <b>AI</b></span></a><p>Find, fix and prove UI and accessibility problems. Open source, offline, no API key.</p></div>
-<div><h2>Learn</h2><ul><li><a href="18-quick-tour.html">Five-minute tour</a></li><li><a href="19-real-world-scenarios.html">Scenarios</a></li><li><a href="05-user-guide.html">User guide</a></li><li><a href="14-faq-and-glossary.html">FAQ</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="18-quick-tour.html">First 15 minutes</a></li><li><a href="19-real-world-scenarios.html">Scenarios</a></li><li><a href="05-user-guide.html">User guide</a></li><li><a href="14-faq-and-glossary.html">FAQ</a></li></ul></div>
 <div><h2>Reference</h2><ul><li><a href="06-audit-rules-reference.html">Audit rules</a></li><li><a href="07-skills-and-agents.html">Agent skills</a></li><li><a href="16-validation-and-benchmarks.html">Validation</a></li><li><a href="09-legal-and-compliance.html">Legal</a></li></ul></div>
 <div><h2>Project</h2><ul><li><a href="${REPO}" rel="noopener">GitHub</a></li><li><a href="${REPO}/releases" rel="noopener">Releases</a></li><li><a href="https://www.npmjs.com/package/rachnasutra" rel="noopener">npm</a></li><li><a href="https://shahvatsal.com" rel="noopener">shahvatsal.com</a></li></ul></div>
 </div>
@@ -304,6 +313,12 @@ if (existsSync(samplesSrc)) {
     for (const f of readdirSync(path.join(samplesSrc, d))) copyFileSync(path.join(samplesSrc, d, f), path.join(outDir, 'samples', d, f));
   }
 }
+const faq = parseFaq(readFileSync(path.join(srcDir, '14-faq-and-glossary.md'), 'utf8'));
+writeFileSync(path.join(outDir, 'faq.json'), `${JSON.stringify(faqJson(faq, SITE, REPO), null, 2)}\n`);
+const readmePath = path.join(root, 'README.md');
+const readme = readFileSync(readmePath, 'utf8');
+const nextReadme = withFaq(readme.replace(/\r\n/g, '\n'), faq);
+if (nextReadme !== readme.replace(/\r\n/g, '\n')) writeFileSync(readmePath, nextReadme);
 writeFileSync(path.join(outDir, '.nojekyll'), '');
 writeFileSync(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 const urls = [`${SITE}/`, ...docs.map((d) => `${SITE}/${d.out}`)];
