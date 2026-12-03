@@ -14,7 +14,7 @@ What each feature does today is in [docs/status.md](docs/status.md). This page l
 ## Next
 
 1. Rule quality: more precise contrast, published precision and recall for every rule, a maturity label on each rule
-2. Explain pages for every rule and a plain-language FAQ
+2. Explain pages for every rule
 3. A programmatic Node API and stable, versioned output
 4. Report design: remembered theme, filters, a compare view
 5. A GitHub Action and a pre-commit hook

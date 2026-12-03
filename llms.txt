@@ -8,7 +8,7 @@
 - [Adopt on a legacy codebase](documents/rachnasutra/20-adopt-legacy.md): baseline, ratchet, disable comments with reasons
 - [Errors, exit codes and output modes](documents/rachnasutra/22-errors-and-exit-codes.md): every RS-E code with cause and fix
 - [Using RachnaSutra safely with AI agents](documents/rachnasutra/21-ai-agent-safety.md): prompt injection, least privilege, limits
-- [Five-minute tour](documents/rachnasutra/18-quick-tour.md): run, read, fix, verify with real output
+- [First 15 minutes](documents/rachnasutra/18-quick-tour.md): run, read, fix, verify with real output
 - [Real-world scenarios](documents/rachnasutra/19-real-world-scenarios.md): launch week, PR gate, client report, legacy site, design system, AI IDE, browser sign-off
 - [Documentation overview](documents/rachnasutra/00-overview.md): index of the full documentation set
 - [Executive summary](documents/rachnasutra/01-executive-summary.md): what it is, what is proven, what is not claimed
@@ -28,7 +28,10 @@
 - [Rule examples](documents/rachnasutra/15-rule-examples.md): failing and passing input for every rule
 - [Validation and benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md): ACT test cases, axe-core comparison, real-world audit, case study
 - [Host smoke tests](documents/rachnasutra/17-host-smoke-tests.md): what is verified in live AI IDEs
-- [FAQ and glossary](documents/rachnasutra/14-faq-and-glossary.md)
+- [FAQ](documents/rachnasutra/14-faq-and-glossary.md)
+- [Glossary](documents/rachnasutra/25-glossary.md)
+- [Guides by role](documents/rachnasutra/23-role-guides.md)
+- [Troubleshooting](documents/rachnasutra/24-troubleshooting.md)
 
 ## Reference
 - [Report schema](schemas/report.schema.json): machine-readable audit output

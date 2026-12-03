@@ -189,17 +189,7 @@ The source audit of the folder still runs. Routes must stay on the same site. If
 
 ## Troubleshooting
 
-| Symptom | Cause and fix |
-|---|---|
-| `Scanned 0 file(s)` | The path has no supported files, or they are in an ignored folder. Check the path and `exclude` |
-| `truncated` is true | A limit was hit. Narrow the path or raise `maxFiles`. A gate exits 5 |
-| `gate not passed` (exit 5) | The scan was partial or empty. Raise `maxFiles` or `timeBudgetMs`, or check the path. `--allow-partial` and `--allow-empty` accept it knowingly |
-| `Not listed: N finding(s)` | A report lists 15 findings per rule and file. Fix some and run again, or use a baseline, which lists all |
-| Many `RS-A11Y-005` hits in a component library project | Labels are supplied by wrappers. Treat as review-required |
-| `Blocked: N conflicting file(s)` | You edited installed skills. Use `--dry-run` to inspect, `--force` to overwrite |
-| Exit code 3 | Browser mode could not start: Playwright, a browser or `index.html` is missing |
-| Exit code 2 | Unknown flag, bad value, missing folder, or invalid config |
-| `npx github:...` fails | The repository may be private or Node is below 20 |
+See [troubleshooting](24-troubleshooting.md) for what you might see, why, and the fix.
 
 ## Getting help
 
@@ -214,3 +204,6 @@ rachnasutra fix . --apply
 
 The first command prints a unified diff and writes nothing. The second shows the diff, asks you to type `yes`, writes the files and audits again. Without a terminal, add `--yes`. Only five rules have a patch: RS-A11Y-003 (zoom blocking), RS-A11Y-006 (positive tabindex), RS-A11Y-019 (email and tel autocomplete), RS-A11Y-022 (empty lang) and RS-RESP-001 (missing viewport meta). Silenced findings and files that are not valid UTF-8 are left alone. Setting tabindex to 0 can change the focus order, so test it with the keyboard.
 
+## History and the container
+
+`rachnasutra history <dir>` writes `history.md` and `history.html` from saved JSON reports. It counts findings. It does not compare screenshots. A container for the static CLI is `Dockerfile` (`node:22-bookworm-slim`). It does not add a browser.

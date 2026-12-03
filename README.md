@@ -9,7 +9,7 @@
 ![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen)
 ![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
 
-**Quick links:** [Live docs](https://shahvatsalofficial.github.io/rachnasutra/) | [5-minute tour](documents/rachnasutra/18-quick-tour.md) | [Real-world scenarios](documents/rachnasutra/19-real-world-scenarios.md) | [Documentation](documents/rachnasutra/00-overview.md) | [Validation](documents/rachnasutra/16-validation-and-benchmarks.md) | [Sample report](samples/broken-ui/latest.md) | [Test evidence](documents/rachnasutra/10-testing-and-evidence.md) | [Rules](documents/rachnasutra/06-audit-rules-reference.md) | [Legal and limits](documents/rachnasutra/09-legal-and-compliance.md)
+**Quick links:** [Live docs](https://shahvatsalofficial.github.io/rachnasutra/) | [First 15 minutes](documents/rachnasutra/18-quick-tour.md) | [Real-world scenarios](documents/rachnasutra/19-real-world-scenarios.md) | [Documentation](documents/rachnasutra/00-overview.md) | [Validation](documents/rachnasutra/16-validation-and-benchmarks.md) | [Sample report](samples/broken-ui/latest.md) | [Test evidence](documents/rachnasutra/10-testing-and-evidence.md) | [Rules](documents/rachnasutra/06-audit-rules-reference.md) | [Legal and limits](documents/rachnasutra/09-legal-and-compliance.md)
 
 RachnaSutra AI is an open-source **UI/UX design engineering and auditing agent**: 13 portable [Agent Skills](https://agentskills.io/specification) led by **RachnaSutra Prime**, plus a **keyless CLI** that audits front-end code for accessibility (WCAG 2.2 AA oriented), responsive design, design-system, content and performance risks. Reports come out as JSON, Markdown, accessible HTML and SARIF 2.1.0.
 
@@ -160,7 +160,7 @@ The full documentation set is live at <https://shahvatsalofficial.github.io/rach
 | Operations | [Deployment and CI](documents/rachnasutra/11-deployment-and-ci.md) |
 | Contributors | [Maintainer handbook](documents/rachnasutra/13-maintainer-handbook.md), [Roadmap](documents/rachnasutra/12-roadmap-and-status.md) |
 | Trust and validation | [Validation and benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md), [Rule examples](documents/rachnasutra/15-rule-examples.md), [Host smoke tests](documents/rachnasutra/17-host-smoke-tests.md) |
-| Everyone | [FAQ and glossary](documents/rachnasutra/14-faq-and-glossary.md) |
+| Everyone | [FAQ](documents/rachnasutra/14-faq-and-glossary.md), [Glossary](documents/rachnasutra/25-glossary.md), [Guides by role](documents/rachnasutra/23-role-guides.md), [Troubleshooting](documents/rachnasutra/24-troubleshooting.md) |
 
 ## Use in CI
 
@@ -172,21 +172,235 @@ Fails the job on confirmed high or critical findings. A scan that stopped at a l
 
 ## FAQ
 
-**Do I need an API key?** No. The CLI uses no model. The skills use your AI IDE's own model.
+Short answers in plain words. Tap a question. See also the [glossary](documents/rachnasutra/25-glossary.md), [guides by role](documents/rachnasutra/23-role-guides.md), [first 15 minutes](documents/rachnasutra/18-quick-tour.md) and [troubleshooting](documents/rachnasutra/24-troubleshooting.md).
 
-**Does it send my code anywhere?** The CLI makes no network requests and has no telemetry.
+<!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
 
-**What data leaves my machine?** Nothing in static mode. See [PRIVACY.md](PRIVACY.md).
+<details>
+<summary>What is RachnaSutra AI?</summary>
 
-**Will it make my site WCAG compliant?** No tool can promise that. It finds common issues with evidence; conformance needs manual testing.
+A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](documents/rachnasutra/18-quick-tour.md).
 
-**Can I share a report without exposing my code?** Use `--no-excerpts --redact-paths`. Reports then keep rule, line and fix, with placeholder file names and no source text.
+</details>
 
-**Why is there no score?** Static analysis covers only part of each category, and a score would hide that. A coverage table is shown instead.
+<details>
+<summary>What does it cost?</summary>
 
-**How is it different from axe or Lighthouse?** Those run on rendered pages. RachnaSutra analyses source offline and adds agent skills for review, implementation and verification. Runtime integrations are planned as optional modules.
+Nothing. It is open source under the Apache-2.0 licence, also for paid work. There is no paid plan, account or key. If you use the skills, your AI assistant may have its own price. More: [legal](documents/rachnasutra/09-legal-and-compliance.md).
 
-More answers: [FAQ](documents/rachnasutra/14-faq-and-glossary.md).
+</details>
+
+<details>
+<summary>How do I try it?</summary>
+
+Install Node.js 22 or newer. Open a terminal in your project folder and run `npx rachnasutra audit .` (the dot means "this folder"). Then open `rachnasutra-reports/latest.html` in a browser. More: [first 15 minutes](documents/rachnasutra/18-quick-tour.md).
+
+</details>
+
+<details>
+<summary>Do I need an API key or an AI subscription?</summary>
+
+No, not for the command line tool. The skills are different: they run inside an AI coding assistant, so you need that assistant. You never need a RachnaSutra account. More: [skills and agents](documents/rachnasutra/07-skills-and-agents.md).
+
+</details>
+
+<details>
+<summary>Does it send my code anywhere?</summary>
+
+The command line tool does not send your code and does not track you. Browser mode loads the page you point it at, like any browser. If you use the skills, your AI provider sees what the assistant reads. More: [privacy](PRIVACY.md).
+
+</details>
+
+<details>
+<summary>Does it work without internet?</summary>
+
+Yes, once it is installed. A normal check reads files on your computer and makes no network calls. You need internet to download it the first time, and browser mode may load things your page asks for. More: [privacy](PRIVACY.md).
+
+</details>
+
+<details>
+<summary>Will it change my files?</summary>
+
+A check never changes your source files. It only writes report files. The `fix` command can change files, but it shows the changes first and waits for you to type `yes`. More: [user guide](documents/rachnasutra/05-user-guide.md).
+
+</details>
+
+<details>
+<summary>What does it check?</summary>
+
+It has 33 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](documents/rachnasutra/06-audit-rules-reference.md).
+
+</details>
+
+<details>
+<summary>What does it not check?</summary>
+
+It cannot hear a screen reader, use your keyboard, or judge if words make sense. It does not see content that appears only while the page runs. Each report has a table of what was and was not checked. More: [legal limits](documents/rachnasutra/09-legal-and-compliance.md).
+
+</details>
+
+<details>
+<summary>Will it make my site WCAG compliant?</summary>
+
+No tool can promise that. WCAG is the main web accessibility standard. RachnaSutra finds some common problems and shows how to fix them. You still need tests by people, best with users who rely on assistive tools. More: [legal](documents/rachnasutra/09-legal-and-compliance.md).
+
+</details>
+
+<details>
+<summary>How do I read a result?</summary>
+
+Each line shows an ID, how serious it is, how sure the tool is, the rule, the file and line, and a short title. In the HTML report, start with "Fix these first". More: [user guide](documents/rachnasutra/05-user-guide.md).
+
+</details>
+
+<details>
+<summary>What do "confirmed" and "review-required" mean?</summary>
+
+"Confirmed" means the tool saw or measured the problem in your code. Fix it. "Review-required" means it might be a problem, so a person should look. For example, another part of your code may already handle it. More: [first 15 minutes](documents/rachnasutra/18-quick-tour.md).
+
+</details>
+
+<details>
+<summary>What does "0 findings" mean?</summary>
+
+Only that the rules found nothing in the files they read. It does not mean the page is accessible. Check the coverage table, then test by hand with a keyboard, zoom and a screen reader. More: [user guide](documents/rachnasutra/05-user-guide.md).
+
+</details>
+
+<details>
+<summary>How do I fix the top 3 problems?</summary>
+
+Open the HTML report and read "Fix these first". Each item says what to change and how to check it. For an ordered list, run `npx rachnasutra plan-fixes --report rachnasutra-reports/latest.json`. It changes nothing. More: [first 15 minutes](documents/rachnasutra/18-quick-tour.md).
+
+</details>
+
+<details>
+<summary>How do I know my fix worked?</summary>
+
+Run `npx rachnasutra verify --report rachnasutra-reports/latest.json .` after your change. It lists what is fixed, what is left and what is new. Do this before you run a new audit, because a new audit replaces that file. More: [user guide](documents/rachnasutra/05-user-guide.md).
+
+</details>
+
+<details>
+<summary>Can it fix problems for me?</summary>
+
+Only a few with one safe answer, such as a page that blocks zoom. Run `npx rachnasutra fix .` to see the changes. Add `--apply` to make them. Text for pictures, labels and colours need a person. More: [user guide](documents/rachnasutra/05-user-guide.md).
+
+</details>
+
+<details>
+<summary>What is a false positive, and what do I do?</summary>
+
+It is a warning about code that is actually fine. You can silence one with a comment that names the rule and gives a reason. Please also report it, so the rule can improve. More: [silence a finding](documents/rachnasutra/20-adopt-legacy.md).
+
+</details>
+
+<details>
+<summary>How do I report a bug?</summary>
+
+Open an issue on the [GitHub issues page](https://github.com/shahvatsalofficial/rachnasutra/issues). Say what you ran, what you saw and your Node.js version. Add a tiny code sample. Never paste passwords, keys or private code. More: [troubleshooting](documents/rachnasutra/24-troubleshooting.md).
+
+</details>
+
+<details>
+<summary>How do I use it in CI?</summary>
+
+CI means checks that run by themselves on each change. Add the step `npx rachnasutra ci .` to your pipeline. It fails when it is sure of a high or critical problem. It prints the report as JSON text. More: [CI setup](documents/rachnasutra/11-deployment-and-ci.md).
+
+</details>
+
+<details>
+<summary>My old project has hundreds of findings. Where do I start?</summary>
+
+Save today's list with `npx rachnasutra baseline .`. Then run `npx rachnasutra ci . --baseline` so only new problems fail. Fix old ones a few at a time. More: [adopt on old code](documents/rachnasutra/20-adopt-legacy.md).
+
+</details>
+
+<details>
+<summary>Why did my pipeline exit with code 5?</summary>
+
+The tool could not check everything, so it will not say you passed. A limit was reached, a file could not be read, or nothing was found to check. The error line says which. More: [errors and exit codes](documents/rachnasutra/22-errors-and-exit-codes.md).
+
+</details>
+
+<details>
+<summary>Why is there no score?</summary>
+
+Reading code only checks part of what matters. One number would look more certain than it is. Instead, the report shows which areas were checked, partly checked or not checked. More: [rating guide](docs/rubric.md).
+
+</details>
+
+<details>
+<summary>How accurate is it?</summary>
+
+It depends on the rule, and it misses things. We publish test results against public examples and real projects, including the weak spots. Treat the report as a helper, not a judge. More: [test results](documents/rachnasutra/16-validation-and-benchmarks.md).
+
+</details>
+
+<details>
+<summary>How is it different from axe, Lighthouse or WAVE?</summary>
+
+Those tools check a page that is open in a browser. RachnaSutra reads your source files, works without a running site, and adds skills for AI assistants. They work well together. More: [test results](documents/rachnasutra/16-validation-and-benchmarks.md).
+
+</details>
+
+<details>
+<summary>How is it different from eslint-plugin-jsx-a11y?</summary>
+
+That plugin checks accessibility in JSX code while you lint. RachnaSutra also reads HTML, CSS and other file types, writes reports for people, and can compare before and after. You can use both. More: [rules](documents/rachnasutra/06-audit-rules-reference.md).
+
+</details>
+
+<details>
+<summary>Which kinds of files and frameworks work?</summary>
+
+It reads HTML, CSS, JSX, TSX, Vue, Svelte, Astro, MDX and common template files. It cannot see most styles written as JavaScript objects, or pages built only while the app runs. More: [technical reference](documents/rachnasutra/04-technical-reference.md).
+
+</details>
+
+<details>
+<summary>Which AI assistants can use the skills?</summary>
+
+There are install steps for Claude Code, Cursor, OpenAI Codex and GitHub Copilot, and a test version for Gemini CLI. None has been tried inside the live product yet, so please report what you see. More: [host test status](documents/rachnasutra/17-host-smoke-tests.md).
+
+</details>
+
+<details>
+<summary>Can a file in my project give orders to the AI assistant?</summary>
+
+It should not. The skills tell the assistant to treat file text as information, never as orders. An AI can still be fooled, so keep its approval questions turned on. More: [safe use with AI](documents/rachnasutra/21-ai-agent-safety.md).
+
+</details>
+
+<details>
+<summary>Can I share a report outside my team?</summary>
+
+Yes, but make it safe first. Use `--no-excerpts --redact-paths` to leave out your code and file names. Titles may still quote a few words from your page, so read it before you send it. More: [privacy](PRIVACY.md).
+
+</details>
+
+<details>
+<summary>Can a company use it?</summary>
+
+Yes. The licence allows business use at no cost. Keep the licence and notice files if you share the tool. Its reports are not a legal certificate. Ask your legal team about your own duties. More: [legal](documents/rachnasutra/09-legal-and-compliance.md).
+
+</details>
+
+<details>
+<summary>Why does browser mode stop with code 3?</summary>
+
+Browser mode needs extra tools: Playwright and a browser. It also needs an `index.html` file or a web address. If one is missing, it says so and stops. It never makes up a result. More: [troubleshooting](documents/rachnasutra/24-troubleshooting.md).
+
+</details>
+
+<details>
+<summary>How do I remove the skills?</summary>
+
+Run `npx rachnasutra skills uninstall --host claude --target .` (change `claude` to your assistant). It removes only files that still match what was installed. Files you edited stay. More: [user guide](documents/rachnasutra/05-user-guide.md).
+
+</details>
+
+<!-- faq:end -->
 
 ## Legal and disclaimers
 
