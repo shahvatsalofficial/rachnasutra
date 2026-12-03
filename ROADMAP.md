@@ -4,13 +4,12 @@ What each feature does today is in [docs/status.md](docs/status.md). This page l
 
 ## Shipped
 
+- **0.10.0:** `--quiet`, error codes (`RS-E001` and so on) with a page of causes and fixes, `completion` for four shells, the `fix` command, `PRIVACY.md` with a no-network test, a per-file time limit, scanner hardening, safer skill wording, security and quality workflows, a written release process
 - **0.9.0:** stable finding ids, Node 22, a software bill of materials, browser mode for a running site (`--url`, `--routes`) with five viewport widths
 - **0.8.0:** reasons on disable comments, more file types, CSS-in-JS shapes, a JSON schema for the config file
 - **0.7.0:** per-command help, partial-scan reporting, `--redact-paths`
 - **0.6.x:** gating that cannot pass by accident, a baseline, report themes, redaction of unquoted credentials
 - **0.5.0 and before:** 33 rules, JSON, Markdown, HTML and SARIF reports, 13 agent skills, host adapters, Playwright browser mode, validation against W3C ACT test cases, axe-core and 12 public repositories
-
-Merged but not yet released: `--quiet`, error codes (`RS-E001` and so on) with a page of causes and fixes, `completion` for bash, zsh, fish and PowerShell, a written release process, the `fix` command, `PRIVACY.md` with a no-network test, a per-file time limit, hardening of the scanner against hostile files, safer skill wording, and the security and quality workflows in `.github/workflows`.
 
 ## Next
 

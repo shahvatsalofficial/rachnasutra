@@ -8,7 +8,7 @@ export const escHtml = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 /** Escape text for a Markdown table cell or inline span. */
-const escMd = (s: string): string => s.replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ').replace(/`/g, "'");
+const escMd = (s: string): string => s.replace(/(\\*)\|/g, '$1$1\\|').replace(/[\r\n]+/g, ' ').replace(/`/g, "'");
 
 /** Text outside a code span: repository text must not become HTML or a remote image where the report is rendered. */
 const mdText = (s: string): string => escMd(s).replace(/</g, '&lt;').replace(/!\[/g, '!\\[');
