@@ -4,6 +4,8 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+## 0.10.0
+
 Behaviour changes. Read these before upgrading.
 
 - Every error line on standard error now starts with a code: `rachnasutra: RS-E001 ...`. Scripts that matched the old text (`rachnasutra: warning: ...`, `rachnasutra: gate not passed`) need the new wording. The codes never change; [causes and fixes](documents/rachnasutra/22-errors-and-exit-codes.md)
@@ -14,6 +16,7 @@ Behaviour changes. Read these before upgrading.
 
 Security
 
+- A backslash before a `|` in repository text can no longer open a new cell in a Markdown report
 - The rules stop after `fileTimeLimitMs` (10 s) on one file; the scan is then partial. New limits `maxFileBytes` and `maxTotalBytes` (100 MB)
 - Patterns that took quadratic time on hostile files are bounded; a test scans such inputs. Tag attributes longer than a few thousand characters are no longer read by every rule
 - Deeply nested template literals no longer crash the scan

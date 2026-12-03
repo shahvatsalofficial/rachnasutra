@@ -88,3 +88,22 @@ test('the bash script completes commands and flags in a real bash', { skip: spaw
   assert.match(ask('rachnasutra audit --qu', 2), /^--quiet$/);
   assert.match(ask('rachnasutra completion ""', 2), /^--verbose --help$|^$/);
 });
+
+test('a backslash before a pipe cannot open a new cell in a Markdown report', async () => {
+  const { runAudit } = await import('../dist/audit.js');
+  const { renderMarkdown } = await import('../dist/report.js');
+  const res = await runAudit(GOOD);
+  const bs = String.fromCharCode(92);
+  res.coverage[0].detail = `zz a${bs}|b ${bs}${bs}|c |d`;
+  const row = renderMarkdown(res).split(String.fromCharCode(10)).find((l) => l.includes('zz a'));
+  assert.ok(row?.startsWith('| '), 'the detail is in a table row');
+  // a pipe splits cells only when an even number of backslashes stands before it
+  let cells = 0;
+  for (let i = 0; i < row.length; i++) {
+    if (row[i] !== '|') continue;
+    let n = 0;
+    while (row[i - 1 - n] === bs) n++;
+    if (n % 2 === 0) cells++;
+  }
+  assert.equal(cells, 4, row);
+});
