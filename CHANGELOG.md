@@ -4,12 +4,22 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+## 0.11.0
+
+Behaviour changes. Read these before upgrading.
+
+- UTF-16 files with a byte order mark are now scanned, so a project that has them can show new findings
+- In files with CR-only or mixed line endings, line numbers now match the editor. A baseline made earlier can show findings in those files as new; check them and save the baseline again. Files with LF or CRLF endings are not affected
+- SARIF file addresses are now percent-encoded. A script that read them as plain paths must decode them first
+
+Changes:
+
 - Fixed: files with CR-only or mixed line endings now report the line an editor shows, and disable comments work in them
 - Fixed: UTF-16 files with a byte order mark were skipped without a word; they are now read
 - Fixed: SARIF file addresses are now percent-encoded, so names with spaces, `#` or `%` are valid
 - Fixed: Windows backslashes and a leading `./` now work in `exclude` and `.rachnasutraignore`
 - New [support matrix](documents/rachnasutra/26-support-matrix.md); the browser check now also runs on Windows
-- Plain-language FAQ (32 questions, one source for the README, the docs site and `faq.json`), a glossary page, guides by role, a troubleshooting page, and the tour rewritten as a first-15-minutes tutorial with a sample project
+- Plain-language FAQ (33 questions, one source for the README, the docs site and `faq.json`), a glossary page, guides by role, a troubleshooting page, and the tour rewritten as a first-15-minutes tutorial with a sample project
 - Tests keep the FAQ short, readable and free of unexplained short forms
 - `rachnasutra --help` links to the FAQ and troubleshooting
 - Fixed: the tour named Node.js 20; the tool needs Node.js 22 or newer
