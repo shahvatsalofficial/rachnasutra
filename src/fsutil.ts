@@ -37,7 +37,7 @@ export function safeJoin(root: string, rel: string): string {
 
 function matchesExclude(rel: string, patterns: string[]): boolean {
   return patterns.some((p) => {
-    const clean = p.replace(/^\//, '').replace(/\/+$/, '');
+    const clean = p.replace(/\\/g, '/').replace(/^(?:\.\/|\/)+/, '').replace(/\/+$/, '');
     if (!clean.includes('*')) return rel === clean || rel.startsWith(`${clean}/`);
     const re = clean.split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[^/]*');
     return new RegExp(`^${re}(?:/|$)`).test(rel);
@@ -52,7 +52,7 @@ export async function walk(root: string, opts: WalkOptions = {}): Promise<Corpus
   const maxTotalBytes = opts.maxTotalBytes ?? 100 * 1024 * 1024;
   let totalBytes = 0;
   const lines = async (name: string): Promise<string[]> =>
-    (await fs.readFile(path.join(path.resolve(root), name), 'utf8').catch(() => '')).split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+    (await fs.readFile(path.join(path.resolve(root), name), 'utf8').catch(() => '')).split(/\r\n|\r|\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
   const exclude = [...(opts.exclude ?? []), ...(await lines('.rachnasutraignore'))];
   // plain folder names from the root .gitignore mark an output folder as generated wherever it sits
   const gitignored = new Set((await lines('.gitignore')).map((l) => /^\/?([\w.-]+)\/?$/.exec(l)?.[1]).filter(Boolean));
@@ -135,13 +135,26 @@ export async function walk(root: string, opts: WalkOptions = {}): Promise<Corpus
 
 const textCache = new Map<string, string | null>();
 
+/** UTF-8, or UTF-16 with a byte order mark. A lone CR ends a line, as editors show it. Null for binary content. */
+function decode(buf: Buffer): string | null {
+  const bom = buf.length > 1 ? buf.readUInt16BE(0) : 0;
+  let text: string;
+  if (bom === 0xfffe || bom === 0xfeff) {
+    const body = Buffer.from(buf.subarray(2, buf.length - (buf.length % 2)));
+    text = (bom === 0xfeff ? body.swap16() : body).toString('utf16le');
+  } else {
+    if (buf.includes(0)) return null;
+    text = buf.toString('utf8');
+  }
+  return text.replace(/\r(?!\n)/g, '\n');
+}
+
 /** Read a file as text. Returns null for binary content (NUL byte) or read errors. */
 export async function readText(file: SourceFile): Promise<string | null> {
   if (textCache.has(file.abs)) return textCache.get(file.abs)!;
   let out: string | null = null;
   try {
-    const buf = await fs.readFile(file.abs);
-    out = buf.includes(0) ? null : buf.toString('utf8');
+    out = decode(await fs.readFile(file.abs));
   } catch {
     out = null;
   }

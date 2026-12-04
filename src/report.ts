@@ -8,6 +8,9 @@ export const escHtml = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 /** Escape text for a Markdown table cell or inline span. */
+/** A relative URI: each path segment percent-encoded. A lone surrogate in a Windows name cannot be encoded as is. */
+const fileUri = (file: string): string => file.split('/').map((s) => encodeURIComponent(s.replace(/\p{Surrogate}/gu, '\uFFFD'))).join('/');
+
 const escMd = (s: string): string => s.replace(/(\\*)\|/g, '$1$1\\|').replace(/[\r\n]+/g, ' ').replace(/`/g, "'");
 
 /** Text outside a code span: repository text must not become HTML or a remote image where the report is rendered. */
@@ -400,7 +403,7 @@ export function renderSarif(r: AuditResult): unknown {
         message: { text: `${f.title}. Fix: ${f.recommended_fix}` },
         partialFingerprints: { rachnasutra: f.fingerprint },
         ...(f.baselineState ? { baselineState: f.baselineState } : {}),
-        locations: [{ physicalLocation: { artifactLocation: { uri: f.file }, region: { startLine: f.line ?? 1 } } }],
+        locations: [{ physicalLocation: { artifactLocation: { uri: fileUri(f.file) }, region: { startLine: f.line ?? 1 } } }],
         properties: { confidence: f.confidence, status: f.status, id: f.id },
       })),
     }],

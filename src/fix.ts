@@ -57,7 +57,7 @@ export const FIXERS: Record<string, Fixer> = {
     for (let i = at; i < Math.min(lines.length, at + 20); i++) {
       const head = /<head\b[^<>]*>/i.exec(lines[i]);
       if (!head) continue;
-      const eol = /\r?\n$/.exec(lines[i])?.[0] ?? '\n';
+      const eol = /\r\n$|\r$|\n$/.exec(lines[i])?.[0] ?? '\n';
       const indent = /^[ \t]*/.exec(lines[i])?.[0] ?? '';
       const cut = head.index + head[0].length;
       lines[i] = `${lines[i].slice(0, cut)}${eol}${indent}  <meta name="viewport" content="width=device-width, initial-scale=1">${lines[i].slice(cut)}`;
@@ -76,7 +76,8 @@ export interface FilePatch {
   diff: string;
 }
 
-const splitLines = (text: string): string[] => text.split(/(?<=\n)/);
+/** Lines with their endings, numbered as the audit numbers them: LF, CRLF or a lone CR. */
+const splitLines = (text: string): string[] => text.split(/(?<=\n|\r(?!\n))/);
 
 /** Unified diff of two versions in which line i of the old text became `after[i]` (possibly several lines). */
 function unifiedDiff(file: string, before: string[], after: string[]): string {
@@ -87,7 +88,7 @@ function unifiedDiff(file: string, before: string[], after: string[]): string {
     if (last && i - last[1] <= 6) last[1] = i;
     else hunks.push([i, i]);
   }
-  const line = (mark: string, text: string): string => (text.endsWith('\n') ? `${mark}${text}` : `${mark}${text}\n\\ No newline at end of file\n`);
+  const line = (mark: string, text: string): string => (/[\r\n]$/.test(text) ? `${mark}${text}` : `${mark}${text}\n\\ No newline at end of file\n`);
   let added = 0;
   let out = `--- a/${file}\n+++ b/${file}\n`;
   for (const [first, last] of hunks) {
