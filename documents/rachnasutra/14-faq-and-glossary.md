@@ -108,6 +108,10 @@ That plugin checks accessibility in JSX code while you lint. RachnaSutra also re
 
 It reads HTML, CSS, JSX, TSX, Vue, Svelte, Astro, MDX and common template files. It cannot see most styles written as JavaScript objects, or pages built only while the app runs. More: [technical reference](04-technical-reference.md).
 
+### Which computers does it work on?
+
+It is tested on Windows and Linux with Node.js 22 or newer. It should work on a Mac, but that is not tested here. Files saved with Windows line endings give the same results. More: [support matrix](26-support-matrix.md).
+
 ### Which AI assistants can use the skills?
 
 There are install steps for Claude Code, Cursor, OpenAI Codex and GitHub Copilot, and a test version for Gemini CLI. None has been tried inside the live product yet, so please report what you see. More: [host test status](17-host-smoke-tests.md).

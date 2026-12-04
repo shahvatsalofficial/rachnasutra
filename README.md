@@ -160,7 +160,7 @@ The full documentation set is live at <https://shahvatsalofficial.github.io/rach
 | Operations | [Deployment and CI](documents/rachnasutra/11-deployment-and-ci.md) |
 | Contributors | [Maintainer handbook](documents/rachnasutra/13-maintainer-handbook.md), [Roadmap](documents/rachnasutra/12-roadmap-and-status.md) |
 | Trust and validation | [Validation and benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md), [Rule examples](documents/rachnasutra/15-rule-examples.md), [Host smoke tests](documents/rachnasutra/17-host-smoke-tests.md) |
-| Everyone | [FAQ](documents/rachnasutra/14-faq-and-glossary.md), [Glossary](documents/rachnasutra/25-glossary.md), [Guides by role](documents/rachnasutra/23-role-guides.md), [Troubleshooting](documents/rachnasutra/24-troubleshooting.md) |
+| Everyone | [FAQ](documents/rachnasutra/14-faq-and-glossary.md), [Glossary](documents/rachnasutra/25-glossary.md), [Guides by role](documents/rachnasutra/23-role-guides.md), [Troubleshooting](documents/rachnasutra/24-troubleshooting.md), [Support matrix](documents/rachnasutra/26-support-matrix.md) |
 
 ## Use in CI
 
@@ -355,6 +355,13 @@ That plugin checks accessibility in JSX code while you lint. RachnaSutra also re
 <summary>Which kinds of files and frameworks work?</summary>
 
 It reads HTML, CSS, JSX, TSX, Vue, Svelte, Astro, MDX and common template files. It cannot see most styles written as JavaScript objects, or pages built only while the app runs. More: [technical reference](documents/rachnasutra/04-technical-reference.md).
+
+</details>
+
+<details>
+<summary>Which computers does it work on?</summary>
+
+It is tested on Windows and Linux with Node.js 22 or newer. It should work on a Mac, but that is not tested here. Files saved with Windows line endings give the same results. More: [support matrix](documents/rachnasutra/26-support-matrix.md).
 
 </details>
 

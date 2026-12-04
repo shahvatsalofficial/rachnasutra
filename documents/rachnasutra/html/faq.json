@@ -104,6 +104,10 @@
     "answer": "It reads HTML, CSS, JSX, TSX, Vue, Svelte, Astro, MDX and common template files. It cannot see most styles written as JavaScript objects, or pages built only while the app runs. More: [technical reference](https://shahvatsalofficial.github.io/rachnasutra/04-technical-reference.html)."
   },
   {
+    "question": "Which computers does it work on?",
+    "answer": "It is tested on Windows and Linux with Node.js 22 or newer. It should work on a Mac, but that is not tested here. Files saved with Windows line endings give the same results. More: [support matrix](https://shahvatsalofficial.github.io/rachnasutra/26-support-matrix.html)."
+  },
+  {
     "question": "Which AI assistants can use the skills?",
     "answer": "There are install steps for Claude Code, Cursor, OpenAI Codex and GitHub Copilot, and a test version for Gemini CLI. None has been tried inside the live product yet, so please report what you see. More: [host test status](https://shahvatsalofficial.github.io/rachnasutra/17-host-smoke-tests.html)."
   },

@@ -32,6 +32,7 @@
 - [Glossary](documents/rachnasutra/25-glossary.md)
 - [Guides by role](documents/rachnasutra/23-role-guides.md)
 - [Troubleshooting](documents/rachnasutra/24-troubleshooting.md)
+- [Support matrix](documents/rachnasutra/26-support-matrix.md)
 
 ## Reference
 - [Report schema](schemas/report.schema.json): machine-readable audit output
