@@ -50,6 +50,7 @@ By default this writes **Markdown, HTML and JSON** reports to `./rachnasutra-rep
 | Machine-readable output on stdout | `--json` |
 | A different folder or formats | `--out <dir> --format json,md,html,sarif` |
 | SARIF for code scanning | `rachnasutra export --format sarif .` |
+| GitLab, Azure, Jenkins and other CI | `--format junit`, `gitlab`, `checkstyle`, `rdjson`, `csv` or `summary`; see [CI recipes](27-ci-recipes.md) |
 | A report without source text or local paths | `--no-excerpts` |
 | A report that hides file names too | `--no-excerpts --redact-paths` |
 

@@ -8,6 +8,7 @@ import { BrowserMissing, pageUrls, runBrowserAudit, saveScreenshot } from './bro
 import { CONFIG_FILE, SEVERITY_ORDER, UsageError, assignIds, loadConfig, readConfigJson, runAudit, toolVersion, validateConfig } from './audit.js';
 import { applyFixes, planFixes } from './fix.js';
 import { exists } from './fsutil.js';
+import { renderCheckstyle, renderCsv, renderGitlab, renderJunit, renderRdjson, renderSummary } from './formats.js';
 import { completionScript, SHELLS } from './completion.js';
 import { errorLine } from './errors.js';
 import { commandHelp, suggest } from './help.js';
@@ -23,7 +24,20 @@ const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'repo
 const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
-const FORMATS = ['json', 'md', 'html', 'sarif'];
+/** Format name to renderer and file name. The order decides which one goes to standard output. */
+const OUTPUT: Record<string, { file: string; render: (r: AuditResult) => string }> = {
+  json: { file: 'latest.json', render: renderJson },
+  md: { file: 'latest.md', render: renderMarkdown },
+  sarif: { file: 'latest.sarif', render: (r) => JSON.stringify(renderSarif(r), null, 2) },
+  html: { file: 'latest.html', render: renderHtml },
+  junit: { file: 'latest.junit.xml', render: renderJunit },
+  gitlab: { file: 'latest.gitlab.json', render: renderGitlab },
+  checkstyle: { file: 'latest.checkstyle.xml', render: renderCheckstyle },
+  rdjson: { file: 'latest.rdjson', render: renderRdjson },
+  csv: { file: 'latest.csv', render: renderCsv },
+  summary: { file: 'latest.summary.txt', render: renderSummary },
+};
+const FORMATS = Object.keys(OUTPUT);
 
 const HELP = `RachnaSutra AI - Design Beautifully. Audit Precisely. Deliver Delight.
 
@@ -37,7 +51,7 @@ Deterministic commands (no AI, no network, read-only unless noted):
   skills install --host <id>  install skills into a project (--target, --dry-run, --force)
   skills uninstall --host <id>  remove files RachnaSutra installed
   audit [path]                static UI/UX audit; writes Markdown, HTML and JSON reports to ./rachnasutra-reports
-                              (--format json,md,html,sarif and --out <dir> to choose; --no-report to only print a summary)
+                              (--format <list> and --out <dir> to choose; --no-report to only print a summary)
   accessibility [path]        static accessibility rules only (WCAG 2.2 AA oriented)
   design-system inspect [path]  token inventory; writes tokens.md and tokens.html to ./rachnasutra-reports
   plan-fixes --report <file>  fix plan as fix-plan.md and fix-plan.html next to the JSON report
@@ -45,7 +59,7 @@ Deterministic commands (no AI, no network, read-only unless noted):
                               --apply writes them after you confirm (--yes when there is no terminal), then re-audits
   verify                      validate the package: skills, docs, links
   verify --report <file> [path]  re-audit; writes verify.md and verify.html next to the JSON report
-  export --format sarif [path]  print SARIF 2.1.0
+  export --format <name> [path] print one report format (default sarif)
   ci [path]                   audit with CI exit codes (--fail-on confirmed-critical|<severity>)
   baseline [path]             accept today's findings in .rachnasutra/baseline.json; running it again only
                               removes fixed ones (--force accepts new ones, --baseline <file> to choose)
@@ -65,6 +79,7 @@ Options:
   --fail-on <sev|confirmed-critical>  --allow-empty  --allow-partial  --no-excerpts  --redact-paths
   --report <file>  --mode static|browser
   --suggest  --apply  --yes  --baseline [file]  --quiet  --verbose  --version  --help
+  Formats: json,md,html,sarif,junit,gitlab,checkstyle,rdjson,csv,summary
   Values may be written as --key value or --key=value. Unknown flags are an error.
 
   --baseline      gate only on findings that are not in this file (config key "baseline" also works)
@@ -223,22 +238,17 @@ async function emitAudit(res: AuditResult, args: Args): Promise<void> {
   const outDir = args.flags.out ? path.resolve(String(args.flags.out)) : undefined;
   if (outDir && !formats.length) formats = args.flags.json ? ['json'] : ['md', 'html', 'json'];
   if (!outDir) {
-    if (args.flags.json || formats.includes('json')) write(renderJson(res));
-    else if (formats.includes('md')) write(renderMarkdown(res));
-    else if (formats.includes('sarif')) write(JSON.stringify(renderSarif(res), null, 2));
-    else if (formats.includes('html')) write(renderHtml(res));
+    const one = args.flags.json ? 'json' : FORMATS.find((f) => formats.includes(f));
+    if (one) write(OUTPUT[one].render(res));
     else if (!args.flags.quiet) write(textSummary(res));
     return;
   }
-  const files: Record<string, string> = {
-    json: renderJson(res), md: renderMarkdown(res), html: renderHtml(res), sarif: JSON.stringify(renderSarif(res), null, 2),
-  };
-  const names: Record<string, string> = { json: 'latest.json', md: 'latest.md', html: 'latest.html', sarif: 'latest.sarif' };
   const written: string[] = [];
   if (!args.flags['dry-run']) await fs.mkdir(outDir, { recursive: true });
   for (const f of formats) {
-    if (!args.flags['dry-run']) await fs.writeFile(path.join(outDir, names[f]), files[f], 'utf8');
-    written.push(path.join(outDir, names[f]));
+    const file = path.join(outDir, OUTPUT[f].file);
+    if (!args.flags['dry-run']) await fs.writeFile(file, OUTPUT[f].render(res), 'utf8');
+    written.push(file);
   }
   const html = written.find((w) => w.endsWith('.html'));
   const hint = html && !args.flags['dry-run'] ? `\n\nOpen the report in your browser: ${html}` : '';
@@ -485,11 +495,12 @@ async function main(): Promise<number> {
       const res = await runAudit(target);
       if (args.flags['no-excerpts']) stripSource(res);
       if (args.flags['redact-paths']) redactPaths(res);
-      if (String(args.flags.format ?? 'sarif') !== 'sarif') {
-        process.stderr.write('export supports --format sarif\n');
+      const format = String(args.flags.format ?? 'sarif');
+      if (!FORMATS.includes(format)) {
+        process.stderr.write(`export supports one --format of ${FORMATS.join(',')}\n`);
         return EXIT.usage;
       }
-      write(JSON.stringify(renderSarif(res), null, 2));
+      write(OUTPUT[format].render(res));
       return EXIT.ok;
     }
 

@@ -10,13 +10,13 @@
 | `skills list` | list bundled skills | no |
 | `skills install --host <id> [--target dir] [--dry-run] [--force]` | install skills; conflicting files block unless `--force` (backup kept) | yes, inside target |
 | `skills uninstall --host <id>` | remove only unmodified files it installed | yes |
-| `audit` | static audit; writes `latest.md`, `latest.html`, `latest.json` to `./rachnasutra-reports` by default; `--no-report`, `--format json,md,html,sarif`, `--out dir`, `--json`, `--fail-on <sev>`, `--no-excerpts`, `--allow-empty` | yes, report files (skip with `--no-report`, `--json` or `--format` without `--out`) |
+| `audit` | static audit; writes `latest.md`, `latest.html`, `latest.json` to `./rachnasutra-reports` by default; `--no-report`, `--format <list>` of `json,md,html,sarif,junit,gitlab,checkstyle,rdjson,csv,summary`, `--out dir`, `--json`, `--fail-on <sev>`, `--no-excerpts`, `--allow-empty` | yes, report files (skip with `--no-report`, `--json` or `--format` without `--out`) |
 | `accessibility` | audit limited to the accessibility category; same report files as `audit` | yes (same options) |
 | `design-system inspect` | token inventory; writes `tokens.md` and `tokens.html` to `./rachnasutra-reports` (`--out`, `--no-report`, `--json`) | yes, unless `--no-report` or `--json` |
 | `plan-fixes --report file` | ordered fix proposal; writes `fix-plan.md` and `fix-plan.html` next to the JSON report (`--out`, `--no-report`) | yes, unless `--no-report` or `--json` |
 | `verify` | validate package skills, docs and links | no |
 | `verify --report file [path]` | re-audit and compare to a baseline; writes `verify.md` and `verify.html` next to the JSON report (`--out`, `--no-report`, `--json`) | yes, unless `--no-report` or `--json` |
-| `export --format sarif` | SARIF 2.1.0 to stdout | no |
+| `export --format <name>` | one report format to stdout (default SARIF 2.1.0) | no |
 | `ci` | audit with JSON default, default gate `confirmed-critical` | no |
 | `config validate` | validate `rachnasutra.config.json` | no |
 | `baseline [path]` | accept current findings; a second run only removes fixed ones (`--force` accepts new ones, `--baseline file`, `--dry-run`) | yes, `.rachnasutra/baseline.json` |

@@ -33,6 +33,7 @@
 - [Guides by role](documents/rachnasutra/23-role-guides.md)
 - [Troubleshooting](documents/rachnasutra/24-troubleshooting.md)
 - [Support matrix](documents/rachnasutra/26-support-matrix.md)
+- [CI recipes](documents/rachnasutra/27-ci-recipes.md): report formats and pipeline files
 
 ## Reference
 - [Report schema](schemas/report.schema.json): machine-readable audit output
