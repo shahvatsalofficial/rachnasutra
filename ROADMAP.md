@@ -4,6 +4,7 @@ What each feature does today is in [docs/status.md](docs/status.md). This page l
 
 ## Shipped
 
+- **0.12.0:** report formats for GitLab, Azure Pipelines, Jenkins, Bitbucket, CircleCI and reviewdog with a recipes page, and a first-run setup (`init --apply`) with a stronger `doctor`
 - **0.11.0:** line numbers that match the editor for every line ending, UTF-16 files read, valid SARIF addresses, Windows-style excludes, a support matrix, and plain-language FAQ, glossary, role guides, troubleshooting and tutorial
 - **0.10.0:** `--quiet`, error codes (`RS-E001` and so on) with a page of causes and fixes, `completion` for four shells, the `fix` command, `PRIVACY.md` with a no-network test, a per-file time limit, scanner hardening, safer skill wording, security and quality workflows, a written release process
 - **0.9.0:** stable finding ids, Node 22, a software bill of materials, browser mode for a running site (`--url`, `--routes`) with five viewport widths

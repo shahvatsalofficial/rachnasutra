@@ -2,9 +2,9 @@
   "schemaVersion": "1.1.0",
   "tool": {
     "name": "rachnasutra",
-    "version": "0.11.0"
+    "version": "0.12.0"
   },
-  "generatedAt": "2026-12-04T18:12:14.565Z",
+  "generatedAt": "2026-12-05T04:30:06.961Z",
   "root": "<project>\\fixtures\\intentionally-broken-ui",
   "mode": "static",
   "filesScanned": 2,

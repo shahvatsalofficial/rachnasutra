@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated for 0.11.0. Statuses: **implemented** (code + test), **adapter** (files follow documented layout, not smoke-tested in the live host), **planned** (no code), **not-available** (CLI reports it honestly).
+Last updated for 0.12.0. Statuses: **implemented** (code + test), **adapter** (files follow documented layout, not smoke-tested in the live host), **planned** (no code), **not-available** (CLI reports it honestly).
 
 | Area | Status | Notes |
 |---|---|---|
@@ -9,6 +9,8 @@ Last updated for 0.11.0. Statuses: **implemented** (code + test), **adapter** (f
 | Live host smoke tests | not done | `documents/rachnasutra/17-host-smoke-tests.md` |
 | Measured contrast (literal CSS pairs, inline styles) | implemented | cascade, gradients, images not resolved |
 | JSON / Markdown / HTML / SARIF reports | implemented | HTML escaping tested |
+| JUnit, GitLab Code Quality, Checkstyle, rdjson, CSV and summary formats | implemented | tested for shape and escaping; pipelines on those services are not run |
+| `init` project setup and `doctor` checks | implemented | writes only with `--apply` after a yes; the pipeline step is GitHub Actions only |
 | Report schema + validation | implemented | `schemas/report.schema.json`, `validateReport` |
 | Token inventory (`design-system inspect`) | implemented | literal CSS values only |
 | Fix planning, baseline verification | implemented | fingerprint-based comparison. Finding ids come from fingerprints and stay the same between runs |
