@@ -8,6 +8,7 @@ import { BrowserMissing, pageUrls, runBrowserAudit, saveScreenshot } from './bro
 import { CONFIG_FILE, SEVERITY_ORDER, UsageError, assignIds, loadConfig, readConfigJson, runAudit, toolVersion, validateConfig } from './audit.js';
 import { applyFixes, planFixes } from './fix.js';
 import { exists } from './fsutil.js';
+import { applySetup, doctorExtras, planSetup, type Check } from './setup.js';
 import { renderCheckstyle, renderCsv, renderGitlab, renderJunit, renderRdjson, renderSummary } from './formats.js';
 import { completionScript, SHELLS } from './completion.js';
 import { errorLine } from './errors.js';
@@ -21,7 +22,7 @@ const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, e
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
 const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes']);
-const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet']);
+const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
 /** Format name to renderer and file name. The order decides which one goes to standard output. */
@@ -44,8 +45,8 @@ const HELP = `RachnaSutra AI - Design Beautifully. Audit Precisely. Deliver Deli
 Usage: rachnasutra <command> [path] [options]
 
 Deterministic commands (no AI, no network, read-only unless noted):
-  init [path]                 detect project + hosts, propose an install plan (writes nothing)
-  doctor [path]               check Node, hosts, installed files, capabilities
+  init [path]                 detect project + hosts, propose a setup (--apply writes it, --ci adds a pipeline)
+  doctor [path]               check Node, config, write access, installed files, capabilities
   hosts                       list host adapters and their support level
   skills list                 list bundled skills
   skills install --host <id>  install skills into a project (--target, --dry-run, --force)
@@ -78,7 +79,7 @@ Options:
   --json  --no-report  --dry-run  --force  --host <id>  --target <dir>  --out <dir>  --format <list>
   --fail-on <sev|confirmed-critical>  --allow-empty  --allow-partial  --no-excerpts  --redact-paths
   --report <file>  --mode static|browser
-  --suggest  --apply  --yes  --baseline [file]  --quiet  --verbose  --version  --help
+  --suggest  --apply  --yes  --ci  --baseline [file]  --quiet  --verbose  --version  --help
   Formats: json,md,html,sarif,junit,gitlab,checkstyle,rdjson,csv,summary
   Values may be written as --key value or --key=value. Unknown flags are an error.
 
@@ -168,6 +169,14 @@ const formatList = (flags: Args['flags']): string[] => String(flags.format ?? ''
 async function requireDir(dir: string): Promise<void> {
   const stat = await fs.stat(dir).catch(() => null);
   if (!stat?.isDirectory()) throw new UsageError(stat ? `Not a directory: ${dir}` : `No such directory: ${dir}`);
+}
+
+async function confirm(question: string): Promise<boolean> {
+  if (!process.stdin.isTTY) throw new UsageError('--apply needs confirmation. Run it in a terminal, or pass --yes.');
+  const ask = createInterface({ input: process.stdin, output: process.stderr });
+  const answer = await ask.question(question);
+  ask.close();
+  return answer.trim().toLowerCase() === 'yes';
 }
 
 const write = (s: string): void => void process.stdout.write(s.endsWith('\n') ? s : `${s}\n`);
@@ -295,8 +304,9 @@ async function main(): Promise<number> {
     if (args.flags[flag] && !['audit', 'accessibility', 'ci', 'export'].includes(cmd)) throw new UsageError(`--${flag} does not apply to ${cmd}.`);
   }
   if (args.flags.quiet && !['audit', 'accessibility', 'ci'].includes(cmd)) throw new UsageError(`--quiet does not apply to ${cmd}.`);
+  if (args.flags.ci && cmd !== 'init') throw new UsageError('--ci applies to init only.');
   for (const flag of ['suggest', 'apply', 'yes']) {
-    if (args.flags[flag] && cmd !== 'fix') throw new UsageError(`--${flag} applies to fix only.`);
+    if (args.flags[flag] && cmd !== 'fix' && !(cmd === 'init' && flag !== 'suggest')) throw new UsageError(`--${flag} applies to ${flag === 'suggest' ? 'fix' : 'fix and init'} only.`);
   }
   if (args.flags.apply && args.flags.suggest) throw new UsageError('Use --suggest or --apply, not both.');
   const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix'].includes(cmd) || (cmd === 'verify' && args.flags.report);
@@ -345,15 +355,31 @@ async function main(): Promise<number> {
         `Hosts detected: ${detected.map((d) => `${d.id} (${d.evidence})`).join(', ') || 'none'}`,
         ...plans.map((p) => `Plan for ${p.host}: ${p.files.filter((f) => f.action === 'create').length} create, ${p.files.filter((f) => f.action === 'update').length} update, ${p.files.filter((f) => f.action === 'conflict').length} conflict`),
         detected.length ? 'Apply with: rachnasutra skills install --host <id> --target .' : 'No host detected. Choose one: rachnasutra skills install --host claude --target .',
-        'Nothing was written.',
       ].join('\n'));
+      const setup = await planSetup(target, Boolean(args.flags.ci));
+      write([
+        `Framework: ${setup.framework}. Package manager: ${setup.manager}. CI: ${setup.ci.join(', ') || 'none detected'}.`,
+        ...(setup.changes.length ? ['Project setup:', ...setup.changes.map((c) => `  ${c.file}: ${c.what}`)] : ['Project setup: nothing to add.']),
+        ...setup.notes,
+      ].join('\n'));
+      if (!args.flags.apply || dry || !setup.changes.length) {
+        write(setup.changes.length && !args.flags.apply ? 'Nothing was written. Add --apply to write the project setup.' : 'Nothing was written.');
+        return EXIT.ok;
+      }
+      if (!args.flags.yes && !(await confirm(`Write ${setup.changes.length} file(s)? Type yes: `))) {
+        write('Nothing was written.');
+        return EXIT.ok;
+      }
+      await applySetup(target, setup.changes);
+      write(`Wrote: ${setup.changes.map((c) => c.file).join(', ')}.`);
       return EXIT.ok;
     }
 
     case 'doctor': {
       const res = await doctor(target);
-      const rows: { id: string; ok: boolean; level: 'check' | 'note'; message: string; fix?: string }[] = [
+      const rows: Check[] = [
         ...res.map((r) => ({ ...r, level: 'check' as const })),
+        ...(await doctorExtras(path.resolve(target))),
         { id: 'capability:static-audit', ok: true, level: 'check', message: 'available' },
         { id: 'capability:browser-audit', ok: true, level: 'note', message: 'runs when Playwright is installed (`audit --mode browser`). Otherwise no browser is launched. Not a pass by itself.' },
         { id: 'capability:visual-review', ok: true, level: 'note', message: 'screenshot baseline and compare run when Playwright is installed. Otherwise no screenshot is taken. Not a pass by itself.' },
@@ -564,12 +590,8 @@ async function main(): Promise<number> {
         return EXIT.ok;
       }
       if (!args.flags.yes) {
-        if (!process.stdin.isTTY) throw new UsageError('--apply needs confirmation. Run it in a terminal, or pass --yes.');
-        process.stderr.write(patches.map((p) => p.diff).join(''));
-        const ask = createInterface({ input: process.stdin, output: process.stderr });
-        const answer = await ask.question(`Apply these changes to ${patches.length} file(s)? Type yes: `);
-        ask.close();
-        if (answer.trim().toLowerCase() !== 'yes') {
+        if (process.stdin.isTTY) process.stderr.write(patches.map((p) => p.diff).join(''));
+        if (!(await confirm(`Apply these changes to ${patches.length} file(s)? Type yes: `))) {
           write('Nothing was written.');
           return EXIT.ok;
         }

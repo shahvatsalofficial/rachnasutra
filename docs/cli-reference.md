@@ -4,8 +4,8 @@
 
 | Command | What it does | Writes files? |
 |---|---|---|
-| `init` | detect hosts, show install plan | no |
-| `doctor` | environment, hosts, installed-file drift, capabilities | no |
+| `init` | detect framework, package manager, CI and hosts; propose a config file and an `audit:ui` script (`--ci` adds a GitHub Actions workflow) | only with `--apply`, after you confirm (`--yes`) |
+| `doctor` | Node, config file, write access, hosts, installed-file drift, Playwright, network note; exit 1 on a problem | no (makes and removes one empty folder to test writing) |
 | `hosts` | list adapters | no |
 | `skills list` | list bundled skills | no |
 | `skills install --host <id> [--target dir] [--dry-run] [--force]` | install skills; conflicting files block unless `--force` (backup kept) | yes, inside target |

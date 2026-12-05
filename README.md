@@ -84,7 +84,8 @@ Prime selects only the specialists a task needs. See [docs/agent-catalog.md](doc
 ## CLI
 
 ```text
-rachnasutra init | doctor | hosts
+rachnasutra init [path] [--apply] [--ci] [--yes]   # propose a setup; writes only with --apply
+rachnasutra doctor | hosts
 rachnasutra skills list | install --host <id> | uninstall --host <id>
 rachnasutra audit [path] [--no-report] [--format json,md,html,sarif,junit,gitlab,checkstyle,rdjson,csv,summary] [--out dir] [--fail-on high]   # default: MD + HTML + JSON in ./rachnasutra-reports
 rachnasutra accessibility [path]
@@ -194,6 +195,13 @@ Nothing. It is open source under the Apache-2.0 licence, also for paid work. The
 <summary>How do I try it?</summary>
 
 Install Node.js 22 or newer. Open a terminal in your project folder and run `npx rachnasutra audit .` (the dot means "this folder"). Then open `rachnasutra-reports/latest.html` in a browser. More: [first 15 minutes](documents/rachnasutra/18-quick-tour.md).
+
+</details>
+
+<details>
+<summary>How do I set it up in my project?</summary>
+
+Run `npx rachnasutra init`. It shows what it would add: a settings file and a script. Nothing changes until you add `--apply` and type yes. Then `npx rachnasutra doctor` checks that all is ready. More: [setup](documents/rachnasutra/05-user-guide.md).
 
 </details>
 
