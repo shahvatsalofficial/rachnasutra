@@ -10,13 +10,15 @@
 | planned | No code yet |
 | not-available | The CLI states it is unavailable and exits with code 3 |
 
-## Capability status (0.11.0)
+## Capability status (0.12.0)
 
 | Area | Status | Notes |
 |---|---|---|
 | Static audit CLI, 33 rules | implemented | Tests and fixtures. Includes duplicate id, frame title, skip link, email/tel autocomplete, empty heading, non-text border contrast, empty lang, `role="img"`, Tailwind arbitrary hex and JSX style colours |
 | Measured colour contrast | implemented | Literal values only |
 | JSON, Markdown, HTML, SARIF reports | implemented | Escaping tested |
+| JUnit, GitLab, Checkstyle, rdjson, CSV and summary formats | implemented | [CI recipes](27-ci-recipes.md) |
+| Project setup (`init --apply`) and `doctor` checks | implemented | [User guide](05-user-guide.md) |
 | Report contract and validation | implemented | `schemas/report.schema.json`, `validateReport` |
 | Token inventory | implemented | Literal CSS values only |
 | Fix plan and baseline verification | implemented | Fingerprint comparison |

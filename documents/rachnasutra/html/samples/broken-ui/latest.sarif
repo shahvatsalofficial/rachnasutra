@@ -10,7 +10,7 @@
       "tool": {
         "driver": {
           "name": "RachnaSutra AI",
-          "version": "0.11.0",
+          "version": "0.12.0",
           "informationUri": "https://github.com/shahvatsalofficial/rachnasutra",
           "rules": [
             {
