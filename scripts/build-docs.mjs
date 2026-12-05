@@ -164,7 +164,7 @@ const GROUPS = [
   ['Understand', ['01', '02', '03', '07']],
   ['Reference', ['04', '06', '15', '22', '14', '25']],
   ['Trust and evidence', ['08', '09', '10', '16', '17']],
-  ['Operate and contribute', ['11', '27', '26', '12', '13']],
+  ['Operate and contribute', ['11', '27', '26', '28', '12', '13']],
 ];
 const files = readdirSync(srcDir).filter((f) => /^\d\d-.*\.md$/.test(f)).sort();
 const loaded = files.map((f) => {

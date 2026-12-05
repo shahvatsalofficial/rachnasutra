@@ -1,0 +1,33 @@
+name: Bug report
+description: A crash, or the tool does something other than it says
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Never paste secrets or personal data. Report security problems privately through the Security tab.
+  - type: input
+    id: command
+    attributes:
+      label: Command you ran
+      placeholder: npx rachnasutra audit .
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What you expected and what happened
+      description: Include the error line with its RS-E code if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Smallest input that shows it
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: rachnasutra --version, node --version and your system
+    validations:
+      required: true

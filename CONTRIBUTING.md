@@ -2,6 +2,16 @@
 
 Thanks for helping. Keep changes small and evidence-backed.
 
+## Your first contribution in about 10 minutes
+
+1. Pick an issue labelled [good first issue](https://github.com/shahvatsalofficial/rachnasutra/contribute), or fix a sentence in the docs that confused you.
+2. Fork the repository, clone your fork and create a branch.
+3. Run `npm install` and `npm test`.
+4. Make the change. For a docs page, edit the Markdown, then run `npm run docs`.
+5. Open a pull request and fill in the checklist.
+
+No code? Report a wrong result with a few lines that show it. Questions go to [Discussions](https://github.com/shahvatsalofficial/rachnasutra/discussions); see [SUPPORT.md](SUPPORT.md). Who decides, and the licence of contributions: [GOVERNANCE.md](GOVERNANCE.md).
+
 ## Setup
 
 ```bash

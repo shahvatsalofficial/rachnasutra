@@ -4,6 +4,8 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- Community files: [support](SUPPORT.md), [governance](GOVERNANCE.md) (no CLA or DCO), a first-contribution path, issue forms, a docs checklist in the pull request template and a [community page](documents/rachnasutra/28-community.md)
+
 ## 0.12.0
 
 Behaviour changes. Read these before upgrading.

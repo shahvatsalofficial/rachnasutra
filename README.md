@@ -206,6 +206,13 @@ Run `npx rachnasutra init`. It shows what it would add: a settings file and a sc
 </details>
 
 <details>
+<summary>How can I help?</summary>
+
+Tell us when a result is wrong, with a few lines that show it. You can also fix a page that confused you, or add a check. Ask first if the change is big. More: [community](documents/rachnasutra/28-community.md).
+
+</details>
+
+<details>
 <summary>Do I need an API key or an AI subscription?</summary>
 
 No, not for the command line tool. The skills are different: they run inside an AI coding assistant, so you need that assistant. You never need a RachnaSutra account. More: [skills and agents](documents/rachnasutra/07-skills-and-agents.md).
@@ -448,7 +455,7 @@ Your source files are never modified; the only files written are the report file
 
 ## Contributing
 
-Add a rule, a skill or a host adapter: [CONTRIBUTING.md](CONTRIBUTING.md). Roadmap: [ROADMAP.md](ROADMAP.md). Machine-readable summary for LLMs: [llms.txt](llms.txt).
+Add a rule, a skill or a host adapter: [CONTRIBUTING.md](CONTRIBUTING.md). Help: [SUPPORT.md](SUPPORT.md). Who decides: [GOVERNANCE.md](GOVERNANCE.md). Roadmap: [ROADMAP.md](ROADMAP.md). Machine-readable summary for LLMs: [llms.txt](llms.txt).
 
 ## Related projects by the same author
 
