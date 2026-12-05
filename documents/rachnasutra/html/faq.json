@@ -16,6 +16,10 @@
     "answer": "Run `npx rachnasutra init`. It shows what it would add: a settings file and a script. Nothing changes until you add `--apply` and type yes. Then `npx rachnasutra doctor` checks that all is ready. More: [setup](https://shahvatsalofficial.github.io/rachnasutra/05-user-guide.html)."
   },
   {
+    "question": "How can I help?",
+    "answer": "Tell us when a result is wrong, with a few lines that show it. You can also fix a page that confused you, or add a check. Ask first if the change is big. More: [community](https://shahvatsalofficial.github.io/rachnasutra/28-community.html)."
+  },
+  {
     "question": "Do I need an API key or an AI subscription?",
     "answer": "No, not for the command line tool. The skills are different: they run inside an AI coding assistant, so you need that assistant. You never need a RachnaSutra account. More: [skills and agents](https://shahvatsalofficial.github.io/rachnasutra/07-skills-and-agents.html)."
   },

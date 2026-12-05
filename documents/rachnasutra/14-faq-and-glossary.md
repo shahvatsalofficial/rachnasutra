@@ -20,6 +20,10 @@ Install Node.js 22 or newer. Open a terminal in your project folder and run `npx
 
 Run `npx rachnasutra init`. It shows what it would add: a settings file and a script. Nothing changes until you add `--apply` and type yes. Then `npx rachnasutra doctor` checks that all is ready. More: [setup](05-user-guide.md).
 
+### How can I help?
+
+Tell us when a result is wrong, with a few lines that show it. You can also fix a page that confused you, or add a check. Ask first if the change is big. More: [community](28-community.md).
+
 ### Do I need an API key or an AI subscription?
 
 No, not for the command line tool. The skills are different: they run inside an AI coding assistant, so you need that assistant. You never need a RachnaSutra account. More: [skills and agents](07-skills-and-agents.md).

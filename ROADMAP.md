@@ -23,7 +23,7 @@ What each feature does today is in [docs/status.md](docs/status.md). This page l
 6. Live smoke tests of each host adapter, then upgraded support labels
 7. Framework-aware parsing for Vue, Svelte, Angular and Astro
 
-The order can change. Suggestions are welcome as issues with a small example.
+There are no release dates: a release goes out when tested changes are waiting. The order can change. Suggestions are welcome as issues with a small example.
 
 ## Not planned
 

@@ -1,0 +1,17 @@
+name: Documentation
+description: Something in the docs is wrong, missing or hard to read
+labels: [documentation]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or file
+      placeholder: documents/rachnasutra/05-user-guide.md or a link to the docs site
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What is wrong, and what would be better
+    validations:
+      required: true
