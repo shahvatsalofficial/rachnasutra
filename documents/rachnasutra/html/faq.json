@@ -76,6 +76,10 @@
     "answer": "CI means checks that run by themselves on each change. Add the step `npx rachnasutra ci .` to your pipeline. It fails when it is sure of a high or critical problem. It prints the report as JSON text. More: [CI setup](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
   },
   {
+    "question": "Does it work with GitLab, Jenkins or Azure?",
+    "answer": "Yes. It can write reports that GitLab, Jenkins, Azure, Bitbucket and CircleCI read. There is a short recipe for each one. The pass or fail rule is the same in all of them. More: [recipes](https://shahvatsalofficial.github.io/rachnasutra/27-ci-recipes.html)."
+  },
+  {
     "question": "My old project has hundreds of findings. Where do I start?",
     "answer": "Save today's list with `npx rachnasutra baseline .`. Then run `npx rachnasutra ci . --baseline` so only new problems fail. Fix old ones a few at a time. More: [adopt on old code](https://shahvatsalofficial.github.io/rachnasutra/20-adopt-legacy.html)."
   },

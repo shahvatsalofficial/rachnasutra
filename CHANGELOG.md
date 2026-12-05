@@ -4,6 +4,9 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- New report formats for other CI systems: `junit`, `gitlab` (Code Quality), `checkstyle`, `rdjson` (reviewdog), `csv` and `summary`; `export --format` prints any one format
+- New [CI recipes page](documents/rachnasutra/27-ci-recipes.md) with a table that says which format to use
+
 ## 0.11.0
 
 Behaviour changes. Read these before upgrading.

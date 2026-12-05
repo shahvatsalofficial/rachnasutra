@@ -86,13 +86,13 @@ Prime selects only the specialists a task needs. See [docs/agent-catalog.md](doc
 ```text
 rachnasutra init | doctor | hosts
 rachnasutra skills list | install --host <id> | uninstall --host <id>
-rachnasutra audit [path] [--no-report] [--format json,md,html,sarif] [--out dir] [--fail-on high]   # default: MD + HTML + JSON in ./rachnasutra-reports
+rachnasutra audit [path] [--no-report] [--format json,md,html,sarif,junit,gitlab,checkstyle,rdjson,csv,summary] [--out dir] [--fail-on high]   # default: MD + HTML + JSON in ./rachnasutra-reports
 rachnasutra accessibility [path]
 rachnasutra design-system inspect [path]             # tokens.md + tokens.html in ./rachnasutra-reports
 rachnasutra plan-fixes --report rachnasutra-reports/latest.json   # fix-plan.md + fix-plan.html
 rachnasutra verify                       # package integrity
 rachnasutra verify --report rachnasutra-reports/latest.json [path]   # verify.md + verify.html
-rachnasutra export --format sarif [path]
+rachnasutra export --format <name> [path]
 rachnasutra ci [path] [--fail-on confirmed-critical]
 rachnasutra baseline [path]              # accept today's findings, then: rachnasutra ci . --baseline
 rachnasutra config validate [path]
@@ -157,7 +157,7 @@ The full documentation set is live at <https://shahvatsalofficial.github.io/rach
 | Engineers | [Architecture](documents/rachnasutra/03-architecture.md), [Technical reference](documents/rachnasutra/04-technical-reference.md), [Rules](documents/rachnasutra/06-audit-rules-reference.md) |
 | AI-agent users | [Skills and agents](documents/rachnasutra/07-skills-and-agents.md) |
 | Security and legal | [Security and privacy](documents/rachnasutra/08-security-and-privacy.md), [Legal and compliance](documents/rachnasutra/09-legal-and-compliance.md) |
-| Operations | [Deployment and CI](documents/rachnasutra/11-deployment-and-ci.md) |
+| Operations | [Deployment and CI](documents/rachnasutra/11-deployment-and-ci.md), [CI recipes](documents/rachnasutra/27-ci-recipes.md) |
 | Contributors | [Maintainer handbook](documents/rachnasutra/13-maintainer-handbook.md), [Roadmap](documents/rachnasutra/12-roadmap-and-status.md) |
 | Trust and validation | [Validation and benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md), [Rule examples](documents/rachnasutra/15-rule-examples.md), [Host smoke tests](documents/rachnasutra/17-host-smoke-tests.md) |
 | Everyone | [FAQ](documents/rachnasutra/14-faq-and-glossary.md), [Glossary](documents/rachnasutra/25-glossary.md), [Guides by role](documents/rachnasutra/23-role-guides.md), [Troubleshooting](documents/rachnasutra/24-troubleshooting.md), [Support matrix](documents/rachnasutra/26-support-matrix.md) |
@@ -306,6 +306,13 @@ Open an issue on the [GitHub issues page](https://github.com/shahvatsalofficial/
 <summary>How do I use it in CI?</summary>
 
 CI means checks that run by themselves on each change. Add the step `npx rachnasutra ci .` to your pipeline. It fails when it is sure of a high or critical problem. It prints the report as JSON text. More: [CI setup](documents/rachnasutra/11-deployment-and-ci.md).
+
+</details>
+
+<details>
+<summary>Does it work with GitLab, Jenkins or Azure?</summary>
+
+Yes. It can write reports that GitLab, Jenkins, Azure, Bitbucket and CircleCI read. There is a short recipe for each one. The pass or fail rule is the same in all of them. More: [recipes](documents/rachnasutra/27-ci-recipes.md).
 
 </details>
 
