@@ -16,6 +16,10 @@ Nothing. It is open source under the Apache-2.0 licence, also for paid work. The
 
 Install Node.js 22 or newer. Open a terminal in your project folder and run `npx rachnasutra audit .` (the dot means "this folder"). Then open `rachnasutra-reports/latest.html` in a browser. More: [first 15 minutes](18-quick-tour.md).
 
+### How do I set it up in my project?
+
+Run `npx rachnasutra init`. It shows what it would add: a settings file and a script. Nothing changes until you add `--apply` and type yes. Then `npx rachnasutra doctor` checks that all is ready. More: [setup](05-user-guide.md).
+
 ### Do I need an API key or an AI subscription?
 
 No, not for the command line tool. The skills are different: they run inside an AI coding assistant, so you need that assistant. You never need a RachnaSutra account. More: [skills and agents](07-skills-and-agents.md).

@@ -20,16 +20,17 @@ const FLAG_HELP: Record<string, string> = {
   report: '--report <file>        a saved JSON report',
   verbose: '--verbose              add a stack trace to errors',
   suggest: '--suggest              print the patches as a unified diff and write nothing (default)',
-  apply: '--apply                write the patches after confirmation, then re-audit',
+  apply: '--apply                write the proposed changes after confirmation',
   yes: '--yes                  confirm --apply without a prompt',
+  ci: '--ci                   also propose a GitHub Actions workflow',
   quiet: '--quiet                print no summary; reports, --json and errors still print',
 };
 
 const AUDIT_FLAGS = ['json', 'no-report', 'out', 'format', 'fail-on', 'baseline', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'quiet'];
 
 const COMMANDS: Record<string, { usage: string; summary: string; flags: string[] }> = {
-  init: { usage: 'init [path]', summary: 'Detect the project and AI hosts, then propose an install plan. Writes nothing.', flags: [] },
-  doctor: { usage: 'doctor [path]', summary: 'Check Node, hosts, installed files and capabilities.', flags: ['json'] },
+  init: { usage: 'init [path]', summary: 'Detect the project and AI hosts and propose a setup. Writes only with --apply.', flags: ['apply', 'yes', 'ci', 'dry-run'] },
+  doctor: { usage: 'doctor [path]', summary: 'Check Node, config, write access, installed files and capabilities.', flags: ['json'] },
   hosts: { usage: 'hosts', summary: 'List host adapters and their support level.', flags: ['json'] },
   skills: { usage: 'skills list|install|uninstall', summary: 'List, install or remove the bundled skills.', flags: ['host', 'target', 'dry-run', 'force', 'json'] },
   install: { usage: 'install', summary: 'Alias of skills install.', flags: ['host', 'target', 'dry-run', 'force'] },

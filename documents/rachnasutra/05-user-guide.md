@@ -27,6 +27,16 @@ npm run build
 node dist/cli.js audit fixtures/intentionally-broken-ui
 ```
 
+## Set up a project
+
+```bash
+npx rachnasutra init            # shows what it would add; writes nothing
+npx rachnasutra init --apply    # asks first, then writes
+npx rachnasutra doctor          # checks this computer and the project
+```
+
+`init` can add `rachnasutra.config.json` and an `audit:ui` script in `package.json`. With `--ci` it can add a GitHub Actions workflow. It never replaces a config file, a script or a workflow you already have. For other CI services it points to the [CI recipes](27-ci-recipes.md). These steps need version 0.12.0 or newer.
+
 ## Understand the console summary
 
 ```text

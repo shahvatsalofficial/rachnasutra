@@ -4,6 +4,8 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- `init` now detects the framework, package manager and CI, and with `--apply` (after a yes, or `--yes`) adds a config file, an `audit:ui` script and, with `--ci`, a GitHub Actions workflow. It still writes nothing without `--apply` and never replaces what you have
+- `doctor` now checks the config file and write access (exit 1 on a problem, with a fix), says whether Playwright and its browser are there, and states the network rule
 - New report formats for other CI systems: `junit`, `gitlab` (Code Quality), `checkstyle`, `rdjson` (reviewdog), `csv` and `summary`; `export --format` prints any one format
 - New [CI recipes page](documents/rachnasutra/27-ci-recipes.md) with a table that says which format to use
 
