@@ -33,7 +33,7 @@ jobs:
       - name: SARIF
         if: always()
         run: npx --yes rachnasutra export --format sarif . > rachnasutra.sarif
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@v4
         if: always()
         with:
           sarif_file: rachnasutra.sarif

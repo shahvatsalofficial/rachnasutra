@@ -373,6 +373,16 @@ ${table('Spacing', t.spacing)}
 ${table('Radii', t.radii)}`));
 }
 
+/** Link to the rule's section on the docs site. The id matches the heading slug that scripts/build-docs.mjs makes. */
+export const ruleHelpUri = (id: string, title: string): string =>
+  `https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#${`${id} ${title}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+
+/** Code Scanning shows `tags` next to the rule: the category, plus one `wcag<number>` tag per success criterion. */
+export const ruleTags = (category: string, criterion?: string): string[] => {
+  const wcag = [...new Set([...(criterion ?? '').matchAll(/\b(\d\.\d\.\d{1,2})\b/g)].map((m) => m[1].replace(/\./g, '')))];
+  return [category, ...(wcag.length ? ['wcag', ...wcag.map((n) => `wcag${n}`)] : [])];
+};
+
 export function renderSarif(r: AuditResult): unknown {
   const notices = r.limitations.filter((l) => l.startsWith('Partial scan:') || l.startsWith('Not listed:'));
   const level = (s: string): string => (s === 'critical' || s === 'high' ? 'error' : s === 'medium' ? 'warning' : 'note');
@@ -392,7 +402,8 @@ export function renderSarif(r: AuditResult): unknown {
             id: x.id,
             name: x.title.replace(/[^A-Za-z0-9]+/g, ' ').trim().split(' ').map((w) => w[0].toUpperCase() + w.slice(1)).join(''),
             shortDescription: { text: x.title },
-            properties: { category: x.category, criterion: x.criterion },
+            helpUri: ruleHelpUri(x.id, x.title),
+            properties: { category: x.category, criterion: x.criterion, tags: ruleTags(x.category, x.criterion) },
           })),
         },
       },
