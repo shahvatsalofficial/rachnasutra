@@ -1,10 +1,10 @@
 # RachnaSutra AI - UI/UX audit report
 
-- Generated: 2026-12-05T04:30:06.961Z
+- Generated: 2026-12-06T19:17:34.060Z
 - Mode: static (read-only, no network, no model)
 - Root: `<project>\fixtures\intentionally-broken-ui`
 - Files scanned: 2 (.html: 1, .css: 1)
-- Tool: rachnasutra 0.12.0
+- Tool: rachnasutra 0.13.0
 
 ## Executive summary
 
@@ -297,7 +297,7 @@ CSS custom properties: 0. Literal colour share: 100%.
 
 ## About this report
 
-- Tool: rachnasutra 0.12.0. Rule set: 33 rules (44a4867b). Date: 2026-12-05T04:30:06.961Z.
+- Tool: rachnasutra 0.13.0. Rule set: 33 rules (44a4867b). Date: 2026-12-06T19:17:34.060Z.
 - Not checked: browser runtime, visual review, screen-reader and keyboard testing, Core Web Vitals (lab and field).
 - Checked only in part: accessibility (static), responsive (static), design system, content, performance (static), motion.
 - Automated checks cover only a part of WCAG. Manual review is needed.
