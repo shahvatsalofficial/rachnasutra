@@ -1,0 +1,37 @@
+# Show each finding on the exact line in the pull request (GitHub Code Scanning).
+# Copy to .github/workflows/rachnasutra-scan.yml. Works with a public repository,
+# or a private one that has GitHub Code Security. The scan runs on the runner:
+# nothing is sent to RachnaSutra or anyone else.
+name: UI audit (code scanning)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  rachnasutra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write # needed to upload the report
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Write the SARIF report
+        run: npx --yes rachnasutra export --format sarif . > rachnasutra.sarif
+      - name: Upload to Code Scanning
+        # A pull request from a fork has a read-only token and cannot upload; the report is still written.
+        if: github.event.pull_request.head.repo.fork != true
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: rachnasutra.sarif
+          category: rachnasutra

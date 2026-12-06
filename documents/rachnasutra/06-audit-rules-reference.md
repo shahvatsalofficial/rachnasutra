@@ -21,7 +21,7 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 - **Why:** assistive technology may use wrong pronunciation (3.1.1).
 - **Fix:** `<html lang="en">` or the correct code. **Confidence:** high.
 
-### RS-A11Y-003 Viewport meta disables or limits zoom
+### RS-A11Y-003 Viewport meta disables zoom
 
 - **Trigger:** `user-scalable=no` or `maximum-scale` below 2 in the viewport meta.
 - **Why:** low-vision users cannot zoom (1.4.4).
@@ -89,7 +89,7 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 - **Skipped when** the same rule has `text-shadow`, `opacity`, a gradient, `filter`, `mix-blend-mode` or a background image, because the real contrast then differs from the declared pair.
 - **Cannot see:** the cascade, inherited colours, variables that a theme redefines, `color-mix()`, wide-gamut colours and see-through backgrounds. The coverage row counts the pairs that could not be measured. **Confidence:** high for the declared pair.
 
-### RS-A11Y-014 Interactive target smaller than 24x24 CSS px
+### RS-A11Y-014 Interactive target below 24x24 CSS px
 
 - **Trigger:** a selector naming a button, btn, link or `[role=button]` with an explicit width or height under 24 px. Pseudo-elements (`::before`, `::after`) and names containing spacer, separator, divider or splitter are skipped.
 - **Why:** hard to hit for users with tremor or on touch (2.5.8).
@@ -183,7 +183,7 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 
 ## Motion
 
-### RS-MOT-001 No reduced-motion handling
+### RS-MOT-001 No prefers-reduced-motion handling
 
 - **Trigger:** CSS animations or transitions exist and no `prefers-reduced-motion` appears anywhere in scanned CSS.
 - **Why:** motion can cause discomfort for users with vestibular disorders. WCAG 2.3.3 is a AAA criterion, so this is best practice.
@@ -191,7 +191,7 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 
 ## Design system
 
-### RS-TOK-001 Many hard-coded colours, no design tokens
+### RS-TOK-001 Hard-coded colours, no design tokens
 
 - **Trigger:** 12 or more distinct hex colours and no CSS custom properties.
 - **Why:** theming and brand changes become costly. **Confidence:** medium (review).

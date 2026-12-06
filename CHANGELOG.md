@@ -4,6 +4,8 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- SARIF rules now carry WCAG tags (`wcag143` and so on) and a link to the rule's page, so Code Scanning shows them next to each finding. A test now checks the SARIF log against the official SARIF 2.1.0 schema. New [Code Scanning example](examples/github-code-scanning.yml) with pinned actions, a README section and an FAQ entry
+- OpenSSF Scorecard badge in the README and [scorecard notes](docs/scorecard.md) with the open items
 - Community files: [support](SUPPORT.md), [governance](GOVERNANCE.md) (no CLA or DCO), a first-contribution path, issue forms, a docs checklist in the pull request template and a [community page](documents/rachnasutra/28-community.md)
 
 ## 0.12.0

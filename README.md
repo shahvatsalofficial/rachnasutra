@@ -8,6 +8,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen)
 ![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/shahvatsalofficial/rachnasutra/badge)](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/rachnasutra)
 
 **Quick links:** [Live docs](https://shahvatsalofficial.github.io/rachnasutra/) | [First 15 minutes](documents/rachnasutra/18-quick-tour.md) | [Real-world scenarios](documents/rachnasutra/19-real-world-scenarios.md) | [Documentation](documents/rachnasutra/00-overview.md) | [Validation](documents/rachnasutra/16-validation-and-benchmarks.md) | [Sample report](samples/broken-ui/latest.md) | [Test evidence](documents/rachnasutra/10-testing-and-evidence.md) | [Rules](documents/rachnasutra/06-audit-rules-reference.md) | [Legal and limits](documents/rachnasutra/09-legal-and-compliance.md)
 
@@ -169,7 +170,19 @@ The full documentation set is live at <https://shahvatsalofficial.github.io/rach
 - run: npx --yes rachnasutra ci .
 ```
 
-Fails the job on confirmed high or critical findings. A scan that stopped at a limit, could not read a file or found nothing to scan does not pass (`--allow-partial`, `--allow-empty`). See [Deployment and CI](documents/rachnasutra/11-deployment-and-ci.md) for SARIF upload and regression-only gating.
+Fails the job on confirmed high or critical findings. A scan that stopped at a limit, could not read a file or found nothing to scan does not pass (`--allow-partial`, `--allow-empty`). See [Deployment and CI](documents/rachnasutra/11-deployment-and-ci.md) for regression-only gating.
+
+### Findings on the pull request line (GitHub Code Scanning)
+
+Put each finding on the exact line in the pull request. Write a SARIF report, then upload it:
+
+```yaml
+- run: npx --yes rachnasutra export --format sarif . > rachnasutra.sarif
+- uses: github/codeql-action/upload-sarif@v4
+  with: { sarif_file: rachnasutra.sarif }
+```
+
+Each rule shows its WCAG tag and a link to its page. The job needs `security-events: write`. Full file with pinned actions: [examples/github-code-scanning.yml](examples/github-code-scanning.yml). Nothing leaves the runner.
 
 ## FAQ
 
@@ -202,6 +215,13 @@ Install Node.js 22 or newer. Open a terminal in your project folder and run `npx
 <summary>How do I set it up in my project?</summary>
 
 Run `npx rachnasutra init`. It shows what it would add: a settings file and a script. Nothing changes until you add `--apply` and type yes. Then `npx rachnasutra doctor` checks that all is ready. More: [setup](documents/rachnasutra/05-user-guide.md).
+
+</details>
+
+<details>
+<summary>How do I see findings on the pull request line?</summary>
+
+Write a SARIF report and upload it with GitHub's `upload-sarif` step. GitHub then marks each finding on the exact line, with the WCAG tag and a link to the rule. The report is made on your runner and nothing is sent anywhere. Copy: [GitHub Code Scanning example](https://github.com/shahvatsalofficial/rachnasutra/blob/main/examples/github-code-scanning.yml). Other tools: [CI recipes](documents/rachnasutra/27-ci-recipes.md).
 
 </details>
 
