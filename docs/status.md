@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated for 0.12.0. Statuses: **implemented** (code + test), **adapter** (files follow documented layout, not smoke-tested in the live host), **planned** (no code), **not-available** (CLI reports it honestly).
+Last updated for 0.13.0. Statuses: **implemented** (code + test), **adapter** (files follow documented layout, not smoke-tested in the live host), **planned** (no code), **not-available** (CLI reports it honestly).
 
 | Area | Status | Notes |
 |---|---|---|
@@ -9,6 +9,8 @@ Last updated for 0.12.0. Statuses: **implemented** (code + test), **adapter** (f
 | Live host smoke tests | not done | `documents/rachnasutra/17-host-smoke-tests.md` |
 | Measured contrast (literal CSS pairs, inline styles) | implemented | cascade, gradients, images not resolved |
 | JSON / Markdown / HTML / SARIF reports | implemented | HTML escaping tested |
+| SARIF rule tags (WCAG) and help links | implemented | checked against the SARIF 2.1.0 schema; live Code Scanning display not tested here |
+| `pr-comment` format and shared workflow (one pull request comment) | implemented | format and workflow structure tested; the live comment on a real pull request is not yet seen |
 | JUnit, GitLab Code Quality, Checkstyle, rdjson, CSV and summary formats | implemented | tested for shape and escaping; pipelines on those services are not run |
 | `init` project setup and `doctor` checks | implemented | writes only with `--apply` after a yes; the pipeline step is GitHub Actions only |
 | Report schema + validation | implemented | `schemas/report.schema.json`, `validateReport` |

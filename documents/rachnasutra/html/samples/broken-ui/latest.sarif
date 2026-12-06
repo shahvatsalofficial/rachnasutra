@@ -10,7 +10,7 @@
       "tool": {
         "driver": {
           "name": "RachnaSutra AI",
-          "version": "0.12.0",
+          "version": "0.13.0",
           "informationUri": "https://github.com/shahvatsalofficial/rachnasutra",
           "rules": [
             {
@@ -19,9 +19,15 @@
               "shortDescription": {
                 "text": "Image has no alt attribute"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-001-image-has-no-alt-attribute",
               "properties": {
                 "category": "accessibility",
-                "criterion": "WCAG 1.1.1"
+                "criterion": "WCAG 1.1.1",
+                "tags": [
+                  "accessibility",
+                  "wcag",
+                  "wcag111"
+                ]
               }
             },
             {
@@ -30,9 +36,15 @@
               "shortDescription": {
                 "text": "Document has no lang attribute"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-002-document-has-no-lang-attribute",
               "properties": {
                 "category": "accessibility",
-                "criterion": "WCAG 3.1.1"
+                "criterion": "WCAG 3.1.1",
+                "tags": [
+                  "accessibility",
+                  "wcag",
+                  "wcag311"
+                ]
               }
             },
             {
@@ -41,9 +53,15 @@
               "shortDescription": {
                 "text": "Viewport meta disables zoom"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-003-viewport-meta-disables-zoom",
               "properties": {
                 "category": "accessibility",
-                "criterion": "WCAG 1.4.4"
+                "criterion": "WCAG 1.4.4",
+                "tags": [
+                  "accessibility",
+                  "wcag",
+                  "wcag144"
+                ]
               }
             },
             {
@@ -52,9 +70,16 @@
               "shortDescription": {
                 "text": "Button or link has no accessible name"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-004-button-or-link-has-no-accessible-name",
               "properties": {
                 "category": "accessibility",
-                "criterion": "WCAG 4.1.2, 2.4.4"
+                "criterion": "WCAG 4.1.2, 2.4.4",
+                "tags": [
+                  "accessibility",
+                  "wcag",
+                  "wcag412",
+                  "wcag244"
+                ]
               }
             },
             {
@@ -63,9 +88,17 @@
               "shortDescription": {
                 "text": "Form control has no programmatic label"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-005-form-control-has-no-programmatic-label",
               "properties": {
                 "category": "accessibility",
-                "criterion": "WCAG 1.3.1, 3.3.2, 4.1.2"
+                "criterion": "WCAG 1.3.1, 3.3.2, 4.1.2",
+                "tags": [
+                  "accessibility",
+                  "wcag",
+                  "wcag131",
+                  "wcag332",
+                  "wcag412"
+                ]
               }
             },
             {
@@ -74,9 +107,15 @@
               "shortDescription": {
                 "text": "Positive tabindex"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-006-positive-tabindex",
               "properties": {
                 "category": "accessibility",
-                "criterion": "WCAG 2.4.3"
+                "criterion": "WCAG 2.4.3",
+                "tags": [
+                  "accessibility",
+                  "wcag",
+                  "wcag243"
+                ]
               }
             },
             {
@@ -85,9 +124,16 @@
               "shortDescription": {
                 "text": "Click handler on non-interactive element"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-007-click-handler-on-non-interactive-element",
               "properties": {
                 "category": "accessibility",
-                "criterion": "WCAG 2.1.1, 4.1.2"
+                "criterion": "WCAG 2.1.1, 4.1.2",
+                "tags": [
+                  "accessibility",
+                  "wcag",
+                  "wcag211",
+                  "wcag412"
+                ]
               }
             },
             {
@@ -96,9 +142,15 @@
               "shortDescription": {
                 "text": "Document has no title"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-008-document-has-no-title",
               "properties": {
                 "category": "accessibility",
-                "criterion": "WCAG 2.4.2"
+                "criterion": "WCAG 2.4.2",
+                "tags": [
+                  "accessibility",
+                  "wcag",
+                  "wcag242"
+                ]
               }
             },
             {
@@ -107,9 +159,15 @@
               "shortDescription": {
                 "text": "Heading level skipped"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-009-heading-level-skipped",
               "properties": {
                 "category": "accessibility",
-                "criterion": "WCAG 1.3.1"
+                "criterion": "WCAG 1.3.1",
+                "tags": [
+                  "accessibility",
+                  "wcag",
+                  "wcag131"
+                ]
               }
             },
             {
@@ -118,9 +176,15 @@
               "shortDescription": {
                 "text": "Focus indicator removed"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-010-focus-indicator-removed",
               "properties": {
                 "category": "accessibility",
-                "criterion": "WCAG 2.4.7"
+                "criterion": "WCAG 2.4.7",
+                "tags": [
+                  "accessibility",
+                  "wcag",
+                  "wcag247"
+                ]
               }
             },
             {
@@ -129,9 +193,15 @@
               "shortDescription": {
                 "text": "Text contrast below minimum (measured)"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-013-text-contrast-below-minimum-measured",
               "properties": {
                 "category": "accessibility",
-                "criterion": "WCAG 1.4.3"
+                "criterion": "WCAG 1.4.3",
+                "tags": [
+                  "accessibility",
+                  "wcag",
+                  "wcag143"
+                ]
               }
             },
             {
@@ -140,9 +210,15 @@
               "shortDescription": {
                 "text": "Interactive target below 24x24 CSS px"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-014-interactive-target-below-24x24-css-px",
               "properties": {
                 "category": "accessibility",
-                "criterion": "WCAG 2.5.8"
+                "criterion": "WCAG 2.5.8",
+                "tags": [
+                  "accessibility",
+                  "wcag",
+                  "wcag258"
+                ]
               }
             },
             {
@@ -151,9 +227,16 @@
               "shortDescription": {
                 "text": "No main landmark"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-015-no-main-landmark",
               "properties": {
                 "category": "accessibility",
-                "criterion": "WCAG 1.3.1, 2.4.1"
+                "criterion": "WCAG 1.3.1, 2.4.1",
+                "tags": [
+                  "accessibility",
+                  "wcag",
+                  "wcag131",
+                  "wcag241"
+                ]
               }
             },
             {
@@ -162,9 +245,15 @@
               "shortDescription": {
                 "text": "Email or telephone field has no autocomplete"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-019-email-or-telephone-field-has-no-autocomplete",
               "properties": {
                 "category": "accessibility",
-                "criterion": "WCAG 1.3.5"
+                "criterion": "WCAG 1.3.5",
+                "tags": [
+                  "accessibility",
+                  "wcag",
+                  "wcag135"
+                ]
               }
             },
             {
@@ -173,9 +262,15 @@
               "shortDescription": {
                 "text": "Fixed width can overflow narrow viewports"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-resp-002-fixed-width-can-overflow-narrow-viewports",
               "properties": {
                 "category": "responsive",
-                "criterion": "WCAG 1.4.10"
+                "criterion": "WCAG 1.4.10",
+                "tags": [
+                  "responsive",
+                  "wcag",
+                  "wcag1410"
+                ]
               }
             },
             {
@@ -184,8 +279,12 @@
               "shortDescription": {
                 "text": "No responsive CSS found"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-resp-003-no-responsive-css-found",
               "properties": {
-                "category": "responsive"
+                "category": "responsive",
+                "tags": [
+                  "responsive"
+                ]
               }
             },
             {
@@ -194,8 +293,12 @@
               "shortDescription": {
                 "text": "Very small text"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-vis-001-very-small-text",
               "properties": {
-                "category": "visual"
+                "category": "visual",
+                "tags": [
+                  "visual"
+                ]
               }
             },
             {
@@ -204,8 +307,12 @@
               "shortDescription": {
                 "text": "Image without width and height"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-perf-001-image-without-width-and-height",
               "properties": {
-                "category": "performance"
+                "category": "performance",
+                "tags": [
+                  "performance"
+                ]
               }
             },
             {
@@ -214,9 +321,15 @@
               "shortDescription": {
                 "text": "No prefers-reduced-motion handling"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-mot-001-no-prefers-reduced-motion-handling",
               "properties": {
                 "category": "motion",
-                "criterion": "WCAG 2.3.3"
+                "criterion": "WCAG 2.3.3",
+                "tags": [
+                  "motion",
+                  "wcag",
+                  "wcag233"
+                ]
               }
             },
             {
@@ -225,9 +338,15 @@
               "shortDescription": {
                 "text": "Vague link text"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-cont-001-vague-link-text",
               "properties": {
                 "category": "content",
-                "criterion": "WCAG 2.4.4"
+                "criterion": "WCAG 2.4.4",
+                "tags": [
+                  "content",
+                  "wcag",
+                  "wcag244"
+                ]
               }
             },
             {
@@ -236,8 +355,12 @@
               "shortDescription": {
                 "text": "Urgency or scarcity wording needs review"
               },
+              "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-trust-001-urgency-or-scarcity-wording-needs-review",
               "properties": {
-                "category": "trust"
+                "category": "trust",
+                "tags": [
+                  "trust"
+                ]
               }
             }
           ]

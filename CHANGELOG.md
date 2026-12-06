@@ -4,6 +4,10 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+## 0.13.0
+
+Existing commands behave as before. One output change: each SARIF rule gains `helpUri` and `tags`, so a script that compares SARIF bytes sees a difference. New and additive:
+
 - New report format `pr-comment` (`--format pr-comment`): a short plain-language summary for a pull request, with text from the repository made inert (no links, mentions or HTML) and a size cap
 - New shared workflow `.github/workflows/reusable-rachnasutra.yml` (`workflow_call`): audits on your runner, posts one pull request comment and edits it on every push, falls back to the job summary on fork pull requests, `comment: false` turns it off. Needs rachnasutra 0.13.0 or newer. Examples: [one call](examples/github-reusable-call.yml) and a [weekly audit with one tracking issue](examples/github-weekly-audit.yml)
 - SARIF rules now carry WCAG tags (`wcag143` and so on) and a link to the rule's page, so Code Scanning shows them next to each finding. A test now checks the SARIF log against the official SARIF 2.1.0 schema. New [Code Scanning example](examples/github-code-scanning.yml) with pinned actions, a README section and an FAQ entry
