@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import Ajv from 'ajv';
 import path from 'node:path';
 
 import { runAudit } from '../dist/audit.js';
@@ -55,4 +56,14 @@ test('the Code Scanning example workflow is pinned, least-privilege and uses exp
   const uses = [...y.matchAll(/uses: (\S+)/g)].map((m) => m[1]);
   assert.ok(uses.length >= 3);
   for (const u of uses) assert.match(u, /@[0-9a-f]{40}$/, `${u} is not pinned to a commit`);
+});
+
+test('the SARIF log passes the official SARIF 2.1.0 schema', async () => {
+  const validate = new Ajv({ strict: false, allErrors: true }).compile(JSON.parse(readFileSync('test/schemas/sarif-2.1.0.json', 'utf8')));
+  const res = await runAudit(BROKEN);
+  const withBaseline = { ...res, findings: res.findings.map((f, i) => (i === 0 ? { ...f, baselineState: 'new' } : f)) };
+  for (const r of [res, withBaseline]) {
+    const log = renderSarif(r);
+    assert.ok(validate(log), JSON.stringify(validate.errors?.slice(0, 3)));
+  }
 });
