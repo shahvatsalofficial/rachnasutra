@@ -109,3 +109,31 @@ export function renderSummary(r: AuditResult): string {
     PARTIAL_NOTICE,
   ].join('\n');
 }
+
+/** First line of the pull request comment. The workflow finds its own comment by this line and edits it in place. */
+export const STICKY_MARKER = '<!-- rachnasutra-sticky-comment -->';
+const COMMENT_LIMIT = 3500;
+
+/** Repository text must not turn into a link, a mention, an issue reference, HTML or a table break. */
+const md = (s: string): string =>
+  oneLine(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/[\\`*_~|[\]()!]/g, '\\$&').replace(/[@#]/g, '$&&#8203;');
+
+/** One short pull request comment in plain words. The caller adds the link to the full report. */
+export function renderPrComment(r: AuditResult): string {
+  const s = summarize(r);
+  const open = r.findings.filter((f) => f.baselineState !== 'unchanged');
+  const files = `${r.filesScanned} file${r.filesScanned === 1 ? '' : 's'}`;
+  const lines = [STICKY_MARKER, `## RachnaSutra AI: ${open.length ? `${open.length} problem${open.length === 1 ? '' : 's'} to look at` : 'no new problems'}`, ''];
+  if (open.length) {
+    lines.push('| Severity | Count |', '|---|---|', ...SEVERITY_ORDER.filter((x) => s.bySeverity[x]).map((x) => `| ${x} | ${s.bySeverity[x]} |`), '');
+    lines.push('| Where | Problem |', '|---|---|', ...open.slice(0, 5).map((f) => `| \`${oneLine(f.file).replace(/`/g, "'")}:${f.line ?? 1}\` | ${md(f.title)} |`));
+    if (open.length > 5) lines.push(`| | and ${open.length - 5} more in the full report |`);
+    lines.push('');
+  }
+  lines.push(`Scanned ${files}.${r.findings.length > open.length ? ` ${r.findings.length - open.length} older problem(s) are accepted in the baseline.` : ''}`);
+  for (const n of notices(r)) lines.push('', md(n));
+  lines.push('', PARTIAL_NOTICE);
+  const body = lines.join('\n');
+  return body.length <= COMMENT_LIMIT ? body : `${body.slice(0, body.lastIndexOf('\n', COMMENT_LIMIT))}\n\n(Cut short. See the full report.)`;
+}

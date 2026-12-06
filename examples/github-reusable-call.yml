@@ -1,0 +1,17 @@
+# Audit the UI on every pull request with one shared workflow. It posts ONE comment and edits it on each push.
+# Copy to .github/workflows/rachnasutra.yml. The scan runs on your runner and nothing is sent anywhere.
+# On a pull request from a fork the token is read-only: no comment is posted and the result is in the job summary.
+name: UI audit
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  ui:
+    permissions:
+      contents: read
+      pull-requests: write # lets the shared workflow post and edit its one comment
+    # For a stable setup, replace @main with a release tag or a full commit SHA.
+    uses: shahvatsalofficial/rachnasutra/.github/workflows/reusable-rachnasutra.yml@main

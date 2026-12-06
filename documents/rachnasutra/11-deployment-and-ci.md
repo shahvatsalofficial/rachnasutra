@@ -41,6 +41,31 @@ jobs:
 
 The first step fails the job (exit 1) when a confirmed high or critical finding exists. Do not give audit jobs for forked pull requests access to secrets.
 
+## One shared workflow, one pull request comment
+
+The repository ships a reusable workflow, `.github/workflows/reusable-rachnasutra.yml`. It checks out your code, runs `rachnasutra ci`, writes a short summary to the job summary, uploads the report as the `rachnasutra-report` artifact and, on a pull request, posts **one** comment that it edits in place on each push. It finds its own comment by a hidden marker and only edits a comment written by a bot, so nobody can make it overwrite a person's comment.
+
+```yaml
+jobs:
+  ui:
+    permissions: { contents: read, pull-requests: write }
+    uses: shahvatsalofficial/rachnasutra/.github/workflows/reusable-rachnasutra.yml@main
+```
+
+| Input | Default | Meaning |
+|---|---|---|
+| `path` | `.` | Folder to scan |
+| `fail-on` | `confirmed-critical` | Gate level, or a severity |
+| `comment` | `true` | Post and edit the comment. `false` turns it off |
+| `version` | `latest` | npm version of rachnasutra (0.13.0 or newer) |
+| `node-version` | `22` | Node.js on the runner |
+
+Outputs: `findings` (not counting baseline-accepted ones), `exit-code` and `summary`. The caller must grant `pull-requests: write`, because a called workflow cannot ask for more than its caller. On a pull request from a fork the token is read-only: no comment is posted and the result stays in the job summary. The job fails when the gate fails, after the comment is posted. Comment text is built from your files, so file names and titles are escaped: no live link, mention, issue reference or HTML, and it is cut at 3500 characters.
+
+### Weekly check with one tracking issue
+
+[examples/github-weekly-audit.yml](https://github.com/shahvatsalofficial/rachnasutra/blob/main/examples/github-weekly-audit.yml) calls the shared workflow every Monday and keeps one issue labelled `rachnasutra-weekly`: it opens the issue when there are problems, edits it in place each week and closes it when the code is clean. Use a release tag or a commit SHA instead of `@main` when you want a stable setup.
+
 ## Choosing a gate
 
 ![A pull request runs rachnasutra ci; exit 0 allows merge, exit 1 blocks](diagrams/ci-gate.svg "The gate fails only on confirmed findings.")

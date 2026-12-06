@@ -3,7 +3,7 @@ const FLAG_HELP: Record<string, string> = {
   json: '--json                 print JSON to the terminal',
   'no-report': '--no-report            print a summary only, write no report files',
   out: '--out <dir>            folder for report files (md, html and json unless --format says otherwise)',
-  format: '--format <list>        json,md,html,sarif,junit,gitlab,checkstyle,rdjson,csv,summary; several need --out',
+  format: '--format <list>        json,md,html,sarif,junit,gitlab,checkstyle,rdjson,csv,summary,pr-comment; several need --out',
   'fail-on': '--fail-on <level>      confirmed-critical|critical|high|medium|low|info',
   baseline: '--baseline [file]      count only new findings (default file .rachnasutra/baseline.json)',
   'allow-empty': '--allow-empty          let a gate pass when no supported file was found',

@@ -9,8 +9,8 @@ This page contains the recorded results of the automated test suite and sample r
 | Command | `npm test` (build, then `node --test test/`) |
 | Node.js | v24 on this machine. CI also runs Node 20, 22, 24 and 26 |
 | Operating system | Windows 11 (Git Bash) |
-| Tests | 288 |
-| Passed | 288 |
+| Tests | 296 |
+| Passed | 296 |
 | Failed | 0 |
 | Skipped | 0 |
 | Duration | about 34 seconds |
@@ -117,7 +117,7 @@ node dist/cli.js verify
 node dist/cli.js audit fixtures/intentionally-broken-ui --format json,md,html,sarif --out reports
 ```
 
-Expected: 288 tests pass; `verify` prints only PASS lines; four report files are written.
+Expected: 296 tests pass; `verify` prints only PASS lines; four report files are written.
 
 ## Coverage of the test suite
 
