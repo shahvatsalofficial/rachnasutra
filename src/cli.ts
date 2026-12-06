@@ -9,7 +9,7 @@ import { CONFIG_FILE, SEVERITY_ORDER, UsageError, assignIds, loadConfig, readCon
 import { applyFixes, planFixes } from './fix.js';
 import { exists } from './fsutil.js';
 import { applySetup, doctorExtras, planSetup, type Check } from './setup.js';
-import { renderCheckstyle, renderCsv, renderGitlab, renderJunit, renderRdjson, renderSummary } from './formats.js';
+import { renderCheckstyle, renderCsv, renderGitlab, renderJunit, renderPrComment, renderRdjson, renderSummary } from './formats.js';
 import { completionScript, SHELLS } from './completion.js';
 import { errorLine } from './errors.js';
 import { commandHelp, suggest } from './help.js';
@@ -37,6 +37,7 @@ const OUTPUT: Record<string, { file: string; render: (r: AuditResult) => string 
   rdjson: { file: 'latest.rdjson', render: renderRdjson },
   csv: { file: 'latest.csv', render: renderCsv },
   summary: { file: 'latest.summary.txt', render: renderSummary },
+  'pr-comment': { file: 'latest.pr-comment.md', render: renderPrComment },
 };
 const FORMATS = Object.keys(OUTPUT);
 
@@ -80,7 +81,7 @@ Options:
   --fail-on <sev|confirmed-critical>  --allow-empty  --allow-partial  --no-excerpts  --redact-paths
   --report <file>  --mode static|browser
   --suggest  --apply  --yes  --ci  --baseline [file]  --quiet  --verbose  --version  --help
-  Formats: json,md,html,sarif,junit,gitlab,checkstyle,rdjson,csv,summary
+  Formats: json,md,html,sarif,junit,gitlab,checkstyle,rdjson,csv,summary,pr-comment
   Values may be written as --key value or --key=value. Unknown flags are an error.
 
   --baseline      gate only on findings that are not in this file (config key "baseline" also works)

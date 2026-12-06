@@ -88,7 +88,7 @@ Prime selects only the specialists a task needs. See [docs/agent-catalog.md](doc
 rachnasutra init [path] [--apply] [--ci] [--yes]   # propose a setup; writes only with --apply
 rachnasutra doctor | hosts
 rachnasutra skills list | install --host <id> | uninstall --host <id>
-rachnasutra audit [path] [--no-report] [--format json,md,html,sarif,junit,gitlab,checkstyle,rdjson,csv,summary] [--out dir] [--fail-on high]   # default: MD + HTML + JSON in ./rachnasutra-reports
+rachnasutra audit [path] [--no-report] [--format json,md,html,sarif,junit,gitlab,checkstyle,rdjson,csv,summary,pr-comment] [--out dir] [--fail-on high]   # default: MD + HTML + JSON in ./rachnasutra-reports
 rachnasutra accessibility [path]
 rachnasutra design-system inspect [path]             # tokens.md + tokens.html in ./rachnasutra-reports
 rachnasutra plan-fixes --report rachnasutra-reports/latest.json   # fix-plan.md + fix-plan.html
@@ -172,6 +172,19 @@ The full documentation set is live at <https://shahvatsalofficial.github.io/rach
 
 Fails the job on confirmed high or critical findings. A scan that stopped at a limit, could not read a file or found nothing to scan does not pass (`--allow-partial`, `--allow-empty`). See [Deployment and CI](documents/rachnasutra/11-deployment-and-ci.md) for regression-only gating.
 
+### One shared workflow, one pull request comment
+
+Skip the 40 lines. Call the shared workflow. It audits on your runner, posts **one** comment on the pull request and edits that same comment on every push (no spam). On a pull request from a fork the token is read-only, so there is no comment and the result is in the job summary.
+
+```yaml
+jobs:
+  ui:
+    permissions: { contents: read, pull-requests: write }
+    uses: shahvatsalofficial/rachnasutra/.github/workflows/reusable-rachnasutra.yml@main
+```
+
+Inputs: `path`, `fail-on`, `comment` (set `false` to turn the comment off), `version`, `node-version`. Outputs: `findings`, `exit-code`, `summary`. Use a release tag or commit SHA instead of `@main` for a stable setup. Full files: [one call](examples/github-reusable-call.yml) and a [weekly audit that keeps one tracking issue](examples/github-weekly-audit.yml). Needs rachnasutra 0.13.0 or newer.
+
 ### Findings on the pull request line (GitHub Code Scanning)
 
 Put each finding on the exact line in the pull request. Write a SARIF report, then upload it:
@@ -222,6 +235,13 @@ Run `npx rachnasutra init`. It shows what it would add: a settings file and a sc
 <summary>How do I see findings on the pull request line?</summary>
 
 Write a SARIF report and upload it with GitHub's `upload-sarif` step. GitHub then marks each finding on the exact line, with the WCAG tag and a link to the rule. The report is made on your runner and nothing is sent anywhere. Copy: [GitHub Code Scanning example](https://github.com/shahvatsalofficial/rachnasutra/blob/main/examples/github-code-scanning.yml). Other tools: [CI recipes](documents/rachnasutra/27-ci-recipes.md).
+
+</details>
+
+<details>
+<summary>Can I get one comment on my pull request, not many?</summary>
+
+Yes. Call the shared workflow from your own workflow. It posts one comment with a short table and the top problems, then edits that same comment on every push. On a pull request from a fork there is no comment (the token is read-only) and the result is in the job summary. Turn the comment off with `comment: false`. Copy: [reusable workflow call](https://github.com/shahvatsalofficial/rachnasutra/blob/main/examples/github-reusable-call.yml). For a weekly check that keeps one tracking issue, see the [weekly audit example](https://github.com/shahvatsalofficial/rachnasutra/blob/main/examples/github-weekly-audit.yml).
 
 </details>
 

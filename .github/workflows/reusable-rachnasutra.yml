@@ -1,0 +1,124 @@
+# Reusable workflow: audit a project's UI code and keep ONE pull request comment up to date.
+# Call it from your own workflow:
+#
+#   jobs:
+#     ui:
+#       permissions: { contents: read, pull-requests: write }
+#       uses: shahvatsalofficial/rachnasutra/.github/workflows/reusable-rachnasutra.yml@main
+#
+# For a stable setup, replace @main with a release tag or a full commit SHA.
+# Nothing is sent anywhere: the scan runs on your runner. On a pull request from a fork the token
+# is read-only, so the comment is skipped and the result goes to the job summary only.
+name: RachnaSutra UI audit (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      path:
+        description: Folder to scan, relative to the repository root.
+        type: string
+        default: .
+      fail-on:
+        description: Fail the job at this level. confirmed-critical, or a severity (info, low, medium, high, critical).
+        type: string
+        default: confirmed-critical
+      comment:
+        description: Post one pull request comment that is edited in place on every run. Set false to turn it off.
+        type: boolean
+        default: true
+      version:
+        description: npm version of rachnasutra to run (0.13.0 or newer, which has the pr-comment format). Pin it for repeatable runs.
+        type: string
+        default: latest
+      node-version:
+        description: Node.js version for the runner.
+        type: string
+        default: '22'
+    outputs:
+      findings:
+        description: Number of findings that are not accepted in a baseline.
+        value: ${{ jobs.audit.outputs.findings }}
+      exit-code:
+        description: Exit code of the audit gate. 0 passes, 1 means the gate failed.
+        value: ${{ jobs.audit.outputs.exit-code }}
+      summary:
+        description: The short plain-language summary (the same text as the pull request comment).
+        value: ${{ jobs.audit.outputs.summary }}
+
+permissions: {}
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write # only used for the comment; ignored when comment is false or the pull request is from a fork
+    outputs:
+      findings: ${{ steps.audit.outputs.findings }}
+      exit-code: ${{ steps.audit.outputs.exit-code }}
+      summary: ${{ steps.audit.outputs.summary }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ inputs.node-version }}
+
+      - name: Audit
+        id: audit
+        env:
+          RS_PATH: ${{ inputs.path }}
+          RS_FAIL_ON: ${{ inputs.fail-on }}
+          RS_VERSION: ${{ inputs.version }}
+          RS_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set +e
+          out="$RUNNER_TEMP/rachnasutra"
+          mkdir -p "$out"
+          npx --yes "rachnasutra@${RS_VERSION}" ci "$RS_PATH" --fail-on "$RS_FAIL_ON" --format json > "$out/report.json"
+          code=$?
+          # exit 2 is a usage error or a scan that could not run: say so instead of hiding it
+          if [ "$code" -gt 1 ]; then echo "::error::rachnasutra stopped with exit code $code. See the log above."; exit "$code"; fi
+          npx --yes "rachnasutra@${RS_VERSION}" export "$RS_PATH" --format pr-comment > "$out/comment.md"
+          printf '\nFull report: [this run](%s) (download the "rachnasutra-report" artifact).\n' "$RS_RUN_URL" >> "$out/comment.md"
+          findings=$(node -e "const r=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));console.log(r.findings.filter(f=>f.baselineState!=='unchanged').length)" "$out/report.json")
+          {
+            echo "findings=$findings"
+            echo "exit-code=$code"
+            delimiter="RS_$(openssl rand -hex 12)"
+            echo "summary<<$delimiter"
+            cat "$out/comment.md"
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
+          cat "$out/comment.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rachnasutra-report
+          path: ${{ runner.temp }}/rachnasutra/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Update the pull request comment
+        if: inputs.comment && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          RS_COMMENT_FILE: ${{ runner.temp }}/rachnasutra/comment.md
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- rachnasutra-sticky-comment -->';
+            const body = fs.readFileSync(process.env.RS_COMMENT_FILE, 'utf8');
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+            const mine = comments.find((c) => c.user && c.user.type === 'Bot' && c.body && c.body.startsWith(marker));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+
+      - name: Apply the gate
+        if: steps.audit.outputs.exit-code != '0'
+        run: exit 1

@@ -1,0 +1,51 @@
+# A weekly UI audit that keeps ONE tracking issue up to date. It catches drift between pull requests.
+# Copy to .github/workflows/rachnasutra-weekly.yml. Nothing is sent anywhere: the scan runs on your runner.
+# The issue opens when problems are found, is edited in place each week, and is closed when the code is clean.
+name: Weekly UI audit
+
+on:
+  schedule:
+    - cron: '17 5 * * 1' # Mondays 05:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  audit:
+    permissions:
+      contents: read
+      pull-requests: write # the shared workflow asks for it; it is not used on a schedule
+    # For a stable setup, replace @main with a release tag or a full commit SHA.
+    uses: shahvatsalofficial/rachnasutra/.github/workflows/reusable-rachnasutra.yml@main
+    with:
+      comment: false
+
+  tracking-issue:
+    needs: audit
+    if: ${{ !cancelled() && needs.audit.outputs.findings != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          RS_FINDINGS: ${{ needs.audit.outputs.findings }}
+          RS_SUMMARY: ${{ needs.audit.outputs.summary }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const label = 'rachnasutra-weekly';
+            const title = 'RachnaSutra weekly UI audit';
+            const found = Number(process.env.RS_FINDINGS) > 0;
+            const body = process.env.RS_SUMMARY;
+            const open = (await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', labels: label, per_page: 100 }))
+              .filter((i) => !i.pull_request);
+            const [issue, ...extra] = open;
+            if (found && !issue) await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
+            else if (found) await github.rest.issues.update({ owner, repo, issue_number: issue.number, body });
+            else if (issue) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: 'The weekly audit found no new problems. Closing this issue.' });
+              await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed', state_reason: 'completed' });
+            }
+            for (const i of extra) core.warning(`More than one open ${label} issue: #${i.number} was left alone.`);

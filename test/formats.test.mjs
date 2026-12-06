@@ -7,11 +7,11 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { runAudit } from '../dist/audit.js';
-import { renderCheckstyle, renderCsv, renderGitlab, renderJunit, renderRdjson, renderSummary } from '../dist/formats.js';
+import { renderCheckstyle, renderCsv, renderGitlab, renderJunit, renderPrComment, renderRdjson, renderSummary, STICKY_MARKER } from '../dist/formats.js';
 
 const CLI = path.resolve('dist/cli.js');
 const BROKEN = path.resolve('fixtures/intentionally-broken-ui');
-const ALL = { junit: renderJunit, gitlab: renderGitlab, checkstyle: renderCheckstyle, rdjson: renderRdjson, csv: renderCsv, summary: renderSummary };
+const ALL = { junit: renderJunit, gitlab: renderGitlab, checkstyle: renderCheckstyle, rdjson: renderRdjson, csv: renderCsv, summary: renderSummary, 'pr-comment': renderPrComment };
 const cli = (...args) => spawnSync(process.execPath, [CLI, ...args], { encoding: 'utf8' });
 
 /** Every tag opens and closes in order and no bare & or < is left. */
@@ -71,7 +71,7 @@ test('empty, clean and baselined runs say so', async () => {
 
 test('cli: every format goes to stdout or to its own file, and the gate exit code does not change', () => {
   const out = mkdtempSync(path.join(tmpdir(), 'rs-o-'));
-  const names = ['junit', 'gitlab', 'checkstyle', 'rdjson', 'csv', 'summary'];
+  const names = ['junit', 'gitlab', 'checkstyle', 'rdjson', 'csv', 'summary', 'pr-comment'];
   for (const f of names) {
     const r = cli('ci', BROKEN, '--format', f);
     assert.equal(r.status, 1, f);
@@ -80,7 +80,7 @@ test('cli: every format goes to stdout or to its own file, and the gate exit cod
   }
   mkdirSync(out, { recursive: true });
   assert.equal(cli('audit', BROKEN, '--format', names.join(','), '--out', out).status, 0);
-  assert.deepEqual(readdirSync(out).sort(), ['latest.checkstyle.xml', 'latest.csv', 'latest.gitlab.json', 'latest.junit.xml', 'latest.rdjson', 'latest.summary.txt']);
+  assert.deepEqual(readdirSync(out).sort(), ['latest.checkstyle.xml', 'latest.csv', 'latest.gitlab.json', 'latest.junit.xml', 'latest.pr-comment.md', 'latest.rdjson', 'latest.summary.txt']);
   assert.equal(cli('history', out).status, 2, 'CI files are not mistaken for audit reports');
   assert.equal(cli('export', BROKEN, '--format', 'nope').status, 2);
   assert.match(readFileSync(path.join(out, 'latest.csv'), 'utf8'), /^"id","rule"/);
@@ -102,4 +102,30 @@ test('every command in the recipe page runs and writes the file the pipeline rea
     if (out === 'reports') assert.ok(written.every((f) => wanted.includes(f)), `${command}: ${written}`);
     else assert.deepEqual(written, ['latest.junit.xml'], command);
   }
+});
+
+test('pr-comment: marker first, short, plain, and repository text stays inert', async () => {
+  const res = await runAudit(BROKEN);
+  const body = renderPrComment(res);
+  assert.ok(body.startsWith(`${STICKY_MARKER}\n`));
+  assert.equal(body.split(STICKY_MARKER).length, 2, 'the marker appears once');
+  assert.ok(body.length < 3500);
+  assert.match(body, /problems to look at/);
+  assert.match(body, /Manual review is needed/);
+  res.findings = res.findings.map((f, i) => ({ ...f, file: i ? f.file : 'a`b\n[x](https://evil.example).html', title: i ? f.title : `@octocat #1 <img src=x onerror=1> [y](http://z) | \n${STICKY_MARKER}` }));
+  const hostile = renderPrComment(res);
+  assert.equal(hostile.split(STICKY_MARKER).length, 2, 'text from the repository cannot add a second marker');
+  assert.doesNotMatch(hostile, /<img|@octocat/);
+  assert.doesNotMatch(hostile.replace(/`[^`]*`/g, ''), /[^\\]\]\(http/, 'no live link outside a code span');
+  const many = { ...res, findings: Array.from({ length: 400 }, (_, i) => ({ ...res.findings[1], file: `f${'x'.repeat(200)}${i}.html`, title: 'T'.repeat(300) })) };
+  assert.ok(renderPrComment(many).length < 3600);
+});
+
+test('pr-comment: clean and baselined runs say so', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'rs-p-'));
+  writeFileSync(path.join(dir, 'a.css'), '.a { margin: 0; }\n');
+  assert.match(renderPrComment(await runAudit(dir)), /no new problems/);
+  const old = await runAudit(BROKEN);
+  for (const f of old.findings) f.baselineState = 'unchanged';
+  assert.match(renderPrComment(old), /no new problems[\s\S]*accepted in the baseline/);
 });
