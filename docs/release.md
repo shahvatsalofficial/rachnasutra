@@ -39,6 +39,18 @@ Branch `release/X.Y.Z` from `main`. Choose the number by [Semantic Versioning](h
 3. The main branch runs (CI, CodeQL, Security, Quality, Scorecard, Docs site) all passed.
 4. Record the release where your team tracks work. Link the pull requests and the release.
 
+## One batch, one version
+
+ClickUp parent `14yh2xk1r8f` still has 36 tasks in Contribution proposed (pulled 2026-12-08). Those 36 ship in one version. Do not cut a release per task. Do not publish that version while any acceptance line is still open, unless the maintainer has written that the line is waived.
+
+Set a ClickUp task to Merged only when every acceptance line is met and the change is on `main` or in the release. Otherwise leave the status and comment what was analysed, what ran, the test command results, and every open line.
+
+Do not add an OpenSSF Gold badge. Do not write Scorecard 10. The only Scorecard number in the README is the live badge. Gold is a bestpractices.dev result the maintainer submits, and only for criteria that are true.
+
+Brand files come from the owner's Google Drive folder `Work / Open-Source / RachnaSutra AI / v2 - creative logo`. Do not redraw the logo. Do not commit a stand-in SVG as the brand. The README and the Pages site use those Drive files for the light lockup, the dark lockup, the mark, the favicon and the social card.
+
+`main` is already protected: the eight `test` checks are required, force-push is off, and deleting the branch is off. Leave `enforce_admins` off so the owner is not locked out. Do not turn on required approving reviews while that would block the owner. `vatsalshah-ai` reviews; they do not merge or release.
+
 ## If something went wrong
 
 - A bad version on npm: do not unpublish unless it is under 72 hours old and the maintainer says so. Publish a patch release and deprecate the bad version with `npm deprecate`.

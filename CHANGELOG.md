@@ -4,6 +4,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- Release process: the 36 proposed ClickUp tasks ship in one version. A task is Merged only when every acceptance line is met. No OpenSSF Gold claim and no Scorecard 10 claim. The logo comes from the Google Drive v2 folder, not a redraw. See [release](docs/release.md).
 - Docs site deploy waits until the Pages artifact exists. Upload and deploy are separate jobs, so `deploy-pages` can see the `github-pages` artifact.
 - External code review: [@vatsalshah-ai](https://github.com/vatsalshah-ai) is a code owner and is requested on every pull request. They do not merge or release. See [governance](GOVERNANCE.md).
 - `exclude` letter case is covered by a test. The support matrix marks that row as tested. The check compares path text.
