@@ -246,6 +246,13 @@ Yes. Call the shared workflow from your own workflow. It posts one comment with 
 </details>
 
 <details>
+<summary>Who reviews a pull request?</summary>
+
+The maintainer reviews it and decides. An outside reviewer, vatsalshah-ai, is also asked to look at every change. That person does not merge code and does not publish a release. More: [governance](GOVERNANCE.md).
+
+</details>
+
+<details>
 <summary>How can I help?</summary>
 
 Tell us when a result is wrong, with a few lines that show it. You can also fix a page that confused you, or add a check. Ask first if the change is big. More: [community](documents/rachnasutra/28-community.md).

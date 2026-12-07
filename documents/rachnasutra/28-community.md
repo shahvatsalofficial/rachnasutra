@@ -14,7 +14,7 @@ For a small change in the files, follow the steps in the [contributing guide](..
 
 ## Who decides
 
-One maintainer decides and releases. The rules, and the licence of contributions, are in [governance](../../GOVERNANCE.md). Behaviour rules are in the [code of conduct](../../CODE_OF_CONDUCT.md). Plans are in the [roadmap](../../ROADMAP.md).
+One maintainer decides and releases. An external reviewer, [vatsalshah-ai](https://github.com/vatsalshah-ai), is asked to review every pull request and does not merge or release. The rules, and the licence of contributions, are in [governance](../../GOVERNANCE.md). Behaviour rules are in the [code of conduct](../../CODE_OF_CONDUCT.md). Plans are in the [roadmap](../../ROADMAP.md).
 
 ## Contributors and thanks
 

@@ -4,6 +4,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- External code review: [@vatsalshah-ai](https://github.com/vatsalshah-ai) is a code owner and is requested on every pull request. They do not merge or release. See [governance](GOVERNANCE.md).
 - `exclude` letter case is covered by a test. The support matrix marks that row as tested. The check compares path text.
 - Golden files for `junit`, `gitlab`, `checkstyle`, `rdjson`, `csv` and `summary`. A format change fails the test. The tool version is left out of the comparison.
 - Gujarati README now includes `init`, `doctor`, the FAQ and the support page.
