@@ -4,6 +4,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- Docs site deploy waits until the Pages artifact exists. Upload and deploy are separate jobs, so `deploy-pages` can see the `github-pages` artifact.
 - `exclude` letter case is covered by a test. The support matrix marks that row as tested. The check compares path text.
 - Golden files for `junit`, `gitlab`, `checkstyle`, `rdjson`, `csv` and `summary`. A format change fails the test. The tool version is left out of the comparison.
 - Gujarati README now includes `init`, `doctor`, the FAQ and the support page.
