@@ -23,4 +23,4 @@ These rules bind Claude, Cursor, Antigravity, Kiro, Codex, Copilot and any other
 
 ## Releases
 
-The release steps are in [docs/release.md](docs/release.md) and are the same for every tool. Publishing goes through the GitHub Actions `Publish` workflow on a `vX.Y.Z` tag, only when the maintainer asked. Never publish from a laptop, never add an npm token, never enable auto-merge.
+The release steps are in [docs/release.md](docs/release.md) and are the same for Claude, Cursor, Antigravity, Codex, Copilot and any other tool. The 36 ClickUp tasks still proposed under `14yh2xk1r8f` go in one version, not one release each. Do not publish that version while an acceptance line is open. Do not claim an OpenSSF Gold badge or Scorecard 10. The logo comes from the Google Drive v2 folder named in `docs/release.md`; do not redraw it. Publishing goes through the GitHub Actions `Publish` workflow on a `vX.Y.Z` tag, only when the maintainer asked. Never publish from a laptop, never add an npm token, never enable auto-merge. `main` already requires the eight `test` checks.
