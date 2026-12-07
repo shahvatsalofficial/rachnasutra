@@ -10,7 +10,7 @@ How decisions are made in this project. It is small, so the rules are short.
 | External reviewer | [@vatsalshah-ai](https://github.com/vatsalshah-ai) | Review pull requests. Does not merge or release |
 | Contributor | Anyone who opens an issue, a discussion or a pull request | Propose any change |
 
-GitHub requests a review from both code owners on every pull request. The list is in [.github/CODEOWNERS](.github/CODEOWNERS). The external reviewer must accept the repository invite before GitHub can deliver that request. A new maintainer is added by the current maintainer after several good contributions. The change is made in this file and in CODEOWNERS.
+GitHub requests a review from both code owners on every pull request. The list is in [.github/CODEOWNERS](.github/CODEOWNERS). [@vatsalshah-ai](https://github.com/vatsalshah-ai) has write access on this repository, so GitHub can deliver that request. A new maintainer is added by the current maintainer after several good contributions. The change is made in this file and in CODEOWNERS.
 
 ## Decisions
 
