@@ -1,0 +1,50 @@
+[
+  {
+    "description": "Image has no alt attribute. Fix: Add a meaningful alt, or alt=\"\" when the image is purely decorative.",
+    "check_name": "RS-A11Y-001",
+    "fingerprint": "RS-95a24f98",
+    "severity": "critical",
+    "location": {
+      "path": "i.html",
+      "lines": {
+        "begin": 4
+      }
+    }
+  },
+  {
+    "description": "Document has no title. Fix: Add a unique, descriptive <title> in <head>.",
+    "check_name": "RS-A11Y-008",
+    "fingerprint": "RS-13e67f9c",
+    "severity": "major",
+    "location": {
+      "path": "i.html",
+      "lines": {
+        "begin": 2
+      }
+    }
+  },
+  {
+    "description": "No main landmark. Fix: Wrap the primary content in <main> and add a skip link if there is repeated navigation.",
+    "check_name": "RS-A11Y-015",
+    "fingerprint": "RS-2ebdd515",
+    "severity": "minor",
+    "location": {
+      "path": "i.html",
+      "lines": {
+        "begin": 3
+      }
+    }
+  },
+  {
+    "description": "Image has no explicit width and height. Fix: Set width and height attributes (or CSS aspect-ratio) so the browser reserves space.",
+    "check_name": "RS-PERF-001",
+    "fingerprint": "RS-17ded7c9",
+    "severity": "minor",
+    "location": {
+      "path": "i.html",
+      "lines": {
+        "begin": 4
+      }
+    }
+  }
+]

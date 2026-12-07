@@ -42,5 +42,5 @@ Only browser mode needs one. It uses Chromium through Playwright, checked on Lin
 | UTF-16 without a byte order mark, other encodings | Not read as text, or read with wrong characters. Save as UTF-8 | No |
 | Spaces, accents, emoji, `#` and `%` in names | Reports use paths relative to the project with `/`; SARIF addresses are percent-encoded | Yes |
 | Backslashes in `exclude` and `.rachnasutraignore` | Same as `/` | Yes |
-| Names that differ only in letter case | `exclude` is case-sensitive on every system, also on Windows and macOS | No |
+| Names that differ only in letter case | `exclude` is case-sensitive on every system, also on Windows and macOS. The check compares the path text, so it does not need a Mac | Yes |
 | Symbolic links | Not followed | Yes |

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="rachnasutra" tests="4" failures="4" errors="0" skipped="0">
+  <testsuite name="rachnasutra" tests="4" failures="4" errors="0" skipped="0">
+    <testcase classname="i.html" name="RS-A11Y-001 line 4 (RS-95a24f98)"><failure type="high" message="Image has no alt attribute">i.html:4 [high/confirmed] Image has no alt attribute. Fix: Add a meaningful alt, or alt=&quot;&quot; when the image is purely decorative.</failure></testcase>
+    <testcase classname="i.html" name="RS-A11Y-008 line 2 (RS-13e67f9c)"><failure type="medium" message="Document has no title">i.html:2 [medium/confirmed] Document has no title. Fix: Add a unique, descriptive &lt;title&gt; in &lt;head&gt;.</failure></testcase>
+    <testcase classname="i.html" name="RS-A11Y-015 line 3 (RS-2ebdd515)"><failure type="low" message="No main landmark">i.html:3 [low/review-required] No main landmark. Fix: Wrap the primary content in &lt;main&gt; and add a skip link if there is repeated navigation.</failure></testcase>
+    <testcase classname="i.html" name="RS-PERF-001 line 4 (RS-17ded7c9)"><failure type="low" message="Image has no explicit width and height">i.html:4 [low/review-required] Image has no explicit width and height. Fix: Set width and height attributes (or CSS aspect-ratio) so the browser reserves space.</failure></testcase>
+    <system-out>Automated checks cover only a part of WCAG. Manual review is needed.</system-out>
+  </testsuite>
+</testsuites>

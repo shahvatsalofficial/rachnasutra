@@ -21,6 +21,18 @@ npx rachnasutra audit .
 
 રિપોર્ટ `./rachnasutra-reports/` માં `latest.md` અને `latest.html` તરીકે લખાય છે.
 
+## શરૂઆત
+
+```bash
+npx rachnasutra init
+npx rachnasutra doctor
+npx rachnasutra audit .
+```
+
+`init` બતાવે છે કે શું ઉમેરાશે. ફાઇલ ત્યારે જ બદલાય જ્યારે `--apply` આપો અને yes લખો. `doctor` કહે છે કે સેટઅપ તૈયાર છે કે નહીં.
+
+સવાલ: [FAQ](https://shahvatsalofficial.github.io/rachnasutra/14-faq-and-glossary.html). મદદ: [આધાર](SUPPORT.md).
+
 ## શું ચાલે છે
 
 - સ્ટેટિક ઓડિટ. ફાઇલ અને લાઇન સાથે.

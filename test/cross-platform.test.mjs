@@ -59,6 +59,22 @@ test('spaces, emoji, # and % in paths: reports use relative / paths and SARIF gi
   }
 });
 
+test('exclude matches letter case, so a different case does not hide the file', async () => {
+  const dir = tmp();
+  mkdirSync(path.join(dir, 'sub', 'dir'), { recursive: true });
+  writeFileSync(path.join(dir, 'sub', 'dir', 'x.html'), '<img src="a.png">');
+  writeFileSync(path.join(dir, 'i.html'), '<img src="a.png">');
+  const files = async (pattern) => {
+    writeFileSync(path.join(dir, 'rachnasutra.config.json'), JSON.stringify({ exclude: [pattern] }));
+    const res = await runAudit(dir, { config: await loadConfig(dir) });
+    return [...new Set(res.findings.map((f) => f.file))].sort();
+  };
+  const different = await files('Sub/Dir');
+  assert.ok(different.includes('sub/dir/x.html'), different.join(','));
+  assert.ok(different.includes('i.html'));
+  assert.deepEqual(await files('sub/dir'), ['i.html']);
+});
+
 test('exclude and .rachnasutraignore accept Windows backslashes and a leading ./', async () => {
   for (const write of [
     (dir) => writeFileSync(path.join(dir, 'rachnasutra.config.json'), '﻿{"exclude":[".\\\\sub\\\\dir"]}'),
