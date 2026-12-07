@@ -4,6 +4,8 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- External code review: [@vatsalshah-ai](https://github.com/vatsalshah-ai) is a code owner and is requested on every pull request. They do not merge or release. See [governance](GOVERNANCE.md).
+
 ## 0.13.0
 
 Existing commands behave as before. One output change: each SARIF rule gains `helpUri` and `tags`, so a script that compares SARIF bytes sees a difference. New and additive:
