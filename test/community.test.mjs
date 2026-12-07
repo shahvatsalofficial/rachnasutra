@@ -32,4 +32,7 @@ test('community files are shipped and their local links resolve', () => {
     }
   }
   assert.match(readFileSync('.github/PULL_REQUEST_TEMPLATE.md', 'utf8'), /README[\s\S]*FAQ[\s\S]*CHANGELOG/);
+  assert.match(readFileSync('.github/CODEOWNERS', 'utf8'), /@shahvatsalofficial @vatsalshah-ai/);
+  assert.match(readFileSync('GOVERNANCE.md', 'utf8'), /External reviewer/);
+  assert.match(readFileSync('GOVERNANCE.md', 'utf8'), /vatsalshah-ai/);
 });
