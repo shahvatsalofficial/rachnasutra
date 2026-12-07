@@ -1,0 +1,68 @@
+{
+  "source": {
+    "name": "rachnasutra",
+    "url": "https://github.com/shahvatsalofficial/rachnasutra"
+  },
+  "diagnostics": [
+    {
+      "message": "Image has no alt attribute. Fix: Add a meaningful alt, or alt=\"\" when the image is purely decorative.",
+      "location": {
+        "path": "i.html",
+        "range": {
+          "start": {
+            "line": 4
+          }
+        }
+      },
+      "severity": "ERROR",
+      "code": {
+        "value": "RS-A11Y-001"
+      }
+    },
+    {
+      "message": "Document has no title. Fix: Add a unique, descriptive <title> in <head>.",
+      "location": {
+        "path": "i.html",
+        "range": {
+          "start": {
+            "line": 2
+          }
+        }
+      },
+      "severity": "WARNING",
+      "code": {
+        "value": "RS-A11Y-008"
+      }
+    },
+    {
+      "message": "No main landmark. Fix: Wrap the primary content in <main> and add a skip link if there is repeated navigation.",
+      "location": {
+        "path": "i.html",
+        "range": {
+          "start": {
+            "line": 3
+          }
+        }
+      },
+      "severity": "INFO",
+      "code": {
+        "value": "RS-A11Y-015"
+      }
+    },
+    {
+      "message": "Image has no explicit width and height. Fix: Set width and height attributes (or CSS aspect-ratio) so the browser reserves space.",
+      "location": {
+        "path": "i.html",
+        "range": {
+          "start": {
+            "line": 4
+          }
+        }
+      },
+      "severity": "INFO",
+      "code": {
+        "value": "RS-PERF-001"
+      }
+    }
+  ]
+}

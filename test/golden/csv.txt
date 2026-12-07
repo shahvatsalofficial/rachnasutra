@@ -1,0 +1,5 @@
+"id","rule","severity","confidence","status","file","line","title","fix","baseline"
+"RS-95a24f98","RS-A11Y-001","high","high","confirmed","i.html","4","Image has no alt attribute","Add a meaningful alt, or alt="""" when the image is purely decorative.",""
+"RS-13e67f9c","RS-A11Y-008","medium","high","confirmed","i.html","2","Document has no title","Add a unique, descriptive <title> in <head>.",""
+"RS-2ebdd515","RS-A11Y-015","low","medium","review-required","i.html","3","No main landmark","Wrap the primary content in <main> and add a skip link if there is repeated navigation.",""
+"RS-17ded7c9","RS-PERF-001","low","medium","review-required","i.html","4","Image has no explicit width and height","Set width and height attributes (or CSS aspect-ratio) so the browser reserves space.",""

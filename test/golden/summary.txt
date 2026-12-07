@@ -1,0 +1,6 @@
+RachnaSutra: 4 finding(s) in 1 file(s): 0 critical, 1 high, 1 medium, 2 low, 0 info.
+- high RS-A11Y-001 i.html:4 Image has no alt attribute
+- medium RS-A11Y-008 i.html:2 Document has no title
+- low RS-A11Y-015 i.html:3 No main landmark
+- low RS-PERF-001 i.html:4 Image has no explicit width and height
+Automated checks cover only a part of WCAG. Manual review is needed.

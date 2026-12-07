@@ -6,7 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { runAudit } from '../dist/audit.js';
+import { runAudit, toolVersion } from '../dist/audit.js';
 import { renderCheckstyle, renderCsv, renderGitlab, renderJunit, renderPrComment, renderRdjson, renderSummary, STICKY_MARKER } from '../dist/formats.js';
 
 const CLI = path.resolve('dist/cli.js');
@@ -25,6 +25,21 @@ function wellFormed(doc) {
   assert.deepEqual(open, []);
   assert.doesNotMatch(rest, /<|&(?!(amp|lt|gt|quot|apos);)/);
 }
+
+const GOLDEN = ['junit', 'gitlab', 'checkstyle', 'rdjson', 'csv', 'summary'];
+const stable = (s) => s.replaceAll(toolVersion(), 'VERSION').replace(/\r\n/g, '\n');
+
+test('one small page keeps the same format bytes, apart from the tool version', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'rs-g-'));
+  writeFileSync(path.join(dir, 'i.html'), '<!doctype html>\n<html lang="en">\n<body>\n<img src="a.png">\n</body>\n</html>\n');
+  const res = await runAudit(dir);
+  assert.ok(res.findings.some((f) => f.rule === 'RS-A11Y-001'));
+  for (const name of GOLDEN) {
+    const got = stable(ALL[name](res));
+    const file = path.join('test', 'golden', `${name}.txt`);
+    assert.equal(got, readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), name);
+  }
+});
 
 test('every format lists the same findings and gives the same bytes twice', async () => {
   const a = await runAudit(BROKEN);

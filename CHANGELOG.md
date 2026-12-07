@@ -4,6 +4,10 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- `exclude` letter case is covered by a test. The support matrix marks that row as tested. The check compares path text.
+- Golden files for `junit`, `gitlab`, `checkstyle`, `rdjson`, `csv` and `summary`. A format change fails the test. The tool version is left out of the comparison.
+- Gujarati README now includes `init`, `doctor`, the FAQ and the support page.
+
 ## 0.13.0
 
 Existing commands behave as before. One output change: each SARIF rule gains `helpUri` and `tags`, so a script that compares SARIF bytes sees a difference. New and additive:

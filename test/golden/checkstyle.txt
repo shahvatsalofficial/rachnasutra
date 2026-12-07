@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="8.0">
+  <file name="i.html">
+    <error line="4" severity="error" message="Image has no alt attribute. Fix: Add a meaningful alt, or alt=&quot;&quot; when the image is purely decorative." source="rachnasutra.RS-A11Y-001"/>
+    <error line="2" severity="warning" message="Document has no title. Fix: Add a unique, descriptive &lt;title&gt; in &lt;head&gt;." source="rachnasutra.RS-A11Y-008"/>
+    <error line="3" severity="info" message="No main landmark. Fix: Wrap the primary content in &lt;main&gt; and add a skip link if there is repeated navigation." source="rachnasutra.RS-A11Y-015"/>
+    <error line="4" severity="info" message="Image has no explicit width and height. Fix: Set width and height attributes (or CSS aspect-ratio) so the browser reserves space." source="rachnasutra.RS-PERF-001"/>
+  </file>
+</checkstyle>
