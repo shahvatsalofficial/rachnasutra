@@ -282,7 +282,7 @@ async function main(): Promise<number> {
   const dry = Boolean(args.flags['dry-run']);
 
   if (args.flags.version || args.cmd === 'version') {
-    write(json ? JSON.stringify({ version: toolVersion() }) : toolVersion());
+    write(json ? JSON.stringify({ version: toolVersion() }) : `RachnaSutra AI ${toolVersion()}`);
     return EXIT.ok;
   }
   if (!args.cmd || args.flags.help || args.cmd === 'help') {

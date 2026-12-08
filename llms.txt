@@ -34,6 +34,7 @@
 - [Troubleshooting](documents/rachnasutra/24-troubleshooting.md)
 - [Support matrix](documents/rachnasutra/26-support-matrix.md)
 - [Community and contributors](documents/rachnasutra/28-community.md): help, first contribution, governance
+- [Brand](documents/rachnasutra/29-brand.md): logo files, light and dark lockups, favicon and usage rules
 - [CI recipes](documents/rachnasutra/27-ci-recipes.md): report formats and pipeline files
 
 ## Reference

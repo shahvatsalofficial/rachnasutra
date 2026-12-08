@@ -8,6 +8,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](18-quick-tour.md).
 
+### Where is the logo?
+
+The logo files are in the project. A light page uses the light logo. A dark page uses the dark logo. Do not draw a new one. More: [brand](29-brand.md).
+
 ### What does it cost?
 
 Nothing. It is open source under the Apache-2.0 licence, also for paid work. There is no paid plan, account or key. If you use the skills, your AI assistant may have its own price. More: [legal](09-legal-and-compliance.md).

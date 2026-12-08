@@ -164,7 +164,7 @@ const GROUPS = [
   ['Understand', ['01', '02', '03', '07']],
   ['Reference', ['04', '06', '15', '22', '14', '25']],
   ['Trust and evidence', ['08', '09', '10', '16', '17']],
-  ['Operate and contribute', ['11', '27', '26', '28', '12', '13']],
+  ['Operate and contribute', ['11', '27', '26', '28', '29', '12', '13']],
 ];
 const files = readdirSync(srcDir).filter((f) => /^\d\d-.*\.md$/.test(f)).sort();
 const loaded = files.map((f) => {
@@ -245,10 +245,13 @@ ${toc}
 <meta property="og:description" content="${esc(d.desc)}">
 <meta property="og:type" content="${d.home ? 'website' : 'article'}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/images/social-preview.png">
+<meta property="og:image" content="${SITE}/images/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${url}">
-<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <meta name="color-scheme" content="light dark">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>${CSS}</style>
@@ -294,11 +297,15 @@ for (const dir of ['diagrams', 'images']) {
   for (const f of readdirSync(src)) copyFileSync(path.join(src, f), path.join(outDir, dir, f));
 }
 mkdirSync(path.join(outDir, 'images'), { recursive: true });
-copyFileSync(path.join(root, 'assets', 'logo.svg'), path.join(outDir, 'images', 'logo.svg'));
-if (existsSync(path.join(root, 'assets', 'social-preview.png'))) {
-  mkdirSync(path.join(outDir, 'images'), { recursive: true });
-  copyFileSync(path.join(root, 'assets', 'social-preview.png'), path.join(outDir, 'images', 'social-preview.png'));
-}
+const brandImages = ['logo.svg', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512-maskable.png', 'social-preview.png', 'social-card.png'];
+for (const name of brandImages) copyFileSync(path.join(root, 'assets', name), path.join(outDir, 'images', name));
+writeFileSync(path.join(outDir, 'site.webmanifest'), `${JSON.stringify({
+  name: 'RachnaSutra AI',
+  icons: [
+    { src: 'images/icon-192.png', sizes: '192x192', type: 'image/png' },
+    { src: 'images/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+  ],
+}, null, 2)}\n`);
 for (const f of ['test-results.txt', 'cli-transcripts.txt']) {
   const src = path.join(srcDir, 'evidence', f);
   if (existsSync(src)) {

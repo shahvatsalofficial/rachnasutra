@@ -1,11 +1,28 @@
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { SEVERITY_ORDER } from './audit.js';
+import { packageRoot } from './adapters.js';
 import { redact } from './redact.js';
 import { RULE_CATALOG } from './rules.js';
 import type { AuditResult, Finding, TokenInventory } from './types.js';
 
 export const escHtml = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+/** Brand SVG from the package. Ids are prefixed so two marks on one page do not clash. */
+function brandSvg(file: string, prefix: string): string {
+  const raw = readFileSync(path.join(packageRoot(), 'assets', file), 'utf8').replace(/\s+/g, ' ').trim();
+  return raw
+    .replace(/\bid="t"/g, `id="${prefix}-title"`)
+    .replace(/aria-labelledby="t"/g, `aria-labelledby="${prefix}-title"`)
+    .replace(/\bid="mmk"/g, `id="${prefix}-mask"`)
+    .replace(/url\(#mmk\)/g, `url(#${prefix}-mask)`);
+}
+
+const LOGO_COLOR = brandSvg('logo.svg', 'logo-color');
+const LOGO_MONO = brandSvg('logo-mark-mono.svg', 'logo-mono');
+const FAVICON_HREF = `data:image/svg+xml,${encodeURIComponent(readFileSync(path.join(packageRoot(), 'assets', 'favicon.svg'), 'utf8'))}`;
 
 /** Escape text for a Markdown table cell or inline span. */
 /** A relative URI: each path segment percent-encoded. A lone surrogate in a Windows name cannot be encoded as is. */
@@ -57,10 +74,12 @@ fieldset label:has(:checked){border-color:var(--accent)}input{accent-color:var(-
 .card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:.8rem 0}.card h3{margin:.1rem 0 .4rem;font-size:1.05rem}
 .note{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem}
 .ctx{border:1px solid var(--line);border-radius:.4rem;padding:.3rem 0;white-space:normal}.ctx>span{display:flex;gap:.8rem;padding:0 .6rem;white-space:pre-wrap}.ctx i{font-style:normal;color:var(--muted);min-width:3ch;text-align:right}.ctx>.hit{background:var(--hit);font-weight:600}
+.brandline{display:flex;align-items:center;gap:.75rem}.brandline svg{width:2rem;height:2rem;display:block}.logo-mono{display:none}
 dt{font-weight:600;margin-top:.5rem}dd{margin:0}code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.88em;white-space:pre-wrap;overflow-wrap:anywhere}pre{margin:.2rem 0}
 a{color:var(--accent)}a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 ${[...SEVERITY_ORDER.map((s) => `s-${s}`), ...STATUSES.map((s) => `st-${s}`)].map((c) => `body:has(#f-${c}:not(:checked)) .f.${c}{display:none}`).join('\n')}
 @media print{:root,:root .top{${LIGHT.replace(/;|$/g, '!important$&')}}
+.logo-color{display:none!important}.logo-mono{display:block!important}
 fieldset,.filter-note{display:none}tr.f.f{display:table-row!important}article.f.f{display:block!important}
 body{font-size:11pt}main,.top>div{max-width:none}.card,tr,.ctx{break-inside:avoid}h2,h3{break-after:avoid}.ctx>.hit{print-color-adjust:exact}}`;
 
@@ -72,13 +91,14 @@ function page(title: string, body: string): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escHtml(title)}</title>
+<link rel="icon" href="${FAVICON_HREF}">
 <style>
 ${PAGE_CSS}
 </style>
 </head>
 <body>
 <header class="top"><div>
-<h1>${escHtml(title)}</h1>
+<div class="brandline"><span class="logo-color">${LOGO_COLOR}</span><span class="logo-mono">${LOGO_MONO}</span><h1>${escHtml(title)}</h1></div>
 <fieldset><legend>Theme</legend>${themes}</fieldset>
 </div></header>
 <main>

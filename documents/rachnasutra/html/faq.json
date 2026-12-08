@@ -4,6 +4,10 @@
     "answer": "A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](https://shahvatsalofficial.github.io/rachnasutra/18-quick-tour.html)."
   },
   {
+    "question": "Where is the logo?",
+    "answer": "The logo files are in the project. A light page uses the light logo. A dark page uses the dark logo. Do not draw a new one. More: [brand](https://shahvatsalofficial.github.io/rachnasutra/29-brand.html)."
+  },
+  {
     "question": "What does it cost?",
     "answer": "Nothing. It is open source under the Apache-2.0 licence, also for paid work. There is no paid plan, account or key. If you use the skills, your AI assistant may have its own price. More: [legal](https://shahvatsalofficial.github.io/rachnasutra/09-legal-and-compliance.html)."
   },
