@@ -199,11 +199,12 @@ const home = existsSync(homePath)
 
 const searchIndex = [...(home ? [home] : []), ...docs].map((d) => ({ t: d.title.length > 80 ? 'RachnaSutra AI home' : d.title, u: d.out, x: d.text.slice(0, d.file?.startsWith('14-') ? 20000 : 6000) }));
 
-const THEME_INIT = "try{var t=localStorage.getItem('rs-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}";
+const THEME_INIT = "try{var t=localStorage.getItem('rs-theme');document.documentElement.setAttribute('data-theme',(t==='dark'||t==='mix')?t:'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}";
 const TOPNAV = [['Docs', '00-overview.html'], ['Tour', '18-quick-tour.html'], ['Scenarios', '19-real-world-scenarios.html'], ['Rules', '06-audit-rules-reference.html'], ['Trust', '16-validation-and-benchmarks.html']];
 const GH_ICON = '<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>';
 const SUN = '<svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const MOON = '<svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="currentColor"/></svg>';
+const MIX = '<svg class="i-mix" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18V3z" fill="currentColor"/></svg>';
 const MENU = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
 
 function page(d, idx) {
@@ -261,17 +262,17 @@ ${toc}
 <header class="topbar">
 <div class="topbar-in">
 ${d.home ? '' : `<button class="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">${MENU}</button>`}
-<a class="brand" href="index.html"><img class="logo" src="images/logo.svg" alt="" width="32" height="32"><span>RachnaSutra <b>AI</b></span></a>
+<a class="brand" href="index.html"><img class="logo logo-light" src="images/logo.svg" alt="" width="32" height="32"><img class="logo logo-dark" src="images/logo-mark-on-dark.svg" alt="" width="32" height="32"><span>RachnaSutra <b>AI</b></span></a>
 <nav class="topnav" aria-label="Main">${topnav}</nav>
 <div class="search"><label class="sr" for="q">Search documentation</label><input id="q" type="search" placeholder="Search docs" autocomplete="off" aria-controls="results"><ul id="results" role="listbox" hidden></ul></div>
-<button class="theme-btn" aria-label="Switch between light and dark theme">${SUN}${MOON}</button>
+<button class="theme-btn" aria-label="Switch theme: light, dark, mix">${SUN}${MOON}${MIX}</button>
 <a class="gh" href="${REPO}" rel="noopener">${GH_ICON}<span>GitHub</span></a>
 </div>
 </header>
 ${body}
 <footer class="site-foot">
 <div class="foot-in">
-<div class="foot-brand"><a class="brand" href="index.html"><img class="logo" src="images/logo.svg" alt="" width="32" height="32"><span>RachnaSutra <b>AI</b></span></a><p>Find, fix and prove UI and accessibility problems. Open source, offline, no API key.</p></div>
+<div class="foot-brand"><a class="brand" href="index.html"><img class="logo logo-light" src="images/logo.svg" alt="" width="32" height="32"><img class="logo logo-dark" src="images/logo-mark-on-dark.svg" alt="" width="32" height="32"><span>RachnaSutra <b>AI</b></span></a><p>Find, fix and prove UI and accessibility problems. Open source, offline, no API key.</p></div>
 <div><h2>Learn</h2><ul><li><a href="18-quick-tour.html">First 15 minutes</a></li><li><a href="19-real-world-scenarios.html">Scenarios</a></li><li><a href="05-user-guide.html">User guide</a></li><li><a href="14-faq-and-glossary.html">FAQ</a></li></ul></div>
 <div><h2>Reference</h2><ul><li><a href="06-audit-rules-reference.html">Audit rules</a></li><li><a href="07-skills-and-agents.html">Agent skills</a></li><li><a href="16-validation-and-benchmarks.html">Validation</a></li><li><a href="09-legal-and-compliance.html">Legal</a></li></ul></div>
 <div><h2>Project</h2><ul><li><a href="${REPO}" rel="noopener">GitHub</a></li><li><a href="${REPO}/releases" rel="noopener">Releases</a></li><li><a href="https://www.npmjs.com/package/rachnasutra" rel="noopener">npm</a></li><li><a href="https://shahvatsal.com" rel="noopener">shahvatsal.com</a></li></ul></div>
@@ -297,7 +298,7 @@ for (const dir of ['diagrams', 'images']) {
   for (const f of readdirSync(src)) copyFileSync(path.join(src, f), path.join(outDir, dir, f));
 }
 mkdirSync(path.join(outDir, 'images'), { recursive: true });
-const brandImages = ['logo.svg', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512-maskable.png', 'social-preview.png', 'social-card.png'];
+const brandImages = ['logo.svg', 'logo-mark-on-dark.svg', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512-maskable.png', 'social-preview.png', 'social-card.png'];
 for (const name of brandImages) copyFileSync(path.join(root, 'assets', name), path.join(outDir, 'images', name));
 writeFileSync(path.join(outDir, 'site.webmanifest'), `${JSON.stringify({
   name: 'RachnaSutra AI',
