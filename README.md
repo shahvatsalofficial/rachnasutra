@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.svg" width="96" height="96" alt="RachnaSutra AI logo"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-horizontal-dark.svg"><img src="assets/logo-horizontal-light.svg" width="360" alt="RachnaSutra AI logo"></picture></p>
 
 # RachnaSutra AI - UI/UX Audit & Accessibility Agent for Claude Code, Cursor, Codex, Copilot & Gemini CLI
 
@@ -207,6 +207,13 @@ Short answers in plain words. Tap a question. See also the [glossary](documents/
 <summary>What is RachnaSutra AI?</summary>
 
 A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](documents/rachnasutra/18-quick-tour.md).
+
+</details>
+
+<details>
+<summary>Where is the logo?</summary>
+
+The logo files are in the project. A light page uses the light logo. A dark page uses the dark logo. Do not draw a new one. More: [brand](documents/rachnasutra/29-brand.md).
 
 </details>
 

@@ -60,7 +60,10 @@ test('a report saved by an earlier release still verifies', async () => {
 test('CLI, report and SARIF state the package version', async () => {
   const version = JSON.parse(readFileSync(path.join(REPO, 'package.json'), 'utf8')).version;
   const res = await runAudit(path.join(REPO, 'fixtures', 'good-ui'));
-  assert.equal(cli('--version').stdout.trim(), version);
+  const versionOut = (env = {}) => spawnSync(process.execPath, [CLI, '--version'], { encoding: 'utf8', env: { ...process.env, ...env } }).stdout;
+  assert.equal(versionOut().trim(), `RachnaSutra AI ${version}`);
+  assert.equal(versionOut({ NO_COLOR: '1' }).trim(), `RachnaSutra AI ${version}`);
+  assert.doesNotMatch(versionOut({ NO_COLOR: '1' }), /\u001b/);
   assert.equal(res.tool.version, version);
   assert.equal(renderSarif(res).runs[0].tool.driver.version, version);
 });
