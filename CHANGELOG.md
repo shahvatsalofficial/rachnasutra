@@ -4,6 +4,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- Docs theme switch is Light, Dark, then Mix. Mix keeps a dark header and the dark mark, and a light reading area. A colour-blind simulation of the brand pairs is in the brand test.
 - Brand kit from the v2 logo: stitched-seam mark, light and dark horizontal lockups, one-colour mark for print, favicon, apple touch icon, maskable icon and social card. The README picks the lockup from the page theme. See [brand](documents/rachnasutra/29-brand.md).
 - Release process: the 36 proposed ClickUp tasks ship in one version. A task is Merged only when every acceptance line is met. No OpenSSF Gold claim and no Scorecard 10 claim. The logo comes from the Google Drive v2 folder, not a redraw. See [release](docs/release.md).
 - Docs site deploy waits until the Pages artifact exists. Upload and deploy are separate jobs, so `deploy-pages` can see the `github-pages` artifact.

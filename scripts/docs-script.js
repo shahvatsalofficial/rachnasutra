@@ -2,7 +2,9 @@
   var root = document.documentElement;
   var themeBtn = document.querySelector('.theme-btn');
   if (themeBtn) themeBtn.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    var order = ['light', 'dark', 'mix'];
+    var cur = root.getAttribute('data-theme') || 'light';
+    var next = order[(order.indexOf(cur) + 1) % order.length];
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('rs-theme', next); } catch (e) {}
   });
