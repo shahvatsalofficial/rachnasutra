@@ -12,6 +12,9 @@ import { applySetup, doctorExtras, planSetup, type Check } from './setup.js';
 import { renderCheckstyle, renderCsv, renderGitlab, renderJunit, renderPrComment, renderRdjson, renderSummary } from './formats.js';
 import { completionScript, SHELLS } from './completion.js';
 import { errorLine } from './errors.js';
+import { RULE_CATALOG } from './rules.js';
+import { explainRule, renderExplain } from './explain.js';
+import { buildMatrix, renderChecklistMarkdown, renderMatrixMarkdown } from './wcag.js';
 import { commandHelp, suggest } from './help.js';
 import { redactPaths } from './privacy.js';
 import { PARTIAL_NOTICE, renderFixPlanHtml, renderFixPlanMarkdown, renderHistoryHtml, renderHistoryMarkdown, renderHtml, renderJson, renderMarkdown, renderSarif, renderTokensHtml, renderTokensMarkdown, renderVerifyHtml, renderVerifyMarkdown, type HistoryRow } from './report.js';
@@ -22,7 +25,7 @@ const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, e
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
 const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes']);
-const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci']);
+const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
 /** Format name to renderer and file name. The order decides which one goes to standard output. */
@@ -694,6 +697,33 @@ async function main(): Promise<number> {
       const script = completionScript(args.pos[0] ?? '');
       if (!script) throw new UsageError(`completion needs a shell: ${SHELLS.join(', ')}.`);
       process.stdout.write(script);
+      return EXIT.ok;
+    }
+
+    case 'explain': {
+      const id = args.pos[0];
+      if (!id && args.flags.list) {
+        write(RULE_CATALOG.map((r) => `${r.id}  ${r.title}`).join('\n'));
+        return EXIT.ok;
+      }
+      if (!id) throw new UsageError('explain needs a rule id, for example: rachnasutra explain RS-A11Y-001');
+      const e = explainRule(id);
+      if (!e) throw new UsageError(`Unknown rule "${id}". List: rachnasutra explain --list`);
+      write(json ? JSON.stringify(e, null, 2) : renderExplain(e));
+      return EXIT.ok;
+    }
+
+    case 'coverage': {
+      const rows = buildMatrix();
+      write(json ? JSON.stringify(rows, null, 2) : renderMatrixMarkdown(rows, true));
+      if (args.flags.out) {
+        const dir = path.resolve(String(args.flags.out));
+        if (!dry) {
+          await fs.mkdir(dir, { recursive: true });
+          await fs.writeFile(path.join(dir, 'wcag-coverage.md'), renderMatrixMarkdown(rows, true), 'utf8');
+          await fs.writeFile(path.join(dir, 'wcag-manual-checklist.md'), renderChecklistMarkdown(), 'utf8');
+        }
+      }
       return EXIT.ok;
     }
 

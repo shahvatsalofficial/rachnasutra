@@ -1,0 +1,55 @@
+/** Plain-language help for every rule: who is hurt, how to check by hand, how long the fix takes. One source for `explain`, the SARIF help text and the HTML panel. */
+export type FixEffort = 'minutes' | 'an hour' | 'a day or more';
+
+export interface RuleHelp {
+  affected: string[];
+  test: string;
+  effort: FixEffort;
+}
+
+const SR = 'Screen reader users';
+const KB = 'Keyboard-only users';
+const LV = 'People with low vision';
+const MOB = 'Mobile users';
+
+export const RULE_HELP: Record<string, RuleHelp> = {
+  'RS-A11Y-001': { affected: [SR, 'People on slow connections'], test: 'Turn on a screen reader and move to the image. It should read useful text or skip a decorative image.', effort: 'minutes' },
+  'RS-A11Y-002': { affected: [SR, 'People who translate pages'], test: 'Open the page source. The html element needs a lang value such as en.', effort: 'minutes' },
+  'RS-A11Y-003': { affected: [LV, MOB], test: 'On a phone, pinch to zoom the page. It must zoom.', effort: 'minutes' },
+  'RS-A11Y-004': { affected: [SR, 'Voice control users'], test: 'Tab to the control with a screen reader on. It must say what the control does, not just "button".', effort: 'minutes' },
+  'RS-A11Y-005': { affected: [SR, 'Voice control users', 'People who click the label to focus a field'], test: 'Click the label text. The field must get focus. With a screen reader, the field name must be read.', effort: 'minutes' },
+  'RS-A11Y-006': { affected: [KB, SR], test: 'Press Tab through the page. The focus must move in the order you read.', effort: 'minutes' },
+  'RS-A11Y-007': { affected: [KB, SR, 'Switch device users'], test: 'Tab to the element and press Enter or Space. It must act, and a screen reader must call it a button or link.', effort: 'an hour' },
+  'RS-A11Y-008': { affected: [SR, 'People with many tabs open'], test: 'Read the browser tab text. It must say what the page is.', effort: 'minutes' },
+  'RS-A11Y-009': { affected: [SR], test: 'List the headings with a screen reader. Levels must not jump, for example h2 straight to h4.', effort: 'minutes' },
+  'RS-A11Y-010': { affected: [KB, LV], test: 'Press Tab. You must always see where the focus is.', effort: 'an hour' },
+  'RS-A11Y-011': { affected: [KB], test: 'Hover a control, then Tab to it. Both must show a clear change.', effort: 'minutes' },
+  'RS-A11Y-012': { affected: ['People with attention or vestibular conditions', SR], test: 'Load the page with the sound on. Nothing may start by itself without a way to stop it.', effort: 'minutes' },
+  'RS-A11Y-013': { affected: [LV, 'People in bright light', 'People with colour vision differences'], test: 'Check the text and background colours with a contrast checker. Ratio must be at least 4.5 to 1 (3 to 1 for large text).', effort: 'minutes' },
+  'RS-A11Y-014': { affected: [MOB, 'People with tremor or limited dexterity'], test: 'Tap each small control with a thumb. It must be easy to hit without touching a neighbour.', effort: 'an hour' },
+  'RS-A11Y-015': { affected: [SR, KB], test: 'With a screen reader, list the landmarks. A main region must exist.', effort: 'minutes' },
+  'RS-A11Y-016': { affected: [SR, 'People who use label clicks'], test: 'Search the page source for the id. It must appear once.', effort: 'minutes' },
+  'RS-A11Y-017': { affected: [SR], test: 'List the frames with a screen reader. Each must have a name.', effort: 'minutes' },
+  'RS-A11Y-018': { affected: [KB, SR], test: 'Press Tab once on a fresh page. A "Skip to content" link should appear and work.', effort: 'minutes' },
+  'RS-A11Y-019': { affected: ['People with memory or motor difficulties', MOB], test: 'Tap the field. The browser should offer to fill it in.', effort: 'minutes' },
+  'RS-A11Y-020': { affected: [SR], test: 'List the headings with a screen reader. None may be empty.', effort: 'minutes' },
+  'RS-A11Y-021': { affected: [LV, 'People with colour vision differences'], test: 'Look at the control edge on its background. It must be easy to see (3 to 1 or more).', effort: 'minutes' },
+  'RS-A11Y-022': { affected: [SR], test: 'Check the lang attribute on the part. A foreign phrase needs its own language code.', effort: 'minutes' },
+  'RS-RESP-001': { affected: [MOB, LV], test: 'Open the page on a phone. It must fit the screen without a desktop-sized layout.', effort: 'minutes' },
+  'RS-RESP-002': { affected: [MOB, LV], test: 'Narrow the window to 320 pixels. Nothing may force sideways scrolling.', effort: 'an hour' },
+  'RS-RESP-003': { affected: [MOB], test: 'Resize the window from wide to narrow. The layout must adapt.', effort: 'a day or more' },
+  'RS-VIS-001': { affected: [LV, 'Older readers'], test: 'Read the text at normal distance on a phone. It must be comfortable.', effort: 'minutes' },
+  'RS-PERF-001': { affected: ['Everyone on a slow connection', LV], test: 'Reload on a slow connection. The text must not jump when the image loads.', effort: 'minutes' },
+  'RS-PERF-002': { affected: ['People on slow or metered connections'], test: 'Open the network tab and check the image size. It must not be far larger than it is shown.', effort: 'an hour' },
+  'RS-MOT-001': { affected: ['People with vestibular disorders', 'People who feel ill from motion'], test: 'Turn on "reduce motion" in your system settings and reload. Large movement must stop.', effort: 'an hour' },
+  'RS-TOK-001': { affected: ['Design and engineering teams'], test: 'Search the styles for repeated colour values. Shared values should come from tokens.', effort: 'a day or more' },
+  'RS-CONT-001': { affected: [SR, 'Voice control users', KB], test: 'List the links with a screen reader. Each must make sense out of context.', effort: 'minutes' },
+  'RS-CONT-002': { affected: ['People with memory difficulties', SR], test: 'Type in the field. The hint must not be the only label, and it must not vanish and leave you lost.', effort: 'minutes' },
+  'RS-TRUST-001': { affected: ['Anyone who may feel pressured', 'Customers (trust)'], test: 'Read the wording as a customer. A countdown or "only 2 left" claim must be true.', effort: 'minutes' },
+};
+
+/** Short Markdown for SARIF `help` and the HTML panel. */
+export function helpMarkdown(id: string): string {
+  const h = RULE_HELP[id];
+  return h ? [`**Who is affected:** ${h.affected.join('; ')}`, `**Test by hand:** ${h.test}`, `**Typical fix time:** ${h.effort}`].join('\n\n') : '';
+}
