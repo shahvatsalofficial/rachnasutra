@@ -23,6 +23,7 @@ const FLAG_HELP: Record<string, string> = {
   apply: '--apply                write the proposed changes after confirmation',
   yes: '--yes                  confirm --apply without a prompt',
   ci: '--ci                   also propose a GitHub Actions workflow',
+  list: '--list                 explain: print every rule id and title',
   quiet: '--quiet                print no summary; reports, --json and errors still print',
 };
 
@@ -46,6 +47,8 @@ const COMMANDS: Record<string, { usage: string; summary: string; flags: string[]
   verify: { usage: 'verify [--report <file> [path]]', summary: 'Check the package, or compare the project with a saved report.', flags: ['report', 'out', 'json', 'no-report', 'dry-run'] },
   history: { usage: 'history [dir]', summary: 'Compare saved JSON reports.', flags: ['out', 'dry-run'] },
   config: { usage: 'config validate [path]', summary: 'Validate rachnasutra.config.json.', flags: [] },
+  explain: { usage: 'explain <rule-id>', summary: 'Explain one rule: who is affected, how to test by hand, how to fix.', flags: ['json', 'list'] },
+  coverage: { usage: 'coverage [--out <dir>]', summary: 'WCAG 2.2 A and AA coverage matrix with EN 301 549 and Section 508 mapping, and a manual test checklist.', flags: ['json', 'out', 'dry-run'] },
   completion: { usage: 'completion bash|zsh|fish|powershell', summary: 'Print a tab-completion script for a shell.', flags: [] },
   visual: { usage: 'visual baseline|compare [path]', summary: 'Screenshot baseline and byte comparison. Needs Playwright.', flags: ['url', 'routes', 'json'] },
 };

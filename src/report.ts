@@ -4,6 +4,7 @@ import path from 'node:path';
 import { SEVERITY_ORDER } from './audit.js';
 import { packageRoot } from './adapters.js';
 import { redact } from './redact.js';
+import { helpMarkdown } from './rule-help.js';
 import { RULE_CATALOG } from './rules.js';
 import type { AuditResult, Finding, TokenInventory } from './types.js';
 
@@ -423,6 +424,7 @@ export function renderSarif(r: AuditResult): unknown {
             name: x.title.replace(/[^A-Za-z0-9]+/g, ' ').trim().split(' ').map((w) => w[0].toUpperCase() + w.slice(1)).join(''),
             shortDescription: { text: x.title },
             helpUri: ruleHelpUri(x.id, x.title),
+            help: { text: helpMarkdown(x.id).replace(/\*\*/g, ''), markdown: helpMarkdown(x.id) },
             properties: { category: x.category, criterion: x.criterion, tags: ruleTags(x.category, x.criterion) },
           })),
         },

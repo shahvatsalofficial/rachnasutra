@@ -62,3 +62,11 @@ Every error line starts with a code such as `RS-E001`. Causes and fixes: [Errors
 ## fix
 
 `rachnasutra fix [path] [--suggest|--apply] [--yes] [--json]`. Prints patches (default) or applies them after confirmation and re-audits. Exit 2 when `--apply` has no terminal and no `--yes`; exit 4 when the re-audit shows new findings or a file changed under the patch.
+
+## explain
+
+`rachnasutra explain <rule-id>` explains one rule: who is affected, how to test by hand, typical fix time, before and after lines, and the standards mapping. `--list` prints every rule id. `--json` prints the same data as JSON.
+
+## coverage
+
+`rachnasutra coverage` prints the WCAG 2.2 level A and AA matrix (55 criteria) with the rules that look at each one, plus the EN 301 549 and Section 508 clause. `--out <dir>` also writes `wcag-coverage.md` and `wcag-manual-checklist.md`. A criterion with a rule is only Partial: static checks cannot prove it. The mapping is not legal advice and not a conformance claim.

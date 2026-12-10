@@ -162,6 +162,7 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 ### RS-RESP-003 No responsive CSS found
 
 - **Trigger:** styles exist but contain no `@media`, `@container`, `clamp(`, `auto-fit`, `auto-fill` or `flex-wrap`.
+- **Why:** a layout with no adaptive rules often breaks on phones and at high zoom (1.4.10).
 - **Cannot see:** utility frameworks such as Tailwind. **Confidence:** medium (review).
 
 ## Visual
@@ -180,6 +181,7 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 ### RS-PERF-002 Oversized image asset
 
 - **Trigger:** an image file larger than `imageBudgetKb` (default 500). **Confidence:** high.
+- **Why:** large images slow the page on slow or metered connections.
 
 ## Motion
 
@@ -201,10 +203,12 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 ### RS-CONT-001 Vague link text
 
 - **Trigger:** link text exactly "click here", "here", "read more", "more", "link" or "learn more" without `aria-label` (2.4.4). **Confidence:** high.
+- **Why:** people who list links by name cannot tell where "here" goes (2.4.4).
 
 ### RS-CONT-002 Placeholder text present
 
 - **Trigger:** "lorem ipsum" or "dolor sit amet". **Confidence:** high.
+- **Why:** filler text left in a page shows the content is unfinished.
 
 ### RS-TRUST-001 Urgency or scarcity wording needs review
 
