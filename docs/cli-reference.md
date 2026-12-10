@@ -20,7 +20,7 @@
 | `ci` | audit with JSON default, default gate `confirmed-critical` | no |
 | `config validate` | validate `rachnasutra.config.json` | no |
 | `baseline [path]` | accept current findings; a second run only removes fixed ones (`--force` accepts new ones, `--baseline file`, `--dry-run`) | yes, `.rachnasutra/baseline.json` |
-| `acr [path]` | draft WCAG 2.2 conformance table; writes `acr.md` and `acr.html`. `--signoff file` applies named human decisions. The draft never says Supports on its own | yes, unless `--dry-run` |
+| `acr [path]` | draft WCAG 2.2 table; writes `acr.md` and `acr.html`. Evidence links to `latest.html`. A criterion with no automated check stays Not Evaluated. `--signoff file` applies named human decisions. The draft never says Supports on its own and is not a VPAT | yes, unless `--dry-run` |
 
 `audit --mode browser` and `visual baseline` / `visual compare` launch Playwright when it is installed. `--url` tests a running site and `--routes /,/about` several pages on it. Overflow is measured at 320, 390, 768, 1024 and 1440 px; an axe-core failure is a tool error, not a finding. `visual` takes a screenshot only. Exit 3 when Playwright or a browser binary is missing, or when the folder has no `index.html`. No result is invented.
 

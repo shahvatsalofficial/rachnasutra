@@ -95,7 +95,7 @@ rachnasutra plan-fixes --report rachnasutra-reports/latest.json   # fix-plan.md 
 rachnasutra verify                       # package integrity
 rachnasutra verify --report rachnasutra-reports/latest.json [path]   # verify.md + verify.html
 rachnasutra export --format <name> [path]
-rachnasutra acr [path] [--signoff file]   # draft acr.md + acr.html; not a conformance claim
+rachnasutra acr [path] [--signoff file]   # draft acr.md + acr.html; not a VPAT and not a conformance claim
 rachnasutra ci [path] [--fail-on confirmed-critical]
 rachnasutra baseline [path]              # accept today's findings, then: rachnasutra ci . --baseline
 rachnasutra config validate [path]
@@ -214,7 +214,7 @@ A free tool that reads your web page code and lists design and accessibility pro
 <details>
 <summary>Can it write a conformance report?</summary>
 
-Run `npx rachnasutra acr .`. It writes two draft files, `acr.md` and `acr.html`. The page says a person must review it. It does not say the site conforms. A named person can record a decision with `--signoff`. More: [deployment](documents/rachnasutra/11-deployment-and-ci.md).
+Run `npx rachnasutra acr .`. It writes two draft files, `acr.md` and `acr.html`. Evidence lines link to the audit report. A check with no automation stays Not Evaluated until a person signs it with `--signoff`. It is not a VPAT and it does not say the site conforms. More: [deployment](documents/rachnasutra/11-deployment-and-ci.md).
 
 </details>
 

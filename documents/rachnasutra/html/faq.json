@@ -5,7 +5,7 @@
   },
   {
     "question": "Can it write a conformance report?",
-    "answer": "Run `npx rachnasutra acr .`. It writes two draft files, `acr.md` and `acr.html`. The page says a person must review it. It does not say the site conforms. A named person can record a decision with `--signoff`. More: [deployment](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
+    "answer": "Run `npx rachnasutra acr .`. It writes two draft files, `acr.md` and `acr.html`. Evidence lines link to the audit report. A check with no automation stays Not Evaluated until a person signs it with `--signoff`. It is not a VPAT and it does not say the site conforms. More: [deployment](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
   },
   {
     "question": "Where is the logo?",

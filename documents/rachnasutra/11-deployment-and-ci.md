@@ -108,7 +108,7 @@ The tool is single-threaded and uses memory proportional to the largest files it
 
 ## Conformance draft
 
-`rachnasutra acr [path]` writes `acr.md` and `acr.html` in `./rachnasutra-reports`, or under `--out`. The table lists WCAG 2.2 A and AA criteria. A criterion stays Not Evaluated until a person puts a decision in a JSON sign-off file (`--signoff`). The file is keyed by criterion number, for example `"1.1.1": { "status": "Supports", "by": "A. Tester", "date": "2026-12-10" }`. The page says the report is a draft and not legal advice. It is not a conformance claim.
+`rachnasutra acr [path]` writes `acr.md` and `acr.html` in `./rachnasutra-reports`, or under `--out`. The table lists WCAG 2.2 A and AA criteria. A criterion stays Not Evaluated until a person puts a decision in a JSON sign-off file (`--signoff`). The file is keyed by criterion number, for example `"1.1.1": { "status": "Supports", "by": "A. Tester", "date": "2026-12-10" }`. The page says the report is a draft and not legal advice. It is not a VPAT and not a conformance claim. Each evidence line links to that finding in `latest.html`. A wide table scrolls inside the page, including on a 390 px screen.
 
 ## Saved-report history
 
