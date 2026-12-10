@@ -4,6 +4,10 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+## 0.14.1
+
+- `acr` evidence lines link to the finding in `latest.html`. A criterion with no automated check stays Not Evaluated until a person signs it. The draft says it is not a VPAT and not a claim under WCAG, EN 301 549, Section 508, the ADA, or any other law.
+
 ## 0.14.0
 
 - `rachnasutra acr` writes `acr.md` and `acr.html`, a draft WCAG 2.2 table. It does not say Supports unless a named person signs that criterion. The page says it is a draft and not legal advice. The report uses the same Auto, Light, Dark and Mix shell as the other HTML reports.

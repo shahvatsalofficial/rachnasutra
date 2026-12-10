@@ -23,7 +23,7 @@
 - [Security and privacy](documents/rachnasutra/08-security-and-privacy.md): threat model and controls
 - [Legal and compliance](documents/rachnasutra/09-legal-and-compliance.md): licence, disclaimers, accessibility-law context
 - [Testing and evidence](documents/rachnasutra/10-testing-and-evidence.md): recorded results and samples
-- [Deployment and CI](documents/rachnasutra/11-deployment-and-ci.md): pipelines, gates, and the draft `acr` report
+- [Deployment and CI](documents/rachnasutra/11-deployment-and-ci.md): pipelines, gates, and the draft `acr` report (not a VPAT; evidence links to `latest.html`)
 - [Roadmap and status](documents/rachnasutra/12-roadmap-and-status.md): implemented vs planned
 - [Rule examples](documents/rachnasutra/15-rule-examples.md): failing and passing input for every rule
 - [Validation and benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md): ACT test cases, axe-core comparison, real-world audit, case study

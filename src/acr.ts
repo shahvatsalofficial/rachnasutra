@@ -10,6 +10,7 @@ export const ACR_STATUSES = ['Supports', 'Partially Supports', 'Does Not Support
 export type AcrStatus = (typeof ACR_STATUSES)[number];
 
 export const ACR_BANNER = 'DRAFT. Needs human review. This is not a conformance claim and not legal advice.';
+export const ACR_LEGAL = 'This draft is not a VPAT and not a claim that any product conforms to WCAG, EN 301 549, Section 508, the ADA, or any other law. A named person must review it before anyone relies on it.';
 
 export interface Signoff {
   status: AcrStatus;
@@ -18,10 +19,15 @@ export interface Signoff {
   remarks?: string;
 }
 
+export interface AcrEvidence {
+  label: string;
+  href?: string;
+}
+
 export interface AcrRow extends MatrixRow {
   status: AcrStatus;
   remarks: string;
-  evidence: string[];
+  evidence: AcrEvidence[];
   signedBy?: string;
 }
 
@@ -40,7 +46,11 @@ export function parseSignoff(text: string): Map<string, Signoff> {
 }
 
 const MAX_EVIDENCE = 5;
-const where = (f: Finding): string => `${f.id} ${f.file}${f.line ? `:${f.line}` : ''}`;
+const SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,80}$/;
+const evidenceFor = (f: Finding): AcrEvidence => {
+  const label = `${f.id} ${f.file}${f.line ? `:${f.line}` : ''}`;
+  return SAFE_ID.test(f.id) ? { label, href: `latest.html#${f.id}` } : { label };
+};
 
 export function buildAcr(res: AuditResult, signoff: Map<string, Signoff> = new Map(), disabled: string[] = []): AcrRow[] {
   return buildMatrix({ disabled, findings: res.findings }).map((row) => {
@@ -48,7 +58,7 @@ export function buildAcr(res: AuditResult, signoff: Map<string, Signoff> = new M
     const confirmed = hits.filter((f) => f.status === 'confirmed');
     const toReview = hits.length - confirmed.length;
     const shown = [...confirmed, ...hits.filter((f) => f.status !== 'confirmed')].slice(0, MAX_EVIDENCE);
-    const evidence = [...shown.map(where), ...(hits.length > shown.length ? [`and ${hits.length - shown.length} more in the audit report`] : [])];
+    const evidence: AcrEvidence[] = [...shown.map(evidenceFor), ...(hits.length > shown.length ? [{ label: `and ${hits.length - shown.length} more in the audit report`, href: 'latest.html' }] : [])];
     const s = signoff.get(row.num);
     const notes: string[] = [];
     let status: AcrStatus = 'Not Evaluated';
@@ -56,6 +66,8 @@ export function buildAcr(res: AuditResult, signoff: Map<string, Signoff> = new M
       status = s.status;
       if (s.remarks) notes.push(s.remarks);
       if (confirmed.length && (s.status === 'Supports' || s.status === 'Not Applicable')) notes.push(`Check this: the audit found ${confirmed.length} confirmed problem(s) but the sign-off says ${s.status}.`);
+    } else if (row.state === 'Manual') {
+      notes.push('No automated check. Test by hand.');
     } else {
       if (confirmed.length) status = 'Partially Supports';
       notes.push(confirmed.length ? `${confirmed.length} confirmed problem(s) found.` : row.rules.length ? 'Static checks found nothing confirmed. They cannot prove the criterion.' : 'No automated check. Test by hand.');
@@ -67,6 +79,11 @@ export function buildAcr(res: AuditResult, signoff: Map<string, Signoff> = new M
 
 const cell = (s: string): string => s.replace(/[\\`*_[\]()!|<>]/g, '\\$&').replace(/[@#]/g, '$&&#8203;').replace(/[\r\n]+/g, ' ');
 
+export function evidenceMarkdown(items: AcrEvidence[]): string {
+  if (!items.length) return '-';
+  return items.map((item) => item.href ? `[${cell(item.label)}](${item.href})` : cell(item.label)).join('<br>');
+}
+
 export function acrSummary(rows: AcrRow[]): string {
   return ACR_STATUSES.map((s) => `${s} ${rows.filter((r) => r.status === s).length}`).join(', ');
 }
@@ -75,12 +92,13 @@ export function renderAcrMarkdown(rows: AcrRow[], res: AuditResult): string {
   return redact([
     '# Accessibility Conformance Report (draft)', '',
     `**${ACR_BANNER}**`, '',
+    ACR_LEGAL, '',
     `Standard: WCAG 2.2 level A and AA. Date: ${res.generatedAt}. Tool: ${res.tool.name} ${res.tool.version}, static source checks only.`,
     ...(res.truncated ? ['The scan stopped at a limit. Some files were not checked.'] : []),
     `Summary: ${acrSummary(rows)}.`, '',
     '| Criterion | Level | Status | Remarks | Evidence | Signed off |',
     '|---|---|---|---|---|---|',
-    ...rows.map((r) => `| ${r.num} ${r.name} | ${r.level} | ${r.status} | ${cell(r.remarks)} | ${r.evidence.map(cell).join('<br>') || '-'} | ${r.signedBy ? cell(r.signedBy) : '-'} |`),
+    ...rows.map((r) => `| ${r.num} ${r.name} | ${r.level} | ${r.status} | ${cell(r.remarks)} | ${evidenceMarkdown(r.evidence)} | ${r.signedBy ? cell(r.signedBy) : '-'} |`),
     '', MAPPING_NOTE, '',
   ].join('\n'));
 }

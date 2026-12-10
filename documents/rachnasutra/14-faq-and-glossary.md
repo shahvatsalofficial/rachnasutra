@@ -10,7 +10,7 @@ A free tool that reads your web page code and lists design and accessibility pro
 
 ### Can it write a conformance report?
 
-Run `npx rachnasutra acr .`. It writes two draft files, `acr.md` and `acr.html`. The page says a person must review it. It does not say the site conforms. A named person can record a decision with `--signoff`. More: [deployment](11-deployment-and-ci.md).
+Run `npx rachnasutra acr .`. It writes two draft files, `acr.md` and `acr.html`. Evidence lines link to the audit report. A check with no automation stays Not Evaluated until a person signs it with `--signoff`. It is not a VPAT and it does not say the site conforms. More: [deployment](11-deployment-and-ci.md).
 
 ### Where is the logo?
 

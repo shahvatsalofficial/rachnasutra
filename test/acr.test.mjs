@@ -14,8 +14,11 @@ test('without a sign-off nothing is ever Supports', () => {
   const rows = buildAcr(res([finding('RS-A11Y-001', 'confirmed'), finding('RS-A11Y-006', 'review-required')]));
   assert.ok(rows.every((r) => r.status === 'Not Evaluated' || r.status === 'Partially Supports'));
   assert.equal(row(rows, '1.1.1').status, 'Partially Supports');
-  assert.match(row(rows, '1.1.1').evidence[0], /index\.html:3/);
+  assert.equal(row(rows, '1.1.1').evidence[0].label.includes('index.html:3'), true);
+  assert.equal(row(rows, '1.1.1').evidence[0].href, 'latest.html#RS-abc');
   assert.equal(row(rows, '2.4.3').status, 'Not Evaluated');
+  assert.equal(rows.filter((r) => r.state === 'Manual').every((r) => r.status === 'Not Evaluated'), true);
+  assert.equal(rows.some((r) => r.status === 'Does Not Support'), false);
   assert.match(row(rows, '2.4.3').remarks, /need review/);
   assert.equal(row(rows, '1.2.2').status, 'Not Evaluated');
 });
@@ -40,6 +43,14 @@ test('both drafts carry the banner and escape file names', () => {
   const md = renderAcrMarkdown(rows, r);
   const html = renderAcrHtml(rows, r);
   assert.match(md, /DRAFT\. Needs human review/);
+  assert.match(md, /not a VPAT/);
+  assert.match(md, /\]\(latest\.html#RS-abc\)/);
   assert.match(html, /DRAFT\. Needs human review/);
+  assert.match(html, /not a VPAT/);
+  assert.match(html, /href="latest\.html#RS-abc"/);
+  assert.match(html, /id="t-mix"/);
+  assert.match(html, /@media print/);
+  assert.match(html, /class="tablewrap"/);
   assert.ok(!md.includes('a|<img>') && !html.includes('<img>.html'));
+  assert.equal(/https?:\/\//.test(html.replaceAll('http://www.w3.org/2000/svg', '')), false);
 });
