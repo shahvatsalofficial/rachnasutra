@@ -10,7 +10,7 @@
 | planned | No code yet |
 | not-available | The CLI states it is unavailable and exits with code 3 |
 
-## Capability status (0.13.0)
+## Capability status (0.14.0)
 
 | Area | Status | Notes |
 |---|---|---|
@@ -38,6 +38,7 @@
 | Report viewer dashboard | partial | One HTML report per run, plus `history` counts |
 | Rule examples and per-rule tests | implemented | 33 rules, 305 tests |
 | `fix`, baseline gate, disable comments with reasons, privacy modes | implemented | see [User guide](05-user-guide.md) |
+| `acr` draft conformance table | implemented | Markdown and HTML. Not a conformance claim. See [Deployment and CI](11-deployment-and-ci.md) |
 | Error codes, `--quiet`, shell completion | implemented | [Errors, exit codes and output modes](22-errors-and-exit-codes.md) |
 | `history` command | implemented | Markdown and HTML counts of saved JSON reports |
 | Dockerfile | implemented | Static CLI only |

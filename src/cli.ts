@@ -13,18 +13,19 @@ import { renderCheckstyle, renderCsv, renderGitlab, renderJunit, renderPrComment
 import { completionScript, SHELLS } from './completion.js';
 import { errorLine } from './errors.js';
 import { RULE_CATALOG } from './rules.js';
+import { buildAcr, parseSignoff, renderAcrMarkdown, acrSummary } from './acr.js';
 import { explainRule, renderExplain } from './explain.js';
 import { buildMatrix, renderChecklistMarkdown, renderMatrixMarkdown } from './wcag.js';
 import { commandHelp, suggest } from './help.js';
 import { redactPaths } from './privacy.js';
-import { PARTIAL_NOTICE, renderFixPlanHtml, renderFixPlanMarkdown, renderHistoryHtml, renderHistoryMarkdown, renderHtml, renderJson, renderMarkdown, renderSarif, renderTokensHtml, renderTokensMarkdown, renderVerifyHtml, renderVerifyMarkdown, type HistoryRow } from './report.js';
+import { PARTIAL_NOTICE, renderFixPlanHtml, renderFixPlanMarkdown, renderHistoryHtml, renderAcrHtml, renderHistoryMarkdown, renderHtml, renderJson, renderMarkdown, renderSarif, renderTokensHtml, renderTokensMarkdown, renderVerifyHtml, renderVerifyMarkdown, type HistoryRow } from './report.js';
 import type { AuditResult, Severity } from './types.js';
 import { compareToReport, verifyPackage } from './verify.js';
 
 const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, error: 5 } as const;
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
-const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes']);
+const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff']);
 const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
@@ -313,7 +314,7 @@ async function main(): Promise<number> {
     if (args.flags[flag] && cmd !== 'fix' && !(cmd === 'init' && flag !== 'suggest')) throw new UsageError(`--${flag} applies to ${flag === 'suggest' ? 'fix' : 'fix and init'} only.`);
   }
   if (args.flags.apply && args.flags.suggest) throw new UsageError('Use --suggest or --apply, not both.');
-  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix'].includes(cmd) || (cmd === 'verify' && args.flags.report);
+  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix', 'acr'].includes(cmd) || (cmd === 'verify' && args.flags.report);
   if (readsProject) await requireDir(target);
 
   if (cmd === 'visual' || (cmd === 'audit' && args.flags.mode === 'browser')) {
@@ -710,6 +711,24 @@ async function main(): Promise<number> {
       const e = explainRule(id);
       if (!e) throw new UsageError(`Unknown rule "${id}". List: rachnasutra explain --list`);
       write(json ? JSON.stringify(e, null, 2) : renderExplain(e));
+      return EXIT.ok;
+    }
+
+    case 'acr': {
+      let signoff = new Map<string, ReturnType<typeof parseSignoff> extends Map<string, infer S> ? S : never>();
+      if (args.flags.signoff) {
+        try {
+          signoff = parseSignoff(await fs.readFile(path.resolve(String(args.flags.signoff)), 'utf8'));
+        } catch (e) {
+          throw new UsageError((e as Error).message);
+        }
+      }
+      const config = await loadConfig(target);
+      const res = await runAudit(target, { config });
+      const rows = buildAcr(res, signoff, config.disableRules);
+      const dir = path.resolve(args.flags.out ? String(args.flags.out) : DEFAULT_REPORT_DIR);
+      await writeReadable(dir, 'acr', renderAcrMarkdown(rows, res), renderAcrHtml(rows, res), dry);
+      write(`DRAFT, needs human review. ${acrSummary(rows)}.`);
       return EXIT.ok;
     }
 

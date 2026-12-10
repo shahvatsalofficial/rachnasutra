@@ -4,6 +4,7 @@ What each feature does today is in [docs/status.md](docs/status.md). This page l
 
 ## Shipped
 
+- **0.14.0:** `acr` writes a draft WCAG 2.2 table in Markdown and HTML. It does not claim conformance. Explain, coverage, the v2 brand and the Mix theme are in this release too.
 - **0.13.0:** SARIF with WCAG tags and rule links, a `pr-comment` format, a shared workflow that keeps one pull request comment up to date, a weekly audit example, community files and a Scorecard badge
 - **0.12.0:** report formats for GitLab, Azure Pipelines, Jenkins, Bitbucket, CircleCI and reviewdog with a recipes page, and a first-run setup (`init --apply`) with a stronger `doctor`
 - **0.11.0:** line numbers that match the editor for every line ending, UTF-16 files read, valid SARIF addresses, Windows-style excludes, a support matrix, and plain-language FAQ, glossary, role guides, troubleshooting and tutorial

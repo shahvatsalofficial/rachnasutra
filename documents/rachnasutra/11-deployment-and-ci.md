@@ -106,6 +106,10 @@ The tool is single-threaded and uses memory proportional to the largest files it
 
 `Dockerfile` uses `node:22-bookworm-slim`, runs `npm ci --ignore-scripts` and `npm run build`, and starts `node dist/cli.js`. Mount the project read-only and pass the audit command. The image has no browser. `.github/workflows/docker.yml` builds it on Ubuntu and runs `version`. This PC has no Docker, so the image was not built here. Example: `docker build -t rachnasutra .` then `docker run --rm -v "$PWD:/work:ro" -w /work rachnasutra audit /work`.
 
+## Conformance draft
+
+`rachnasutra acr [path]` writes `acr.md` and `acr.html` in `./rachnasutra-reports`, or under `--out`. The table lists WCAG 2.2 A and AA criteria. A criterion stays Not Evaluated until a person puts a decision in a JSON sign-off file (`--signoff`). The file is keyed by criterion number, for example `"1.1.1": { "status": "Supports", "by": "A. Tester", "date": "2026-12-10" }`. The page says the report is a draft and not legal advice. It is not a conformance claim.
+
 ## Saved-report history
 
 `rachnasutra history <directory>` reads every JSON audit in that directory and writes `history.md` and `history.html` next to them, or under `--out`. The table is finding counts. It does not open a browser and it does not diff screenshots.

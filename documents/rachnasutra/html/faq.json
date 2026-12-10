@@ -4,6 +4,10 @@
     "answer": "A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](https://shahvatsalofficial.github.io/rachnasutra/18-quick-tour.html)."
   },
   {
+    "question": "Can it write a conformance report?",
+    "answer": "Run `npx rachnasutra acr .`. It writes two draft files, `acr.md` and `acr.html`. The page says a person must review it. It does not say the site conforms. A named person can record a decision with `--signoff`. More: [deployment](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
+  },
+  {
     "question": "Where is the logo?",
     "answer": "The logo files are in the project. A light page uses the light logo. A dark page uses the dark logo. Do not draw a new one. More: [brand](https://shahvatsalofficial.github.io/rachnasutra/29-brand.html)."
   },

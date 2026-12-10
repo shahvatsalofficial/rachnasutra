@@ -95,6 +95,7 @@ rachnasutra plan-fixes --report rachnasutra-reports/latest.json   # fix-plan.md 
 rachnasutra verify                       # package integrity
 rachnasutra verify --report rachnasutra-reports/latest.json [path]   # verify.md + verify.html
 rachnasutra export --format <name> [path]
+rachnasutra acr [path] [--signoff file]   # draft acr.md + acr.html; not a conformance claim
 rachnasutra ci [path] [--fail-on confirmed-critical]
 rachnasutra baseline [path]              # accept today's findings, then: rachnasutra ci . --baseline
 rachnasutra config validate [path]
@@ -207,6 +208,13 @@ Short answers in plain words. Tap a question. See also the [glossary](documents/
 <summary>What is RachnaSutra AI?</summary>
 
 A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](documents/rachnasutra/18-quick-tour.md).
+
+</details>
+
+<details>
+<summary>Can it write a conformance report?</summary>
+
+Run `npx rachnasutra acr .`. It writes two draft files, `acr.md` and `acr.html`. The page says a person must review it. It does not say the site conforms. A named person can record a decision with `--signoff`. More: [deployment](documents/rachnasutra/11-deployment-and-ci.md).
 
 </details>
 
