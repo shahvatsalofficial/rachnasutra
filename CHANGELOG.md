@@ -4,6 +4,9 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+## 0.14.0
+
+- `rachnasutra acr` writes `acr.md` and `acr.html`, a draft WCAG 2.2 table. It does not say Supports unless a named person signs that criterion. The page says it is a draft and not legal advice. The report uses the same Auto, Light, Dark and Mix shell as the other HTML reports.
 - `rachnasutra explain <rule-id>` shows who is affected, how to test by hand, fix time, before and after lines and the standards mapping. `--list` and `--json` work. SARIF rules carry the same help text.
 - `rachnasutra coverage` prints the WCAG 2.2 A and AA matrix (55 criteria) with EN 301 549 and Section 508 mapping. `--out <dir>` also writes a manual test checklist. Mapping only, not legal advice.
 - Docs theme switch is Light, Dark, then Mix. Mix keeps a dark header and the dark mark, and a light reading area. A colour-blind simulation of the brand pairs is in the brand test.

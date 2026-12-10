@@ -3,7 +3,9 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { SEVERITY_ORDER } from './audit.js';
 import { packageRoot } from './adapters.js';
+import { ACR_BANNER, acrSummary, type AcrRow } from './acr.js';
 import { redact } from './redact.js';
+import { MAPPING_NOTE } from './wcag.js';
 import { helpMarkdown } from './rule-help.js';
 import { RULE_CATALOG } from './rules.js';
 import type { AuditResult, Finding, TokenInventory } from './types.js';
@@ -311,6 +313,17 @@ export function renderFixPlanHtml(findings: Finding[]): string {
 <h2>Steps</h2>
 ${order.length ? cards : '<p>No findings in the baseline report.</p>'}
 <p class="muted">Effort labels are rough assumptions, not estimates from your codebase. After the edits, run <code>rachnasutra verify --report &lt;baseline.json&gt;</code>.</p>`));
+}
+
+export function renderAcrHtml(rows: AcrRow[], r: AuditResult): string {
+  const body = rows.map((x) => `<tr><th scope="row">${escHtml(`${x.num} ${x.name}`)}</th><td>${x.level}</td><td>${x.status}</td><td>${escHtml(x.remarks)}</td><td>${x.evidence.map(escHtml).join('<br>') || '-'}</td><td>${escHtml(x.signedBy ?? '-')}</td></tr>`).join('\n');
+  return redact(page('Accessibility Conformance Report (draft)', `<p class="note"><strong>${ACR_BANNER}</strong></p>
+<p class="muted">WCAG 2.2 level A and AA. ${escHtml(r.generatedAt)}. ${escHtml(r.tool.name)} ${escHtml(r.tool.version)}, static source checks only.${r.truncated ? ' The scan stopped at a limit. Some files were not checked.' : ''}</p>
+<p>Summary: ${acrSummary(rows)}.</p>
+<div class="tablewrap" tabindex="0"><table><thead><tr><th>Criterion</th><th>Level</th><th>Status</th><th>Remarks</th><th>Evidence</th><th>Signed off</th></tr></thead><tbody>
+${body}
+</tbody></table></div>
+<p class="muted">${MAPPING_NOTE}</p>`));
 }
 
 export function renderVerifyMarkdown(c: VerifyView): string {

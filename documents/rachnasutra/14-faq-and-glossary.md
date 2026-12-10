@@ -8,6 +8,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](18-quick-tour.md).
 
+### Can it write a conformance report?
+
+Run `npx rachnasutra acr .`. It writes two draft files, `acr.md` and `acr.html`. The page says a person must review it. It does not say the site conforms. A named person can record a decision with `--signoff`. More: [deployment](11-deployment-and-ci.md).
+
 ### Where is the logo?
 
 The logo files are in the project. A light page uses the light logo. A dark page uses the dark logo. Do not draw a new one. More: [brand](29-brand.md).
