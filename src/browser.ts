@@ -246,6 +246,23 @@ export async function runBrowserAudit(root: string, outDir: string, opts: Browse
   return { channel, screenshot, findings, lighthouse, errors, pages: opts.screenshotOnly ? 1 : pages.length };
 }
 
+/** Print one HTML string to a PDF. Needs Playwright. Exit path: BrowserMissing when it is absent. */
+export async function htmlToPdf(html: string, dest: string, load: Loader = dyn): Promise<void> {
+  const pw = await loadPlaywright(load);
+  const browser = await pw.chromium.launch();
+  try {
+    const context = await browser.newContext();
+    const page = await context.newPage() as Page & { setContent: (html: string, opts?: { waitUntil?: 'load' }) => Promise<void>; pdf: (opts: { path: string }) => Promise<Buffer> };
+    await page.setContent(html, { waitUntil: 'load' });
+    await mkdir(path.dirname(dest), { recursive: true });
+    await page.pdf({ path: dest });
+    await page.close();
+    await context.close();
+  } finally {
+    await browser.close();
+  }
+}
+
 export async function saveScreenshot(root: string, dest: string, opts: BrowserOptions = {}): Promise<{ channel: string; file: string }> {
   const run = await runBrowserAudit(root, path.dirname(dest), { ...opts, screenshotOnly: true });
   await mkdir(path.dirname(dest), { recursive: true });

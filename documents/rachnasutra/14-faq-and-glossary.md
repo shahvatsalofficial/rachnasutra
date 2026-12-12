@@ -12,6 +12,14 @@ A free tool that reads your web page code and lists design and accessibility pro
 
 Run `npx rachnasutra acr .`. It writes two draft files, `acr.md` and `acr.html`. Evidence lines link to the audit report. A check with no automation stays Not Evaluated until a person signs it with `--signoff`. It is not a VPAT and it does not say the site conforms. More: [deployment](11-deployment-and-ci.md).
 
+### How do I compare two audits?
+
+Run `npx rachnasutra compare before.json after.json`. It writes which findings went away, which are new, and which remain. The page shows a content hash. More: [deployment](11-deployment-and-ci.md).
+
+### How do I report a bug without sending my code?
+
+Run `npx rachnasutra support-bundle .`. It writes a local zip with the tool version and the config. Secrets are removed. It asks before it writes, and it never uploads the file. More: [deployment](11-deployment-and-ci.md).
+
 ### Where is the logo?
 
 The logo files are in the project. A light page uses the light logo. A dark page uses the dark logo. Do not draw a new one. More: [brand](29-brand.md).

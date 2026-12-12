@@ -4,6 +4,16 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+## 0.15.0
+
+- `compare` writes `compare.md` and `compare.html` for two saved JSON reports: resolved, new and remaining findings, with a content hash. `--hide-paths` replaces paths with `file-1`, `file-2` and so on. `--pdf` writes `compare.pdf` when Playwright is installed, and exits 3 when it is not.
+- `history` also writes `badge.json` and `history-summary.md`, and a per-rule count. `--budget <n>` exits 1 when the latest report has more high or critical findings than `n`.
+- `support-bundle` writes a local zip of the tool version and a redacted config. It lists the files and asks before writing. Nothing is uploaded. `--debug` writes `rachnasutra-debug.log`.
+- `repro <file> --line <n>` prints a short slice of one file. `--apply` writes that slice after confirmation.
+- `owners --report <file>` groups findings with CODEOWNERS and writes `owners.md`, `owners.csv` and `owners-github.md`. The files stay on disk.
+- `migrate` shows a diff that adds the config schema pointer. `--apply` writes it.
+- `import { audit, planFixes, verify } from 'rachnasutra'` is the Node API. `require('rachnasutra')` returns the same functions; each one returns a promise.
+
 ## 0.14.1
 
 - `acr` evidence lines link to the finding in `latest.html`. A criterion with no automated check stays Not Evaluated until a person signs it. The draft says it is not a VPAT and not a claim under WCAG, EN 301 549, Section 508, the ADA, or any other law.

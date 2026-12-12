@@ -8,6 +8,7 @@ import { redact } from './redact.js';
 import { MAPPING_NOTE } from './wcag.js';
 import { helpMarkdown } from './rule-help.js';
 import { RULE_CATALOG } from './rules.js';
+import type { CompareItem } from './compare-report.js';
 import type { AuditResult, Finding, TokenInventory } from './types.js';
 
 export const escHtml = (s: string): string =>
@@ -467,10 +468,12 @@ export interface HistoryRow {
   generatedAt: string;
   total: number;
   high: number;
+  byRule: { rule: string; count: number }[];
 }
 
 /** Counts only. This is not a rendered visual diff. */
 export function renderHistoryMarkdown(rows: HistoryRow[]): string {
+  const rules = [...new Set(rows.flatMap((r) => r.byRule.map((c) => c.rule)))].sort();
   const lines = [
     '# Audit history',
     '',
@@ -486,10 +489,57 @@ export function renderHistoryMarkdown(rows: HistoryRow[]): string {
     const b = rows[rows.length - 1];
     lines.push(`Latest change: ${a.file} had ${a.total} findings, ${b.file} has ${b.total}.`, '');
   }
+  if (rules.length) {
+    lines.push('## Count by rule', '', '| Rule | ' + rows.map((r) => mdText(r.file)).join(' | ') + ' |', '|---|' + rows.map(() => '---').join('|') + '|');
+    for (const rule of rules) {
+      lines.push(`| ${mdText(rule)} | ${rows.map((r) => r.byRule.find((c) => c.rule === rule)?.count ?? 0).join(' | ')} |`);
+    }
+    lines.push('');
+  }
   return lines.join('\n');
+}
+
+export function historyBadge(rows: HistoryRow[]): { schemaVersion: 1; findings: number; high: number; trend: 'up' | 'down' | 'flat' } {
+  const last = rows[rows.length - 1];
+  const prev = rows.length >= 2 ? rows[rows.length - 2].total : last.total;
+  const trend = last.total > prev ? 'up' : last.total < prev ? 'down' : 'flat';
+  return { schemaVersion: 1, findings: last.total, high: last.high, trend };
+}
+
+export function renderHistorySummary(rows: HistoryRow[]): string {
+  const last = rows[rows.length - 1];
+  const prev = rows.length >= 2 ? rows[rows.length - 2] : undefined;
+  const top = [...last.byRule].sort((a, b) => b.count - a.count || a.rule.localeCompare(b.rule)).slice(0, 5);
+  return [
+    '# Executive summary',
+    '',
+    `Latest report ${last.file} has ${last.total} findings, ${last.high} high or critical.`,
+    prev ? `Previous report ${prev.file} had ${prev.total}.` : 'Only one report is saved, so there is no trend yet.',
+    '',
+    'Top rules in the latest report:',
+    '',
+    ...(top.length ? top.map((r) => `- ${r.rule}: ${r.count}`) : ['- none']),
+    '',
+  ].join('\n');
 }
 
 export function renderHistoryHtml(rows: HistoryRow[]): string {
   const body = rows.map((r) => `<tr><td>${escHtml(r.file)}</td><td>${escHtml(r.generatedAt)}</td><td>${r.total}</td><td>${r.high}</td></tr>`).join('');
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Audit history</title></head><body><main><h1>Audit history</h1><p>Saved JSON reports only. No browser and no screenshot.</p><table><thead><tr><th>Report</th><th>Generated</th><th>Findings</th><th>High or critical</th></tr></thead><tbody>${body}</tbody></table></main></body></html>\n`;
+  const rules = [...new Set(rows.flatMap((r) => r.byRule.map((c) => c.rule)))].sort();
+  const max = Math.max(1, ...rows.flatMap((r) => r.byRule.map((c) => c.count)));
+  const bars = rules.map((rule) => {
+    const cells = rows.map((r) => {
+      const n = r.byRule.find((c) => c.rule === rule)?.count ?? 0;
+      return `<td>${n}</td><td><span style="display:inline-block;height:.7rem;width:${Math.round((n / max) * 100)}%;background:var(--accent)" title="${n}"></span></td>`;
+    }).join('');
+    return `<tr><th scope="row">${escHtml(rule)}</th>${cells}</tr>`;
+  }).join('');
+  const chart = rules.length ? `<h2>Count by rule</h2><table><thead><tr><th>Rule</th>${rows.map((r) => `<th colspan="2">${escHtml(r.file)}</th>`).join('')}</tr></thead><tbody>${bars}</tbody></table>` : '';
+  return page('Audit history', `<p>Saved JSON reports only. No browser and no screenshot.</p><table><thead><tr><th>Report</th><th>Generated</th><th>Findings</th><th>High or critical</th></tr></thead><tbody>${body}</tbody></table>${chart}`);
+}
+
+export function renderCompareHtml(beforeName: string, afterName: string, items: CompareItem[], hash: string): string {
+  const count = (k: CompareItem['kind']): number => items.filter((i) => i.kind === k).length;
+  const rows = items.map((i) => `<tr><td>${escHtml(i.kind)}</td><td>${escHtml(i.rule)}</td><td>${escHtml(i.severity)}</td><td>${escHtml(i.file)}${i.line ? `:${i.line}` : ''}</td><td>${escHtml(i.title)}</td></tr>`).join('');
+  return page('Audit comparison', `<p>Before ${escHtml(beforeName)}. After ${escHtml(afterName)}. Resolved ${count('resolved')}. New ${count('new')}. Remaining ${count('remaining')}.</p><p>This is not a conformance claim. Print uses the one-colour logo.</p><div class="tablewrap"><table><thead><tr><th>Change</th><th>Rule</th><th>Severity</th><th>Location</th><th>Title</th></tr></thead><tbody>${rows}</tbody></table></div><p>Content hash: <code>${escHtml(hash)}</code></p>`);
 }

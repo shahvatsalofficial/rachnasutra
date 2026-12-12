@@ -8,6 +8,14 @@
     "answer": "Run `npx rachnasutra acr .`. It writes two draft files, `acr.md` and `acr.html`. Evidence lines link to the audit report. A check with no automation stays Not Evaluated until a person signs it with `--signoff`. It is not a VPAT and it does not say the site conforms. More: [deployment](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
   },
   {
+    "question": "How do I compare two audits?",
+    "answer": "Run `npx rachnasutra compare before.json after.json`. It writes which findings went away, which are new, and which remain. The page shows a content hash. More: [deployment](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
+  },
+  {
+    "question": "How do I report a bug without sending my code?",
+    "answer": "Run `npx rachnasutra support-bundle .`. It writes a local zip with the tool version and the config. Secrets are removed. It asks before it writes, and it never uploads the file. More: [deployment](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
+  },
+  {
     "question": "Where is the logo?",
     "answer": "The logo files are in the project. A light page uses the light logo. A dark page uses the dark logo. Do not draw a new one. More: [brand](https://shahvatsalofficial.github.io/rachnasutra/29-brand.html)."
   },

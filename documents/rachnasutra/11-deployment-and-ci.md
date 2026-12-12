@@ -112,7 +112,15 @@ The tool is single-threaded and uses memory proportional to the largest files it
 
 ## Saved-report history
 
-`rachnasutra history <directory>` reads every JSON audit in that directory and writes `history.md` and `history.html` next to them, or under `--out`. The table is finding counts. It does not open a browser and it does not diff screenshots.
+`rachnasutra history <directory>` reads every JSON audit in that directory and writes `history.md`, `history.html`, `badge.json` and `history-summary.md` next to them, or under `--out`. The HTML page has a count per rule. `--budget <n>` exits 1 when the latest report has more high or critical findings than `n`. It does not open a browser and it does not diff screenshots.
+
+`rachnasutra compare before.json after.json` writes `compare.md` and `compare.html`: resolved, new and remaining findings, plus a content hash. `--hide-paths` replaces paths with `file-1` and so on. `--pdf` writes `compare.pdf` when Playwright is installed and exits 3 when it is not. Print uses the one-colour logo.
+
+`rachnasutra support-bundle [path]` writes one local zip: tool version, Node, OS and the config with secrets removed. It prints the file list and asks before writing. Nothing is uploaded. `--debug` writes `rachnasutra-debug.log` beside the zip. `rachnasutra repro <file> --line <n>` prints a short slice of that file for a bug report. `--apply` writes the slice.
+
+`rachnasutra owners --report latest.json` reads `CODEOWNERS` or `.github/CODEOWNERS` and writes `owners.md`, `owners.csv` and `owners-github.md`. You import those files yourself. For a first look at a real report, open [samples/broken-ui/latest.html](../../samples/broken-ui/latest.html).
+
+`rachnasutra migrate` prints a diff that adds `"$schema"` pointing at `node_modules/rachnasutra/schemas/config.schema.json`. `--apply` writes it. Programs can `import { audit, planFixes, verify } from 'rachnasutra'`. `require('rachnasutra')` returns those functions, and each call returns a promise. A new command is a minor version. A fix to a command is a patch. A removed flag is named in the changelog first.
 
 ## Doctor
 
