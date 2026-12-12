@@ -96,6 +96,12 @@ rachnasutra verify                       # package integrity
 rachnasutra verify --report rachnasutra-reports/latest.json [path]   # verify.md + verify.html
 rachnasutra export --format <name> [path]
 rachnasutra acr [path] [--signoff file]   # draft acr.md + acr.html; not a VPAT and not a conformance claim
+rachnasutra history [dir] [--budget n]   # history.md, history.html, badge.json, history-summary.md
+rachnasutra compare <before.json> <after.json> [--hide-paths] [--pdf]
+rachnasutra support-bundle [path] [--yes] # local zip; never uploaded
+rachnasutra repro <file> --line <n>       # short slice; --apply writes it
+rachnasutra owners --report <file>        # owners.md, owners.csv, owners-github.md
+rachnasutra migrate [path] [--apply]      # config schema pointer
 rachnasutra ci [path] [--fail-on confirmed-critical]
 rachnasutra baseline [path]              # accept today's findings, then: rachnasutra ci . --baseline
 rachnasutra config validate [path]
@@ -151,7 +157,7 @@ Scanned 2 file(s). 22 finding(s): 0 critical, 8 high, 8 medium, 5 low, 1 info.
 
 The full documentation set is live at <https://shahvatsalofficial.github.io/rachnasutra/>. The same pages are in [`documents/rachnasutra/`](documents/rachnasutra/00-overview.md) as Markdown and as a self-contained HTML site (`documents/rachnasutra/html/index.html` works offline, in light and dark themes, and on phones). A short Gujarati overview is in [README.gu.md](README.gu.md).
 
-`rachnasutra history <dir>` writes `history.md` and `history.html` from saved JSON reports. It counts findings. It does not compare screenshots. A container for the static CLI is `Dockerfile` (`node:22-bookworm-slim`). It does not add a browser.
+`rachnasutra history <dir>` writes `history.md`, `history.html`, `badge.json` and `history-summary.md` from saved JSON reports. The HTML page includes a count per rule. `--budget <n>` exits 1 when the latest report has more high or critical findings than `n`. It does not compare screenshots. A container for the static CLI is `Dockerfile` (`node:22-bookworm-slim`). It does not add a browser.
 
 | Audience | Document |
 |---|---|
@@ -215,6 +221,20 @@ A free tool that reads your web page code and lists design and accessibility pro
 <summary>Can it write a conformance report?</summary>
 
 Run `npx rachnasutra acr .`. It writes two draft files, `acr.md` and `acr.html`. Evidence lines link to the audit report. A check with no automation stays Not Evaluated until a person signs it with `--signoff`. It is not a VPAT and it does not say the site conforms. More: [deployment](documents/rachnasutra/11-deployment-and-ci.md).
+
+</details>
+
+<details>
+<summary>How do I compare two audits?</summary>
+
+Run `npx rachnasutra compare before.json after.json`. It writes which findings went away, which are new, and which remain. The page shows a content hash. More: [deployment](documents/rachnasutra/11-deployment-and-ci.md).
+
+</details>
+
+<details>
+<summary>How do I report a bug without sending my code?</summary>
+
+Run `npx rachnasutra support-bundle .`. It writes a local zip with the tool version and the config. Secrets are removed. It asks before it writes, and it never uploads the file. More: [deployment](documents/rachnasutra/11-deployment-and-ci.md).
 
 </details>
 

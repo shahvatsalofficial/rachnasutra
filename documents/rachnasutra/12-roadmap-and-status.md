@@ -10,7 +10,7 @@
 | planned | No code yet |
 | not-available | The CLI states it is unavailable and exits with code 3 |
 
-## Capability status (0.14.1)
+## Capability status (0.15.0)
 
 | Area | Status | Notes |
 |---|---|---|
@@ -40,7 +40,8 @@
 | `fix`, baseline gate, disable comments with reasons, privacy modes | implemented | see [User guide](05-user-guide.md) |
 | `acr` draft conformance table | implemented | Markdown and HTML. Not a conformance claim. See [Deployment and CI](11-deployment-and-ci.md) |
 | Error codes, `--quiet`, shell completion | implemented | [Errors, exit codes and output modes](22-errors-and-exit-codes.md) |
-| `history` command | implemented | Markdown and HTML counts of saved JSON reports |
+| `history` command | implemented | Counts, per-rule table, badge and summary |
+| `compare`, `support-bundle`, `owners`, `migrate`, Node API | implemented | See [Deployment and CI](11-deployment-and-ci.md) |
 | Dockerfile | implemented | Static CLI only |
 | Gujarati README | implemented | `README.gu.md` |
 | ACT, axe-core and real-world validation | implemented | see [Validation and benchmarks](16-validation-and-benchmarks.md) |

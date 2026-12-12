@@ -26,6 +26,12 @@ const FLAG_HELP: Record<string, string> = {
   list: '--list                 explain: print every rule id and title',
   signoff: '--signoff <file>       acr: JSON of human decisions, keyed by criterion',
   quiet: '--quiet                print no summary; reports, --json and errors still print',
+  budget: '--budget <n>           history: exit 1 when high or critical findings exceed n',
+  line: '--line <n>             repro: the line to keep, with a few lines around it',
+  codeowners: '--codeowners <file>    owners: a CODEOWNERS file (default CODEOWNERS, then .github/CODEOWNERS)',
+  'hide-paths': '--hide-paths           compare: replace file paths with file-1, file-2, ...',
+  debug: '--debug                support-bundle: also write a redacted rachnasutra-debug.log',
+  pdf: '--pdf                   compare: also write compare.pdf (needs Playwright)',
 };
 
 const AUDIT_FLAGS = ['json', 'no-report', 'out', 'format', 'fail-on', 'baseline', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'quiet'];
@@ -46,7 +52,12 @@ const COMMANDS: Record<string, { usage: string; summary: string; flags: string[]
   fix: { usage: 'fix [path] [--suggest|--apply]', summary: 'Patch the findings that have one safe fix: zoom blocking, positive tabindex, email and tel autocomplete, empty lang, missing viewport meta.', flags: ['suggest', 'apply', 'yes', 'dry-run', 'json'] },
   'plan-fixes': { usage: 'plan-fixes --report <file>', summary: 'Ordered fix proposal. Changes no source.', flags: ['report', 'out', 'json', 'no-report', 'dry-run'] },
   verify: { usage: 'verify [--report <file> [path]]', summary: 'Check the package, or compare the project with a saved report.', flags: ['report', 'out', 'json', 'no-report', 'dry-run'] },
-  history: { usage: 'history [dir]', summary: 'Compare saved JSON reports.', flags: ['out', 'dry-run'] },
+  history: { usage: 'history [dir]', summary: 'Compare saved JSON reports. Writes history.md, history.html, badge.json and history-summary.md.', flags: ['out', 'dry-run', 'budget'] },
+  compare: { usage: 'compare <before.json> <after.json>', summary: 'Before and after findings. Writes compare.md and compare.html. --pdf needs Playwright.', flags: ['out', 'dry-run', 'hide-paths', 'pdf'] },
+  'support-bundle': { usage: 'support-bundle [path]', summary: 'Write a local zip with the version and a redacted config. Asks first. Never uploads.', flags: ['out', 'dry-run', 'yes', 'debug'] },
+  repro: { usage: 'repro <file> --line <n>', summary: 'Print a short slice of one file. --apply writes it after confirmation.', flags: ['line', 'apply', 'yes', 'out', 'dry-run'] },
+  owners: { usage: 'owners --report <file> [path]', summary: 'Group findings by CODEOWNERS. Writes owners.md, owners.csv and owners-github.md. Nothing is uploaded.', flags: ['report', 'codeowners', 'out', 'dry-run'] },
+  migrate: { usage: 'migrate [path]', summary: 'Show a config diff that adds the schema pointer. --apply writes it.', flags: ['apply', 'yes', 'dry-run'] },
   config: { usage: 'config validate [path]', summary: 'Validate rachnasutra.config.json.', flags: [] },
   explain: { usage: 'explain <rule-id>', summary: 'Explain one rule: who is affected, how to test by hand, how to fix.', flags: ['json', 'list'] },
   acr: { usage: 'acr [path] [--signoff <file>]', summary: 'Draft accessibility conformance report (ACR, VPAT-style) in Markdown and HTML. Needs human review.', flags: ['signoff', 'out', 'dry-run'] },

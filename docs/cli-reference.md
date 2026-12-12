@@ -21,6 +21,12 @@
 | `config validate` | validate `rachnasutra.config.json` | no |
 | `baseline [path]` | accept current findings; a second run only removes fixed ones (`--force` accepts new ones, `--baseline file`, `--dry-run`) | yes, `.rachnasutra/baseline.json` |
 | `acr [path]` | draft WCAG 2.2 table; writes `acr.md` and `acr.html`. Evidence links to `latest.html`. A criterion with no automated check stays Not Evaluated. `--signoff file` applies named human decisions. The draft never says Supports on its own and is not a VPAT | yes, unless `--dry-run` |
+| `history [dir]` | counts in saved JSON reports; writes `history.md`, `history.html`, `badge.json` and `history-summary.md`. `--budget <n>` exits 1 when high or critical findings exceed n | yes, unless `--dry-run` |
+| `compare <before> <after>` | resolved, new and remaining findings; writes `compare.md` and `compare.html`. `--hide-paths` hides paths. `--pdf` needs Playwright | yes, unless `--dry-run` |
+| `support-bundle [path]` | local zip of version and redacted config. Asks first. Never uploads. `--debug` writes a redacted log | yes, the zip |
+| `repro <file> --line <n>` | print a short slice of one file. `--apply` writes it | only with `--apply` |
+| `owners --report <file>` | group findings with CODEOWNERS; writes `owners.md`, `owners.csv` and `owners-github.md` | yes, unless `--dry-run` |
+| `migrate [path]` | show a config diff that adds the schema pointer. `--apply` writes it | only with `--apply` |
 
 `audit --mode browser` and `visual baseline` / `visual compare` launch Playwright when it is installed. `--url` tests a running site and `--routes /,/about` several pages on it. Overflow is measured at 320, 390, 768, 1024 and 1440 px; an axe-core failure is a tool error, not a finding. `visual` takes a screenshot only. Exit 3 when Playwright or a browser binary is missing, or when the folder has no `index.html`. No result is invented.
 

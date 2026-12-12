@@ -4,7 +4,11 @@ import path from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { HOSTS, detectHosts, doctor, install, packageRoot, planInstall, uninstall } from './adapters.js';
 import { BASELINE_FILE, applyBaseline, nextBaseline, readBaseline } from './baseline.js';
-import { BrowserMissing, pageUrls, runBrowserAudit, saveScreenshot } from './browser.js';
+import { BrowserMissing, htmlToPdf, pageUrls, runBrowserAudit, saveScreenshot } from './browser.js';
+import { bundleEntries, debugRecord, shrinkAround, zipStore } from './bundle.js';
+import { compareReports, renderCompareMarkdown } from './compare-report.js';
+import { migrateConfig } from './migrate.js';
+import { groupFindings, parseCodeowners, renderGithubIssues, renderOwnersCsv, renderOwnersMarkdown, type OwnedFinding } from './owners.js';
 import { CONFIG_FILE, SEVERITY_ORDER, UsageError, assignIds, loadConfig, readConfigJson, runAudit, toolVersion, validateConfig } from './audit.js';
 import { applyFixes, planFixes } from './fix.js';
 import { exists } from './fsutil.js';
@@ -18,15 +22,15 @@ import { explainRule, renderExplain } from './explain.js';
 import { buildMatrix, renderChecklistMarkdown, renderMatrixMarkdown } from './wcag.js';
 import { commandHelp, suggest } from './help.js';
 import { redactPaths } from './privacy.js';
-import { PARTIAL_NOTICE, renderFixPlanHtml, renderFixPlanMarkdown, renderHistoryHtml, renderAcrHtml, renderHistoryMarkdown, renderHtml, renderJson, renderMarkdown, renderSarif, renderTokensHtml, renderTokensMarkdown, renderVerifyHtml, renderVerifyMarkdown, type HistoryRow } from './report.js';
+import { PARTIAL_NOTICE, historyBadge, renderCompareHtml, renderFixPlanHtml, renderFixPlanMarkdown, renderHistoryHtml, renderAcrHtml, renderHistoryMarkdown, renderHistorySummary, renderHtml, renderJson, renderMarkdown, renderSarif, renderTokensHtml, renderTokensMarkdown, renderVerifyHtml, renderVerifyMarkdown, type HistoryRow } from './report.js';
 import type { AuditResult, Severity } from './types.js';
 import { compareToReport, verifyPackage } from './verify.js';
 
 const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, error: 5 } as const;
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
-const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff']);
-const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list']);
+const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff', 'budget', 'line', 'codeowners']);
+const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
 /** Format name to renderer and file name. The order decides which one goes to standard output. */
@@ -69,7 +73,13 @@ Deterministic commands (no AI, no network, read-only unless noted):
   ci [path]                   audit with CI exit codes (--fail-on confirmed-critical|<severity>)
   baseline [path]             accept today's findings in .rachnasutra/baseline.json; running it again only
                               removes fixed ones (--force accepts new ones, --baseline <file> to choose)
-  history [dir]               compare saved JSON reports; writes history.md and history.html
+  history [dir]               compare saved JSON reports; writes history.md, history.html, badge.json
+                              and a one-page summary (--budget <n> exits 1 when high findings exceed it)
+  compare <before> <after>    before/after findings; writes compare.md and compare.html (--hide-paths, --pdf)
+  support-bundle [path]       local zip of version and redacted config; asks before writing; never uploads
+  repro <file> --line <n>     print a short slice of one file (--apply writes it)
+  owners --report <file>      group findings with CODEOWNERS; writes Markdown, CSV and a GitHub issue list
+  migrate [path]              show a config diff; --apply writes the schema pointer
   config validate [path]      validate ${CONFIG_FILE}
   install | uninstall         aliases of skills install | uninstall
 
@@ -310,11 +320,17 @@ async function main(): Promise<number> {
   }
   if (args.flags.quiet && !['audit', 'accessibility', 'ci'].includes(cmd)) throw new UsageError(`--quiet does not apply to ${cmd}.`);
   if (args.flags.ci && cmd !== 'init') throw new UsageError('--ci applies to init only.');
-  for (const flag of ['suggest', 'apply', 'yes']) {
-    if (args.flags[flag] && cmd !== 'fix' && !(cmd === 'init' && flag !== 'suggest')) throw new UsageError(`--${flag} applies to ${flag === 'suggest' ? 'fix' : 'fix and init'} only.`);
-  }
+  if (args.flags.suggest && cmd !== 'fix') throw new UsageError('--suggest applies to fix only.');
+  if (args.flags.apply && !['fix', 'init', 'migrate', 'repro'].includes(cmd)) throw new UsageError('--apply applies to fix, init, migrate and repro only.');
+  if (args.flags.yes && !['fix', 'init', 'support-bundle', 'migrate', 'repro'].includes(cmd)) throw new UsageError('--yes applies to fix, init, support-bundle, migrate and repro only.');
+  if (args.flags['hide-paths'] && cmd !== 'compare') throw new UsageError('--hide-paths applies to compare only.');
+  if (args.flags.pdf && cmd !== 'compare') throw new UsageError('--pdf applies to compare only.');
+  if (args.flags.debug && cmd !== 'support-bundle') throw new UsageError('--debug applies to support-bundle only.');
+  if (args.flags.budget !== undefined && cmd !== 'history') throw new UsageError('--budget applies to history only.');
+  if (args.flags.line !== undefined && cmd !== 'repro') throw new UsageError('--line applies to repro only.');
+  if (args.flags.codeowners && cmd !== 'owners') throw new UsageError('--codeowners applies to owners only.');
   if (args.flags.apply && args.flags.suggest) throw new UsageError('Use --suggest or --apply, not both.');
-  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix', 'acr'].includes(cmd) || (cmd === 'verify' && args.flags.report);
+  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix', 'acr', 'support-bundle', 'migrate'].includes(cmd) || (cmd === 'verify' && args.flags.report);
   if (readsProject) await requireDir(target);
 
   if (cmd === 'visual' || (cmd === 'audit' && args.flags.mode === 'browser')) {
@@ -652,13 +668,16 @@ async function main(): Promise<number> {
       const rows: HistoryRow[] = [];
       for (const name of names) {
         try {
-          const data = JSON.parse(await fs.readFile(path.join(dir, name), 'utf8')) as { generatedAt?: string; findings?: { severity?: string }[] };
+          const data = JSON.parse(await fs.readFile(path.join(dir, name), 'utf8')) as { generatedAt?: string; findings?: { severity?: string; rule?: string }[] };
           if (!Array.isArray(data.findings)) continue;
+          const byRule = new Map<string, number>();
+          for (const f of data.findings) if (f.rule) byRule.set(f.rule, (byRule.get(f.rule) ?? 0) + 1);
           rows.push({
             file: name,
             generatedAt: data.generatedAt ?? '',
             total: data.findings.length,
             high: data.findings.filter((f) => f.severity === 'high' || f.severity === 'critical').length,
+            byRule: [...byRule].map(([rule, count]) => ({ rule, count })).sort((a, b) => a.rule.localeCompare(b.rule)),
           });
         } catch {
           // skip JSON that is not an audit report
@@ -669,8 +688,151 @@ async function main(): Promise<number> {
         process.stderr.write(`No audit JSON in ${dir}\n`);
         return EXIT.usage;
       }
+      if (args.flags.budget !== undefined) {
+        const n = Number(args.flags.budget);
+        if (!Number.isInteger(n) || n < 0) throw new UsageError('--budget must be a whole number from 0 up.');
+      }
       const out = args.flags.out ? path.resolve(String(args.flags.out)) : dir;
       await writeReadable(out, 'history', renderHistoryMarkdown(rows), renderHistoryHtml(rows), dry);
+      if (!dry) {
+        await fs.writeFile(path.join(out, 'badge.json'), `${JSON.stringify(historyBadge(rows), null, 2)}\n`, 'utf8');
+        await fs.writeFile(path.join(out, 'history-summary.md'), renderHistorySummary(rows), 'utf8');
+      }
+      write(`${dry ? 'Would write' : 'Wrote'}:\n  ${path.join(out, 'badge.json')}\n  ${path.join(out, 'history-summary.md')}`);
+      if (args.flags.budget !== undefined && rows[rows.length - 1].high > Number(args.flags.budget)) return EXIT.findings;
+      return EXIT.ok;
+    }
+
+    case 'compare': {
+      const beforeFile = args.pos[0];
+      const afterFile = args.pos[1];
+      if (!beforeFile || !afterFile) throw new UsageError('compare needs two JSON reports: rachnasutra compare before.json after.json');
+      const readReport = async (file: string): Promise<{ generatedAt?: string; findings?: { fingerprint?: string; id?: string; rule?: string; severity?: string; file?: string; line?: number; title?: string }[] }> => {
+        try {
+          return JSON.parse(await fs.readFile(path.resolve(file), 'utf8')) as { findings?: [] };
+        } catch (e) {
+          throw new UsageError(`Cannot read ${file}: ${(e as Error).message}`);
+        }
+      };
+      const before = await readReport(beforeFile);
+      const after = await readReport(afterFile);
+      if (!Array.isArray(before.findings) || !Array.isArray(after.findings)) throw new UsageError('Each report needs a findings array.');
+      const { items, hash } = compareReports(before, after, Boolean(args.flags['hide-paths']));
+      const md = renderCompareMarkdown(path.basename(beforeFile), path.basename(afterFile), items, hash);
+      const html = renderCompareHtml(path.basename(beforeFile), path.basename(afterFile), items, hash);
+      const dir = path.resolve(args.flags.out ? String(args.flags.out) : path.dirname(path.resolve(afterFile)));
+      await writeReadable(dir, 'compare', md, html, dry);
+      if (args.flags.pdf) {
+        if (dry) write(`Would write ${path.join(dir, 'compare.pdf')}`);
+        else {
+          try {
+            await htmlToPdf(html, path.join(dir, 'compare.pdf'));
+            write(`Wrote ${path.join(dir, 'compare.pdf')}`);
+          } catch (e) {
+            if (e instanceof BrowserMissing) {
+              write(e.message);
+              return EXIT.notAvailable;
+            }
+            throw e;
+          }
+        }
+      }
+      return EXIT.ok;
+    }
+
+    case 'support-bundle': {
+      const configPath = path.join(target, CONFIG_FILE);
+      const configText = (await exists(configPath)) ? await fs.readFile(configPath, 'utf8') : undefined;
+      const entries = bundleEntries({ version: toolVersion(), node: process.version, platform: process.platform, arch: process.arch, configText });
+      write(entries.map((entry) => entry.name).join('\n'));
+      if (dry) return EXIT.ok;
+      if (!args.flags.yes && !(await confirm('Write the support bundle here? Type yes. Nothing is uploaded.\n'))) return EXIT.usage;
+      const dest = path.resolve(args.flags.out ? String(args.flags.out) : path.join(target, 'rachnasutra-support.zip'));
+      await fs.mkdir(path.dirname(dest), { recursive: true });
+      await fs.writeFile(dest, zipStore(entries));
+      if (args.flags.debug) {
+        const logPath = path.join(path.dirname(dest), 'rachnasutra-debug.log');
+        await fs.writeFile(logPath, debugRecord([`version ${toolVersion()}`, `node ${process.version}`, `platform ${process.platform}`, configText ?? 'no config']), 'utf8');
+        write(`Debug log: ${logPath}`);
+      }
+      write(`Wrote ${dest}`);
+      return EXIT.ok;
+    }
+
+    case 'repro': {
+      const file = args.pos[0];
+      if (!file) throw new UsageError('repro needs a file and --line <n>.');
+      const line = Number(args.flags.line);
+      if (!Number.isInteger(line) || line < 1) throw new UsageError('--line must be a line number from 1 up.');
+      let text: string;
+      try {
+        text = await fs.readFile(path.resolve(file), 'utf8');
+      } catch (e) {
+        throw new UsageError(`Cannot read ${file}: ${(e as Error).message}`);
+      }
+      const slice = shrinkAround(text, line);
+      if (!args.flags.apply || dry) {
+        write(slice);
+        return EXIT.ok;
+      }
+      if (!args.flags.yes && !(await confirm('Write the short repro file? Type yes.\n'))) return EXIT.usage;
+      const dest = path.resolve(args.flags.out ? String(args.flags.out) : `${path.resolve(file)}.repro.txt`);
+      await fs.mkdir(path.dirname(dest), { recursive: true });
+      await fs.writeFile(dest, slice, 'utf8');
+      write(`Wrote ${dest}`);
+      return EXIT.ok;
+    }
+
+    case 'owners': {
+      if (!args.flags.report) throw new UsageError('owners needs --report <file>.');
+      let raw: { findings?: OwnedFinding[] };
+      try {
+        raw = JSON.parse(await fs.readFile(path.resolve(String(args.flags.report)), 'utf8')) as { findings?: OwnedFinding[] };
+      } catch (e) {
+        throw new UsageError(`Cannot read the report: ${(e as Error).message}`);
+      }
+      if (!Array.isArray(raw.findings)) throw new UsageError('The report has no findings array.');
+      const explicit = args.flags.codeowners ? path.resolve(String(args.flags.codeowners)) : '';
+      const candidates = explicit ? [explicit] : [path.join(target, 'CODEOWNERS'), path.join(target, '.github', 'CODEOWNERS')];
+      let rules: ReturnType<typeof parseCodeowners> = [];
+      for (const candidate of candidates) {
+        if (await exists(candidate)) {
+          rules = parseCodeowners(await fs.readFile(candidate, 'utf8'));
+          break;
+        }
+      }
+      const rows = groupFindings(raw.findings.map((f) => ({ owner: '', rule: String(f.rule ?? ''), severity: String(f.severity ?? ''), file: String(f.file ?? ''), line: f.line, title: String(f.title ?? '') })), rules);
+      const dir = path.resolve(args.flags.out ? String(args.flags.out) : path.dirname(path.resolve(String(args.flags.report))));
+      if (!dry) {
+        await fs.mkdir(dir, { recursive: true });
+        await fs.writeFile(path.join(dir, 'owners.md'), renderOwnersMarkdown(rows), 'utf8');
+        await fs.writeFile(path.join(dir, 'owners.csv'), renderOwnersCsv(rows), 'utf8');
+        await fs.writeFile(path.join(dir, 'owners-github.md'), renderGithubIssues(rows), 'utf8');
+      }
+      write(`${dry ? 'Would write' : 'Wrote'} owners.md, owners.csv and owners-github.md in ${dir}`);
+      return EXIT.ok;
+    }
+
+    case 'migrate': {
+      const p = path.join(target, CONFIG_FILE);
+      if (!(await exists(p))) throw new UsageError(`No ${CONFIG_FILE} in ${target}.`);
+      let plan: ReturnType<typeof migrateConfig>;
+      try {
+        plan = migrateConfig(await fs.readFile(p, 'utf8'));
+      } catch (e) {
+        throw new UsageError((e as Error).message);
+      }
+      if (!plan.changed) {
+        write('Config already has a schema pointer.');
+        return EXIT.ok;
+      }
+      write(plan.diff);
+      if (!args.flags.apply || dry) return EXIT.ok;
+      if (!args.flags.yes && !(await confirm('Write the updated config? Type yes.\n'))) return EXIT.usage;
+      const errs = validateConfig(JSON.parse(plan.next));
+      if (errs.length) throw new UsageError(errs.join('\n'));
+      await fs.writeFile(p, plan.next, 'utf8');
+      write(`Wrote ${p}`);
       return EXIT.ok;
     }
 

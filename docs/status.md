@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated for 0.14.1. Statuses: **implemented** (code + test), **adapter** (files follow documented layout, not smoke-tested in the live host), **planned** (no code), **not-available** (CLI reports it honestly).
+Last updated for 0.15.0. Statuses: **implemented** (code + test), **adapter** (files follow documented layout, not smoke-tested in the live host), **planned** (no code), **not-available** (CLI reports it honestly).
 
 | Area | Status | Notes |
 |---|---|---|
@@ -28,7 +28,11 @@ Last updated for 0.14.1. Statuses: **implemented** (code + test), **adapter** (f
 | Windsurf, Kiro, VS Code-specific adapters | planned | use generic Agent Skills copy |
 | Browser audit (Playwright), axe-core, Lighthouse | implemented when Playwright is installed | `audit --mode browser` launches Edge or Chromium, writes `screenshot.png`, runs axe-core, and tries Lighthouse. Exit 3 only when the browser cannot start |
 | Screenshot capture, visual baseline/compare | implemented when Playwright is installed | `visual baseline` and `visual compare`. Compare is byte-for-byte, not a perceptual diff |
-| `history` over saved JSON reports | implemented | Counts only. Not a screenshot diff |
+| `history` over saved JSON reports | implemented | Counts, per-rule table, `badge.json`, one-page summary. `--budget` gates high findings. Not a screenshot diff |
+| `compare` of two JSON reports | implemented | Resolved, new, remaining. Content hash. `--pdf` needs Playwright |
+| `support-bundle` and `repro` | implemented | Local zip, redacted config, short file slice. Nothing is uploaded |
+| `owners` export | implemented | CODEOWNERS grouping. Markdown, CSV and a GitHub issue list on disk |
+| Node API and `migrate` | implemented | `audit`, `planFixes`, `verify`. Config schema pointer |
 | `acr` draft report | implemented | `acr.md` and `acr.html`. Supports only after a named sign-off. Not a legal conformance claim |
 | Doctor lines for browser and visual | implemented | Printed as NOTE, not OK. Exit code stays 0 |
 | `failOn: confirmed-critical` in config | implemented | Means confirmed high or confirmed critical. The name is historical |
