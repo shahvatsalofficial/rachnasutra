@@ -65,6 +65,21 @@ export async function auditCache(root: string, opts: { cacheFile?: string } = {}
   return { files: rels.length, hashed, reused, ms: Date.now() - start };
 }
 
+/** Paths whose size or mtime differ from the cache, plus paths the cache has never seen. Does not hash bodies. */
+export async function changedPaths(root: string): Promise<string[]> {
+  const cachePath = inside(root, path.join('.rachnasutra', 'content-cache.json'));
+  const previous = JSON.parse(await fs.readFile(cachePath, 'utf8').catch(() => '{"files":{}}')) as CacheFile;
+  const rels: string[] = [];
+  await listFiles(path.resolve(root), path.resolve(root), rels);
+  const changed: string[] = [];
+  for (const rel of rels) {
+    const stat = await fs.stat(inside(root, rel));
+    const old = previous.files?.[rel];
+    if (!old || old.size !== stat.size || old.mtimeMs !== stat.mtimeMs) changed.push(rel);
+  }
+  return changed.sort();
+}
+
 export function filterChanged(allRelative: string[], changedRelative: string[]): string[] {
   const changed = new Set(changedRelative.map((p) => p.split(path.sep).join('/')));
   return allRelative.filter((file) => changed.has(file.split(path.sep).join('/'))).sort();

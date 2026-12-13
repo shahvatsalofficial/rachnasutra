@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated for 0.16.0. Statuses: **implemented** (code + test), **adapter** (files follow documented layout, not smoke-tested in the live host), **planned** (no code), **not-available** (CLI reports it honestly).
+Last updated for 0.17.0. Statuses: **implemented** (code + test), **adapter** (files follow documented layout, not smoke-tested in the live host), **planned** (no code), **not-available** (CLI reports it honestly).
 
 | Area | Status | Notes |
 |---|---|---|
@@ -41,5 +41,7 @@ Last updated for 0.16.0. Statuses: **implemented** (code + test), **adapter** (f
 | Gujarati README | implemented | `README.gu.md`, short. Full docs stay English |
 | Tailwind named colours, CSS modules, styled-components | implemented for a fixed palette | `text-gray-400` / `bg-white` and the scales in `src/tw-color.ts`. `.module.css` is normal CSS. `styled`, `css`, `keyframes`, `createGlobalStyle` and `injectGlobal` templates are extracted. `css={{...}}` props and flat style objects in markup files are checked for contrast. Other CSS-in-JS is not |
 | Report viewer dashboard | partial | self-contained HTML report, plus `history` counts |
-| Server mode | planned | The Dockerfile runs the CLI. There is no long-running server |
+| `watch` | implemented | `--once` prints changed files. Without `--once` the report is on 127.0.0.1 only. macOS is not in CI |
+| `agents` | implemented | marked block in four files with `--apply`. Live host smoke is not done |
+| Server mode | partial | `watch` binds 127.0.0.1. The Dockerfile still runs the CLI and does not stay up as a service |
 | Spec folders (`packages/`, `workflows/`, `rules/`, `adapters/`) | deliberately not created | single-package layout until needed; no empty modules |

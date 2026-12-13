@@ -4,6 +4,12 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+## 0.17.0
+
+- `watch` re-audits files whose size or mtime changed. `--once` prints and exits. Without `--once` the report is served on 127.0.0.1 and does not load a remote URL. macOS is not in CI.
+- `agents` prints a marked block for CLAUDE.md, AGENTS.md, Copilot instructions and a Cursor rule. `--apply` writes only that block. A live session in Claude Code, Cursor, or Copilot is not done.
+- Comparison page and a verify-this-package page. ACT and axe numbers stay the 0.2.0 inputs. Cosign is not on the GitHub release. A byte-identical rebuild is not claimed. Scorecard 7.1 was not re-queried.
+
 ## 0.16.0
 
 - `tokens --compare <file>` reads a DTCG or Figma Variables JSON file from disk and lists colours, spacing and type used in code that are not in the file, tokens that are not used, near-miss colours, and contrast pairs for light, dark and high-contrast groups. It writes `tokens-compare.md` and `tokens-compare.html`. No network.

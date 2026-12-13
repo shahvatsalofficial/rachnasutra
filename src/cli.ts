@@ -7,11 +7,13 @@ import { BASELINE_FILE, applyBaseline, nextBaseline, readBaseline } from './base
 import { BrowserMissing, htmlToPdf, pageUrls, runBrowserAudit, saveScreenshot } from './browser.js';
 import { bundleEntries, debugRecord, shrinkAround, zipStore } from './bundle.js';
 import { compareReports, renderCompareMarkdown } from './compare-report.js';
-import { auditCache } from './cache.js';
+import { auditCache, changedPaths } from './cache.js';
 import { assertOffline, docsPath } from './offline.js';
 import { PRESETS } from './presets.js';
 import { compareTokens, renderTokenCompareHtml, renderTokenCompareMarkdown } from './token-compare.js';
 import { handleMessage } from './mcp.js';
+import { AGENT_FILES, agentBlock, upsertMarked } from './agent-rules.js';
+import { diffFindings, renderWatchPage, startLocalReport, type WatchFinding } from './watch.js';
 import { detectWorkspaces } from './workspaces.js';
 import { migrateConfig } from './migrate.js';
 import { groupFindings, parseCodeowners, renderGithubIssues, renderOwnersCsv, renderOwnersMarkdown, type OwnedFinding } from './owners.js';
@@ -36,7 +38,7 @@ const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, e
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
 const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff', 'budget', 'line', 'codeowners', 'compare']);
-const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf', 'offline']);
+const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf', 'offline', 'once']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
 /** Format name to renderer and file name. The order decides which one goes to standard output. */
@@ -74,6 +76,8 @@ Deterministic commands (no AI, no network, read-only unless noted):
   workspaces [path]           list npm, pnpm, yarn and nx package roots from local files
   mcp                         JSON-RPC on stdin. Tools: audit, explain, plan_fixes, verify, tokens. No socket.
   docs                        print the path of the bundled handbook. Does not use the network.
+  watch [path]                re-audit files whose size or mtime changed. --once prints and exits. Otherwise serves the report on 127.0.0.1.
+  agents [path]               print a marked block for CLAUDE.md, AGENTS.md, Copilot and Cursor. --apply writes only that block.
   presets                     list config presets: wcag22-aa, mobile-first, strict
   cache [path]                content-hash cache under .rachnasutra/content-cache.json. Prints files, reused, and milliseconds.
   plan-fixes --report <file>  fix plan as fix-plan.md and fix-plan.html next to the JSON report
@@ -333,7 +337,7 @@ async function main(): Promise<number> {
   if (args.flags.quiet && !['audit', 'accessibility', 'ci'].includes(cmd)) throw new UsageError(`--quiet does not apply to ${cmd}.`);
   if (args.flags.ci && cmd !== 'init') throw new UsageError('--ci applies to init only.');
   if (args.flags.suggest && cmd !== 'fix') throw new UsageError('--suggest applies to fix only.');
-  if (args.flags.apply && !['fix', 'init', 'migrate', 'repro'].includes(cmd)) throw new UsageError('--apply applies to fix, init, migrate and repro only.');
+  if (args.flags.apply && !['fix', 'init', 'migrate', 'repro', 'agents'].includes(cmd)) throw new UsageError('--apply applies to fix, init, migrate, repro and agents only.');
   if (args.flags.yes && !['fix', 'init', 'support-bundle', 'migrate', 'repro'].includes(cmd)) throw new UsageError('--yes applies to fix, init, support-bundle, migrate and repro only.');
   if (args.flags['hide-paths'] && cmd !== 'compare') throw new UsageError('--hide-paths applies to compare only.');
   if (args.flags.pdf && cmd !== 'compare') throw new UsageError('--pdf applies to compare only.');
@@ -350,7 +354,8 @@ async function main(): Promise<number> {
     }
   }
   if (args.flags.apply && args.flags.suggest) throw new UsageError('Use --suggest or --apply, not both.');
-  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix', 'acr', 'support-bundle', 'migrate', 'tokens', 'workspaces', 'cache'].includes(cmd) || (cmd === 'verify' && args.flags.report);
+  if (args.flags.once && cmd !== 'watch') throw new UsageError('--once applies to watch only.');
+  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix', 'acr', 'support-bundle', 'migrate', 'tokens', 'workspaces', 'cache', 'watch', 'agents'].includes(cmd) || (cmd === 'verify' && args.flags.report);
   if (readsProject) await requireDir(target);
 
   if (cmd === 'visual' || (cmd === 'audit' && args.flags.mode === 'browser')) {
@@ -910,6 +915,62 @@ async function main(): Promise<number> {
     case 'docs': {
       const handbook = docsPath();
       write(`Bundled docs (no network): ${handbook}`);
+      return EXIT.ok;
+    }
+
+    case 'watch': {
+      const changed = await changedPaths(target);
+      const toFinding = (f: { fingerprint: string; rule: string; file?: string; line?: number; title: string }): WatchFinding => ({
+        fingerprint: f.fingerprint, rule: f.rule, file: f.file ?? '', line: f.line, title: f.title,
+      });
+      let findings: WatchFinding[] = [];
+      if (changed.length > 0) {
+        const res = await runAudit(target, { only: new Set(changed) });
+        findings = res.findings.map(toFinding);
+      }
+      await auditCache(target);
+      const diff = diffFindings([], findings);
+      const summary = `changed ${changed.length}\nadded ${diff.added.length}\nresolved ${diff.resolved.length}`;
+      if (args.flags.once) {
+        write(json ? JSON.stringify({ changed, added: diff.added, resolved: diff.resolved }, null, 2) : summary);
+        return EXIT.ok;
+      }
+    const page = { html: renderWatchPage(findings) };
+    const server = await startLocalReport(page);
+    write(`${summary}\nlocal report http://127.0.0.1:${server.port}/\nPress Ctrl+C to stop. No file outside this machine is contacted.`);
+    let stop = false;
+    const stopServer = (): void => { stop = true; };
+    process.once('SIGINT', stopServer);
+    process.once('SIGTERM', stopServer);
+    let previous = findings;
+    while (!stop) {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      if (stop) break;
+      const again = await changedPaths(target);
+      if (again.length === 0) continue;
+      const res = await runAudit(target, { only: new Set(again) });
+      const next = res.findings.map(toFinding);
+      previous = next;
+      page.html = renderWatchPage(previous);
+      await auditCache(target);
+    }
+    await server.close();
+    return EXIT.ok;
+    }
+
+    case 'agents': {
+      const block = agentBlock();
+      if (!args.flags.apply || dry) {
+        write(dry || !args.flags.apply ? `Would update the marked block in:\n${AGENT_FILES.map((f) => `  ${f}`).join('\n')}\n\n${block}` : block);
+        return EXIT.ok;
+      }
+      for (const rel of AGENT_FILES) {
+        const abs = path.join(target, rel);
+        const current = await fs.readFile(abs, 'utf8').catch(() => '');
+        await fs.mkdir(path.dirname(abs), { recursive: true });
+        await fs.writeFile(abs, upsertMarked(current, block), 'utf8');
+      }
+      write(`Updated the marked block in:\n${AGENT_FILES.map((f) => `  ${f}`).join('\n')}`);
       return EXIT.ok;
     }
 

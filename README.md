@@ -4,6 +4,7 @@
 
 **Design Beautifully. Audit Precisely. Deliver Delight.**
 
+[![npm](https://img.shields.io/npm/v/rachnasutra)](https://www.npmjs.com/package/rachnasutra)
 [![CI](https://github.com/shahvatsalofficial/rachnasutra/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/rachnasutra/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen)
@@ -209,6 +210,13 @@ Each rule shows its WCAG tag and a link to its page. The job needs `security-eve
 Short answers in plain words. Tap a question. See also the [glossary](documents/rachnasutra/25-glossary.md), [guides by role](documents/rachnasutra/23-role-guides.md), [first 15 minutes](documents/rachnasutra/18-quick-tour.md) and [troubleshooting](documents/rachnasutra/24-troubleshooting.md).
 
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
+
+<details>
+<summary>Does watch use the network?</summary>
+
+No. `npx rachnasutra watch . --once` checks files that changed and prints how many findings are new. Leave off `--once` and the report stays on 127.0.0.1. macOS is not in CI. More: [comparison](documents/rachnasutra/30-comparison.md).
+
+</details>
 
 <details>
 <summary>What is RachnaSutra AI?</summary>

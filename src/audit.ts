@@ -161,6 +161,8 @@ export interface AuditOptions {
   categories?: string[];
   /** Report every hit. Needed with a baseline, or fixing one hit would reveal a hidden one as new. */
   uncapped?: boolean;
+  /** When set, only these relative paths are read. Other files stay on disk and are not audited. */
+  only?: ReadonlySet<string>;
 }
 
 /** Two redacted lines either side of each finding, for the HTML report. */
@@ -201,6 +203,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   const docs: Doc[] = [];
   const fileTypes: Record<string, number> = {};
   for (const f of corpus.files) {
+    if (opts.only && !opts.only.has(f.rel.split('\\').join('/'))) continue;
     let isMarkup = MARKUP_EXT.has(f.ext);
     const isStyle = STYLE_EXT.has(f.ext);
     if (!isMarkup && !isStyle && !CODE_EXT.has(f.ext)) continue;
