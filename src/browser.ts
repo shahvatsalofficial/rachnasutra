@@ -270,3 +270,30 @@ export async function saveScreenshot(root: string, dest: string, opts: BrowserOp
   await writeFile(dest, buf);
   return { channel: run.channel, file: dest };
 }
+
+/** Bind 127.0.0.1 only. Pass a string, or `{ html }` so a later audit can replace the page without a reload. */
+export function startLocalReport(html: string | { html: string }): Promise<{ port: number; close: () => Promise<void> }> {
+  const current = (): string => (typeof html === 'string' ? html : html.html);
+  const server = createServer((req, res) => {
+    const urlPath = req.url?.split('?')[0];
+    if (urlPath !== '/' && urlPath !== '/index.html') {
+      res.statusCode = 404;
+      res.end('not found');
+      return;
+    }
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+    res.end(current());
+  });
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', () => {
+      const addr = server.address();
+      const port = typeof addr === 'object' && addr ? addr.port : 0;
+      resolve({
+        port,
+        close: () => new Promise((done, fail) => server.close((err) => (err ? fail(err) : done()))),
+      });
+    });
+  });
+}

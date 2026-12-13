@@ -4,6 +4,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### Does watch use the network?
+
+No. `npx rachnasutra watch . --once` checks files that changed and prints how many findings are new. Leave off `--once` and the report stays on 127.0.0.1. macOS is not in CI. More: [comparison](30-comparison.md).
+
 ### What is RachnaSutra AI?
 
 A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](18-quick-tour.md).

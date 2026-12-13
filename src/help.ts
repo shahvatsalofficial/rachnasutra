@@ -34,6 +34,7 @@ const FLAG_HELP: Record<string, string> = {
   pdf: '--pdf                   compare: also write compare.pdf (needs Playwright)',
   compare: '--compare <file>       tokens: a DTCG or Figma Variables JSON file',
   offline: '--offline              reject browser mode and --url. Static audit does not open a socket.',
+  once: '--once                 watch: print changed files and exit. Do not keep a server open.',
 };
 
 const AUDIT_FLAGS = ['json', 'no-report', 'out', 'format', 'fail-on', 'baseline', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'quiet'];
@@ -55,6 +56,8 @@ const COMMANDS: Record<string, { usage: string; summary: string; flags: string[]
   workspaces: { usage: 'workspaces [path]', summary: 'List npm, pnpm, yarn and nx package roots from local files.', flags: ['json'] },
   mcp: { usage: 'mcp', summary: 'JSON-RPC tools on stdin: audit, explain, plan_fixes, verify, tokens. No socket. Live host smoke is not done.', flags: [] },
   docs: { usage: 'docs', summary: 'Print the bundled handbook path. No network.', flags: [] },
+  watch: { usage: 'watch [path]', summary: 'Re-audit files whose size or mtime changed. --once exits. Otherwise the report is on 127.0.0.1. macOS is not in CI.', flags: ['once', 'json'] },
+  agents: { usage: 'agents [path]', summary: 'Print a marked block for CLAUDE.md, AGENTS.md, Copilot and Cursor. --apply writes only that block. A live agent session is not run.', flags: ['apply', 'dry-run'] },
   presets: { usage: 'presets', summary: 'List wcag22-aa, mobile-first, and strict.', flags: ['json'] },
   cache: { usage: 'cache [path]', summary: 'Write a content-hash cache and print how many files were reused.', flags: ['json'] },
   fix: { usage: 'fix [path] [--suggest|--apply]', summary: 'Patch the findings that have one safe fix: zoom blocking, positive tabindex, email and tel autocomplete, empty lang, missing viewport meta.', flags: ['suggest', 'apply', 'yes', 'dry-run', 'json'] },

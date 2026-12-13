@@ -17,6 +17,8 @@
 | `workspaces [path]` | npm, pnpm, yarn and nx package roots from local files | no |
 | `mcp` | JSON-RPC tools on stdin: audit, explain, plan_fixes, verify, tokens. No socket. Live host smoke is not done | no |
 | `docs` | print the bundled handbook path. No network. `--offline` rejects browser mode and `--url` | no |
+| `watch [path]` | re-audit files whose size or mtime changed. `--once` prints and exits. Without `--once` the report is served on 127.0.0.1 only. macOS is not in CI | no |
+| `agents [path]` | print a marked block for CLAUDE.md, AGENTS.md, Copilot instructions and a Cursor rule. `--apply` writes only that block. A live agent session is not run | only with `--apply` |
 | `plan-fixes --report file` | ordered fix proposal; writes `fix-plan.md` and `fix-plan.html` next to the JSON report (`--out`, `--no-report`) | yes, unless `--no-report` or `--json` |
 | `verify` | validate package skills, docs and links | no |
 | `verify --report file [path]` | re-audit and compare to a baseline; writes `verify.md` and `verify.html` next to the JSON report (`--out`, `--no-report`, `--json`) | yes, unless `--no-report` or `--json` |
