@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vatsal Shah
+name: RachnaSutra
+description: Run the local RachnaSutra CI gate and write rachnasutra-reports/latest.sarif. The scan stays on the runner.
+
+inputs:
+  fail-on:
+    description: Fail the job at this level. confirmed-critical, or a severity (info, low, medium, high, critical).
+    required: false
+    default: confirmed-critical
+
+runs:
+  using: composite
+  steps:
+    - name: Audit
+      working-directory: ${{ github.workspace }}
+      shell: bash
+      env:
+        RS_FAIL_ON: ${{ inputs.fail-on }}
+      run: node dist/cli.js ci --fail-on "$RS_FAIL_ON" --format sarif --out rachnasutra-reports

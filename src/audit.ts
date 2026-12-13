@@ -5,6 +5,8 @@ import { packageRoot } from './adapters.js';
 import { redact } from './redact.js';
 import { indentedToCss, jsonErrorOffset, lineColumn, looksLikeJsx, stripMdxCode } from './syntax.js';
 import { exists, readText, walk, clearTextCache } from './fsutil.js';
+import { checkI18n, I18N_META } from './i18n-check.js';
+import { PRESETS, resolveConfig } from './presets.js';
 import { MARKUP_EXT, RULE_CATALOG, STYLE_EXT, runRules, type Directive, type Doc, type RawHit } from './rules.js';
 import { inspectTokens } from './tokens.js';
 import type { AuditConfig, AuditResult, CoverageEntry, Finding, Severity } from './types.js';
@@ -95,7 +97,13 @@ export async function loadConfig(root: string): Promise<AuditConfig> {
   const parsed = await readConfigJson(p);
   const errs = validateConfig(parsed);
   if (errs.length) throw new UsageError(`${CONFIG_FILE} invalid: ${errs.join('; ')}`, 'RS-E002');
-  return { ...def, ...(parsed as Partial<AuditConfig>) };
+  const body = parsed as Partial<AuditConfig> & { extends?: string | string[] };
+  const next: AuditConfig = { ...def, ...body };
+  if (body.extends && body.failOn === undefined) {
+    const resolved = await resolveConfig({ extends: body.extends });
+    next.failOn = resolved.failOn as AuditConfig['failOn'];
+  }
+  return next;
 }
 
 /** Parse the config file; a mistake is reported with file, line and column. */
@@ -118,7 +126,7 @@ export function validateConfig(o: unknown): string[] {
   const errs: string[] = [];
   if (!o || typeof o !== 'object' || Array.isArray(o)) return ['config must be an object'];
   const c = o as Record<string, unknown>;
-  const known = new Set(['exclude', 'disableRules', 'failOn', 'maxFiles', 'maxFileBytes', 'maxTotalBytes', 'timeBudgetMs', 'fileTimeLimitMs', 'imageBudgetKb', 'baseline', '$schema']);
+  const known = new Set(['exclude', 'disableRules', 'failOn', 'maxFiles', 'maxFileBytes', 'maxTotalBytes', 'timeBudgetMs', 'fileTimeLimitMs', 'imageBudgetKb', 'baseline', '$schema', 'extends', 'plugins', 'components', 'overrides']);
   for (const k of Object.keys(c)) if (!known.has(k)) errs.push(`unknown key "${k}"`);
   for (const k of ['exclude', 'disableRules']) {
     if (c[k] !== undefined && !(Array.isArray(c[k]) && (c[k] as unknown[]).every((x) => typeof x === 'string'))) errs.push(`${k} must be a string array`);
@@ -132,6 +140,15 @@ export function validateConfig(o: unknown): string[] {
     const ids = new Set(RULE_CATALOG.map((r) => r.id));
     for (const r of c.disableRules as string[]) if (!ids.has(r)) errs.push(`unknown rule "${r}"`);
   }
+  const presetNames = typeof c.extends === 'string' ? [c.extends] : Array.isArray(c.extends) ? c.extends : undefined;
+  if (c.extends !== undefined && !presetNames) errs.push('extends must be a preset name or a list of names');
+  if (presetNames) {
+    if (!presetNames.every((name) => typeof name === 'string')) errs.push('extends must be a preset name or a list of names');
+    else for (const name of presetNames) if (!Object.hasOwn(PRESETS, name)) errs.push(`unknown preset "${name}"`);
+  }
+  if (c.plugins !== undefined && !(Array.isArray(c.plugins) && (c.plugins as unknown[]).every((x) => typeof x === 'string'))) errs.push('plugins must be a list of file paths');
+  if (c.components !== undefined && (!c.components || typeof c.components !== 'object' || Array.isArray(c.components))) errs.push('components must be an object of names');
+  if (c.overrides !== undefined && !Array.isArray(c.overrides)) errs.push('overrides must be a list');
   return errs;
 }
 
@@ -214,6 +231,24 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     docs, assets: corpus.assets, imageBudgetBytes: (config.imageBudgetKb ?? 500) * 1024,
     maxPerRule: opts.uncapped ? Infinity : undefined, suppressed: silenced, overflow, directives, unmeasured, timedOut, fileTimeLimitMs: config.fileTimeLimitMs,
   }).filter(wanted);
+
+  const i18nSeen = new Set<string>();
+  for (const doc of docs) {
+    for (const hit of checkI18n(doc.source ?? doc.text, doc.file.rel)) {
+      const key = `${hit.rule}|${doc.file.rel}|${hit.line}`;
+      if (i18nSeen.has(key)) continue;
+      i18nSeen.add(key);
+      const meta = I18N_META[hit.rule];
+      if (!meta) continue;
+      const next: RawHit = {
+        rule: hit.rule, category: meta.category, title: hit.title, severity: meta.severity, confidence: 'medium',
+        file: doc.file.rel, line: hit.line, evidence: [{ path: doc.file.rel, line: hit.line }],
+        criterion: meta.criterion, user_impact: meta.user_impact, recommended_fix: meta.recommended_fix,
+        verification: meta.verification, limitations: meta.limitations,
+      };
+      if (wanted(next)) raw.push(next);
+    }
+  }
 
   raw.sort((a, b) =>
     SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity) ||

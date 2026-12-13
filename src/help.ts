@@ -32,6 +32,8 @@ const FLAG_HELP: Record<string, string> = {
   'hide-paths': '--hide-paths           compare: replace file paths with file-1, file-2, ...',
   debug: '--debug                support-bundle: also write a redacted rachnasutra-debug.log',
   pdf: '--pdf                   compare: also write compare.pdf (needs Playwright)',
+  compare: '--compare <file>       tokens: a DTCG or Figma Variables JSON file',
+  offline: '--offline              reject browser mode and --url. Static audit does not open a socket.',
 };
 
 const AUDIT_FLAGS = ['json', 'no-report', 'out', 'format', 'fail-on', 'baseline', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'quiet'];
@@ -43,12 +45,18 @@ const COMMANDS: Record<string, { usage: string; summary: string; flags: string[]
   skills: { usage: 'skills list|install|uninstall', summary: 'List, install or remove the bundled skills.', flags: ['host', 'target', 'dry-run', 'force', 'json'] },
   install: { usage: 'install', summary: 'Alias of skills install.', flags: ['host', 'target', 'dry-run', 'force'] },
   uninstall: { usage: 'uninstall', summary: 'Alias of skills uninstall.', flags: ['host', 'target', 'dry-run'] },
-  audit: { usage: 'audit [path]', summary: 'Static UI/UX audit. Writes reports to ./rachnasutra-reports by default.', flags: [...AUDIT_FLAGS, 'mode', 'url', 'routes', 'dry-run'] },
+  audit: { usage: 'audit [path]', summary: 'Static UI/UX audit. Writes reports to ./rachnasutra-reports by default.', flags: [...AUDIT_FLAGS, 'mode', 'url', 'routes', 'dry-run', 'offline'] },
   accessibility: { usage: 'accessibility [path]', summary: 'Audit limited to the accessibility rules.', flags: [...AUDIT_FLAGS, 'dry-run'] },
   ci: { usage: 'ci [path]', summary: 'Audit with CI exit codes. Default gate: confirmed-critical.', flags: AUDIT_FLAGS },
   baseline: { usage: 'baseline [path]', summary: 'Accept current findings. A second run only removes fixed ones.', flags: ['baseline', 'force', 'dry-run', 'allow-empty', 'allow-partial'] },
   export: { usage: 'export --format <name> [path]', summary: 'Print one report format (default sarif).', flags: ['format', 'no-excerpts', 'redact-paths'] },
   'design-system': { usage: 'design-system inspect [path]', summary: 'Design token inventory.', flags: ['json', 'no-report', 'out', 'dry-run'] },
+  tokens: { usage: 'tokens --compare <file> [path]', summary: 'Compare a DTCG or Figma token file with colours, spacing and type in code. No network.', flags: ['compare', 'json', 'no-report', 'out', 'dry-run'] },
+  workspaces: { usage: 'workspaces [path]', summary: 'List npm, pnpm, yarn and nx package roots from local files.', flags: ['json'] },
+  mcp: { usage: 'mcp', summary: 'JSON-RPC tools on stdin: audit, explain, plan_fixes, verify, tokens. No socket. Live host smoke is not done.', flags: [] },
+  docs: { usage: 'docs', summary: 'Print the bundled handbook path. No network.', flags: [] },
+  presets: { usage: 'presets', summary: 'List wcag22-aa, mobile-first, and strict.', flags: ['json'] },
+  cache: { usage: 'cache [path]', summary: 'Write a content-hash cache and print how many files were reused.', flags: ['json'] },
   fix: { usage: 'fix [path] [--suggest|--apply]', summary: 'Patch the findings that have one safe fix: zoom blocking, positive tabindex, email and tel autocomplete, empty lang, missing viewport meta.', flags: ['suggest', 'apply', 'yes', 'dry-run', 'json'] },
   'plan-fixes': { usage: 'plan-fixes --report <file>', summary: 'Ordered fix proposal. Changes no source.', flags: ['report', 'out', 'json', 'no-report', 'dry-run'] },
   verify: { usage: 'verify [--report <file> [path]]', summary: 'Check the package, or compare the project with a saved report.', flags: ['report', 'out', 'json', 'no-report', 'dry-run'] },

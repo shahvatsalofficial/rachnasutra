@@ -1,0 +1,17 @@
+[
+  { "id": "demo-01", "file": "index.html", "rule": "RS-A11Y-002", "title": "Document has no lang attribute" },
+  { "id": "demo-02", "file": "index.html", "rule": "RS-A11Y-008", "title": "Document has no title" },
+  { "id": "demo-03", "file": "index.html", "rule": "RS-A11Y-003", "title": "Viewport meta disables zoom" },
+  { "id": "demo-04", "file": "index.html", "rule": "RS-A11Y-015", "title": "No main landmark" },
+  { "id": "demo-05", "file": "index.html", "rule": "RS-A11Y-018", "title": "Navigation with no skip link" },
+  { "id": "demo-06", "file": "index.html", "rule": "RS-A11Y-009", "title": "Heading level skipped" },
+  { "id": "demo-07", "file": "index.html", "rule": "RS-A11Y-001", "title": "Image has no alt attribute" },
+  { "id": "demo-08", "file": "styles.css", "rule": "RS-A11Y-010", "title": "Focus indicator removed" },
+  { "id": "demo-09", "file": "styles.css", "rule": "RS-RESP-002", "title": "Fixed width can overflow narrow viewports" },
+  { "id": "demo-10", "file": "styles.css", "rule": "RS-VIS-001", "title": "Very small text" },
+  { "id": "demo-11", "file": "styles.css", "rule": "RS-A11Y-014", "title": "Interactive target below 24x24 CSS px" },
+  { "id": "demo-12", "file": "Card.jsx", "rule": "RS-A11Y-004", "title": "Button or link has no accessible name" },
+  { "id": "demo-13", "file": "Card.jsx", "rule": "RS-A11Y-005", "title": "Form control has no programmatic label" },
+  { "id": "demo-14", "file": "Card.jsx", "rule": "RS-A11Y-006", "title": "Positive tabindex" },
+  { "id": "demo-15", "file": "Card.jsx", "rule": "RS-A11Y-007", "title": "Click handler on non-interactive element" }
+]
