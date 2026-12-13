@@ -4,6 +4,7 @@ What each feature does today is in [docs/status.md](docs/status.md). This page l
 
 ## Shipped
 
+- **0.16.0:** `tokens --compare`, `workspaces`, `mcp` on stdin, `docs`, `presets`, `cache`, and four i18n rules. Live host smoke, the Marketplace listing, and captioned GIFs are not in this release.
 - **0.15.0:** `compare`, history budgets and per-rule counts, a local support bundle, CODEOWNERS export, config migrate, and a Node API.
 - **0.14.1:** `acr` evidence links to the audit report. Manual criteria stay Not Evaluated until a person signs them. The draft says it is not a VPAT and not a legal claim.
 - **0.14.0:** `acr` writes a draft WCAG 2.2 table in Markdown and HTML. It does not claim conformance. Explain, coverage, the v2 brand and the Mix theme are in this release too.

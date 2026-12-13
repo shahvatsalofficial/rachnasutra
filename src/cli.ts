@@ -7,6 +7,12 @@ import { BASELINE_FILE, applyBaseline, nextBaseline, readBaseline } from './base
 import { BrowserMissing, htmlToPdf, pageUrls, runBrowserAudit, saveScreenshot } from './browser.js';
 import { bundleEntries, debugRecord, shrinkAround, zipStore } from './bundle.js';
 import { compareReports, renderCompareMarkdown } from './compare-report.js';
+import { auditCache } from './cache.js';
+import { assertOffline, docsPath } from './offline.js';
+import { PRESETS } from './presets.js';
+import { compareTokens, renderTokenCompareHtml, renderTokenCompareMarkdown } from './token-compare.js';
+import { handleMessage } from './mcp.js';
+import { detectWorkspaces } from './workspaces.js';
 import { migrateConfig } from './migrate.js';
 import { groupFindings, parseCodeowners, renderGithubIssues, renderOwnersCsv, renderOwnersMarkdown, type OwnedFinding } from './owners.js';
 import { CONFIG_FILE, SEVERITY_ORDER, UsageError, assignIds, loadConfig, readConfigJson, runAudit, toolVersion, validateConfig } from './audit.js';
@@ -29,8 +35,8 @@ import { compareToReport, verifyPackage } from './verify.js';
 const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, error: 5 } as const;
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
-const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff', 'budget', 'line', 'codeowners']);
-const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf']);
+const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff', 'budget', 'line', 'codeowners', 'compare']);
+const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf', 'offline']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
 /** Format name to renderer and file name. The order decides which one goes to standard output. */
@@ -64,6 +70,12 @@ Deterministic commands (no AI, no network, read-only unless noted):
                               (--format <list> and --out <dir> to choose; --no-report to only print a summary)
   accessibility [path]        static accessibility rules only (WCAG 2.2 AA oriented)
   design-system inspect [path]  token inventory; writes tokens.md and tokens.html to ./rachnasutra-reports
+  tokens --compare <file> [path]  DTCG or Figma file vs code; no network; writes tokens-compare.md and tokens-compare.html
+  workspaces [path]           list npm, pnpm, yarn and nx package roots from local files
+  mcp                         JSON-RPC on stdin. Tools: audit, explain, plan_fixes, verify, tokens. No socket.
+  docs                        print the path of the bundled handbook. Does not use the network.
+  presets                     list config presets: wcag22-aa, mobile-first, strict
+  cache [path]                content-hash cache under .rachnasutra/content-cache.json. Prints files, reused, and milliseconds.
   plan-fixes --report <file>  fix plan as fix-plan.md and fix-plan.html next to the JSON report
   fix [path]                  show patches for the few fixes with one safe answer (--suggest, the default)
                               --apply writes them after you confirm (--yes when there is no terminal), then re-audits
@@ -329,8 +341,16 @@ async function main(): Promise<number> {
   if (args.flags.budget !== undefined && cmd !== 'history') throw new UsageError('--budget applies to history only.');
   if (args.flags.line !== undefined && cmd !== 'repro') throw new UsageError('--line applies to repro only.');
   if (args.flags.codeowners && cmd !== 'owners') throw new UsageError('--codeowners applies to owners only.');
+  if (args.flags.compare !== undefined && cmd !== 'tokens') throw new UsageError('--compare applies to tokens only.');
+  if (args.flags.offline && (args.flags.url || args.flags.routes || args.flags.mode === 'browser' || cmd === 'visual')) {
+    try {
+      assertOffline(true);
+    } catch (e) {
+      throw new UsageError((e as Error).message);
+    }
+  }
   if (args.flags.apply && args.flags.suggest) throw new UsageError('Use --suggest or --apply, not both.');
-  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix', 'acr', 'support-bundle', 'migrate'].includes(cmd) || (cmd === 'verify' && args.flags.report);
+  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix', 'acr', 'support-bundle', 'migrate', 'tokens', 'workspaces', 'cache'].includes(cmd) || (cmd === 'verify' && args.flags.report);
   if (readsProject) await requireDir(target);
 
   if (cmd === 'visual' || (cmd === 'audit' && args.flags.mode === 'browser')) {
@@ -548,6 +568,30 @@ async function main(): Promise<number> {
         return EXIT.usage;
       }
       write(OUTPUT[format].render(res));
+      return EXIT.ok;
+    }
+
+    case 'tokens': {
+      const file = String(args.flags.compare ?? '');
+      if (!file) throw new UsageError('tokens needs --compare <tokens.json>.');
+      const tokenText = await fs.readFile(path.resolve(file), 'utf8');
+      let report;
+      try {
+        report = await compareTokens(target, tokenText);
+      } catch (e) {
+        throw new UsageError(e instanceof SyntaxError ? 'Token file is not JSON.' : (e as Error).message);
+      }
+      if (!json && !args.flags['no-report']) {
+        const dir = path.resolve(String(args.flags.out ?? DEFAULT_REPORT_DIR));
+        await writeReadable(dir, 'tokens-compare', renderTokenCompareMarkdown(report), renderTokenCompareHtml(report), dry);
+      }
+      write(json ? JSON.stringify(report, null, 2) : [
+        `In code, not in tokens: ${report.missingFromTokens.length}`,
+        `Tokens not used: ${report.unusedTokens.length}`,
+        `Near misses: ${report.nearMisses.length}`,
+        `Contrast pairs: ${report.pairs.length}`,
+        report.note,
+      ].join('\n'));
       return EXIT.ok;
     }
 
@@ -860,6 +904,53 @@ async function main(): Promise<number> {
       const script = completionScript(args.pos[0] ?? '');
       if (!script) throw new UsageError(`completion needs a shell: ${SHELLS.join(', ')}.`);
       process.stdout.write(script);
+      return EXIT.ok;
+    }
+
+    case 'docs': {
+      const handbook = docsPath();
+      write(`Bundled docs (no network): ${handbook}`);
+      return EXIT.ok;
+    }
+
+    case 'presets': {
+      const lines = Object.entries(PRESETS).map(([name, preset]) => `${name}  failOn=${preset.failOn}  rules=${preset.rules.join(',')}`);
+      write(json ? JSON.stringify(PRESETS, null, 2) : lines.join('\n'));
+      return EXIT.ok;
+    }
+
+    case 'cache': {
+      const result = await auditCache(target);
+      write(json ? JSON.stringify(result, null, 2) : `files ${result.files}\nhashed ${result.hashed}\nreused ${result.reused}\nms ${result.ms}`);
+      return EXIT.ok;
+    }
+
+    case 'workspaces': {
+      const found = await detectWorkspaces(target);
+      write(json ? JSON.stringify(found, null, 2) : [`manager: ${found.manager}`, ...found.packages.map((p) => `${p.name}  ${p.root}`)].join('\n'));
+      return EXIT.ok;
+    }
+
+    case 'mcp': {
+      if (process.stdin.isTTY) throw new UsageError('mcp reads JSON-RPC on stdin. It does not open a socket.');
+      const text = await new Promise<string>((resolve, reject) => {
+        const chunks: Buffer[] = [];
+        process.stdin.on('data', (chunk) => chunks.push(Buffer.from(chunk)));
+        process.stdin.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+        process.stdin.on('error', reject);
+      });
+      const deps = {
+        audit: (args: unknown) => runAudit(typeof args === 'object' && args && 'path' in args ? String((args as { path: unknown }).path) : '.'),
+        explain: (args: unknown) => explainRule(typeof args === 'object' && args && 'id' in args ? String((args as { id: unknown }).id) : '') ?? { error: 'unknown rule' },
+        planFixes: () => ({ note: 'pass a saved report to plan-fixes on the CLI' }),
+        verify: () => verifyPackage(),
+        tokens: () => ({ note: 'use tokens --compare on the CLI with a local JSON file' }),
+      };
+      for (const line of text.split(/\r?\n/)) {
+        if (!line.trim()) continue;
+        const out = await handleMessage(line, deps);
+        if (out) process.stdout.write(`${out}\n`);
+      }
       return EXIT.ok;
     }
 

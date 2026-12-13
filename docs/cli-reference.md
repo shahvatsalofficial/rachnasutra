@@ -13,6 +13,10 @@
 | `audit` | static audit; writes `latest.md`, `latest.html`, `latest.json` to `./rachnasutra-reports` by default; `--no-report`, `--format <list>` of `json,md,html,sarif,junit,gitlab,checkstyle,rdjson,csv,summary,pr-comment`, `--out dir`, `--json`, `--fail-on <sev>`, `--no-excerpts`, `--allow-empty` | yes, report files (skip with `--no-report`, `--json` or `--format` without `--out`) |
 | `accessibility` | audit limited to the accessibility category; same report files as `audit` | yes (same options) |
 | `design-system inspect` | token inventory; writes `tokens.md` and `tokens.html` to `./rachnasutra-reports` (`--out`, `--no-report`, `--json`) | yes, unless `--no-report` or `--json` |
+| `tokens --compare <file> [path]` | DTCG or Figma Variables file against colours, spacing and type in code. No network. Writes `tokens-compare.md` and `tokens-compare.html` with a swatch list and contrast pairs. Not a conformance claim | yes, unless `--no-report` or `--json` |
+| `workspaces [path]` | npm, pnpm, yarn and nx package roots from local files | no |
+| `mcp` | JSON-RPC tools on stdin: audit, explain, plan_fixes, verify, tokens. No socket. Live host smoke is not done | no |
+| `docs` | print the bundled handbook path. No network. `--offline` rejects browser mode and `--url` | no |
 | `plan-fixes --report file` | ordered fix proposal; writes `fix-plan.md` and `fix-plan.html` next to the JSON report (`--out`, `--no-report`) | yes, unless `--no-report` or `--json` |
 | `verify` | validate package skills, docs and links | no |
 | `verify --report file [path]` | re-audit and compare to a baseline; writes `verify.md` and `verify.html` next to the JSON report (`--out`, `--no-report`, `--json`) | yes, unless `--no-report` or `--json` |

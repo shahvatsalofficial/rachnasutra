@@ -46,6 +46,10 @@ export const RULE_HELP: Record<string, RuleHelp> = {
   'RS-CONT-001': { affected: [SR, 'Voice control users', KB], test: 'List the links with a screen reader. Each must make sense out of context.', effort: 'minutes' },
   'RS-CONT-002': { affected: ['People with memory difficulties', SR], test: 'Type in the field. The hint must not be the only label, and it must not vanish and leave you lost.', effort: 'minutes' },
   'RS-TRUST-001': { affected: ['Anyone who may feel pressured', 'Customers (trust)'], test: 'Read the wording as a customer. A countdown or "only 2 left" claim must be true.', effort: 'minutes' },
+  'RS-I18N-001': { affected: ['Screen reader users', 'People who translate pages'], test: 'Open the source. The html element needs a lang value.', effort: 'minutes' },
+  'RS-I18N-002': { affected: ['People reading a right-to-left page'], test: 'Set dir=rtl and check that spacing follows the new direction.', effort: 'an hour' },
+  'RS-I18N-003': { affected: ['People reading a longer translation', 'Mobile users'], test: 'Make the text about 30 percent longer. It must still fit.', effort: 'an hour' },
+  'RS-I18N-004': { affected: ['Screen reader users', 'People who translate pages'], test: 'Read the alt. A full sentence should be HTML text, not only an image.', effort: 'minutes' },
 };
 
 /** Short Markdown for SARIF `help` and the HTML panel. */

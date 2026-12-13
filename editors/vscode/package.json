@@ -1,0 +1,27 @@
+{
+  "name": "rachnasutra-vscode",
+  "displayName": "RachnaSutra",
+  "description": "Local accessibility diagnostics for five RachnaSutra rules. The Marketplace listing is not done.",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "main": "extension.js",
+  "activationEvents": [
+    "onLanguage:html",
+    "onLanguage:css",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
+  ],
+  "contributes": {
+    "languages": [],
+    "commands": []
+  }
+}

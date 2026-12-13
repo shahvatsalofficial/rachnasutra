@@ -1,0 +1,28 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright 2026 Vatsal Shah */
+
+:root {
+  --ink: #1b1b1b;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.hero {
+  width: 960px;
+}
+
+.legal {
+  font-size: 10px;
+}
+
+button {
+  height: 16px;
+  width: 16px;
+}
+
+button:focus {
+  outline: none;
+}

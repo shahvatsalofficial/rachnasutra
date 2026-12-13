@@ -48,6 +48,10 @@ export const RULE_CASES = [
   { rule: 'RS-A11Y-002', name: 'empty lang value', bad: { 'index.html': '<!doctype html>\n<html lang="">\n<head><title>T</title><meta name="viewport" content="width=device-width"></head>\n<body><main>x</main></body>\n</html>' }, good: { 'index.html': doc('', 'x') } },
   { rule: 'RS-A11Y-008', name: 'document without a head element', bad: { 'index.html': '<!doctype html>\n<html lang="en">\n<h1>No title anywhere</h1>\n</html>' }, good: { 'index.html': '<!doctype html>\n<html lang="en">\n<title>Has a title</title>\n<h1>Hello</h1>\n</html>' } },
   { rule: 'RS-A11Y-004', name: 'link whose only content is an empty-alt image', bad: { 'index.html': doc('', '<a href="/w3c"><img src="a.png" alt="" width="10" height="10"></a>') }, good: { 'index.html': doc('', '<a href="/w3c"><img src="a.png" alt="W3C home" width="10" height="10"></a>') } },
+  { rule: 'RS-I18N-001', bad: { 'index.html': '<!doctype html>\n<html>\n<head><title>T</title></head>\n<body><main><p>Hello નમસ્તે</p></main></body>\n</html>\n' }, good: { 'index.html': '<!doctype html>\n<html lang="gu">\n<head><title>T</title></head>\n<body><main><p>Hello નમસ્તે</p></main></body>\n</html>\n' } },
+  { rule: 'RS-I18N-002', bad: { 'page.html': '<html dir="rtl"><style>p{margin-left:8px}</style></html>\n' }, good: { 'page.html': '<html dir="rtl"><style>p{margin-inline-start:8px}</style></html>\n' } },
+  { rule: 'RS-I18N-003', bad: { 'card.html': '<p style="width:240px">This sentence is definitely longer than forty characters.</p>\n' }, good: { 'card.html': '<p style="max-width:240px">This sentence is definitely longer than forty characters.</p>\n' } },
+  { rule: 'RS-I18N-004', bad: { 'index.html': doc('', '<img src="a.png" alt="Please open the settings page from the menu now" width="10" height="10">') }, good: { 'index.html': doc('', '<img src="a.png" alt="Ceramic mug" width="10" height="10">') } },
 ];
 
 // Tricky inputs that must NOT produce a given rule (false-positive guards).

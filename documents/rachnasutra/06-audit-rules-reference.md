@@ -215,13 +215,35 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 - **Trigger:** phrases such as "only N left", "act now", "hurry", "limited time offer", "N people viewing".
 - **Why:** false urgency is a dark pattern. The wording alone does not prove the claim false, so this is info severity, low confidence.
 
+## Language and direction
+
+### RS-I18N-001 Document has mixed language and no html lang
+
+- **Trigger:** the file mixes Latin letters with Gujarati or Devanagari and the `html` element has no `lang`.
+- **Why:** a screen reader needs the page language before it can pick a voice (3.1.1). This check does not prove the language is wrong.
+
+### RS-I18N-002 Physical left or right style in a right-to-left file
+
+- **Trigger:** `dir="rtl"` or `direction: rtl` is present, and a rule uses `margin-left`, `margin-right`, `padding-left`, `padding-right`, `text-align: left` or `text-align: right`.
+- **Why:** physical sides stay on the left of the screen when the page direction flips (1.3.2). Logical properties follow the direction.
+
+### RS-I18N-003 Fixed pixel width near long text
+
+- **Trigger:** `width: Npx` sits within 300 characters of a text node longer than 40 characters.
+- **Why:** a fixed width clips translated text that is longer than the English source (1.4.4). `max-width` is not flagged.
+
+### RS-I18N-004 Image alt is a sentence
+
+- **Trigger:** an `alt` has 8 or more words and no URL or shell pipe.
+- **Why:** a long alt is read as a paragraph every time the image is reached (1.1.1). A short name is not flagged. This is not a screen-reader test.
+
 ## Severity summary
 
 | Severity | Rules (default) |
 |---|---|
 | high | A11Y-001, 003, 004, 005, 007, 010, 013 (below 3:1) |
-| medium | A11Y-002, 006, 008, 011, 012, 013, 014; RESP-001, 002, 003; PERF-002; MOT-001 |
-| low | A11Y-009, 015; VIS-001; PERF-001; TOK-001; CONT-001, 002 |
+| medium | A11Y-002, 006, 008, 011, 012, 013, 014; RESP-001, 002, 003; PERF-002; MOT-001; I18N-001, 002 |
+| low | A11Y-009, 015; VIS-001; PERF-001; TOK-001; CONT-001, 002; I18N-003, 004 |
 | info | TRUST-001 |
 
 ## Disabling a rule

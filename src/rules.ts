@@ -988,4 +988,8 @@ export const RULE_CATALOG: RuleDoc[] = [
   { id: 'RS-CONT-001', title: 'Vague link text', category: 'content', severity: 'low', criterion: 'WCAG 2.4.4' },
   { id: 'RS-CONT-002', title: 'Placeholder text present', category: 'content', severity: 'low' },
   { id: 'RS-TRUST-001', title: 'Urgency or scarcity wording needs review', category: 'trust', severity: 'info' },
+  { id: 'RS-I18N-001', title: 'Document has mixed language and no html lang', category: 'content', severity: 'medium', criterion: 'WCAG 3.1.1' },
+  { id: 'RS-I18N-002', title: 'Physical left or right style in a right-to-left file', category: 'content', severity: 'medium', criterion: 'WCAG 1.3.2' },
+  { id: 'RS-I18N-003', title: 'Fixed pixel width near long text', category: 'responsive', severity: 'low', criterion: 'WCAG 1.4.4' },
+  { id: 'RS-I18N-004', title: 'Image alt is a sentence', category: 'content', severity: 'low', criterion: 'WCAG 1.1.1' },
 ];

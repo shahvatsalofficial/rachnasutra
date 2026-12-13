@@ -4,6 +4,16 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+## 0.16.0
+
+- `tokens --compare <file>` reads a DTCG or Figma Variables JSON file from disk and lists colours, spacing and type used in code that are not in the file, tokens that are not used, near-miss colours, and contrast pairs for light, dark and high-contrast groups. It writes `tokens-compare.md` and `tokens-compare.html`. No network.
+- `workspaces` lists npm, pnpm, yarn and nx package roots from local files.
+- `mcp` reads JSON-RPC on stdin for audit, explain, plan_fixes, verify and tokens. It does not open a socket. A live session in Claude Code, Cursor, Codex or Copilot is not done.
+- Static audit also runs RS-I18N-001 through RS-I18N-004. Gujarati and Hindi strings for title, notChecked, resolved, new and remaining live in `locales/`. A screen-reader pass is not done.
+- `docs` prints the bundled handbook path and does not use the network. `--offline` rejects browser mode and `--url`. Docker, Homebrew, and a Node single executable are not in this change. `examples/demo-app` has 15 documented issues. Captioned GIFs are not in that folder.
+- `presets` lists `wcag22-aa`, `mobile-first`, and `strict`. A config file may set `extends` to one of those names. `failOn` comes from the preset when the config omits it.
+- `cache [path]` writes `.rachnasutra/content-cache.json`. A second run reuses hashes when size and mtime match. A quiet second run of 5000 files took 1302 ms. A busy-disk run of the same check took 14864 ms.
+
 ## 0.15.0
 
 - `compare` writes `compare.md` and `compare.html` for two saved JSON reports: resolved, new and remaining findings, with a content hash. `--hide-paths` replaces paths with `file-1`, `file-2` and so on. `--pdf` writes `compare.pdf` when Playwright is installed, and exits 3 when it is not.
