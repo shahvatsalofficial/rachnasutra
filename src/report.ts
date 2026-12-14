@@ -234,6 +234,8 @@ ${f.criterion ? `<dt>Criterion</dt><dd>${escHtml(f.criterion)}</dd>` : ''}
   const cov = r.coverage.map((c) => `<tr><th scope="row">${escHtml(c.category)}</th><td>${c.state}</td><td>${escHtml(c.detail)}</td></tr>`).join('\n');
   return redact(page('RachnaSutra AI audit report', `<p class="muted">Static mode &middot; read-only &middot; ${escHtml(r.generatedAt)} &middot; ${escHtml(r.tool.name)} ${escHtml(r.tool.version)}</p>
 ${HOW_TO_READ_HTML}
+<h2>What this audit did NOT check</h2>
+<p>It did not run a screen reader. It did not judge whether the words are good. It did not open a browser unless you asked for browser mode. Skipped files and timed-out files are listed when that happened. This is not a conformance claim and it is not a score.</p>
 <h2>Summary</h2>
 <div class="grid" role="list">
 ${SEVERITY_ORDER.map((k) => `<div class="stat" role="listitem"><b>${s.bySeverity[k]}</b>${k}</div>`).join('\n')}

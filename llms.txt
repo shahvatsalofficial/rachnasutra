@@ -21,6 +21,7 @@
 - [Audit rules reference](documents/rachnasutra/06-audit-rules-reference.md): all 33 rules with limits
 - [Honest comparison](documents/rachnasutra/30-comparison.md): dated facts versus axe, Lighthouse, Pa11y, AccessLint, Deslint and Rams. Not a ranking.
 - [Verify this package](documents/rachnasutra/31-verify-this-package.md): provenance, signatures, and what is not signed with cosign
+- [Browser checks](documents/rachnasutra/32-browser-checks.md): Lighthouse mobile scores, pixel diff, and framework template support
 - [Skills and agents](documents/rachnasutra/07-skills-and-agents.md): the 13 skills and orchestration
 - [Security and privacy](documents/rachnasutra/08-security-and-privacy.md): threat model and controls
 - [Legal and compliance](documents/rachnasutra/09-legal-and-compliance.md): licence, disclaimers, accessibility-law context

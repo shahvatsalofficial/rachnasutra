@@ -6,6 +6,7 @@ import { redact } from './redact.js';
 import { indentedToCss, jsonErrorOffset, lineColumn, looksLikeJsx, stripMdxCode } from './syntax.js';
 import { exists, readText, walk, clearTextCache } from './fsutil.js';
 import { checkI18n, I18N_META } from './i18n-check.js';
+import { normalizeFramework } from './frameworks.js';
 import { PRESETS, resolveConfig } from './presets.js';
 import { MARKUP_EXT, RULE_CATALOG, STYLE_EXT, runRules, type Directive, type Doc, type RawHit } from './rules.js';
 import { inspectTokens } from './tokens.js';
@@ -209,13 +210,14 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     if (!isMarkup && !isStyle && !CODE_EXT.has(f.ext)) continue;
     const text = await readText(f);
     if (text === null) continue;
+    const prepared = normalizeFramework(text, f.ext) ?? text;
     isMarkup ||= JS_EXT.has(f.ext) && looksLikeJsx(text);
     if (isMarkup || isStyle) {
       fileTypes[f.ext] = (fileTypes[f.ext] ?? 0) + 1;
       // server tags (<?php ?>, <% %>) become same-length filler so their ">" cannot cut an HTML tag short
-      const scanned = SERVER_TAG_EXT.has(f.ext) ? text.replace(/<[?%][\s\S]*?[?%]>/g, (x) => x.replace(/[^\r\n]/g, 'T'))
-        : f.ext === '.mdx' ? stripMdxCode(text)
-          : f.ext === '.sass' || f.ext === '.styl' ? indentedToCss(text) : text;
+      const scanned = SERVER_TAG_EXT.has(f.ext) ? prepared.replace(/<[?%][\s\S]*?[?%]>/g, (x) => x.replace(/[^\r\n]/g, 'T'))
+        : f.ext === '.mdx' ? stripMdxCode(prepared)
+          : f.ext === '.sass' || f.ext === '.styl' ? indentedToCss(prepared) : prepared;
       docs.push({ file: f, text: scanned, source: text, kind: isMarkup ? 'markup' : 'style', isHtmlDoc: f.ext === '.html' || f.ext === '.htm' });
     }
     const extracted = extractCssInJs(text);

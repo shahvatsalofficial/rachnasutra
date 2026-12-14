@@ -4,7 +4,8 @@ import path from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { HOSTS, detectHosts, doctor, install, packageRoot, planInstall, uninstall } from './adapters.js';
 import { BASELINE_FILE, applyBaseline, nextBaseline, readBaseline } from './baseline.js';
-import { BrowserMissing, htmlToPdf, pageUrls, runBrowserAudit, saveScreenshot } from './browser.js';
+import { BrowserMissing, htmlToPdf, pageUrls, runBrowserAudit, runBrowserV2, saveScreenshot } from './browser.js';
+import { diffPng } from './pixel-diff.js';
 import { bundleEntries, debugRecord, shrinkAround, zipStore } from './bundle.js';
 import { compareReports, renderCompareMarkdown } from './compare-report.js';
 import { auditCache, changedPaths } from './cache.js';
@@ -37,7 +38,7 @@ import { compareToReport, verifyPackage } from './verify.js';
 const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, error: 5 } as const;
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
-const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff', 'budget', 'line', 'codeowners', 'compare']);
+const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff', 'budget', 'line', 'codeowners', 'compare', 'tolerance', 'mask']);
 const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf', 'offline', 'once']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
@@ -104,7 +105,8 @@ Browser mode (real browser, exit 3 only when Playwright is not installed):
                                 (--url <address> for a running site, --routes /,/about for several pages)
   completion <shell>            print a tab-completion script: bash, zsh, fish or powershell
   visual baseline [path]        save .rachnasutra/visual/baseline.png
-  visual compare [path]         screenshot again and compare bytes to the baseline
+  visual compare [path]         pixel diff against the baseline. Writes diff.png. --tolerance 0-255. --mask <selectors>
+  browser-check [path]          tab order, 200% and 400% reflow, media emulation, target size, one crop
 
 Options:
   --json  --no-report  --dry-run  --force  --host <id>  --target <dir>  --out <dir>  --format <list>
@@ -170,9 +172,10 @@ function parse(argv: string[]): Args {
 }
 
 /** --url and --routes for browser mode. */
-function browserOptions(flags: Args['flags']): { url?: string; routes?: string[] } {
+function browserOptions(flags: Args['flags']): { url?: string; routes?: string[]; mask?: string[] } {
   const url = flags.url ? String(flags.url) : undefined;
   const routes = flags.routes ? String(flags.routes).split(',').map((r) => r.trim()).filter(Boolean) : undefined;
+  const mask = flags.mask ? String(flags.mask).split(',').map((r) => r.trim()).filter(Boolean) : undefined;
   if (url || routes) {
     try {
       pageUrls(url ?? 'http://127.0.0.1/', routes);
@@ -180,7 +183,7 @@ function browserOptions(flags: Args['flags']): { url?: string; routes?: string[]
       throw new UsageError((e as Error).message);
     }
   }
-  return { url, routes };
+  return { url, routes, mask };
 }
 
 /** Reject bad option values before any work is done. */
@@ -355,7 +358,7 @@ async function main(): Promise<number> {
   }
   if (args.flags.apply && args.flags.suggest) throw new UsageError('Use --suggest or --apply, not both.');
   if (args.flags.once && cmd !== 'watch') throw new UsageError('--once applies to watch only.');
-  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix', 'acr', 'support-bundle', 'migrate', 'tokens', 'workspaces', 'cache', 'watch', 'agents'].includes(cmd) || (cmd === 'verify' && args.flags.report);
+  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix', 'acr', 'support-bundle', 'migrate', 'tokens', 'workspaces', 'cache', 'watch', 'agents', 'browser-check'].includes(cmd) || (cmd === 'verify' && args.flags.report);
   if (readsProject) await requireDir(target);
 
   if (cmd === 'visual' || (cmd === 'audit' && args.flags.mode === 'browser')) {
@@ -371,8 +374,19 @@ async function main(): Promise<number> {
             process.stderr.write('No baseline. Run: rachnasutra visual baseline\n');
             return EXIT.usage;
           }
-          const same = a.equals(b);
-          write(`${shot.channel} screenshot ${dest}\n${same ? 'Matches the baseline byte for byte.' : 'Differs from the baseline. Open both PNG files.'}`);
+          const tolerance = Number(args.flags.tolerance ?? 0);
+          if (!Number.isFinite(tolerance) || tolerance < 0 || tolerance > 255) throw new UsageError('--tolerance must be from 0 to 255.');
+          let diff;
+          try {
+            diff = diffPng(a, b, tolerance);
+          } catch (err) {
+            write(`Pixel diff failed: ${(err as Error).message}`);
+            return EXIT.error;
+          }
+          const diffFile = path.join(destDir, 'diff.png');
+          await fs.writeFile(diffFile, diff.diffPng);
+          const same = diff.different === 0;
+          write(`${shot.channel} screenshot ${dest}\n${same ? `Pixels match within tolerance ${tolerance}.` : `${diff.different} of ${diff.total} pixels differ (tolerance ${tolerance}). Diff image: ${diffFile}`}`);
           return same ? EXIT.ok : EXIT.findings;
         }
         write(`${shot.channel} screenshot written: ${shot.file}`);
@@ -502,7 +516,7 @@ async function main(): Promise<number> {
           if (visual) {
             visual.state = 'partial';
             visual.checks = 1;
-            visual.detail = `Screenshot saved at ${browser.screenshot}. Compare is byte-for-byte, not a perceptual diff.`;
+            visual.detail = `Screenshot saved at ${browser.screenshot}. Compare is a pixel diff with a tolerance, and it writes diff.png. It is not a byte compare.`;
           }
           const cwv = res.coverage.find((c) => c.category === 'Core Web Vitals (lab and field)');
           if (cwv && browser.lighthouse.startsWith('Lighthouse')) {
@@ -1061,6 +1075,25 @@ async function main(): Promise<number> {
     }
 
     default:
+      if (cmd === 'browser-check') {
+        try {
+          const result = await runBrowserV2(target, path.join(target, '.rachnasutra', 'browser-v2'));
+          const problems = result.trap || result.reflow.some((r) => r.overflow) || result.smallTargets.length > 0;
+          write(json ? JSON.stringify(result, null, 2) : [
+            `${result.channel}: ${result.focus.length} focus stop(s). ${result.trap ? 'Keyboard trap: Tab stayed on one element.' : 'No repeated Tab stall.'}`,
+            ...result.reflow.map((r) => `${r.label} reflow at ${r.width}px: ${r.overflow ? 'page overflows' : 'fits'}`),
+            `Media emulation: reduced motion ${result.media.reducedMotion}, forced colors ${result.media.forcedColors}, dark ${result.media.dark}.`,
+            `Targets under 24px: ${result.smallTargets.length}. Crop: ${result.crop ?? 'none'}.`,
+          ].join('\n'));
+          return problems ? EXIT.findings : EXIT.ok;
+        } catch (e) {
+          if (e instanceof BrowserMissing) {
+            write(e.message);
+            return EXIT.notAvailable;
+          }
+          throw e;
+        }
+      }
       if (NOT_AVAILABLE.includes(cmd)) return EXIT.notAvailable;
       process.stderr.write(`Unknown command "${cmd}".\n${HELP}`);
       return EXIT.usage;

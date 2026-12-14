@@ -32,9 +32,9 @@
 | `support-bundle [path]` | local zip of version and redacted config. Asks first. Never uploads. `--debug` writes a redacted log | yes, the zip |
 | `repro <file> --line <n>` | print a short slice of one file. `--apply` writes it | only with `--apply` |
 | `owners --report <file>` | group findings with CODEOWNERS; writes `owners.md`, `owners.csv` and `owners-github.md` | yes, unless `--dry-run` |
-| `migrate [path]` | show a config diff that adds the schema pointer. `--apply` writes it | only with `--apply` |
+| `browser-check [path]` | tab order, 200% and 400% reflow widths, reduced motion, forced colors, dark, targets under 24px, one crop. Needs Playwright | yes, `.rachnasutra/browser-v2/` |
 
-`audit --mode browser` and `visual baseline` / `visual compare` launch Playwright when it is installed. `--url` tests a running site and `--routes /,/about` several pages on it. Overflow is measured at 320, 390, 768, 1024 and 1440 px; an axe-core failure is a tool error, not a finding. `visual` takes a screenshot only. Exit 3 when Playwright or a browser binary is missing, or when the folder has no `index.html`. No result is invented.
+`audit --mode browser` and `visual baseline` / `visual compare` launch Playwright when it is installed. `visual compare` is a pixel diff with `--tolerance` (default 0) and writes `diff.png`. It is not a byte compare. `--mask` paints those selectors flat before the shot. `--url` tests a running site and `--routes /,/about` several pages on it. Overflow is measured at 320, 390, 768, 1024 and 1440 px; an axe-core failure is a tool error, not a finding. Exit 3 when Playwright or a browser binary is missing, or when the folder has no `index.html`. No result is invented.
 
 ## Options
 

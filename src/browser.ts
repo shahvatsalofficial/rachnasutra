@@ -151,6 +151,8 @@ export interface BrowserOptions {
   routes?: string[];
   /** Only save a screenshot: no axe, viewport sweep or Lighthouse. */
   screenshotOnly?: boolean;
+  /** CSS selectors painted flat before the screenshot. The text is cleared. */
+  mask?: string[];
   load?: Loader;
 }
 
@@ -201,6 +203,9 @@ export async function runBrowserAudit(root: string, outDir: string, opts: Browse
       // without --url or routes the finding keeps pointing at the file that was served
       const file = opts.url || opts.routes ? target.route : 'index.html';
       await page.goto(target.url, { waitUntil: 'load' });
+      if (opts.mask?.length) {
+        await page.evaluate(`(${JSON.stringify(opts.mask)}).forEach((sel) => { for (const el of document.querySelectorAll(sel)) { el.textContent = ''; el.setAttribute('style', 'background:#111;color:#111'); } })`);
+      }
       if (i === 0) await page.screenshot({ path: screenshot, fullPage: true });
       if (opts.screenshotOnly) break;
       try {
@@ -296,4 +301,99 @@ export function startLocalReport(html: string | { html: string }): Promise<{ por
       });
     });
   });
+}
+
+export interface FocusStop {
+  tag: string;
+  text: string;
+  w: number;
+  h: number;
+}
+
+export interface BrowserV2Result {
+  channel: string;
+  focus: FocusStop[];
+  /** True when Tab stays on the same element three times in a row. */
+  trap: boolean;
+  /** 640px is the 200% reflow width of a 1280px page. 320px is the 400% width. */
+  reflow: { label: string; width: number; overflow: boolean }[];
+  media: { reducedMotion: boolean; forcedColors: boolean; dark: boolean };
+  smallTargets: FocusStop[];
+  crop: string | null;
+}
+
+type RichPage = Omit<Page, 'screenshot'> & {
+  keyboard: { press: (key: string) => Promise<void> };
+  emulateMedia: (opts: { reducedMotion?: 'reduce' | 'no-preference'; colorScheme?: 'dark' | 'light'; forcedColors?: 'active' | 'none' }) => Promise<void>;
+  screenshot: (opts: { path?: string; fullPage?: boolean; clip?: { x: number; y: number; width: number; height: number } }) => Promise<Buffer>;
+};
+
+/** Keyboard order, zoom reflow, media emulation, target size, one crop. Needs Playwright. */
+export async function runBrowserV2(root: string, outDir: string): Promise<BrowserV2Result> {
+  const debugPort = await freePort();
+  const { browser, channel } = await launchBrowser(debugPort, dyn);
+  const site = await serve(root);
+  await mkdir(outDir, { recursive: true });
+  try {
+    const context = await browser.newContext();
+    const page = await context.newPage() as RichPage;
+    await page.goto(site.url, { waitUntil: 'load' });
+    await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark', forcedColors: 'active' });
+    const media = await page.evaluate(`({
+      reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      forcedColors: matchMedia('(forced-colors: active)').matches,
+      dark: matchMedia('(prefers-color-scheme: dark)').matches
+    })`) as BrowserV2Result['media'];
+    await page.emulateMedia({ reducedMotion: 'no-preference', colorScheme: 'light', forcedColors: 'none' });
+    const focus: FocusStop[] = [];
+    let trap = false;
+    let last = '';
+    let repeat = 0;
+    for (let i = 0; i < 30; i++) {
+      await page.keyboard.press('Tab');
+      const stop = await page.evaluate(`(() => {
+        const el = document.activeElement;
+        if (!el || el === document.body || el === document.documentElement) return null;
+        const r = el.getBoundingClientRect();
+        return { tag: el.tagName.toLowerCase(), text: (el.innerText || el.getAttribute('aria-label') || '').slice(0, 80), w: Math.round(r.width), h: Math.round(r.height), key: el.tagName + '|' + (el.id || '') + '|' + (el.getAttribute('href') || '') };
+      })()`) as (FocusStop & { key: string }) | null;
+      if (!stop) break;
+      if (stop.key === last) {
+        repeat++;
+        if (repeat >= 2) trap = true;
+      } else {
+        last = stop.key;
+        repeat = 0;
+      }
+      if (focus.some((f) => `${f.tag}|${f.text}` === `${stop.tag}|${stop.text}`) && i > focus.length) break;
+      focus.push({ tag: stop.tag, text: stop.text, w: stop.w, h: stop.h });
+    }
+    const reflow: BrowserV2Result['reflow'] = [];
+    for (const [label, width] of [['200%', 640], ['400%', 320]] as const) {
+      await page.setViewportSize({ width, height: 800 });
+      const extra = Number(await page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'));
+      reflow.push({ label, width, overflow: extra > 1 });
+    }
+    const smallTargets = focus.filter((f) => f.w > 0 && f.h > 0 && (f.w < 24 || f.h < 24));
+    let crop: string | null = null;
+    const target = focus.find((f) => f.w > 0 && f.h > 0);
+    if (target) {
+      const box = await page.evaluate(`(() => {
+        const el = document.querySelector(${JSON.stringify(target.tag)});
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { x: Math.max(0, r.x), y: Math.max(0, r.y), width: Math.max(1, r.width), height: Math.max(1, r.height) };
+      })()`) as { x: number; y: number; width: number; height: number } | null;
+      if (box) {
+        crop = path.join(outDir, 'crop.png');
+        await page.screenshot({ path: crop, clip: box });
+      }
+    }
+    await page.close();
+    await context.close();
+    return { channel, focus, trap, reflow, media, smallTargets, crop };
+  } finally {
+    await browser.close();
+    await site.close();
+  }
 }
