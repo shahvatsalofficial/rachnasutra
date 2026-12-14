@@ -140,7 +140,7 @@ The HTML documentation is live at <https://shahvatsalofficial.github.io/rachnasu
 | `codeql.yml` | pull request, `main`, weekly | the analysis cannot run. Findings go to the Security tab |
 | `security.yml` | pull request, `main`, weekly | a new dependency or a locked one with a known moderate or worse vulnerability, or a bad registry signature. zizmor findings go to the Security tab |
 | `quality.yml` | pull request, `main` | an actionlint error, or test coverage under 90% lines, 80% branches or 85% functions |
-| `scorecard.yml` | `main`, weekly | the analysis cannot run |
+| `scorecard.yml` | pull request, `main`, weekly | the analysis cannot run. On `main` and weekly, the overall score or any check below `docs/scorecard-floor.json` also fails. A pull-request probe is not the floor, because it omits checks. The test job rejects a commit that lowers the floor file. A score of 8 or higher is not required |
 | `browser.yml`, `docker.yml` | `main`, manual | browser mode or the image build breaks |
 
 Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates.

@@ -6,6 +6,7 @@ on:
     - cron: '23 4 * * 1'
   push:
     branches: [main]
+  pull_request:
 
 permissions: read-all
 
@@ -26,7 +27,15 @@ jobs:
         with:
           results_file: results.sarif
           results_format: sarif
-          publish_results: true
+          publish_results: ${{ github.event_name != 'pull_request' }}
+      - uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.json
+          results_format: json
+          publish_results: false
+      - name: Fail if the score dropped below the committed floor
+        if: github.event_name != 'pull_request'
+        run: node scripts/scorecard-floor.mjs results.json
       - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: results.sarif

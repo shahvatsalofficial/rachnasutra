@@ -4,6 +4,8 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- OpenSSF Scorecard floor is 7.4, from the public result on 2026-12-14 for commit `72a4ff2`. CI fails if the overall score or any check drops below `docs/scorecard-floor.json`. A later result may match the floor or go higher. Never lower the floor to make CI green. A score of 8 or higher is not required.
+
 ## 0.18.0
 
 - Twenty more static rules, each with a failing and a passing fixture and a limits line. They are not in the ACT table. The 0.2.0 ACT result stays precision 71% and recall 65%.
