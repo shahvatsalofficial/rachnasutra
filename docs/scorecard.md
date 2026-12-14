@@ -8,7 +8,7 @@ Live result: [scorecard.dev viewer](https://scorecard.dev/viewer/?uri=github.com
 
 Public result on 2026-12-14T16:43:44Z for commit `72a4ff2cf64d607a2ea486773a6f2839661d79e4`. Scorecard v5.7.0. Overall **7.4**.
 
-`docs/scorecard-floor.json` is that result. `node scripts/scorecard-floor.mjs results.json` fails when the overall score or any named check is below the floor. An equal score passes. A higher score passes and prints a notice to raise the floor. Never lower a number in that file to make CI green. A score of 8 or higher is not required.
+`docs/scorecard-floor.json` is that result. On a push to `main` and on the weekly run, `node scripts/scorecard-floor.mjs results.json` fails when the overall score or any named check is below the floor. An equal score passes. A higher score passes and prints a notice to raise the floor. A pull request still runs Scorecard, but that probe omits checks, so it is not compared with the floor. The required test job locks every number in the floor file, so a commit that lowers the file fails before merge. Never lower a number to make CI green. A score of 8 or higher is not required.
 
 A score of `-1` means the probe did not score the check. The floor keeps `-1`. A later real score is a rise, not a pass to edit the file downward.
 
