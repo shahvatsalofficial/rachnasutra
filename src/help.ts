@@ -33,6 +33,8 @@ const FLAG_HELP: Record<string, string> = {
   debug: '--debug                support-bundle: also write a redacted rachnasutra-debug.log',
   pdf: '--pdf                   compare: also write compare.pdf (needs Playwright)',
   compare: '--compare <file>       tokens: a DTCG or Figma Variables JSON file',
+  tolerance: '--tolerance <0-255>    visual compare: channel delta that still counts as the same pixel',
+  mask: '--mask <selectors>     visual: comma-separated CSS selectors painted flat before the screenshot',
   offline: '--offline              reject browser mode and --url. Static audit does not open a socket.',
   once: '--once                 watch: print changed files and exit. Do not keep a server open.',
 };
@@ -74,7 +76,8 @@ const COMMANDS: Record<string, { usage: string; summary: string; flags: string[]
   acr: { usage: 'acr [path] [--signoff <file>]', summary: 'Draft accessibility conformance report (ACR, VPAT-style) in Markdown and HTML. Needs human review.', flags: ['signoff', 'out', 'dry-run'] },
   coverage: { usage: 'coverage [--out <dir>]', summary: 'WCAG 2.2 A and AA coverage matrix with EN 301 549 and Section 508 mapping, and a manual test checklist.', flags: ['json', 'out', 'dry-run'] },
   completion: { usage: 'completion bash|zsh|fish|powershell', summary: 'Print a tab-completion script for a shell.', flags: [] },
-  visual: { usage: 'visual baseline|compare [path]', summary: 'Screenshot baseline and byte comparison. Needs Playwright.', flags: ['url', 'routes', 'json'] },
+  visual: { usage: 'visual baseline|compare [path]', summary: 'Screenshot baseline and pixel diff with a tolerance. Writes diff.png. Needs Playwright. Not a byte compare.', flags: ['url', 'routes', 'json', 'tolerance', 'mask'] },
+  'browser-check': { usage: 'browser-check [path]', summary: 'Tab order, 200% and 400% reflow, reduced motion, forced colors, dark, target size, and one crop. Needs Playwright.', flags: ['json'] },
 };
 
 /** Flags of every command, for shell completion. */

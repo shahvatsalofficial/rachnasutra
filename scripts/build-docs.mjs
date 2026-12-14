@@ -40,8 +40,8 @@ function inline(text, ctx) {
 function figureHtml(src, alt, cap) {
   const svg = /\.svg$/.test(src) && !/\.(light|dark)\.svg$/.test(src);
   const imgs = svg
-    ? `<img class="t-light" src="${esc(src.replace(/\.svg$/, '.light.svg'))}" alt="${esc(alt)}" loading="lazy" decoding="async"><img class="t-dark" src="${esc(src.replace(/\.svg$/, '.dark.svg'))}" alt="${esc(alt)}" loading="lazy" decoding="async">`
-    : `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+    ? `<img class="t-light" src="${esc(src.replace(/\.svg$/, '.light.svg'))}" alt="${esc(alt)}" width="800" height="360" loading="lazy" decoding="async"><img class="t-dark" src="${esc(src.replace(/\.svg$/, '.dark.svg'))}" alt="${esc(alt)}" width="800" height="360" loading="lazy" decoding="async">`
+    : `<img src="${esc(src)}" alt="${esc(alt)}" width="800" height="360" loading="lazy" decoding="async">`;
   return `<figure class="shot"><a href="${esc(src)}" class="zoom" aria-label="Enlarge: ${esc(alt)}">${imgs}</a>${cap ? `<figcaption>${inline(cap)}</figcaption>` : ''}<span class="hint">Tap or click to enlarge</span></figure>`;
 }
 
@@ -262,17 +262,17 @@ ${toc}
 <header class="topbar">
 <div class="topbar-in">
 ${d.home ? '' : `<button class="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">${MENU}</button>`}
-<a class="brand" href="index.html"><img class="logo logo-light" src="images/logo.svg" alt="" width="32" height="32"><img class="logo logo-dark" src="images/logo-mark-on-dark.svg" alt="" width="32" height="32"><span>RachnaSutra <b>AI</b></span></a>
+<a class="brand" href="index.html" aria-label="RachnaSutra AI"><img class="logo logo-light" src="images/logo.svg" alt="" width="32" height="32"><img class="logo logo-dark" src="images/logo-mark-on-dark.svg" alt="" width="32" height="32"><span>RachnaSutra <b>AI</b></span></a>
 <nav class="topnav" aria-label="Main">${topnav}</nav>
 <div class="search"><label class="sr" for="q">Search documentation</label><input id="q" type="search" placeholder="Search docs" autocomplete="off" aria-controls="results"><ul id="results" role="listbox" hidden></ul></div>
 <button class="theme-btn" aria-label="Switch theme: light, dark, mix">${SUN}${MOON}${MIX}</button>
-<a class="gh" href="${REPO}" rel="noopener">${GH_ICON}<span>GitHub</span></a>
+<a class="gh" href="${REPO}" rel="noopener" aria-label="RachnaSutra on GitHub">${GH_ICON}<span>GitHub</span></a>
 </div>
 </header>
 ${body}
 <footer class="site-foot">
 <div class="foot-in">
-<div class="foot-brand"><a class="brand" href="index.html"><img class="logo logo-light" src="images/logo.svg" alt="" width="32" height="32"><img class="logo logo-dark" src="images/logo-mark-on-dark.svg" alt="" width="32" height="32"><span>RachnaSutra <b>AI</b></span></a><p>Find, fix and prove UI and accessibility problems. Open source, offline, no API key.</p></div>
+<div class="foot-brand"><a class="brand" href="index.html" aria-label="RachnaSutra AI"><img class="logo logo-light" src="images/logo.svg" alt="" width="32" height="32"><img class="logo logo-dark" src="images/logo-mark-on-dark.svg" alt="" width="32" height="32"><span>RachnaSutra <b>AI</b></span></a><p>Find, fix and prove UI and accessibility problems. Open source, offline, no API key.</p></div>
 <div><h2>Learn</h2><ul><li><a href="18-quick-tour.html">First 15 minutes</a></li><li><a href="19-real-world-scenarios.html">Scenarios</a></li><li><a href="05-user-guide.html">User guide</a></li><li><a href="14-faq-and-glossary.html">FAQ</a></li></ul></div>
 <div><h2>Reference</h2><ul><li><a href="06-audit-rules-reference.html">Audit rules</a></li><li><a href="07-skills-and-agents.html">Agent skills</a></li><li><a href="16-validation-and-benchmarks.html">Validation</a></li><li><a href="09-legal-and-compliance.html">Legal</a></li></ul></div>
 <div><h2>Project</h2><ul><li><a href="${REPO}" rel="noopener">GitHub</a></li><li><a href="${REPO}/releases" rel="noopener">Releases</a></li><li><a href="https://www.npmjs.com/package/rachnasutra" rel="noopener">npm</a></li><li><a href="https://shahvatsal.com" rel="noopener">shahvatsal.com</a></li></ul></div>

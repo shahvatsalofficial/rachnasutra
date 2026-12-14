@@ -237,13 +237,153 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 - **Trigger:** an `alt` has 8 or more words and no URL or shell pipe.
 - **Why:** a long alt is read as a paragraph every time the image is reached (1.1.1). A short name is not flagged. This is not a screen-reader test.
 
+### RS-A11Y-023 Marquee element
+
+- **Trigger:** a `marquee` element.
+- **Why:** text that moves on its own is hard to read (2.2.2).
+- **Fix:** use a normal paragraph.
+- **Cannot see:** movement from a script.
+
+### RS-A11Y-024 Blinking text
+
+- **Trigger:** a `blink` element or `text-decoration: blink`.
+- **Why:** blinking text is hard to read (2.2.2).
+- **Fix:** remove the blink.
+- **Cannot see:** a CSS animation that flashes. That is RS-MOT-002.
+
+### RS-A11Y-025 Autofocus moves focus on load
+
+- **Trigger:** an `autofocus` attribute.
+- **Why:** focus jumps before the person has seen the page (2.4.3).
+- **Fix:** remove `autofocus`.
+- **Cannot see:** a script that calls `focus()` on load.
+
+### RS-A11Y-026 New window with no warning
+
+- **Trigger:** `target="_blank"` without `rel` containing `noopener`.
+- **Why:** a new window can confuse keyboard and screen reader users, and the opened page can reach the opener (3.2.5).
+- **Fix:** add `rel="noopener"` and say in the link text that it opens a new window.
+- **Cannot see:** whether the visible words already warn the person.
+
+### RS-A11Y-027 Data table has no header cell
+
+- **Trigger:** a `table` that has `td` and no `th`.
+- **Why:** cells without headers have no relationship (1.3.1).
+- **Fix:** add `th` cells, or stop using a table for layout.
+- **Cannot see:** a header cell after the first 4000 characters. `role="presentation"` is not an exception.
+
+### RS-A11Y-028 Interactive control nested inside another
+
+- **Trigger:** an `a` or `button` whose content, before its end tag, contains another `a` or `button`.
+- **Why:** nested controls have no single name (4.1.2).
+- **Fix:** place the second control beside the first.
+- **Cannot see:** an end tag more than 2000 characters after the opening tag.
+
+### RS-A11Y-029 Image input has no alt
+
+- **Trigger:** `input type="image"` with no non-empty `alt` or `aria-label`.
+- **Why:** the button has no name (1.1.1).
+- **Fix:** add an `alt` that says what the button does.
+- **Cannot see:** a name from `aria-labelledby`.
+
+### RS-A11Y-030 aria-hidden on main content
+
+- **Trigger:** `aria-hidden="true"` on `main`, `body`, or `h1`.
+- **Why:** screen readers skip content people can see (1.3.1).
+- **Fix:** remove `aria-hidden` from those elements.
+- **Cannot see:** `aria-hidden` on a child inside `main`.
+
+### RS-A11Y-031 Link does not go anywhere
+
+- **Trigger:** `href="#"` or `href="javascript:"`.
+- **Why:** the control has no destination (2.1.1).
+- **Fix:** use a real URL, or a `button` for a script.
+- **Cannot see:** a hash that points at an id, such as `#main`. That is not flagged.
+
+### RS-A11Y-032 Select has no label
+
+- **Trigger:** a `select` with no `aria-label`, `aria-labelledby`, `title`, matching `label for`, or wrapping `label` within 200 characters.
+- **Why:** the person hears a combo box and not the question (1.3.1, 4.1.2).
+- **Fix:** add a `label` whose `for` matches the `select` id.
+- **Cannot see:** a wrapping label that starts more than 200 characters earlier.
+
+### RS-A11Y-033 Fieldset has no legend
+
+- **Trigger:** a `fieldset` with no `legend`.
+- **Why:** the group has no name (1.3.1).
+- **Fix:** add a `legend` as the first child.
+- **Cannot see:** a legend more than 4000 characters after the fieldset, or a legend rendered at runtime.
+
+### RS-A11Y-034 accesskey can steal a shortcut
+
+- **Trigger:** an `accesskey` attribute.
+- **Why:** a single letter can block a screen reader shortcut (2.1.4).
+- **Fix:** remove `accesskey`, or provide a way to turn it off.
+- **Cannot see:** which letters the person's screen reader already uses.
+
+### RS-DQ-001 More than one h1
+
+- **Trigger:** two or more `h1` elements in one file.
+- **Why:** the page outline has two tops (1.3.1).
+- **Fix:** keep one `h1`. Use `h2` for sections.
+- **Cannot see:** a component file that is not a full page. The second `h1` is still flagged.
+
+### RS-DQ-002 Justified text
+
+- **Trigger:** `text-align: justify`.
+- **Why:** uneven word gaps are harder to read (1.4.8).
+- **Fix:** use `left` or `start`.
+- **Cannot see:** justification that comes from a class in another file.
+
+### RS-DQ-003 Font size in points
+
+- **Trigger:** `font-size` with a `pt` unit.
+- **Why:** point sizes may not follow the person's text-size setting (1.4.4).
+- **Fix:** use `rem` or `px` on screen.
+- **Cannot see:** the difference between a screen rule and a print rule. Both are flagged.
+
+### RS-PERF-003 Parser-blocking script in the head
+
+- **Trigger:** a `script` in `head` without `defer`, `async`, `type="module"`, or a JSON type.
+- **Why:** parsing waits for the script.
+- **Fix:** add `defer`, or move the script to the end of `body`.
+- **Cannot see:** whether the script is required for the first paint. It is still flagged.
+
+### RS-PERF-004 Large data-URI image
+
+- **Trigger:** a `data:image` URL whose base64 text is 500 characters or more.
+- **Why:** the image cannot be cached on its own.
+- **Fix:** save it as a file.
+- **Cannot see:** the decoded byte size. The check is the text length.
+
+### RS-RESP-004 Viewport width is a fixed pixel count
+
+- **Trigger:** a viewport meta `width` set to a number, such as `width=980`.
+- **Why:** a phone then shows a shrunken desktop page (1.4.10).
+- **Fix:** use `width=device-width`.
+- **Cannot see:** a fixed width that comes from CSS. That is RS-RESP-002.
+
+### RS-MOT-002 Infinite animation and no reduced-motion escape
+
+- **Trigger:** `animation-iteration-count: infinite` in a file that never mentions `prefers-reduced-motion`.
+- **Why:** people who asked for less motion still get movement (2.3.3).
+- **Fix:** add `@media (prefers-reduced-motion: reduce)` with `animation: none`.
+- **Cannot see:** a reduced-motion rule in a different file.
+
+### RS-CONT-003 Image alt is a file name
+
+- **Trigger:** an `alt` that ends in `.png`, `.jpg`, `.jpeg`, `.gif`, `.svg`, `.webp`, or `.avif`.
+- **Why:** a screen reader reads the file name instead of a description (1.1.1).
+- **Fix:** describe the picture, or use `alt=""` when it is decorative.
+- **Cannot see:** a file name that is also a real phrase. It is still flagged.
+
 ## Severity summary
 
 | Severity | Rules (default) |
 |---|---|
-| high | A11Y-001, 003, 004, 005, 007, 010, 013 (below 3:1) |
-| medium | A11Y-002, 006, 008, 011, 012, 013, 014; RESP-001, 002, 003; PERF-002; MOT-001; I18N-001, 002 |
-| low | A11Y-009, 015; VIS-001; PERF-001; TOK-001; CONT-001, 002; I18N-003, 004 |
+| high | A11Y-001, 003, 004, 005, 007, 010, 013 (below 3:1), 028, 029, 030, 032 |
+| medium | A11Y-002, 006, 008, 011, 012, 013, 014, 023, 024, 027, 031, 033; RESP-001, 002, 003, 004; PERF-002, 004; MOT-001, 002; I18N-001, 002 |
+| low | A11Y-009, 015, 025, 026, 034; VIS-001; PERF-001, 003; TOK-001; CONT-001, 002, 003; DQ-001, 002, 003; I18N-003, 004 |
 | info | TRUST-001 |
 
 ## Disabling a rule

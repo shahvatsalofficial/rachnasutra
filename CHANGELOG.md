@@ -4,6 +4,15 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+## 0.18.0
+
+- Twenty more static rules, each with a failing and a passing fixture and a limits line. They are not in the ACT table. The 0.2.0 ACT result stays precision 71% and recall 65%.
+- Vue, Svelte, and Astro templates are rewritten before the rules. A bound Vue `:alt` is not reported as a missing alt. Angular, Solid, and Qwik stay on the existing HTML or JSX scan. Bindings are not executed.
+- `visual compare` is a pixel diff. It writes `diff.png`. `--tolerance` is a channel delta from 0 to 255. `--mask` paints the named selectors flat before the screenshot.
+- `browser-check` records tab order, a Tab stall, reflow at 640px and 320px, reduced motion, forced colors, dark mode, targets under 24px, and one crop. It needs Playwright. On this machine, Edge reported 5 focus stops on `fixtures/good-ui`, both reflow widths fit, and 4 stops were under 24px.
+- HTML reports open with a "What this audit did NOT check" section.
+- Docs site logo and GitHub links keep an accessible name when the visible wordmark is hidden. Lighthouse mobile on the already deployed site, Chrome headless, 2026-12-14: home 93/96/100/100, brand 99/97/100/100, FAQ 100/96/100/100, rules 91/97/100/100 (performance, accessibility, best practices, SEO). That run was before the link-name fix. It is not a WCAG certificate.
+
 ## 0.17.0
 
 - `watch` re-audits files whose size or mtime changed. `--once` prints and exits. Without `--once` the report is served on 127.0.0.1 and does not load a remote URL. macOS is not in CI.

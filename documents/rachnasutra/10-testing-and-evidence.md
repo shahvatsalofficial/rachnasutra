@@ -51,7 +51,7 @@ Regression tests for flags, gates, redaction, verification, CSS-in-JS lines, the
 
 ## Per-rule tests (added in 0.2.0)
 
-The rule tests come from `fixtures/rule-cases.mjs`: for each of the 33 rules a failing input (the rule must fire, with file and line evidence) and a passing input (the rule must stay silent), plus guard inputs that look wrong but are correct, including regressions found by the benchmarks. The same inputs generate [Rule examples](15-rule-examples.md). Independent validation beyond the author's own fixtures is on [Validation and benchmarks](16-validation-and-benchmarks.md).
+The rule tests come from `fixtures/rule-cases.mjs`: for each of the 53 rules a failing input (the rule must fire, with file and line evidence) and a passing input (the rule must stay silent), plus guard inputs that look wrong but are correct, including regressions found by the benchmarks. The same inputs generate [Rule examples](15-rule-examples.md). Independent validation beyond the author's own fixtures is on [Validation and benchmarks](16-validation-and-benchmarks.md). The twenty rules added in 0.18.0 were not mapped to ACT cases. Their published check is the failing and passing fixture, not a new precision number.
 
 ## Sample run 1: intentionally broken fixture
 

@@ -8,6 +8,7 @@ on:
       - "scripts/build-docs.mjs"
       - "scripts/docs-style.css"
       - "scripts/docs-script.js"
+      - "assets/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 

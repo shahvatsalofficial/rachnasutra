@@ -4,6 +4,8 @@ What each feature does today is in [docs/status.md](docs/status.md). This page l
 
 ## Shipped
 
+- **0.18.0:** twenty more static rules, Vue/Svelte/Astro template rewrite, pixel diff, and `browser-check`. The new rules have fixtures, not a new ACT score. Lighthouse mobile on the deployed site was 90 or higher in all four categories on the home, brand, FAQ, and rules pages. That is not a WCAG certificate.
+- **0.18.0:** twenty more static rules, Vue/Svelte/Astro template rewrite, pixel diff, and `browser-check`. The new rules have fixtures, not a new ACT score. Lighthouse mobile on the deployed site was 90 or higher in all four categories on the home, brand, FAQ, and rules pages. That is not a WCAG certificate.
 - **0.17.0:** `watch` on changed files, `agents` marked blocks, a dated comparison page, and a verify-this-package page. Live agent smoke, cosign, and a byte-identical rebuild are not in this release.
 - **0.16.0:** `tokens --compare`, `workspaces`, `mcp` on stdin, `docs`, `presets`, `cache`, and four i18n rules. Live host smoke, the Marketplace listing, and captioned GIFs are not in this release.
 - **0.15.0:** `compare`, history budgets and per-rule counts, a local support bundle, CODEOWNERS export, config migrate, and a Node API.

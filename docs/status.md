@@ -1,10 +1,10 @@
 # Implementation status
 
-Last updated for 0.17.0. Statuses: **implemented** (code + test), **adapter** (files follow documented layout, not smoke-tested in the live host), **planned** (no code), **not-available** (CLI reports it honestly).
+Last updated for 0.18.0. Statuses: **implemented** (code + test), **adapter** (files follow documented layout, not smoke-tested in the live host), **planned** (no code), **not-available** (CLI reports it honestly).
 
 | Area | Status | Notes |
 |---|---|---|
-| Static audit CLI, 33 rules | implemented | Tests run in CI; failing and passing case per rule in `fixtures/rule-cases.mjs` |
+| Static audit CLI, 53 rules | implemented | Tests run in CI; failing and passing case per rule in `fixtures/rule-cases.mjs`. Twenty of them shipped in 0.18.0 (RS-A11Y-023 through RS-A11Y-034, RS-DQ-001 through RS-DQ-003, RS-PERF-003, RS-PERF-004, RS-RESP-004, RS-MOT-002, RS-CONT-003). |
 | Validation: ACT, axe-core, 12 real repositories, case study | implemented | `benchmarks/`, `documents/rachnasutra/16-validation-and-benchmarks.md` |
 | Live host smoke tests | not done | `documents/rachnasutra/17-host-smoke-tests.md` |
 | Measured contrast (literal CSS pairs, inline styles) | implemented | cascade, gradients, images not resolved |
@@ -27,7 +27,9 @@ Last updated for 0.17.0. Statuses: **implemented** (code + test), **adapter** (f
 | Gemini CLI host | experimental | path unconfirmed |
 | Windsurf, Kiro, VS Code-specific adapters | planned | use generic Agent Skills copy |
 | Browser audit (Playwright), axe-core, Lighthouse | implemented when Playwright is installed | `audit --mode browser` launches Edge or Chromium, writes `screenshot.png`, runs axe-core, and tries Lighthouse. Exit 3 only when the browser cannot start |
-| Screenshot capture, visual baseline/compare | implemented when Playwright is installed | `visual baseline` and `visual compare`. Compare is byte-for-byte, not a perceptual diff |
+| Screenshot capture, visual baseline/compare | implemented when Playwright is installed | `visual compare` is a pixel diff with `--tolerance` and writes `diff.png`. `--mask` paints selectors flat before the shot. Not a byte compare |
+| `browser-check` | implemented when Playwright is installed | Tab order, keyboard-trap stall, 640px and 320px reflow (200% and 400% of 1280px), reduced motion, forced colors, dark, targets under 24px, one crop |
+| Framework templates | partial | Vue, Svelte, and Astro templates are rewritten before the rules. Angular, Solid, and Qwik stay on the JSX or HTML scan. Bindings are not executed. See `src/frameworks.ts` |
 | `history` over saved JSON reports | implemented | Counts, per-rule table, `badge.json`, one-page summary. `--budget` gates high findings. Not a screenshot diff |
 | `compare` of two JSON reports | implemented | Resolved, new, remaining. Content hash. `--pdf` needs Playwright |
 | `support-bundle` and `repro` | implemented | Local zip, redacted config, short file slice. Nothing is uploaded |
