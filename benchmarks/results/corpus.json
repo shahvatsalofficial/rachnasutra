@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-14T19:51:20.854Z",
+  "pages": [
+    {
+      "file": "missing-alt.html",
+      "oursRules": [
+        "RS-A11Y-001",
+        "RS-PERF-001"
+      ],
+      "axeIds": [
+        "image-alt"
+      ],
+      "lighthouseIds": [
+        "image-alt"
+      ],
+      "pa11yCodes": [
+        "WCAG2AA.Principle1.Guideline1_1.1_1_1.H37"
+      ],
+      "checks": [
+        {
+          "id": "image-name",
+          "ours": true,
+          "axe": true,
+          "lighthouse": true,
+          "pa11y": true
+        }
+      ]
+    },
+    {
+      "file": "missing-lang.html",
+      "oursRules": [
+        "RS-A11Y-002"
+      ],
+      "axeIds": [
+        "html-has-lang"
+      ],
+      "lighthouseIds": [
+        "html-has-lang"
+      ],
+      "pa11yCodes": [
+        "WCAG2AA.Principle3.Guideline3_1.3_1_1.H57.2"
+      ],
+      "checks": [
+        {
+          "id": "page-language",
+          "ours": true,
+          "axe": true,
+          "lighthouse": true,
+          "pa11y": true
+        }
+      ]
+    },
+    {
+      "file": "missing-title.html",
+      "oursRules": [
+        "RS-A11Y-008"
+      ],
+      "axeIds": [
+        "document-title"
+      ],
+      "lighthouseIds": [
+        "document-title"
+      ],
+      "pa11yCodes": [
+        "WCAG2AA.Principle2.Guideline2_4.2_4_2.H25.1.NoTitleEl"
+      ],
+      "checks": [
+        {
+          "id": "page-title",
+          "ours": true,
+          "axe": true,
+          "lighthouse": true,
+          "pa11y": true
+        }
+      ]
+    }
+  ],
+  "tools": {
+    "ours": {
+      "ran": true,
+      "version": "0.20.0"
+    },
+    "axe": {
+      "ran": true,
+      "version": "4.10.3"
+    },
+    "lighthouse": {
+      "ran": true,
+      "version": "13.6.0"
+    },
+    "pa11y": {
+      "ran": true,
+      "version": "9.0.0"
+    }
+  }
+}

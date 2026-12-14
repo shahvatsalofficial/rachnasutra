@@ -4,6 +4,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### What do other checkers catch on the sample pages?
+
+`npx rachnasutra benchmark` reads three sample pages and compares this tool with a saved axe, Lighthouse and Pa11y run. On that run, each tool caught the planted problem on every page. That is not a score for every page on the web. More: [validation](16-validation-and-benchmarks.md).
+
 ### Can I bring an old checker config?
 
 Yes. `npx rachnasutra import .` reads a pa11y file, an axe rules file and a Lighthouse file. It writes your config and a side-by-side note. It does not open the page addresses. Add `--apply` to save the files. More: [deployment](11-deployment-and-ci.md).

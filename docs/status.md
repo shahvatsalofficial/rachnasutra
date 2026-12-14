@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated for 0.19.0. Statuses: **implemented** (code + test), **adapter** (files follow documented layout, not smoke-tested in the live host), **planned** (no code), **not-available** (CLI reports it honestly).
+Last updated for 0.20.0. Statuses: **implemented** (code + test), **adapter** (files follow documented layout, not smoke-tested in the live host), **planned** (no code), **not-available** (CLI reports it honestly).
 
 | Area | Status | Notes |
 |---|---|---|
@@ -36,6 +36,7 @@ Last updated for 0.19.0. Statuses: **implemented** (code + test), **adapter** (f
 | `owners` export | implemented | CODEOWNERS grouping. Markdown, CSV and a GitHub issue list on disk |
 | Node API and `migrate` | implemented | `audit`, `planFixes`, `verify`. Config schema pointer |
 | `import` of pa11y, axe and Lighthouse JSON | implemented | Local JSON only. Script configs are not run. Addresses are not opened. Known rule ids map to RS rules. Other ids stay in the note. |
+| Planted benchmark corpus | implemented | Three local pages. 2026-12-14 live run: RachnaSutra, axe-core 4.10.3, Lighthouse 13.6.0 and Pa11y 9.0.0 each caught all three planted checks. Not the ACT score. |
 | `acr` draft report | implemented | `acr.md` and `acr.html`. Supports only after a named sign-off. Not a legal conformance claim |
 | Doctor lines for browser and visual | implemented | Printed as NOTE, not OK. Exit code stays 0 |
 | `failOn: confirmed-critical` in config | implemented | Means confirmed high or confirmed critical. The name is historical |

@@ -104,6 +104,7 @@ rachnasutra repro <file> --line <n>       # short slice; --apply writes it
 rachnasutra owners --report <file>        # owners.md, owners.csv, owners-github.md
 rachnasutra migrate [path] [--apply]      # config schema pointer
 rachnasutra import [path] [--apply]       # pa11y, axe and Lighthouse JSON; addresses are not opened
+rachnasutra benchmark [corpus]           # planted pages vs a saved axe, Lighthouse and Pa11y run
 rachnasutra ci [path] [--fail-on confirmed-critical]
 rachnasutra baseline [path]              # accept today's findings, then: rachnasutra ci . --baseline
 rachnasutra config validate [path]
@@ -211,6 +212,13 @@ Each rule shows its WCAG tag and a link to its page. The job needs `security-eve
 Short answers in plain words. Tap a question. See also the [glossary](documents/rachnasutra/25-glossary.md), [guides by role](documents/rachnasutra/23-role-guides.md), [first 15 minutes](documents/rachnasutra/18-quick-tour.md) and [troubleshooting](documents/rachnasutra/24-troubleshooting.md).
 
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
+
+<details>
+<summary>What do other checkers catch on the sample pages?</summary>
+
+`npx rachnasutra benchmark` reads three sample pages and compares this tool with a saved axe, Lighthouse and Pa11y run. On that run, each tool caught the planted problem on every page. That is not a score for every page on the web. More: [validation](documents/rachnasutra/16-validation-and-benchmarks.md).
+
+</details>
 
 <details>
 <summary>Can I bring an old checker config?</summary>

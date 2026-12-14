@@ -1,0 +1,22 @@
+{
+  "pages": [
+    {
+      "file": "missing-alt.html",
+      "checks": [
+        { "id": "image-name", "ours": "RS-A11Y-001", "axe": "image-alt", "lighthouse": "image-alt", "pa11y": "H37" }
+      ]
+    },
+    {
+      "file": "missing-lang.html",
+      "checks": [
+        { "id": "page-language", "ours": "RS-A11Y-002", "axe": "html-has-lang", "lighthouse": "html-has-lang", "pa11y": "H57" }
+      ]
+    },
+    {
+      "file": "missing-title.html",
+      "checks": [
+        { "id": "page-title", "ours": "RS-A11Y-008", "axe": "document-title", "lighthouse": "document-title", "pa11y": "H25" }
+      ]
+    }
+  ]
+}

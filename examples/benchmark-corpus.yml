@@ -1,0 +1,31 @@
+# Copy to .github/workflows/rachnasutra-benchmark.yml
+# Re-runs the planted corpus. Does not fetch those pages. Not a required check.
+name: Benchmark corpus
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Install the comparison tools
+        env:
+          BENCH_DIR: ${{ runner.temp }}/bench
+          PUPPETEER_SKIP_DOWNLOAD: "1"
+        run: npm install --no-save --prefix "$BENCH_DIR" axe-core@4.10.3 jsdom@26.1.0 pa11y@9.0.0
+      - name: Compare the planted pages
+        env:
+          BENCH_MODULES: ${{ runner.temp }}/bench
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node benchmarks/corpus-compare.mjs --live --write

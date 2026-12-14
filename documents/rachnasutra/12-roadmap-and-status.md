@@ -10,7 +10,7 @@
 | planned | No code yet |
 | not-available | The CLI states it is unavailable and exits with code 3 |
 
-## Capability status (0.19.0)
+## Capability status (0.20.0)
 
 | Area | Status | Notes |
 |---|---|---|
@@ -43,6 +43,7 @@
 | `history` command | implemented | Counts, per-rule table, badge and summary |
 | `compare`, `support-bundle`, `owners`, `migrate`, Node API | implemented | See [Deployment and CI](11-deployment-and-ci.md) |
 | `import` of pa11y, axe and Lighthouse JSON | implemented | Side-by-side note. Addresses are not opened. See [Deployment and CI](11-deployment-and-ci.md) |
+| Planted benchmark corpus | implemented | Three pages. Live compare on 2026-12-14. Not the ACT score. See [Validation and benchmarks](16-validation-and-benchmarks.md) |
 | Dockerfile | implemented | Static CLI only |
 | Gujarati README | implemented | `README.gu.md` |
 | ACT, axe-core and real-world validation | implemented | see [Validation and benchmarks](16-validation-and-benchmarks.md) |
