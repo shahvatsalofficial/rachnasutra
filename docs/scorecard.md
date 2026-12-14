@@ -1,24 +1,30 @@
 # OpenSSF Scorecard
 
-[OpenSSF Scorecard](https://scorecard.dev/) grades the project's own supply-chain habits. The [workflow](../.github/workflows/scorecard.yml) runs weekly and on every push to `main`, uploads SARIF to code scanning and publishes the result for the README badge.
+[OpenSSF Scorecard](https://scorecard.dev/) grades the project's own supply-chain habits. The [workflow](../.github/workflows/scorecard.yml) runs on every pull request, on every push to `main`, and weekly. It uploads SARIF to code scanning. It publishes the result for the README badge only when the event is not a pull request.
 
-Live result: [scorecard.dev viewer](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/rachnasutra).
+Live result: [scorecard.dev viewer](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/rachnasutra). The README badge reads that live result. This page records the floor.
 
-## Where it stands
+## Floor
 
-Score 7.1 of 10 in the scan of 2026-12-05 (Scorecard v5.7.0). Read the live number, not this one.
+Public result on 2026-12-14T16:43:44Z for commit `72a4ff2cf64d607a2ea486773a6f2839661d79e4`. Scorecard v5.7.0. Overall **7.4**.
 
-| Check | Score | Why, and what would change it |
+`docs/scorecard-floor.json` is that result. `node scripts/scorecard-floor.mjs results.json` fails when the overall score or any named check is below the floor. An equal score passes. A higher score passes and prints a notice to raise the floor. Never lower a number in that file to make CI green. A score of 8 or higher is not required.
+
+A score of `-1` means the probe did not score the check. The floor keeps `-1`. A later real score is a rise, not a pass to edit the file downward.
+
+## Checks
+
+| Check | Floor | Why |
 |---|---|---|
-| Dangerous-Workflow, Token-Permissions, Binary-Artifacts, Dependency-Update-Tool, Security-Policy, Vulnerabilities, Packaging, License, CI-Tests | 10 | Passing |
-| Pinned-Dependencies | 9 | All actions are pinned to a commit. One `npm install` of the packed tarball in `ci.yml` is not pinned by hash |
-| SAST | 8 | CodeQL is detected but checked 12 of 27 commits. It rises as new commits are all scanned |
-| Code-Review | 0 | One maintainer merges their own pull requests. A second reviewer is needed |
-| Maintained | 0 | The project is under 90 days old. This rises with time |
+| Dangerous-Workflow, Token-Permissions, Binary-Artifacts, Dependency-Update-Tool, Security-Policy, Vulnerabilities, Packaging, License, CI-Tests | 10 | Passing on this scan |
+| Pinned-Dependencies | 9 | Actions are pinned to a commit. One `npm install` of the packed tarball in `ci.yml` is not pinned by hash |
+| SAST | 9 | CodeQL is detected. 27 of 30 commits were scanned |
+| Code-Review | 3 | 6 of 20 merged changesets had an approving review |
+| Maintained | 0 | The project is under 90 days old |
 | Contributors | 0 | Needs contributors from at least three organisations |
-| CII-Best-Practices | 0 | Needs the owner to register at [bestpractices.dev](https://www.bestpractices.dev/) and answer the questions |
-| Fuzzing | 0 | No fuzzing in use. A property-test library such as `fast-check` counts |
-| Signed-Releases | not scored | "No releases found" when last read. Releases carry npm provenance; a signature file as a release asset would score |
-| Branch-Protection | not scored | The default token cannot read branch protection rules. A fine-grained token with read access to repository administration would |
+| CII-Best-Practices | 0 | No bestpractices.dev badge. Gold is not claimed |
+| Fuzzing | 0 | No fuzzing integration |
+| Signed-Releases | -1 | The probe said "no releases found". npm releases carry provenance. This is not a score of 10 |
+| Branch-Protection | -1 | The default token cannot read classic branch protection. This is not a score of 10 |
 
 Rules that stay in force: no force push or delete on `main`, actions pinned to a commit, least-privilege `permissions`, `SECURITY.md` kept current.

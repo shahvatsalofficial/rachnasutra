@@ -4,6 +4,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### Can the project score fall?
+
+No. A saved floor is the lowest allowed public score. A new result may match that floor or go higher. A lower result fails the check. A target of 8 out of 10 is not required. More: [deployment](11-deployment-and-ci.md).
+
 ### Does watch use the network?
 
 No. `npx rachnasutra watch . --once` checks files that changed and prints how many findings are new. Leave off `--once` and the report stays on 127.0.0.1. macOS is not in CI. More: [comparison](30-comparison.md).

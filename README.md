@@ -212,6 +212,13 @@ Short answers in plain words. Tap a question. See also the [glossary](documents/
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
 
 <details>
+<summary>Can the project score fall?</summary>
+
+No. A saved floor is the lowest allowed public score. A new result may match that floor or go higher. A lower result fails the check. A target of 8 out of 10 is not required. More: [deployment](documents/rachnasutra/11-deployment-and-ci.md).
+
+</details>
+
+<details>
 <summary>Does watch use the network?</summary>
 
 No. `npx rachnasutra watch . --once` checks files that changed and prints how many findings are new. Leave off `--once` and the report stays on 127.0.0.1. macOS is not in CI. More: [comparison](documents/rachnasutra/30-comparison.md).
