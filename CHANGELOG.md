@@ -4,6 +4,10 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+## 0.20.0
+
+- `benchmark` compares three planted pages with a saved axe-core, Lighthouse and Pa11y run. On 2026-12-14 each tool caught all three planted checks (image name, page language, page title). axe-core 4.10.3, Lighthouse 13.6.0, Pa11y 9.0.0. The command does not open a browser. `benchmarks/corpus-compare.mjs --live` runs the other tools on 127.0.0.1. The weekly workflow uploads a fresh note and is not a required check. This is not the ACT score. ACT precision stays 71% and recall stays 65%.
+
 ## 0.19.0
 
 - `import` reads `.pa11yci`, axe JSON and `lighthouserc.json`. It maps WCAG level A or AA to `failOn: high`, maps known ignored rule ids onto RachnaSutra rules, and lists addresses in `rachnasutra-import.md`. It does not open those addresses. `.js` and `.cjs` configs are not executed. AAA is recorded in the note because the config file has no level field. `examples/import-config.yml` is the copy-paste workflow. The test checks that file. The workflow is not a required check.

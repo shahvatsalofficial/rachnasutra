@@ -17,6 +17,7 @@ import { AGENT_FILES, agentBlock, upsertMarked } from './agent-rules.js';
 import { diffFindings, renderWatchPage, startLocalReport, type WatchFinding } from './watch.js';
 import { detectWorkspaces } from './workspaces.js';
 import { migrateConfig } from './migrate.js';
+import { judgeCheck, renderBenchmark, type SavedBenchmark } from './benchmark.js';
 import { importConfigs, readImportDir } from './import-config.js';
 import { groupFindings, parseCodeowners, renderGithubIssues, renderOwnersCsv, renderOwnersMarkdown, type OwnedFinding } from './owners.js';
 import { CONFIG_FILE, SEVERITY_ORDER, UsageError, assignIds, loadConfig, readConfigJson, runAudit, toolVersion, validateConfig } from './audit.js';
@@ -99,6 +100,7 @@ Deterministic commands (no AI, no network, read-only unless noted):
   owners --report <file>      group findings with CODEOWNERS; writes Markdown, CSV and a GitHub issue list
   migrate [path]              show a config diff; --apply writes the schema pointer
   import [path]               read pa11y, axe and Lighthouse JSON; --apply writes the config and a side-by-side note. Addresses are not opened. Script configs are not run.
+  benchmark [corpus]          compare the planted pages with a saved axe, Lighthouse and Pa11y run. Does not open a browser.
   config validate [path]      validate ${CONFIG_FILE}
   install | uninstall         aliases of skills install | uninstall
 
@@ -875,6 +877,42 @@ async function main(): Promise<number> {
         await fs.writeFile(path.join(dir, 'owners-github.md'), renderGithubIssues(rows), 'utf8');
       }
       write(`${dry ? 'Would write' : 'Wrote'} owners.md, owners.csv and owners-github.md in ${dir}`);
+      return EXIT.ok;
+    }
+
+    case 'benchmark': {
+      const dir = args.pos[0] ? path.resolve(String(args.pos[0])) : path.join(packageRoot(), 'fixtures', 'benchmark-corpus');
+      const manifestPath = path.join(dir, 'corpus.json');
+      if (!(await exists(manifestPath))) throw new UsageError(`No corpus.json in ${dir}.`);
+      const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8')) as { pages: { file: string; checks: { id: string; ours: string; axe: string; lighthouse: string; pa11y: string }[] }[] };
+      const savedPath = path.join(packageRoot(), 'benchmarks', 'results', 'corpus.json');
+      let saved: SavedBenchmark | null = null;
+      if (await exists(savedPath)) saved = JSON.parse(await fs.readFile(savedPath, 'utf8')) as SavedBenchmark;
+      const audit = await runAudit(dir);
+      const oursByFile = new Map<string, string[]>();
+      for (const finding of audit.findings) {
+        const rel = finding.file.split('\\').join('/');
+        const list = oursByFile.get(rel) ?? [];
+        list.push(finding.rule);
+        oursByFile.set(rel, list);
+      }
+      const savedPage = (file: string) => saved?.pages?.find((page) => page.file === file);
+      const pages = manifest.pages.map((page) => {
+        const prior = savedPage(page.file);
+        return {
+          file: page.file,
+          checks: page.checks.map((check) => judgeCheck(check, oursByFile.get(page.file) ?? [], prior?.axeIds ?? null, prior?.lighthouseIds ?? null, prior?.pa11yCodes ?? null)),
+        };
+      });
+      const idle = { ran: false, error: 'No saved live run. node benchmarks/corpus-compare.mjs --live --write' };
+      const tools = {
+        ours: { ran: true, version: audit.tool.version },
+        axe: saved?.tools?.axe ?? idle,
+        lighthouse: saved?.tools?.lighthouse ?? idle,
+        pa11y: saved?.tools?.pa11y ?? idle,
+      };
+      const markdown = renderBenchmark({ generatedAt: new Date().toISOString(), pages, tools });
+      write(json ? JSON.stringify({ generatedAt: saved?.generatedAt ?? null, pages, tools }, null, 2) : markdown);
       return EXIT.ok;
     }
 

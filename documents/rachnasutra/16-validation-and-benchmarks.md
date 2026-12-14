@@ -13,6 +13,11 @@ This page answers one question: **how do we know the audit is right?** Test fixt
 | axe-core comparison | The same 109 ACT cases run through axe-core 4.10.2 and RachnaSutra | axe-core is better: 92% precision and 83% recall, against 81% and 73% |
 | Real-world audit | 12 public repositories, 1,360 files, 767 findings; 3 rounds of manual spot checks | Round 1: 77% strict precision, 93% lenient; seven false-positive patterns found and fixed |
 | Before and after | A real template site: audit, fix, re-audit, axe-core and browser check | 14 findings resolved, 0 introduced; axe-core `link-name` violations 12 to 0 |
+| Planted corpus | Three local pages, one planted check each, compared with axe-core 4.10.3, Lighthouse 13.6.0 and Pa11y 9.0.0 on 2026-12-14 | Each tool caught all three planted checks. This is not the ACT score |
+
+## Planted corpus
+
+`fixtures/benchmark-corpus` holds three pages: an image with no alt, a page with no language, and a page with no title. `rachnasutra benchmark` prints caught and missed checks. It does not open a browser. `node benchmarks/corpus-compare.mjs --live --write` also runs axe-core in jsdom, Lighthouse and Pa11y against `127.0.0.1`. The 2026-12-14 run caught every planted check in all four tools. axe-core was limited to the mapped rules. Raw counts of other findings are in `benchmarks/results/corpus.json`. A weekly GitHub Actions job runs the same command and uploads `benchmarks/results/corpus.md`. That job is not a required check. These three pages do not replace the ACT numbers above.
 
 ## 1. Per-rule tests
 
