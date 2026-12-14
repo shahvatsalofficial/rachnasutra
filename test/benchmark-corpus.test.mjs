@@ -69,13 +69,14 @@ test('the saved live run caught every planted check', async () => {
   }
 });
 
-test('the benchmark workflow is pinned and runs the live compare', () => {
+test('the benchmark workflow is pinned and does not install other tools', () => {
   const workflow = readFileSync(path.join(REPO, '.github', 'workflows', 'benchmark-corpus.yml'), 'utf8');
   const example = readFileSync(path.join(REPO, 'examples', 'benchmark-corpus.yml'), 'utf8');
   for (const text of [workflow, example]) {
-    assert.match(text, /node benchmarks\/corpus-compare\.mjs --live --write/);
+    assert.match(text, /node dist\/cli\.js benchmark > benchmarks\/results\/corpus\.md/);
     assert.match(text, /actions\/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1/);
     assert.match(text, /^permissions: \{\}$/m);
+    assert.doesNotMatch(text, /npm install/);
   }
   assert.match(workflow, /actions\/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9/);
   assert.match(workflow, /cron: '41 6 \* \* 1'/);

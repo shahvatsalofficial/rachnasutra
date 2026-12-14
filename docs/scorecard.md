@@ -17,7 +17,7 @@ A score of `-1` means the probe did not score the check. The floor keeps `-1`. A
 | Check | Floor | Why |
 |---|---|---|
 | Dangerous-Workflow, Token-Permissions, Binary-Artifacts, Dependency-Update-Tool, Security-Policy, Vulnerabilities, Packaging, License, CI-Tests | 10 | Passing on this scan |
-| Pinned-Dependencies | 9 | Actions are pinned to a commit. One `npm install` of the packed tarball in `ci.yml` is not pinned by hash |
+| Pinned-Dependencies | 9 | Actions are pinned to a commit. One `npm install` of the packed tarball in `ci.yml` is not pinned by hash. The corpus workflow must not add a second `npm install` |
 | SAST | 9 | CodeQL is detected. 27 of 30 commits were scanned |
 | Code-Review | 3 | 6 of 20 merged changesets had an approving review |
 | Maintained | 0 | The project is under 90 days old |

@@ -17,7 +17,7 @@ This page answers one question: **how do we know the audit is right?** Test fixt
 
 ## Planted corpus
 
-`fixtures/benchmark-corpus` holds three pages: an image with no alt, a page with no language, and a page with no title. `rachnasutra benchmark` prints caught and missed checks. It does not open a browser. `node benchmarks/corpus-compare.mjs --live --write` also runs axe-core in jsdom, Lighthouse and Pa11y against `127.0.0.1`. The 2026-12-14 run caught every planted check in all four tools. axe-core was limited to the mapped rules. Raw counts of other findings are in `benchmarks/results/corpus.json`. A weekly GitHub Actions job runs the same command and uploads `benchmarks/results/corpus.md`. That job is not a required check. These three pages do not replace the ACT numbers above.
+`fixtures/benchmark-corpus` holds three pages: an image with no alt, a page with no language, and a page with no title. `rachnasutra benchmark` prints caught and missed checks. It does not open a browser. `node benchmarks/corpus-compare.mjs --live --write` also runs axe-core in jsdom, Lighthouse and Pa11y against `127.0.0.1`. The 2026-12-14 run caught every planted check in all four tools. axe-core was limited to the mapped rules. Raw counts of other findings are in `benchmarks/results/corpus.json`. A weekly GitHub Actions job re-audits the pages with RachnaSutra, reprints the saved axe, Lighthouse and Pa11y columns, and uploads `benchmarks/results/corpus.md`. It does not install those tools. `npm install` in that workflow dropped Pinned-Dependencies from 9 to 8. That job is not a required check. These three pages do not replace the ACT numbers above.
 
 ## 1. Per-rule tests
 

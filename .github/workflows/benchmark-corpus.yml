@@ -1,8 +1,9 @@
 name: Benchmark corpus
 
-# Re-runs the planted pages through axe-core, Lighthouse and Pa11y.
+# Re-audits the planted pages with RachnaSutra and reprints the saved
+# axe-core, Lighthouse and Pa11y columns. Does not install those tools.
+# A second package install in this file dropped Pinned-Dependencies from 9 to 8.
 # Not a required check. The git snapshot is updated by a pull request, not by this job.
-# The job uploads the fresh markdown as an artifact.
 
 on:
   schedule:
@@ -25,16 +26,8 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - name: Install the comparison tools
-        env:
-          BENCH_DIR: ${{ runner.temp }}/bench
-          PUPPETEER_SKIP_DOWNLOAD: "1"
-        run: npm install --no-save --prefix "$BENCH_DIR" axe-core@4.10.3 jsdom@26.1.0 pa11y@9.0.0
       - name: Compare the planted pages
-        env:
-          BENCH_MODULES: ${{ runner.temp }}/bench
-          CHROME_PATH: /usr/bin/google-chrome
-        run: node benchmarks/corpus-compare.mjs --live --write
+        run: node dist/cli.js benchmark > benchmarks/results/corpus.md
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: benchmark-corpus
