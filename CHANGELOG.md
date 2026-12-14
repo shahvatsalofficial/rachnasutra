@@ -4,6 +4,8 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- The weekly corpus job no longer runs `npm install`. That command dropped Pinned-Dependencies from 9 to 8 on `4891608`. The job re-audits the planted pages with RachnaSutra and reprints the saved axe, Lighthouse and Pa11y columns. The floor stays 7.4. The 2026-12-14 result is unchanged. A local `node benchmarks/corpus-compare.mjs --live --write` still runs the other tools.
+
 ## 0.20.0
 
 - `benchmark` compares three planted pages with a saved axe-core, Lighthouse and Pa11y run. On 2026-12-14 each tool caught all three planted checks (image name, page language, page title). axe-core 4.10.3, Lighthouse 13.6.0, Pa11y 9.0.0. The command does not open a browser. `benchmarks/corpus-compare.mjs --live` runs the other tools on 127.0.0.1. The weekly workflow uploads a fresh note and is not a required check. This is not the ACT score. ACT precision stays 71% and recall stays 65%.

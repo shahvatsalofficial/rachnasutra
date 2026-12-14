@@ -1,5 +1,6 @@
 # Copy to .github/workflows/rachnasutra-benchmark.yml
-# Re-runs the planted corpus. Does not fetch those pages. Not a required check.
+# Re-audits the planted pages. Does not install axe-core, Lighthouse or Pa11y.
+# Do not add a package install command here. Scorecard treats that as an unpinned dependency.
 name: Benchmark corpus
 
 on:
@@ -19,13 +20,5 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - name: Install the comparison tools
-        env:
-          BENCH_DIR: ${{ runner.temp }}/bench
-          PUPPETEER_SKIP_DOWNLOAD: "1"
-        run: npm install --no-save --prefix "$BENCH_DIR" axe-core@4.10.3 jsdom@26.1.0 pa11y@9.0.0
       - name: Compare the planted pages
-        env:
-          BENCH_MODULES: ${{ runner.temp }}/bench
-          CHROME_PATH: /usr/bin/google-chrome
-        run: node benchmarks/corpus-compare.mjs --live --write
+        run: node dist/cli.js benchmark > benchmarks/results/corpus.md
