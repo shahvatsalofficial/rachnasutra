@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated for 0.18.0. Statuses: **implemented** (code + test), **adapter** (files follow documented layout, not smoke-tested in the live host), **planned** (no code), **not-available** (CLI reports it honestly).
+Last updated for 0.19.0. Statuses: **implemented** (code + test), **adapter** (files follow documented layout, not smoke-tested in the live host), **planned** (no code), **not-available** (CLI reports it honestly).
 
 | Area | Status | Notes |
 |---|---|---|
@@ -35,6 +35,7 @@ Last updated for 0.18.0. Statuses: **implemented** (code + test), **adapter** (f
 | `support-bundle` and `repro` | implemented | Local zip, redacted config, short file slice. Nothing is uploaded |
 | `owners` export | implemented | CODEOWNERS grouping. Markdown, CSV and a GitHub issue list on disk |
 | Node API and `migrate` | implemented | `audit`, `planFixes`, `verify`. Config schema pointer |
+| `import` of pa11y, axe and Lighthouse JSON | implemented | Local JSON only. Script configs are not run. Addresses are not opened. Known rule ids map to RS rules. Other ids stay in the note. |
 | `acr` draft report | implemented | `acr.md` and `acr.html`. Supports only after a named sign-off. Not a legal conformance claim |
 | Doctor lines for browser and visual | implemented | Printed as NOTE, not OK. Exit code stays 0 |
 | `failOn: confirmed-critical` in config | implemented | Means confirmed high or confirmed critical. The name is historical |

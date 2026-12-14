@@ -4,6 +4,7 @@ What each feature does today is in [docs/status.md](docs/status.md). This page l
 
 ## Shipped
 
+- **0.19.0:** `import` reads pa11y, axe and Lighthouse JSON, maps a WCAG level, ignored rules and addresses, and writes a side-by-side note. Addresses are not opened. Script configs are not run.
 - **0.18.0:** twenty more static rules, Vue/Svelte/Astro template rewrite, pixel diff, and `browser-check`. The new rules have fixtures, not a new ACT score. Lighthouse mobile on the deployed site was 90 or higher in all four categories on the home, brand, FAQ, and rules pages. That is not a WCAG certificate.
 - **0.18.0:** twenty more static rules, Vue/Svelte/Astro template rewrite, pixel diff, and `browser-check`. The new rules have fixtures, not a new ACT score. Lighthouse mobile on the deployed site was 90 or higher in all four categories on the home, brand, FAQ, and rules pages. That is not a WCAG certificate.
 - **0.17.0:** `watch` on changed files, `agents` marked blocks, a dated comparison page, and a verify-this-package page. Live agent smoke, cosign, and a byte-identical rebuild are not in this release.

@@ -17,6 +17,7 @@ import { AGENT_FILES, agentBlock, upsertMarked } from './agent-rules.js';
 import { diffFindings, renderWatchPage, startLocalReport, type WatchFinding } from './watch.js';
 import { detectWorkspaces } from './workspaces.js';
 import { migrateConfig } from './migrate.js';
+import { importConfigs, readImportDir } from './import-config.js';
 import { groupFindings, parseCodeowners, renderGithubIssues, renderOwnersCsv, renderOwnersMarkdown, type OwnedFinding } from './owners.js';
 import { CONFIG_FILE, SEVERITY_ORDER, UsageError, assignIds, loadConfig, readConfigJson, runAudit, toolVersion, validateConfig } from './audit.js';
 import { applyFixes, planFixes } from './fix.js';
@@ -97,6 +98,7 @@ Deterministic commands (no AI, no network, read-only unless noted):
   repro <file> --line <n>     print a short slice of one file (--apply writes it)
   owners --report <file>      group findings with CODEOWNERS; writes Markdown, CSV and a GitHub issue list
   migrate [path]              show a config diff; --apply writes the schema pointer
+  import [path]               read pa11y, axe and Lighthouse JSON; --apply writes the config and a side-by-side note. Addresses are not opened. Script configs are not run.
   config validate [path]      validate ${CONFIG_FILE}
   install | uninstall         aliases of skills install | uninstall
 
@@ -340,8 +342,8 @@ async function main(): Promise<number> {
   if (args.flags.quiet && !['audit', 'accessibility', 'ci'].includes(cmd)) throw new UsageError(`--quiet does not apply to ${cmd}.`);
   if (args.flags.ci && cmd !== 'init') throw new UsageError('--ci applies to init only.');
   if (args.flags.suggest && cmd !== 'fix') throw new UsageError('--suggest applies to fix only.');
-  if (args.flags.apply && !['fix', 'init', 'migrate', 'repro', 'agents'].includes(cmd)) throw new UsageError('--apply applies to fix, init, migrate, repro and agents only.');
-  if (args.flags.yes && !['fix', 'init', 'support-bundle', 'migrate', 'repro'].includes(cmd)) throw new UsageError('--yes applies to fix, init, support-bundle, migrate and repro only.');
+  if (args.flags.apply && !['fix', 'init', 'migrate', 'import', 'repro', 'agents'].includes(cmd)) throw new UsageError('--apply applies to fix, init, migrate, import, repro and agents only.');
+  if (args.flags.yes && !['fix', 'init', 'support-bundle', 'migrate', 'import', 'repro'].includes(cmd)) throw new UsageError('--yes applies to fix, init, support-bundle, migrate, import and repro only.');
   if (args.flags['hide-paths'] && cmd !== 'compare') throw new UsageError('--hide-paths applies to compare only.');
   if (args.flags.pdf && cmd !== 'compare') throw new UsageError('--pdf applies to compare only.');
   if (args.flags.debug && cmd !== 'support-bundle') throw new UsageError('--debug applies to support-bundle only.');
@@ -358,7 +360,7 @@ async function main(): Promise<number> {
   }
   if (args.flags.apply && args.flags.suggest) throw new UsageError('Use --suggest or --apply, not both.');
   if (args.flags.once && cmd !== 'watch') throw new UsageError('--once applies to watch only.');
-  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix', 'acr', 'support-bundle', 'migrate', 'tokens', 'workspaces', 'cache', 'watch', 'agents', 'browser-check'].includes(cmd) || (cmd === 'verify' && args.flags.report);
+  const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix', 'acr', 'support-bundle', 'migrate', 'import', 'tokens', 'workspaces', 'cache', 'watch', 'agents', 'browser-check'].includes(cmd) || (cmd === 'verify' && args.flags.report);
   if (readsProject) await requireDir(target);
 
   if (cmd === 'visual' || (cmd === 'audit' && args.flags.mode === 'browser')) {
@@ -873,6 +875,34 @@ async function main(): Promise<number> {
         await fs.writeFile(path.join(dir, 'owners-github.md'), renderGithubIssues(rows), 'utf8');
       }
       write(`${dry ? 'Would write' : 'Wrote'} owners.md, owners.csv and owners-github.md in ${dir}`);
+      return EXIT.ok;
+    }
+
+    case 'import': {
+      let sources: Awaited<ReturnType<typeof readImportDir>>;
+      try {
+        sources = await readImportDir(target);
+      } catch (e) {
+        throw new UsageError((e as Error).message);
+      }
+      let plan: ReturnType<typeof importConfigs>;
+      try {
+        plan = importConfigs(sources);
+      } catch (e) {
+        throw new UsageError((e as Error).message);
+      }
+      const errs = validateConfig(plan.config);
+      if (errs.length) throw new UsageError(errs.join('\n'));
+      if (json) write(JSON.stringify({ level: plan.level, standards: plan.standards, disableRules: plan.config.disableRules ?? [], urls: plan.urls, unmapped: plan.unmapped, scriptsSkipped: plan.scriptsSkipped, config: plan.config }, null, 2));
+      else write(plan.report);
+      if (!args.flags.apply || dry) {
+        if (!json) write('Nothing was written. Add --apply to write rachnasutra.config.json and rachnasutra-import.md.');
+        return EXIT.ok;
+      }
+      if (!args.flags.yes && !(await confirm('Write the imported config? Type yes.\n'))) return EXIT.usage;
+      await fs.writeFile(path.join(target, CONFIG_FILE), plan.configText, 'utf8');
+      await fs.writeFile(path.join(target, 'rachnasutra-import.md'), plan.report, 'utf8');
+      write(`Wrote ${path.join(target, CONFIG_FILE)} and ${path.join(target, 'rachnasutra-import.md')}`);
       return EXIT.ok;
     }
 

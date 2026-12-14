@@ -10,7 +10,7 @@
 | planned | No code yet |
 | not-available | The CLI states it is unavailable and exits with code 3 |
 
-## Capability status (0.18.0)
+## Capability status (0.19.0)
 
 | Area | Status | Notes |
 |---|---|---|
@@ -42,6 +42,7 @@
 | Error codes, `--quiet`, shell completion | implemented | [Errors, exit codes and output modes](22-errors-and-exit-codes.md) |
 | `history` command | implemented | Counts, per-rule table, badge and summary |
 | `compare`, `support-bundle`, `owners`, `migrate`, Node API | implemented | See [Deployment and CI](11-deployment-and-ci.md) |
+| `import` of pa11y, axe and Lighthouse JSON | implemented | Side-by-side note. Addresses are not opened. See [Deployment and CI](11-deployment-and-ci.md) |
 | Dockerfile | implemented | Static CLI only |
 | Gujarati README | implemented | `README.gu.md` |
 | ACT, axe-core and real-world validation | implemented | see [Validation and benchmarks](16-validation-and-benchmarks.md) |
