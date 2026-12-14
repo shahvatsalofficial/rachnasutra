@@ -103,6 +103,7 @@ rachnasutra support-bundle [path] [--yes] # local zip; never uploaded
 rachnasutra repro <file> --line <n>       # short slice; --apply writes it
 rachnasutra owners --report <file>        # owners.md, owners.csv, owners-github.md
 rachnasutra migrate [path] [--apply]      # config schema pointer
+rachnasutra import [path] [--apply]       # pa11y, axe and Lighthouse JSON; addresses are not opened
 rachnasutra ci [path] [--fail-on confirmed-critical]
 rachnasutra baseline [path]              # accept today's findings, then: rachnasutra ci . --baseline
 rachnasutra config validate [path]
@@ -210,6 +211,13 @@ Each rule shows its WCAG tag and a link to its page. The job needs `security-eve
 Short answers in plain words. Tap a question. See also the [glossary](documents/rachnasutra/25-glossary.md), [guides by role](documents/rachnasutra/23-role-guides.md), [first 15 minutes](documents/rachnasutra/18-quick-tour.md) and [troubleshooting](documents/rachnasutra/24-troubleshooting.md).
 
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
+
+<details>
+<summary>Can I bring an old checker config?</summary>
+
+Yes. `npx rachnasutra import .` reads a pa11y file, an axe rules file and a Lighthouse file. It writes your config and a side-by-side note. It does not open the page addresses. Add `--apply` to save the files. More: [deployment](documents/rachnasutra/11-deployment-and-ci.md).
+
+</details>
 
 <details>
 <summary>Can the project score fall?</summary>

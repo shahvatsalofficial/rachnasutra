@@ -71,6 +71,7 @@ const COMMANDS: Record<string, { usage: string; summary: string; flags: string[]
   repro: { usage: 'repro <file> --line <n>', summary: 'Print a short slice of one file. --apply writes it after confirmation.', flags: ['line', 'apply', 'yes', 'out', 'dry-run'] },
   owners: { usage: 'owners --report <file> [path]', summary: 'Group findings by CODEOWNERS. Writes owners.md, owners.csv and owners-github.md. Nothing is uploaded.', flags: ['report', 'codeowners', 'out', 'dry-run'] },
   migrate: { usage: 'migrate [path]', summary: 'Show a config diff that adds the schema pointer. --apply writes it.', flags: ['apply', 'yes', 'dry-run'] },
+  import: { usage: 'import [path]', summary: 'Read pa11y, axe and Lighthouse JSON. --apply writes rachnasutra.config.json and rachnasutra-import.md. Addresses are not opened. Script configs are not run.', flags: ['apply', 'yes', 'dry-run', 'json'] },
   config: { usage: 'config validate [path]', summary: 'Validate rachnasutra.config.json.', flags: [] },
   explain: { usage: 'explain <rule-id>', summary: 'Explain one rule: who is affected, how to test by hand, how to fix.', flags: ['json', 'list'] },
   acr: { usage: 'acr [path] [--signoff <file>]', summary: 'Draft accessibility conformance report (ACR, VPAT-style) in Markdown and HTML. Needs human review.', flags: ['signoff', 'out', 'dry-run'] },

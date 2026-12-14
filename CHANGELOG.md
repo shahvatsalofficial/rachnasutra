@@ -4,6 +4,9 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+## 0.19.0
+
+- `import` reads `.pa11yci`, axe JSON and `lighthouserc.json`. It maps WCAG level A or AA to `failOn: high`, maps known ignored rule ids onto RachnaSutra rules, and lists addresses in `rachnasutra-import.md`. It does not open those addresses. `.js` and `.cjs` configs are not executed. AAA is recorded in the note because the config file has no level field. `examples/import-config.yml` is the copy-paste workflow. The test checks that file. The workflow is not a required check.
 - OpenSSF Scorecard floor is 7.4, from the public result on 2026-12-14 for commit `72a4ff2`. CI fails if the overall score or any check drops below `docs/scorecard-floor.json`. A later result may match the floor or go higher. Never lower the floor to make CI green. A score of 8 or higher is not required.
 
 ## 0.18.0

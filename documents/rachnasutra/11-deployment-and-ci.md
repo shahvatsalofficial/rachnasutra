@@ -120,6 +120,10 @@ The tool is single-threaded and uses memory proportional to the largest files it
 
 `rachnasutra owners --report latest.json` reads `CODEOWNERS` or `.github/CODEOWNERS` and writes `owners.md`, `owners.csv` and `owners-github.md`. You import those files yourself. For a first look at a real report, open [samples/broken-ui/latest.html](../../samples/broken-ui/latest.html).
 
+`rachnasutra import [path]` reads the first JSON file it finds among `.pa11yci.json`, `.pa11yci`, `pa11yci.json`, `axe.json`, `.axe.json`, `.axerc`, `lighthouserc.json` and `.lighthouserc.json`. It does not run a `.js` or `.cjs` config. It does not open addresses. `--apply` writes `rachnasutra.config.json` and `rachnasutra-import.md`. Copy [examples/import-config.yml](../../examples/import-config.yml) when you want that command in GitHub Actions.
+
+A pa11y file with `"standard": "WCAG2AA"`, `"ignore": ["color-contrast"]` and `"urls": ["https://example.com"]` maps to `"failOn": "high"` and `"disableRules": ["RS-A11Y-013"]`. The address is listed in the note. `WCAG2AAA` is written in the note only, because the config has no level field. A rule id with no RachnaSutra match stays under "Not mapped". Level A or AA does not turn the other rules off.
+
 `rachnasutra migrate` prints a diff that adds `"$schema"` pointing at `node_modules/rachnasutra/schemas/config.schema.json`. `--apply` writes it. Programs can `import { audit, planFixes, verify } from 'rachnasutra'`. `require('rachnasutra')` returns those functions, and each call returns a promise. A new command is a minor version. A fix to a command is a patch. A removed flag is named in the changelog first.
 
 ## Doctor
