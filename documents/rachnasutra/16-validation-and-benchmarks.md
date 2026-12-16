@@ -1,8 +1,42 @@
 # Validation and benchmarks
 
-This page answers one question: **how do we know the audit is right?** Test fixtures written by the author only prove the code does what the author intended. So four independent kinds of evidence were gathered, including some that make the tool look worse than expected. All raw results are published and every number can be regenerated.
+This page is for **RachnaSutra 0.20.0**. It answers one question: **how do we know the audit is right?** Test fixtures written by the author only prove the code does what the author intended. Independent checks are published too, including ones that make the tool look worse than expected. Every number below can be regenerated from the files named here. None of them is a guarantee on other code.
 
-> **Important:** these results describe version 0.2.0 on the inputs named here. They are not a guarantee of accuracy on other code. The labelling of real-world findings was done by the project author with AI assistance, not by an independent party.
+> **Important:** two measurements sit on this page. Do not mix them.
+>
+> - **Planted corpus, 2026-12-14, version 0.20.0.** Three local pages. RachnaSutra 0.20.0, axe-core 4.10.3, Lighthouse 13.6.0 and Pa11y 9.0.0 each caught the one planted check on each page (image name, page language, page title). Misses: none. axe-core ran only the mapped rules, on 127.0.0.1. This is not a score for the web.
+> - **W3C ACT and the axe comparison, version 0.2.0.** Those tables were not re-run for 0.20.0. ACT precision stays **71%** and recall stays **65%** (first run 53% and 38%). On the seven shared rules, axe-core stays **92% / 83%** and RachnaSutra stays **81% / 73%**. Focus recall (`oj04fd`) stays **0%**. Text-contrast recall (`afw4f7`) stays **25%**. The real-world labels were made by the project author with AI assistance, not by an independent party.
+
+## What 0.20.0 changed
+
+| Change | Improvement | Still true |
+|---|---|---|
+| `rachnasutra benchmark` | Compares the three planted pages with a saved axe, Lighthouse and Pa11y run. The command does not open a browser. | Three pages. Not the ACT score. |
+| Weekly corpus job | Re-audits those pages with RachnaSutra and reprints the saved columns. Not a required check. | It does not install axe, Lighthouse or Pa11y. A second `npm install` in that workflow dropped Pinned-Dependencies from 9 to 8 on `4891608`. The floor stayed 7.4. |
+| Twenty rules in 0.18.0 | Each has a failing and a passing fixture. | They are not in the ACT table. No new precision number. |
+| Browser mode | Renders `index.html`, saves a screenshot, and runs axe-core when Playwright is installed. | It does not replace the static axe comparison (92% / 83% against 81% / 73%). |
+| `import` in 0.19.0 | Reads local pa11y, axe and Lighthouse JSON. | It does not open addresses. `.js` and `.cjs` configs are not executed. |
+| OpenSSF Scorecard | Public floor is 7.4. A drop fails. | A score of 8 or higher is not required. Gold is not claimed. |
+
+## Issues found, and what is still open
+
+Issues the 0.2.0 ACT run found, later fixed in `fixtures/rule-cases.mjs`:
+
+- A document with no `<head>` element, or an empty `lang=""`, was not reported.
+- Images named by `title`, hidden with `aria-hidden`, or marked presentational were wrongly reported.
+- Links and buttons whose only content is an empty-alt image or an icon were not reported, and hidden buttons were wrongly reported.
+- A contrast pair was judged even when a `text-shadow`, opacity or gradient changed the real contrast.
+
+False positives from the public-repo sample, also fixed with a regression case: input nested in a labelled button; `<html>` inside a documentation code sample; `:active` selectors reported as focus problems; pseudo-elements and icons reported as small targets; a button named by `<label for>`; SCSS interpolation breaking selector parsing; spacer elements reported as targets; names supplied by templates or runtime localisation.
+
+Still open on 0.20.0:
+
+- The ACT tables and the 92% / 83% axe comparison were not re-measured.
+- Contrast recall is still 25%. Visible-focus recall is still 0%. Static analysis cannot compute those across the cascade.
+- `role="img"` on a `div` is not recognised.
+- A placeholder-only field is reported as `review-required`. ACT rule e086e5 accepts a placeholder as a name. That difference is deliberate.
+- Autoplay cannot tell whether a video has an audio track, so that rule stays medium confidence.
+- No blind re-test on a new set of repositories. No independent labeller. No screen-reader log. No keyboard-only walkthrough of the case study.
 
 ## Summary
 
@@ -102,7 +136,7 @@ axe-core 4.10.2 (run in jsdom) and RachnaSutra were run on the same inputs for t
 | e086e5 Form field has non-empty accessible name | 17 | 60% / 43% | 100% / 43% |
 | **All seven** | 109 | 81% / 73% | 92% / 83% |
 
-**Reading:** axe-core, which analyses a real DOM, is more accurate than RachnaSutra's source-text rules, as expected. RachnaSutra's value is different: it runs on source files without a browser, in CI, offline, on JSX and template files axe-core cannot load, and it adds the agent workflow. It is a complement, not a replacement. Runtime axe-core integration is on the [roadmap](12-roadmap-and-status.md).
+**Reading:** axe-core, which analyses a real DOM, is more accurate than RachnaSutra's source-text rules on this 0.2.0 set, as expected. RachnaSutra runs on source files without a browser, in CI, offline, on JSX and template files axe-core cannot load. Browser mode can call axe-core when Playwright is installed. That call does not replace the table above.
 
 On 509 real HTML files the two tools agreed on most findings; the differences are published in [act-vs-axe.md](../../benchmarks/results/act-vs-axe.md). Many "axe-only" language and title results come from partial template files, where jsdom invents an `<html>` element that the source does not contain, so they should not be read as RachnaSutra misses. The 29 "RachnaSutra-only" form-label results are mostly placeholder-only inputs (the policy difference above).
 
@@ -170,18 +204,23 @@ The 17 remaining findings were reviewed and deliberately not changed: ten focus-
 
 ## 6. What is still missing
 
-| Gap | Why it matters | Status |
+| Gap | Why it matters | Status on 0.20.0 |
 |---|---|---|
-| A blind re-test on new repositories | Current numbers were used to improve the rules | Planned |
-| Independent labelling | Removes author bias | Open; contributions welcome |
-| Runtime evidence (browser, axe-core, screenshots) | `audit --mode browser` renders `index.html`, saves a screenshot, and runs axe-core | Implemented when Playwright is installed. Screen-reader and keyboard paths stay manual. This does not change the static axe comparison above |
+| ACT and axe tables not re-run | The 71% / 65% and 92% / 83% figures are from 0.2.0 | Open. Do not read the planted corpus as a replacement |
+| Contrast 25% recall, focus 0% recall | Needs a rendered page | Open. Static rules only judge literal colour pairs |
+| `role="img"` on a non-img element | Those images can be missed | Open |
+| Placeholder used as a name | Counts as a false alarm against ACT e086e5 | Deliberate. Stays `review-required` |
+| Blind re-test on new repositories | Current numbers were used to improve the rules | Planned |
+| Independent labelling | Removes author bias | Open |
+| Screen reader and keyboard walkthrough | The case study did not do them | Open |
+| Runtime evidence | Browser mode renders `index.html`, saves a screenshot, and runs axe-core | Implemented when Playwright is installed. Does not change the static axe comparison |
 | Live host smoke tests | Skills are only structurally verified | See [Host smoke tests](17-host-smoke-tests.md) |
-| Usage and community track record | Cannot be created in advance | Time |
+| Weekly live axe, Lighthouse and Pa11y refresh | Would show whether those tools still catch the planted checks | Not in CI. The job reprints the 2026-12-14 columns. A local `--live` run still exists |
 
 ## Reproduce
 
 ```bash
-npm install && npm test                      # 177 tests
+npm install && npm test
 npm run examples                             # regenerate rule examples
 node benchmarks/act.mjs                      # ACT benchmark (needs network)
 # axe-core comparison (installs axe-core and jsdom in a throwaway folder):
