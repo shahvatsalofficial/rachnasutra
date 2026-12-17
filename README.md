@@ -214,6 +214,13 @@ Short answers in plain words. Tap a question. See also the [glossary](documents/
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
 
 <details>
+<summary>Does the docs site track me?</summary>
+
+Only if you Accept. The docs site can load Google Tag Manager and Google Analytics to count visits. Decline keeps them off. The CLI still sends nothing. More: [privacy](PRIVACY.md).
+
+</details>
+
+<details>
 <summary>What do other checkers catch on the sample pages?</summary>
 
 `npx rachnasutra benchmark` reads three sample pages and compares this tool with a saved axe, Lighthouse and Pa11y run. On that run, each tool caught the planted problem on every page. That is not a score for every page on the web. More: [validation](documents/rachnasutra/16-validation-and-benchmarks.md).
@@ -335,7 +342,7 @@ No, not for the command line tool. The skills are different: they run inside an 
 <details>
 <summary>Does it send my code anywhere?</summary>
 
-The command line tool does not send your code and does not track you. Browser mode loads the page you point it at, like any browser. If you use the skills, your AI provider sees what the assistant reads. More: [privacy](PRIVACY.md).
+The command line tool does not send your code and does not track you. The docs site can count visits only after you Accept. Browser mode loads the page you point it at, like any browser. If you use the skills, your AI provider sees what the assistant reads. More: [privacy](PRIVACY.md).
 
 </details>
 

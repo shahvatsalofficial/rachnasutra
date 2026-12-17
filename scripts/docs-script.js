@@ -85,4 +85,89 @@
     }, { rootMargin: '-10% 0px -80% 0px' });
     document.querySelectorAll('article h2[id], article h3[id]').forEach(function (h) { io.observe(h); });
   }
+
+  // Docs-site analytics only. The CLI still sends nothing.
+  // GTM-5B9T9DKQ and GA4 G-NCE7N2K8JZ load after Accept. Decline keeps them off.
+  var GTM_ID = 'GTM-5B9T9DKQ';
+  var GA_ID = 'G-NCE7N2K8JZ';
+  var CONSENT_KEY = 'rs-analytics';
+  var banner = document.getElementById('consent');
+  var acceptBtn = document.getElementById('consent-accept');
+  var declineBtn = document.getElementById('consent-decline');
+  var reopen = document.getElementById('consent-reopen');
+
+  function analyticsChoice() {
+    try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+  }
+
+  function setAnalyticsChoice(value) {
+    try { localStorage.setItem(CONSENT_KEY, value); } catch (e) {}
+  }
+
+  function hideBanner() {
+    if (banner) banner.hidden = true;
+  }
+
+  function showBanner() {
+    if (banner) banner.hidden = false;
+  }
+
+  function loadAnalytics() {
+    if (window.__rsAnalyticsLoaded) return;
+    window.__rsAnalyticsLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent', 'update', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'granted'
+    });
+    gtag('js', new Date());
+    gtag('config', GA_ID, { anonymize_ip: true });
+    var ga = document.createElement('script');
+    ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(ga);
+    var gtm = document.createElement('script');
+    gtm.async = true;
+    gtm.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    document.head.appendChild(gtm);
+  }
+
+  window.dataLayer = window.dataLayer || [];
+  function gtagDefault() { window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtagDefault;
+  window.gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+
+  var choice = analyticsChoice();
+  if (choice === 'yes') {
+    hideBanner();
+    loadAnalytics();
+  } else if (choice === 'no') {
+    hideBanner();
+  } else {
+    showBanner();
+  }
+
+  if (acceptBtn) acceptBtn.addEventListener('click', function () {
+    setAnalyticsChoice('yes');
+    hideBanner();
+    loadAnalytics();
+  });
+  if (declineBtn) declineBtn.addEventListener('click', function () {
+    setAnalyticsChoice('no');
+    hideBanner();
+  });
+  if (reopen) reopen.addEventListener('click', function (e) {
+    e.preventDefault();
+    showBanner();
+  });
 })();
