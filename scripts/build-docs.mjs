@@ -282,11 +282,13 @@ ${body}
 <dialog id="lightbox" aria-label="Enlarged image"><button class="lb-close" aria-label="Close enlarged image">&times;</button><div class="lb-body"></div></dialog>
 <div id="consent" class="consent" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-text" hidden>
   <div class="consent-in">
-    <p id="consent-title"><strong>Optional visit count</strong></p>
-    <p id="consent-text">This docs site can use Google Tag Manager (<code>GTM-5B9T9DKQ</code>) and Google Analytics 4 (<code>G-NCE7N2K8JZ</code>) to count page views. The CLI still sends nothing. Decline keeps the trackers off. More: <a href="https://github.com/shahvatsalofficial/rachnasutra/blob/main/PRIVACY.md">privacy</a>.</p>
+    <div class="consent-copy">
+      <p id="consent-title"><strong>Cookies on this docs site</strong></p>
+      <p id="consent-text">We use Google tools to count which pages people open. No login. No sale of data. The command-line tool never tracks you. You can change this later under Cookie settings. <a href="https://github.com/shahvatsalofficial/rachnasutra/blob/main/PRIVACY.md">Privacy details</a></p>
+    </div>
     <div class="consent-actions">
-      <button type="button" id="consent-accept" class="consent-accept">Accept</button>
-      <button type="button" id="consent-decline" class="consent-decline">Decline</button>
+      <button type="button" id="consent-accept" class="consent-accept">Allow analytics</button>
+      <button type="button" id="consent-decline" class="consent-decline">No thanks</button>
     </div>
   </div>
 </div>
