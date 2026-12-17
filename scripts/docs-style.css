@@ -88,12 +88,18 @@ details{border:1px solid var(--line);border-radius:var(--radius);padding:.7rem 1
 article{overflow-wrap:break-word;min-width:0}
 
 /* ---------- consent (docs site only; CLI stays offline) ---------- */
-.consent{position:fixed;left:0;right:0;bottom:0;z-index:150;padding:.85rem 1rem 1.1rem;background:var(--surface);border-top:1px solid var(--line-strong);box-shadow:0 -8px 28px rgba(20,12,6,.12)}
-.consent-in{max-width:56rem;margin:0 auto}
-.consent p{margin:.2rem 0 .55rem;color:var(--muted);font-size:.95rem;max-width:none}
-.consent p strong{color:var(--fg)}
-.consent-actions{display:flex;flex-wrap:wrap;gap:.55rem}
-.consent-accept,.consent-decline{min-height:2.5rem;padding:.45rem 1.05rem;border-radius:.55rem;font:inherit;font-weight:700;cursor:pointer}
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:150;padding:1rem 1.1rem 1.15rem;background:var(--surface);border-top:1px solid var(--line-strong);box-shadow:0 -10px 32px rgba(20,12,6,.14)}
+.consent-in{max-width:72rem;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1.25rem 1.75rem}
+.consent-copy{min-width:0;flex:1}
+.consent-copy p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.45;max-width:52rem}
+.consent-copy p+p{margin-top:.35rem}
+.consent-copy p strong{display:block;color:var(--fg);font-size:1rem;font-weight:750;margin-bottom:.15rem}
+.consent-copy a{color:var(--brand);font-weight:650;text-decoration:underline}
+.consent-actions{display:flex;flex-wrap:nowrap;gap:.55rem;flex-shrink:0}
+.consent-accept,.consent-decline{min-height:2.65rem;padding:.5rem 1.15rem;border-radius:.6rem;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;white-space:nowrap}
 .consent-accept{background:var(--brand);border:1px solid var(--brand);color:var(--brand-fg)}
+.consent-accept:hover{filter:brightness(1.05)}
 .consent-decline{background:var(--surface);border:1px solid var(--line-strong);color:var(--fg)}
+.consent-decline:hover{background:var(--surface2)}
+@media (max-width:720px){.consent-in{flex-direction:column;align-items:stretch}.consent-actions{width:100%}.consent-accept,.consent-decline{flex:1}}
 @media print{.consent{display:none!important}}
