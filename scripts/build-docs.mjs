@@ -277,9 +277,19 @@ ${body}
 <div><h2>Reference</h2><ul><li><a href="06-audit-rules-reference.html">Audit rules</a></li><li><a href="07-skills-and-agents.html">Agent skills</a></li><li><a href="16-validation-and-benchmarks.html">Validation</a></li><li><a href="09-legal-and-compliance.html">Legal</a></li></ul></div>
 <div><h2>Project</h2><ul><li><a href="${REPO}" rel="noopener">GitHub</a></li><li><a href="${REPO}/releases" rel="noopener">Releases</a></li><li><a href="https://www.npmjs.com/package/rachnasutra" rel="noopener">npm</a></li><li><a href="https://shahvatsal.com" rel="noopener">shahvatsal.com</a></li></ul></div>
 </div>
-<div class="foot-base">RachnaSutra AI ${esc(pkg.version)} &middot; Created by <a href="https://shahvatsal.com" rel="noopener">Vatsal Shah</a> &middot; Apache-2.0 &middot; <a href="${REPO}/blob/main/documents/rachnasutra/${d.file}" rel="noopener">Edit this page on GitHub</a></div>
+<div class="foot-base">RachnaSutra AI ${esc(pkg.version)} &middot; Created by <a href="https://shahvatsal.com" rel="noopener">Vatsal Shah</a> &middot; Apache-2.0 &middot; <a href="#" id="consent-reopen">Cookie settings</a> &middot; <a href="${REPO}/blob/main/documents/rachnasutra/${d.file}" rel="noopener">Edit this page on GitHub</a></div>
 </footer>
 <dialog id="lightbox" aria-label="Enlarged image"><button class="lb-close" aria-label="Close enlarged image">&times;</button><div class="lb-body"></div></dialog>
+<div id="consent" class="consent" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-text" hidden>
+  <div class="consent-in">
+    <p id="consent-title"><strong>Optional visit count</strong></p>
+    <p id="consent-text">This docs site can use Google Tag Manager (<code>GTM-5B9T9DKQ</code>) and Google Analytics 4 (<code>G-NCE7N2K8JZ</code>) to count page views. The CLI still sends nothing. Decline keeps the trackers off. More: <a href="https://github.com/shahvatsalofficial/rachnasutra/blob/main/PRIVACY.md">privacy</a>.</p>
+    <div class="consent-actions">
+      <button type="button" id="consent-accept" class="consent-accept">Accept</button>
+      <button type="button" id="consent-decline" class="consent-decline">Decline</button>
+    </div>
+  </div>
+</div>
 <script>window.__DOCS_INDEX__=${JSON.stringify(searchIndex).replace(/</g, '\\u003c')};</script>
 <script>${JS}</script>
 </body>

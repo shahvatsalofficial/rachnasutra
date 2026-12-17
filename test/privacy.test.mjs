@@ -51,15 +51,22 @@ test('only browser mode imports a network module', async () => {
 // something the browser loads by itself; ordinary links and canonical addresses are not loaded
 const REMOTE = /<(?:script|img|iframe|source|video|audio|embed)\b[^<>]*\ssrc(?:set)?\s*=\s*["']?(?:https?:)?\/\/|<link\b(?![^<>]*rel=["']canonical)[^<>]*\shref\s*=\s*["']?(?:https?:)?\/\/|@import[^;]{0,200}\/\/|url\(\s*["']?(?:https?:)?\/\//i;
 
-test('reports and the documentation site load nothing from another server', async () => {
+test('reports and the documentation HTML load nothing from another server until consent', async () => {
   assert.match('<img src="https://x.example/a.png">', REMOTE);
   assert.doesNotMatch(renderHtml(await runAudit(path.join(REPO, 'fixtures', 'good-ui'))), REMOTE);
   const site = path.join(REPO, 'documents', 'rachnasutra', 'html');
   for (const name of await readdir(site)) {
     if (!name.endsWith('.html')) continue;
     // code samples are escaped, so only real markup can match
+    // Google scripts are injected by docs-script.js after Accept, not as static tags
     assert.doesNotMatch(await readFile(path.join(site, name), 'utf8'), REMOTE, name);
   }
+  const script = await readFile(path.join(REPO, 'scripts', 'docs-script.js'), 'utf8');
+  assert.match(script, /GTM-5B9T9DKQ/);
+  assert.match(script, /G-NCE7N2K8JZ/);
+  assert.match(script, /rs-analytics/);
+  assert.match(script, /consent-accept/);
+  assert.match(await readFile(path.join(REPO, 'PRIVACY.md'), 'utf8'), /GTM-5B9T9DKQ/);
 });
 
 test('every audit report states its limits, version, rule set and date', async () => {

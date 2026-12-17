@@ -15,6 +15,8 @@ Each word in one plain sentence, with an example.
 | axe | A popular free accessibility checker that runs in a browser | Browser mode can run axe-core |
 | WAVE | Another free accessibility checker, made by WebAIM | You add it to your browser |
 | Lighthouse | A checker from Google built into Chrome | It reports on speed and accessibility |
+| Google Analytics | A Google service that counts visits to a website | The RachnaSutra docs site uses it only after you Accept |
+| Google Tag Manager | A Google tool that loads tags such as Analytics | The docs site uses container GTM-5B9T9DKQ only after you Accept |
 | ACR | Accessibility Conformance Report, a document saying how a product meets a standard | A buyer asks for one; RachnaSutra does not write it for you |
 | VPAT | The common blank form used to write an ACR | Vendors fill it in by hand |
 | Finding | One problem the tool reports | "Image has no alt attribute" at `index.html:11` |

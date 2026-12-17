@@ -4,6 +4,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+- The GitHub Pages docs site shows a consent bar. Accept loads Google Tag Manager `GTM-5B9T9DKQ` and Google Analytics 4 `G-NCE7N2K8JZ`. Decline keeps them off. The CLI still has no telemetry. Theme and the choice stay in local storage.
 - The validation page now leads with version 0.20.0. The planted-corpus result stays separate from the 0.2.0 ACT tables. ACT precision stays 71% and recall stays 65%. The axe comparison stays 92% / 83% against 81% / 73%. Open gaps stay listed: contrast recall 25%, focus recall 0%, `role="img"` on a div, no independent re-test.
 - The weekly corpus job no longer runs `npm install`. That command dropped Pinned-Dependencies from 9 to 8 on `4891608`. The job re-audits the planted pages with RachnaSutra and reprints the saved axe, Lighthouse and Pa11y columns. The floor stays 7.4. The 2026-12-14 result is unchanged. A local `node benchmarks/corpus-compare.mjs --live --write` still runs the other tools.
 
