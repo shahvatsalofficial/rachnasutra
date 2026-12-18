@@ -55,7 +55,8 @@ test('the README, the docs page and faq.json all come from the one FAQ source', 
   const readme = read('README.md');
   assert.equal(withFaq(readme, faq), readme, 'run npm run docs');
   const page = read(...DOCS, 'html', '14-faq-and-glossary.html');
-  assert.equal([...page.matchAll(/<details id="/g)].length, faq.length);
+  // Match id in any attribute order (<details id=…> or <details class=… id=…>).
+  assert.equal([...page.matchAll(/<details\b[^>]*\bid="/g)].length, faq.length);
   const data = JSON.parse(read(...DOCS, 'html', 'faq.json'));
   assert.deepEqual(data.map((d) => d.question), faq.map((f) => f.question));
   for (const d of data) for (const [, href] of d.answer.matchAll(/\]\(([^)]+)\)/g)) assert.match(href, /^https:\/\//, d.question);
