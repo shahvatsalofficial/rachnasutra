@@ -12,6 +12,8 @@ Thanks for helping. Keep changes small and evidence-backed.
 
 No code? Report a wrong result with a few lines that show it. Questions go to [Discussions](https://github.com/shahvatsalofficial/rachnasutra/discussions); see [SUPPORT.md](SUPPORT.md). Who decides, and the licence of contributions: [GOVERNANCE.md](GOVERNANCE.md).
 
+Do not open an issue that only asks the maintainers to run GitLab, Azure Pipelines, Jenkins, Bitbucket, CircleCI, WSL, pnpm, Yarn or Bun. Those hosts are not in CI. The recipe commands are already tested. Open an issue only when you have a log that shows a command failed.
+
 ## Setup
 
 ```bash

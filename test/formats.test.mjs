@@ -103,6 +103,9 @@ test('cli: every format goes to stdout or to its own file, and the gate exit cod
 
 test('every command in the recipe page runs and writes the file the pipeline reads', () => {
   const page = readFileSync('documents/rachnasutra/27-ci-recipes.md', 'utf8');
+  for (const heading of ['## GitLab', '## Azure Pipelines', '## Jenkins', '## Bitbucket Pipelines', '## CircleCI']) {
+    assert.ok(page.includes(heading), heading);
+  }
   const commands = [...page.matchAll(/npx --yes rachnasutra ([^'|\r\n]+)/g)].map((m) => m[1].trim());
   assert.ok(commands.length >= 8, String(commands.length));
   for (const command of commands) {
