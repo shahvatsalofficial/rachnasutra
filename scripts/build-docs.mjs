@@ -151,6 +151,7 @@ const CSS = readFileSync(path.join(import.meta.dirname, 'docs-style.css'), 'utf8
 const JS = readFileSync(path.join(import.meta.dirname, 'docs-script.js'), 'utf8');
 
 // Each question becomes a <details> accordion. CSS handles open motion; no JS required.
+// Prefer id before class. Sync tests match id in any attribute order (see plain-language.test.mjs).
 function faqDetails(md) {
   const [head, rest] = md.replace(/\r\n/g, '\n').split(/^## Frequently asked questions$/m);
   const blocks = parseFaq(md).map((f) => `<details id="${slug(f.question)}" class="faq-item"><summary>${inline(f.question)}</summary><div class="faq-a"><div><p>${inline(f.answer)}</p></div></div></details>`);
