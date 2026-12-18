@@ -153,7 +153,7 @@ const JS = readFileSync(path.join(import.meta.dirname, 'docs-script.js'), 'utf8'
 // Each question becomes a <details> accordion. CSS handles open motion; no JS required.
 function faqDetails(md) {
   const [head, rest] = md.replace(/\r\n/g, '\n').split(/^## Frequently asked questions$/m);
-  const blocks = parseFaq(md).map((f) => `<details class="faq-item" id="${slug(f.question)}"><summary>${inline(f.question)}</summary><div class="faq-a"><div><p>${inline(f.answer)}</p></div></div></details>`);
+  const blocks = parseFaq(md).map((f) => `<details id="${slug(f.question)}" class="faq-item"><summary>${inline(f.question)}</summary><div class="faq-a"><div><p>${inline(f.answer)}</p></div></div></details>`);
   const after = /^## /m.exec(rest);
   // One contiguous HTML block (no blank lines) so convert() keeps the accordion intact.
   return `${head}## Frequently asked questions\n\n<div class="faq-list">\n${blocks.join('\n')}\n</div>\n\n${after ? rest.slice(after.index) : ''}`;
