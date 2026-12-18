@@ -49,7 +49,7 @@ Do not add an OpenSSF Gold badge. Do not write Scorecard 10. The only Scorecard 
 
 Brand files come from the owner's Google Drive folder `Work / Open-Source / RachnaSutra AI / v2 - creative logo`. Do not redraw the logo. Do not commit a stand-in SVG as the brand. The README and the Pages site use those Drive files for the light lockup, the dark lockup, the mark, the favicon and the social card.
 
-`main` is already protected: the eight `test` checks are required, force-push is off, and deleting the branch is off. Leave `enforce_admins` off so the owner is not locked out. Do not turn on required approving reviews while that would block the owner. `vatsalshah-ai` reviews; they do not merge or release.
+`main` is already protected: the eight `test` checks are required, force-push is off, and deleting the branch is off. Leave `enforce_admins` off so the owner is not locked out. Do not turn on GitHub's required approving reviews while that would block the owner. `vatsalshah-ai` reviews; they do not merge or release. The test job still fails a pull request that would put Code-Review below 3. That pull request needs an approving review from someone other than the author. An admin can still merge without it, and the Scorecard floor on `main` then fails. Do not lower the floor to get past that failure.
 
 ## If something went wrong
 
