@@ -19,7 +19,7 @@ When a Node.js line reaches its end of life, it is dropped in a minor release an
 | Linux (Ubuntu) | Tested on every pull request |
 | Windows | Tested on every pull request |
 | macOS | Expected to work, not tested: the macOS jobs were cancelled by the CI service before they started |
-| Windows Subsystem for Linux | Expected to behave as Linux, not tested |
+| Windows Subsystem for Linux | Expected to behave as Linux. Checked 2026-12-19: WSL is not installed on the maintainer PC. Ubuntu jobs are the Linux test. An issue that only asks for a WSL run, with no failing log, is closed |
 
 ## Browsers
 
@@ -30,7 +30,7 @@ Only browser mode needs one. It uses Chromium through Playwright, checked on Lin
 | Tool | Level |
 |---|---|
 | npm | Tested: the packed package is installed and verified on every pull request |
-| pnpm, Yarn, Bun | Not tested. The package has no runtime dependencies and no install script of its own to run, so please report problems |
+| pnpm, Yarn, Bun | Checked 2026-12-19: none of these tools are installed on the maintainer PC. The package has no runtime dependencies and no install script. npm install of the packed tarball is the tested path. An issue that only asks to try another installer, with no failing log, is closed |
 
 ## Files and paths
 
