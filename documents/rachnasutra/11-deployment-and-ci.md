@@ -140,7 +140,7 @@ The HTML documentation is live at <https://shahvatsalofficial.github.io/rachnasu
 
 | Workflow | Runs on | What fails it |
 |---|---|---|
-| `ci.yml` | pull request, `main` | typecheck, tests, verify, stale HTML docs, broken package. Required to merge |
+| `ci.yml` | pull request, `main` | typecheck, tests, verify, stale HTML docs, broken package, or a pull request that would drop Code-Review below the floor in `docs/scorecard-floor.json`. Required to merge |
 | `codeql.yml` | pull request, `main`, weekly | the analysis cannot run. Findings go to the Security tab |
 | `security.yml` | pull request, `main`, weekly | a new dependency or a locked one with a known moderate or worse vulnerability, or a bad registry signature. zizmor findings go to the Security tab |
 | `quality.yml` | pull request, `main` | an actionlint error, or test coverage under 90% lines, 80% branches or 85% functions |

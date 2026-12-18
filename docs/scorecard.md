@@ -19,7 +19,7 @@ A score of `-1` means the probe did not score the check. The floor keeps `-1`. A
 | Dangerous-Workflow, Token-Permissions, Binary-Artifacts, Dependency-Update-Tool, Security-Policy, Vulnerabilities, Packaging, License, CI-Tests | 10 | Passing on this scan |
 | Pinned-Dependencies | 9 | Actions are pinned to a commit. One `npm install` of the packed tarball in `ci.yml` is not pinned by hash. The corpus workflow must not add a second `npm install` |
 | SAST | 9 | CodeQL is detected. 27 of 30 commits were scanned |
-| Code-Review | 3 | 6 of 20 merged changesets had an approving review |
+| Code-Review | 3 | Integer score is `10 * approved / changesets` over the last 30 commits. A different person must approve or merge. An approved bot changeset is ignored. A self-merge does not count. The 2026-12-14 public result was 6/20, score 3. The push of `c90288b` on 2026-12-18 was 3/21, score 1, so the overall score fell to 7.2. Four approvals from someone other than the author, on pull requests already in that window, bring the score back to 3 (7/21). The test job rejects a pull request that would leave the score below 3. Do not lower this floor |
 | Maintained | 0 | The project is under 90 days old |
 | Contributors | 0 | Needs contributors from at least three organisations |
 | CII-Best-Practices | 0 | No bestpractices.dev badge. Gold is not claimed |

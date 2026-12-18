@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -38,6 +39,13 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: Code-Review stays at or above the floor
+        if: github.event_name == 'pull_request' && matrix.os == 'ubuntu-latest' && matrix.node == '22'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: node scripts/scorecard-code-review.mjs
       - run: npm run verify
       - name: Generated HTML docs match the Markdown
         run: npm run docs && git diff --exit-code -- documents/rachnasutra/html
