@@ -119,6 +119,25 @@ test('every command in the recipe page runs and writes the file the pipeline rea
     const wanted = [...page.matchAll(new RegExp(`${out}/(latest[\\w.]+)`, 'g'))].map((m) => m[1]);
     if (out === 'reports') assert.ok(written.every((f) => wanted.includes(f)), `${command}: ${written}`);
     else assert.deepEqual(written, ['latest.junit.xml'], command);
+    // Stand-in for the host UI. GitLab reads code-quality JSON. Azure, Jenkins, Bitbucket and CircleCI read JUnit XML.
+    if (command.includes('--format gitlab')) {
+      const items = JSON.parse(readFileSync(path.join(dir, out, 'latest.gitlab.json'), 'utf8'));
+      assert.ok(items.length >= 1, command);
+      for (const item of items) {
+        assert.equal(typeof item.description, 'string', command);
+        assert.equal(typeof item.check_name, 'string', command);
+        assert.equal(typeof item.fingerprint, 'string', command);
+        assert.ok(['info', 'minor', 'major', 'critical', 'blocker'].includes(item.severity), command);
+        assert.equal(typeof item.location?.path, 'string', command);
+        assert.ok(item.location.lines.begin >= 1, command);
+      }
+    }
+    if (command.includes('--format junit')) {
+      const xml = readFileSync(path.join(dir, out, 'latest.junit.xml'), 'utf8');
+      assert.match(xml, /<testsuites\b/, command);
+      assert.match(xml, /<testsuite\b/, command);
+      assert.match(xml, /<testcase\b[\s\S]*<failure\b/, command);
+    }
   }
 });
 

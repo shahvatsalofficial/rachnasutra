@@ -26,7 +26,7 @@ For GitHub, GitLab, Azure Pipelines, Jenkins, Bitbucket, CircleCI and reviewdog.
 - Only `junit` and `summary` can say in the file that a scan was partial. For the others, trust the exit code.
 - The tool makes no network call. `npx` needs the network once to fetch the package.
 
-The commands below are run by this project's tests (`test/formats.test.mjs`). The pipeline files around them are not run on GitLab, Azure, Jenkins, Bitbucket or CircleCI. Those services are not in this repository. An issue that only asks the maintainers to run a recipe on the real service, with no log that shows a command failed, is closed.
+The commands below are run by this project's tests (`test/formats.test.mjs`). That test is the stand-in for the host page. It checks GitLab code-quality JSON (description, check name, fingerprint, severity, path, line). It checks that Azure, Jenkins, Bitbucket and CircleCI would see a JUnit `<testsuites>` file with a `<failure>`. The test does not open those websites. Those accounts are not in this repository. An issue that only asks for a login to the real service, with no log that shows a command failed, is closed.
 
 ## GitLab
 
