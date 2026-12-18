@@ -11,14 +11,28 @@
 
   var side = document.getElementById('sidebar');
   var btn = document.querySelector('.menu-btn');
-  function closeNav() { if (side && side.classList.contains('open')) { side.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } }
+  var backdrop = document.querySelector('.sidebar-backdrop');
+  if (!backdrop && side && side.parentNode) {
+    backdrop = document.createElement('button');
+    backdrop.type = 'button';
+    backdrop.className = 'sidebar-backdrop';
+    backdrop.setAttribute('aria-label', 'Close navigation');
+    side.parentNode.insertBefore(backdrop, side);
+  }
+  function setNav(open) {
+    if (!side || !btn) return;
+    side.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    if (backdrop) backdrop.classList.toggle('show', open);
+  }
+  function closeNav() { setNav(false); }
   if (btn && side) {
     btn.addEventListener('click', function () {
-      var open = side.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(open));
+      setNav(!side.classList.contains('open'));
     });
     side.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });
   }
+  if (backdrop) backdrop.addEventListener('click', closeNav);
 
   document.querySelectorAll('pre.code').forEach(function (pre) {
     var b = document.createElement('button');
