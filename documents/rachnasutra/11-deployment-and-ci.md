@@ -147,7 +147,7 @@ The HTML documentation is live at <https://shahvatsalofficial.github.io/rachnasu
 | `scorecard.yml` | pull request, `main`, weekly | the analysis cannot run. On `main` and weekly, the overall score or any check below `docs/scorecard-floor.json` also fails. A pull-request probe is not the floor, because it omits checks. The test job rejects a commit that lowers the floor file. A score of 8 or higher is not required |
 | `browser.yml`, `docker.yml` | `main`, manual | browser mode or the image build breaks |
 
-Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates.
+Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates. A patch or minor Dependabot pull request is set to auto-merge after the required checks pass. A major bump, a `0.x` minor bump, or a change outside the lockfile, `package.json` and workflow pins stays open.
 
 ## Release and distribution
 
