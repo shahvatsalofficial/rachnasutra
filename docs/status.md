@@ -21,6 +21,7 @@ Last updated for 0.20.0. Statuses: **implemented** (code + test), **adapter** (f
 | Error codes, `--quiet`, `completion` | implemented | `RS-E###` on every error; bash, zsh, fish and PowerShell scripts. No colour or cursor codes are ever printed |
 | Privacy and hostile-file limits | implemented | no network in static mode (tested); per-file time limit; size and total limits; partial scans never pass a gate |
 | CodeQL, dependency review, audit, zizmor, actionlint, coverage floor | implemented | `.github/workflows/`; only the eight `test` jobs are required to merge |
+| Dependabot npm auto-merge | implemented | Patch or minor lockfile and `package.json` bumps only. Workflow pin changes stay open. |
 | 13 Agent Skills | implemented | structure validated by `verify` |
 | Install / uninstall adapters | implemented | hash-tracked, backup on conflict |
 | Claude Code, Cursor, Codex, Copilot hosts | adapter | not smoke-tested in live hosts |
