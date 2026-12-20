@@ -2,7 +2,7 @@
 // Copyright 2026 Vatsal Shah
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { isSafeBump, reviewDependabotDiff } from '../scripts/dependabot-automerge.mjs';
+import { isSafeBump, needsWorkflowToken, reviewDependabotDiff } from '../scripts/dependabot-automerge.mjs';
 
 test('patch and ordinary minor bumps are safe, major and 0.x minor are not', () => {
   assert.equal(isSafeBump('1.65.2', '1.66.0'), true);
@@ -50,4 +50,6 @@ test('a pinned action patch is allowed', () => {
     '+      - uses: github/codeql-action/init@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb # v4.39.6',
   ].join('\n');
   assert.equal(reviewDependabotDiff(['.github/workflows/codeql.yml'], workflow).ok, true);
+  assert.equal(needsWorkflowToken(['.github/workflows/codeql.yml']), true);
+  assert.equal(needsWorkflowToken(['package-lock.json']), false);
 });

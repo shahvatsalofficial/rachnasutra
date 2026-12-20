@@ -99,6 +99,11 @@ export function reviewDependabotDiff(files, diff) {
   return { ok: true, reason: 'patch or minor dependency bump' };
 }
 
+/** GITHUB_TOKEN cannot merge a pull request that changes a workflow file. */
+export function needsWorkflowToken(files) {
+  return files.some((file) => file.startsWith('.github/workflows/'));
+}
+
 function splitPin(pin) {
   const at = pin.lastIndexOf('@');
   return [pin.slice(0, at), pin.slice(at + 1)];
@@ -118,11 +123,18 @@ function main() {
     console.log('skip: pull request is not from dependabot[bot]');
     return;
   }
-  const files = JSON.parse(gh(['api', `repos/${repo}/pulls/${number}/files`, '--paginate'])).map((file) => file.filename);
+  const files = gh(['api', `repos/${repo}/pulls/${number}/files`, '--paginate', '--jq', '.[].filename'])
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
   const diff = gh(['pr', 'diff', String(number), '--repo', repo]);
   const review = reviewDependabotDiff(files, diff);
   if (!review.ok) {
     console.log(`skip: ${review.reason}`);
+    return;
+  }
+  if (needsWorkflowToken(files)) {
+    console.log('skip: workflow file change needs a token with workflow permission');
     return;
   }
   const sha = pr.head?.sha;
