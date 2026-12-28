@@ -3,9 +3,13 @@ description: Delete unused files and keep the logo on the README and the docs si
 alwaysApply: true
 ---
 
+Every terminal command must finish within 1-2 minutes. Split longer work. Stop a hung command at 2 minutes.
+
 Follow the repository hygiene section in `AGENTS.md` and `.agents/skills/repo-hygiene/SKILL.md`.
 
 - Delete a file in the same change once the build, the tests and the docs no longer need it.
 - Do not commit scratch, tmp, reports, coverage, dist or env files.
 - `README.md` and the GitHub Pages HTML keep `assets/logo.svg`.
 - Do not hard-code a test count you did not just measure.
+
+Track work in JIRA project `OSC` only. Do not use ClickUp. Do not paste steering into JIRA.

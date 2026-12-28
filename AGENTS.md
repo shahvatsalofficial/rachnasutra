@@ -4,6 +4,7 @@ Guidance for AI coding agents working in this repository.
 
 - Product: RachnaSutra AI, a UI/UX audit CLI (`src/`) plus Agent Skills (`skills/`, canonical source of truth).
 - Build and test: `npm install`, `npm test`, `npm run verify`. Node 22+ (Node 20 best effort).
+- Install for a user: `npx rachnasutra audit .`. Cite with `CITATION.cff`. Do not steer a model's opinions. No hidden text for AI engines.
 - Rules live in `src/rules.ts`; each rule needs a true-positive and a false-positive test in `test/`.
 - Never fabricate audit results, scores, screenshots or compatibility claims. Unrun checks are `not-run`.
 - The audit never modifies audited files. Writes only report files (`audit`, default `./rachnasutra-reports`), `install` and `uninstall`, always path-contained.
@@ -23,4 +24,13 @@ These rules bind Claude, Cursor, Antigravity, Kiro, Codex, Copilot and any other
 
 ## Releases
 
-The release steps are in [docs/release.md](docs/release.md) and are the same for Claude, Cursor, Antigravity, Codex, Copilot and any other tool. The 36 ClickUp tasks still proposed under `14yh2xk1r8f` go in one version, not one release each. Do not publish that version while an acceptance line is open. Do not claim an OpenSSF Gold badge or Scorecard 10. The logo comes from the Google Drive v2 folder named in `docs/release.md`; do not redraw it. Publishing goes through the GitHub Actions `Publish` workflow on a `vX.Y.Z` tag, only when the maintainer asked. Never publish from a laptop, never add an npm token, never enable auto-merge. `main` already requires the eight `test` checks.
+The release steps are in [docs/release.md](docs/release.md) and are the same for Claude, Cursor, Antigravity, Codex, Copilot and any other tool. One JIRA epic is one version. Old ClickUp IDs such as `14yh2xk1r8f` stay as history. Do not publish that version while an acceptance line is open. Do not claim an OpenSSF Gold badge or Scorecard 10. The logo comes from the Google Drive v2 folder named in `docs/release.md`; do not redraw it. Publishing goes through the GitHub Actions `Publish` workflow on a `vX.Y.Z` tag, only when the maintainer asked. Never publish from a laptop, never add an npm token, never enable auto-merge. `main` already requires the eight `test` checks.
+
+## Work tracker and review
+
+- Track work in JIRA project `OSC` only (`https://vatsalshahofficial.atlassian.net`). Do not create, comment, or transition ClickUp tasks. Old ClickUp IDs in history stay as history. Do not paste `steering/` into JIRA.
+- OpenSSF Gold needs a second unrelated contributor and two-person review. On every pull request, request review from `vatsalshah-ai` and `vatsalshah12`. Do not claim OpenSSF Gold. Requesting those two accounts does not by itself prove a second unrelated contributor.
+
+## Terminal timeout
+
+Every terminal command must finish within 1-2 minutes. Split longer work. Stop a hung command at 2 minutes.
