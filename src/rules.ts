@@ -923,15 +923,20 @@ export function runRules(ctx: RuleCtx): RawHit[] {
         unmeasured(`${d.file.rel}:${lineAt(d.text, m.index)}`);
         continue;
       }
-      if (ratio < 4.5) {
+      const fs = /font-size\s*:\s*(\d+(?:\.\d+)?)px/.exec(body);
+      const bold = /font-weight\s*:\s*(bold|[6-9]00)/.test(body);
+      const size = fs ? parseFloat(fs[1]) : 16;
+      const large = size >= 24 || (bold && size >= 18.66);
+      const need = large ? 3 : 4.5;
+      if (ratio < need) {
         push(mk(d, m.index, {
-          rule: 'RS-A11Y-013', category: 'accessibility', title: `Text contrast ${ratio.toFixed(2)}:1 is below 4.5:1 (${fg[1]} on ${bg[1]})`,
+          rule: 'RS-A11Y-013', category: 'accessibility', title: `Text contrast ${ratio.toFixed(2)}:1 is below ${need}:1 (${fg[1]} on ${bg[1]})`,
           severity: ratio < 3 ? 'high' : 'medium', confidence: 'high',
           criterion: 'WCAG 2.2: 1.4.3 Contrast (Minimum)',
           user_impact: 'Low-vision users and anyone in bright light may be unable to read this text.',
-          recommended_fix: 'Darken the text or lighten the background until the ratio is at least 4.5:1 (3:1 for large text).',
+          recommended_fix: `Darken the text or lighten the background until the ratio is at least ${need}:1.`,
           verification: 'Re-run the audit; spot-check the rendered colour pair with a contrast tool.',
-          limitations: 'Measured from literal inline declarations. Large-text exemption is not applied to inline styles.',
+          limitations: 'Measured from literal inline declarations. The large-text exemption (3:1 for ≥24px or ≥18.66px bold) is applied to inline styles.',
         }));
       }
     }

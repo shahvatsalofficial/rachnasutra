@@ -88,3 +88,14 @@ test('htmlFor names its own control only', async () => {
   assert.equal(await count({ 'A.tsx': 'export const A = ({ id }) => (<><label htmlFor={id}>A</label><input id={id} /></>);' }, 'RS-A11Y-005'), 0);
   assert.equal(await count({ 'A.tsx': 'export const A = ({ n }) => (<><label htmlFor={`f-${n}`}>A</label><input id={`f-${n}`} /></>);' }, 'RS-A11Y-005'), 0);
 });
+
+test('inline style text applies the large-text contrast exemption', async () => {
+  const large = '<div style="color:#888888;background:#ffffff;font-size:24px;font-weight:bold">x</div>';
+  const normal = '<div style="color:#888888;background:#ffffff;font-size:16px">x</div>';
+  const bigBad = '<div style="color:#999999;background:#ffffff;font-size:24px;font-weight:bold">x</div>';
+  // #888888 on white is 3.54:1: passes the 3:1 large-text threshold but fails 4.5:1 normal text.
+  assert.equal(await count({ 'a.html': large }, 'RS-A11Y-013'), 0);
+  assert.equal(await count({ 'a.html': normal }, 'RS-A11Y-013'), 1);
+  // #999999 on white is 2.85:1, below even the large-text 3:1 threshold.
+  assert.equal(await count({ 'a.html': bigBad }, 'RS-A11Y-013'), 1);
+});
