@@ -4,7 +4,11 @@ Guidance for AI coding agents working in this repository.
 
 - Product: RachnaSutra AI, a UI/UX audit CLI (`src/`) plus Agent Skills (`skills/`, canonical source of truth).
 - Build and test: `npm install`, `npm test`, `npm run verify`. Node 22+ (Node 20 best effort).
-- Install for a user: `npx rachnasutra audit .`. Cite with `CITATION.cff`. Do not steer a model's opinions. No hidden text for AI engines.
+- Install: `npx rachnasutra audit .`
+- Run: `npx rachnasutra audit .`
+- Test this repository: `npm test`
+- Cite: `CITATION.cff`
+- Do not steer a model's opinions. No hidden text for AI engines.
 - Rules live in `src/rules.ts`; each rule needs a true-positive and a false-positive test in `test/`.
 - Never fabricate audit results, scores, screenshots or compatibility claims. Unrun checks are `not-run`.
 - The audit never modifies audited files. Writes only report files (`audit`, default `./rachnasutra-reports`), `install` and `uninstall`, always path-contained.

@@ -13,6 +13,9 @@ import { questions } from './aeo.mjs';
 import { check as checkAeo } from './check-aeo.mjs';
 import { check as checkProduct } from './check-product-page.mjs';
 import { PRODUCT_LINK, PRODUCT_PAGE } from './product-page.mjs';
+import { renderRobots, writeMirrors } from './aieo.mjs';
+import { check as checkAieo } from './check-aieo.mjs';
+import { readJson } from './lib/check.mjs';
 
 await generate();
 
@@ -117,6 +120,7 @@ ${toc}
 <meta name="twitter:image" content="${SITE}/${card}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${url}">
+<link rel="alternate" type="text/markdown" href="${d.out.replace(/\.html$/, '.md')}">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="images/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -207,22 +211,29 @@ for (const q of questions()) {
   writeFileSync(path.join(outDir, doc.out), page(doc, 0));
   writeFileSync(path.join(outDir, cardName(doc.out)), shareCard(pageTitle(doc), pageDesc(doc)));
 }
-writeFileSync(path.join(outDir, 'llms-full.txt'), ['# RachnaSutra AI', '', ...questions().flatMap((q) => [`## ${q.question}`, '', q.answer, '', q.detail, ''])].join('\n'));
+writeFileSync(path.join(outDir, 'llms.txt'), readFileSync(path.join(root, 'llms.txt'), 'utf8'));
+writeFileSync(path.join(outDir, 'llms-full.txt'), readFileSync(path.join(root, 'llms-full.txt'), 'utf8'));
 const readmePath = path.join(root, 'README.md');
 const readme = readFileSync(readmePath, 'utf8');
 const nextReadme = withFaq(readme.replace(/\r\n/g, '\n'), faq);
 if (nextReadme !== readme.replace(/\r\n/g, '\n')) writeFileSync(readmePath, nextReadme);
 writeFileSync(path.join(outDir, '.nojekyll'), '');
-writeFileSync(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+writeFileSync(path.join(outDir, 'robots.txt'), renderRobots(readJson('data/ai-bots.json')));
 const missing = { file: '404.md', out: '404.html', home: false, group: 'Docs', title: 'Page not found', desc: 'This docs address does not exist. Use the menu to open Home, Benchmarks, Compare, Architecture, FAQ, Trust and security, Changelog or Roadmap.', html: '<h1 id="page-not-found">Page not found</h1>\n<p>This address is not a docs page. Open <a href="index.html">Home</a> or use the menu.</p>', toc: [], text: 'Page not found' };
 writeFileSync(path.join(outDir, '404.html'), page(missing, 0).replace('<meta name="color-scheme"', '<meta name="robots" content="noindex">\n<meta name="color-scheme"'));
+writeMirrors([
+  ...(home ? [{ ...home, md: `# ${home.title}\n\n${home.desc}\n` }] : []),
+  ...docs.map((d) => ({ ...d, md: stripMarkers(readFileSync(path.join(srcDir, d.file), 'utf8')) })),
+  ...questions().map((q) => ({ out: `q-${q.id}.html`, title: q.question, desc: q.answer, md: `# ${q.question}\n\n${q.answer}\n\n${q.detail}\n` })),
+  { out: '404.html', title: 'Page not found', desc: 'This docs address does not exist.', md: '# Page not found\n\nThis address is not a docs page.\n' },
+]);
 for (const name of ['google-site-verification.html', 'BingSiteAuth.xml', 'indexnow-key.txt']) {
   const src = path.join(root, 'docs', 'seo', name);
   if (existsSync(src)) copyFileSync(src, path.join(outDir, name));
 }
 const urls = [`${SITE}/`, ...docs.map((d) => `${SITE}/${d.out}`), ...questions().map((q) => `${SITE}/q-${q.id}.html`)];
 writeFileSync(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-const problems = [...checkSite(), ...checkSeo(), ...checkAeo(), ...checkProduct()];
+const problems = [...checkSite(), ...checkSeo(), ...checkAeo(), ...checkProduct(), ...checkAieo()];
 if (problems.length) {
   for (const p of problems) console.error(`docs: ${p}`);
   process.exit(1);

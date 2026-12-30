@@ -44,7 +44,7 @@ export function checkDocs(r, version, root) {
     if (older && !got.includes(`Measured on version ${r.version}`)) errors.push(`${file}: older results need the label "Measured on version ${r.version}"`);
     if (got !== body.trim()) errors.push(`${file}: benchmark numbers differ from bench/results.json`);
     if (file === PAGE || file === 'README.md') {
-      const outside = text.replace(/<!-- gen:([\w-]+) -->[\s\S]*?<!-- \/gen:\1 -->/g, '');
+      const outside = text.replace(/<!-- gen:([\w-]+) -->[\s\S]*?<!-- \/gen:\1 -->/g, '').replace(/<!-- faq:start[\s\S]*?<!-- faq:end -->/g, '');
       for (const line of outside.split('\n')) if (/\b(ACT|axe-core)\b/.test(line) && /\d+%/.test(line)) errors.push(`${file}: hand-written benchmark number: ${line.slice(0, 80)}`);
     }
   }

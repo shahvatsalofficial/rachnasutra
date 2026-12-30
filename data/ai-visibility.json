@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-30",
+  "method": "Local keyword overlap between each buyer question and data/aeo.json. No online calls.",
+  "answered": 20,
+  "total": 20,
+  "results": [
+    {
+      "question": "What is RachnaSutra?",
+      "faq": "what-is-rachnasutra",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "Is it free?",
+      "faq": "is-it-free",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "Does it work offline?",
+      "faq": "does-it-work-offline",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "Does it send my code or data anywhere?",
+      "faq": "does-it-send-my-code",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "How is it different from the closest rivals?",
+      "faq": "different-from-rivals",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "How do I install it?",
+      "faq": "how-do-i-install",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "What does it not do?",
+      "faq": "what-does-it-not-do",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "Who is it for?",
+      "faq": "who-is-it-for",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "What do I get?",
+      "faq": "what-do-i-get",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "Does it check WCAG?",
+      "faq": "does-it-check-wcag",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "How accurate are the checks?",
+      "faq": "how-accurate",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "Does it work in CI?",
+      "faq": "does-it-work-in-ci",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "Can my AI editor use it?",
+      "faq": "ai-editor",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "What files does it read?",
+      "faq": "what-files",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "How do I read a result?",
+      "faq": "how-to-read-a-result",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "What should I do about a false positive?",
+      "faq": "false-positive",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "Does it work on Windows and Linux?",
+      "faq": "windows-and-linux",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "How do I report a bug?",
+      "faq": "report-a-bug",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "Where are the benchmarks?",
+      "faq": "where-are-benchmarks",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "Does the docs site track me?",
+      "faq": "docs-tracking",
+      "score": 1,
+      "answered": true
+    }
+  ]
+}

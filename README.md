@@ -19,6 +19,19 @@
 
 RachnaSutra AI is an offline UI/UX audit and accessibility audit for front-end teams. You get a report with the file, the line and the fix, plus a CI gate that fails only on confirmed problems.
 
+<!-- gen:facts -->
+| Fact | Value |
+|---|---|
+| What | Offline UI/UX audit and accessibility audit for front-end code |
+| Who | Front-end developers, designers who read reports, and teams that want a CI gate |
+| Licence | Apache-2.0 |
+| Version | 0.21.0 |
+| Offline | Yes. A static audit reads local files and makes no network call. |
+| Last release | 0.20.0 on 2026-12-14 |
+
+Offline UI/UX and accessibility audit for front-end code. No API key.
+<!-- /gen:facts -->
+
 ![Sample audit report](https://shahvatsalofficial.github.io/rachnasutra/images/report-desktop.png)
 
 Install and run, in one line: `npx rachnasutra audit .`

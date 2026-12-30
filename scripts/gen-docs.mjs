@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
 // Fills generated blocks in the Markdown sources before the HTML site is built.
-import { blocks as benchBlocks, charts as benchCharts, llmLine } from '../bench/docs.mjs';
+import { blocks as benchBlocks, charts as benchCharts } from '../bench/docs.mjs';
 import { blocks as compareBlocks, charts as compareCharts } from '../bench/compare-docs.mjs';
 import { COUNT_FILES, blocks as archBlocks, diagrams, facts, moduleMap, syncCount } from './architecture.mjs';
 import { build as buildFlows } from './build-flows.mjs';
 import { DOCS, fill, json, read, readJson, write } from './lib/check.mjs';
 import { CHANGELOG_PAGE, changelogPage, readmeMenu } from './site.mjs';
 import { INDEX, blocks as siteBlocks, index as siteIndex } from './site-data.mjs';
+import { applyAieo } from './aieo.mjs';
 
 // Pins for the copy-paste example. Kept apart from the workflows so a
 // Dependabot update to a workflow does not make the generated docs stale.
@@ -61,8 +62,6 @@ export function generate() {
   const bench = readJson('bench/results.json');
   for (const [f, n, b] of benchBlocks(bench)) put(f, n, b);
   for (const [f, svg] of Object.entries(benchCharts(bench))) write(f, svg);
-  write('llms.txt', read('llms.txt').replace(/^- Benchmark: .*$/m, () => llmLine(bench)));
-
   const compare = readJson('bench/comparison.json');
   for (const [f, n, b] of compareBlocks(compare)) put(f, n, b);
   for (const [f, svg] of Object.entries(compareCharts(compare))) write(f, svg);
@@ -79,4 +78,5 @@ export function generate() {
 
   write(CHANGELOG_PAGE, changelogPage(read('CHANGELOG.md')));
   put('README.md', 'site-menu', `**Live site:** ${readmeMenu()}`);
+  applyAieo();
 }

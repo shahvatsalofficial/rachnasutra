@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.shahvatsalofficial/rachnasutra",
+  "description": "Offline UI/UX and accessibility audit for front-end code. No API key.",
+  "repository": {
+    "url": "https://github.com/shahvatsalofficial/rachnasutra",
+    "source": "github"
+  },
+  "websiteUrl": "https://shahvatsalofficial.github.io/rachnasutra/",
+  "version": "0.21.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "rachnasutra",
+      "version": "0.21.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

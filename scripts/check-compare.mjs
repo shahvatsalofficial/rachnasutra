@@ -68,7 +68,8 @@ export function checkDocs(c, root) {
       if (/\b(better|best)\b/i.test(line)) errors.push(`${file}: unmeasured claim: ${line.slice(0, 80)}`);
     }
   }
-  for (const line of rest['README.md'].split('\n')) {
+  const readmeOutsideFaq = rest['README.md'].replace(/<!-- faq:start[\s\S]*?<!-- faq:end -->/g, '');
+  for (const line of readmeOutsideFaq.split('\n')) {
     if (names.some((n) => line.includes(n)) && /\b(better|best)\b/i.test(line) && !outside[1][1].includes(line)) errors.push(`README.md: unmeasured claim: ${line.slice(0, 80)}`);
   }
   for (const [f, svg] of Object.entries(charts(c))) if (!has(f, root) || read(f, root) !== svg) errors.push(`${f}: chart is not generated from ${FILE}`);

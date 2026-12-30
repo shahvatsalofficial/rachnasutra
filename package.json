@@ -141,7 +141,8 @@
     "check:repo-metadata": "node scripts/check-repo-metadata.mjs",
     "repo-metadata:apply": "node scripts/apply-repo-metadata.mjs",
     "check:aeo": "node scripts/check-aeo.mjs",
-    "check:product-page": "node scripts/check-product-page.mjs"
+    "check:product-page": "node scripts/check-product-page.mjs",
+    "check:aieo": "node scripts/check-aieo.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",
@@ -151,5 +152,6 @@
     "playwright": "^1.56.1",
     "typescript": "^7.0.2"
   },
-  "productPage": "https://shahvatsal.com/open-source/rachnasutra"
+  "productPage": "https://shahvatsal.com/open-source/rachnasutra",
+  "mcpName": "io.github.shahvatsalofficial/rachnasutra"
 }

@@ -8,6 +8,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 What changed for me: the GitHub Action now runs in any project.
 
+- `llms.txt`, `llms-full.txt`, Markdown mirrors, crawler rules and the facts block are generated from the data files. A weekly workflow scores 20 buyer questions locally and stays report only.
 - README, the docs home, the docs footer and llms.txt link to the RachnaSutra product page. The URL is kept in `scripts/product-page.mjs`. A weekly workflow reports whether that page answers.
 - Answer pages now cover the questions people ask before they install. Each answer starts with 40 to 60 words, carries a date, and uses benchmark numbers only from the data files. `faq.json`, the README FAQ and `llms-full.txt` use the same questions.
 - GitHub About text, homepage and topics are stored in `docs/seo/repo-metadata.json`. The README opens with what the tool is, who it is for, and what you get. A 1280x640 social preview is in `docs/brand/`. A release stops when its notes lack a What changed for me line.
