@@ -30,7 +30,7 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 | Browser audit (Playwright), axe-core, Lighthouse | implemented when Playwright is installed | `audit --mode browser` launches Edge or Chromium, writes `screenshot.png`, runs axe-core, and tries Lighthouse. Exit 3 only when the browser cannot start |
 | Screenshot capture, visual baseline/compare | implemented when Playwright is installed | `visual compare` is a pixel diff with `--tolerance` and writes `diff.png`. `--mask` paints selectors flat before the shot. Not a byte compare |
 | `browser-check` | implemented when Playwright is installed | Tab order, keyboard-trap stall, 640px and 320px reflow (200% and 400% of 1280px), reduced motion, forced colors, dark, targets under 24px, one crop |
-| Framework templates | partial | Vue, Svelte, and Astro templates are rewritten before the rules. Angular, Solid, and Qwik stay on the JSX or HTML scan. Bindings are not executed. See `src/frameworks.ts` |
+| Framework templates | partial | Vue, Svelte, and Astro templates are rewritten before the rules. Vue `@click` / `v-on:click` and Angular `(click)` count as click handlers. Style blocks in Vue, Svelte and Astro are scanned. Bindings are not executed. See `src/frameworks.ts` |
 | `history` over saved JSON reports | implemented | Counts, per-rule table, `badge.json`, one-page summary. `--budget` gates high findings. Not a screenshot diff |
 | `compare` of two JSON reports | implemented | Resolved, new, remaining. Content hash. `--pdf` needs Playwright |
 | `support-bundle` and `repro` | implemented | Local zip, redacted config, short file slice. Nothing is uploaded |

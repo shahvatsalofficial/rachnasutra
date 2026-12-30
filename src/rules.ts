@@ -731,7 +731,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
 
     for (const m of t.matchAll(tagRe('div|span|li|p|td|section'))) {
       const a = m[2];
-      if (/\bonclick\s*=|\bonClick\s*=/.test(a) && !hasAttr(a, 'role') && !hasAttr(a, 'tabindex') && !hasAttr(a, 'tabIndex')) {
+      if (/\bonclick\s*=|\bonClick\s*=|@click(?:\.[\w-]+)*\s*=|\bv-on:click(?:\.[\w-]+)*\s*=|\(click\)\s*=/.test(a) && !hasAttr(a, 'role') && !hasAttr(a, 'tabindex') && !hasAttr(a, 'tabIndex')) {
         push(mk(d, m.index, {
           rule: 'RS-A11Y-007', category: 'accessibility', title: `Click handler on non-interactive <${m[1]}> without role or tabindex`, severity: 'high', confidence: 'high',
           criterion: 'WCAG 2.2: 2.1.1 Keyboard, 4.1.2 Name, Role, Value',

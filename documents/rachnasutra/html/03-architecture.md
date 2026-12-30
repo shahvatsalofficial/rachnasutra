@@ -10,7 +10,7 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 |---|---|
 | Rules | 57 |
 | Modules in `src` | 48 |
-| Lines of TypeScript | 8,249 |
+| Lines of TypeScript | 8,247 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -57,7 +57,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/cache.ts` | 90 | Content-hash cache for changed files |
 | Engine | `src/color.ts` | 139 | Colour parsing and WCAG contrast ratio |
 | Engine | `src/fix.ts` | 161 | Fix plans and the few safe automatic fixes |
-| Engine | `src/frameworks.ts` | 46 | Rewrite Vue, Svelte and Astro templates before the rules run |
+| Engine | `src/frameworks.ts` | 44 | Rewrite Vue, Svelte and Astro templates before the rules run |
 | Engine | `src/fsutil.ts` | 176 | Bounded, symlink-safe walk, safe path joins and text reading |
 | Engine | `src/i18n-check.ts` | 192 | Language and right-to-left checks |
 | Engine | `src/named-colors.ts` | 28 | CSS named colours |
