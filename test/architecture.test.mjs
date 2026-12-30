@@ -27,7 +27,7 @@ test('the architecture page has every required heading', () => {
   assert.ok(CHECKS.includes('check:architecture'));
   for (const h of HEADINGS) assert.notEqual(section(read(PAGE), h), null, h);
   assert.equal(facts().rules, RULE_CATALOG.length);
-  assert.equal(syncCount('It has 12 rules. Yes, for 14 rules', 57), 'It has 57 rules. Yes, for 14 rules');
+  assert.equal(syncCount('It has 12 rules. Yes, for 14 rules', 60), 'It has 60 rules. Yes, for 14 rules');
 });
 
 test('the architecture check passes clean and fails on planted problems', () => {

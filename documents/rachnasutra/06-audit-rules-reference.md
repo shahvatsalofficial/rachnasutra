@@ -321,6 +321,27 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 - **Fix:** remove `accesskey`, or provide a way to turn it off.
 - **Cannot see:** which letters the person's screen reader already uses.
 
+### RS-A11Y-035 Invalid ARIA role
+
+- **Trigger:** a `role` value that is not in the dated WAI-ARIA 1.2 list in `data/aria.json`.
+- **Why:** assistive technology cannot tell what the control is (4.1.2).
+- **Fix:** use a valid role, or a native HTML element.
+- **Cannot see:** a role supplied only at runtime. Template values such as `role={name}` are skipped.
+
+### RS-A11Y-036 Invalid ARIA attribute or value
+
+- **Trigger:** an `aria-*` name that is not in the dated list, or a value the attribute does not allow.
+- **Why:** assistive technology ignores a misspelled attribute or an illegal value (4.1.2).
+- **Fix:** use a WAI-ARIA attribute and a value from the spec.
+- **Cannot see:** a value supplied only at runtime. `aria-checked={x}` is skipped.
+
+### RS-A11Y-037 Focusable content inside aria-hidden
+
+- **Trigger:** a focusable element, or a focusable child, inside `aria-hidden="true"`.
+- **Why:** keyboard users can land on a control that a screen reader skips (4.1.2, 2.4.3).
+- **Fix:** remove `aria-hidden`, or take the control out of the tab order.
+- **Cannot see:** focus set only by script. Nested custom elements are not expanded.
+
 ### RS-DQ-001 More than one h1
 
 - **Trigger:** two or more `h1` elements in one file.

@@ -1650,6 +1650,142 @@ x
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
 <p><strong>Result:</strong> rule did not fire</p>
+<h2 id="rs-a11y-035-invalid-aria-role">RS-A11Y-035: Invalid ARIA role<a class="anchor" href="#rs-a11y-035-invalid-aria-role" aria-label="Link to this section">#</a></h2>
+<p>Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2.</p>
+<p><strong>Failing input</strong></p>
+<pre class="code" data-lang="html"><code>/* index.html */
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;T&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;div role=&quot;buton&quot;&gt;Save&lt;/div&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><strong>Result:</strong> <code>RS-61673326</code> [high/confirmed] Role &quot;buton&quot; is not a valid ARIA role at <code>index.html:10</code></p>
+<p><strong>Passing input</strong></p>
+<pre class="code" data-lang="html"><code>/* index.html */
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;T&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;div role=&quot;button&quot; tabindex=&quot;0&quot;&gt;Save&lt;/div&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><strong>Result:</strong> rule did not fire</p>
+<h2 id="rs-a11y-036-invalid-aria-attribute-or-value">RS-A11Y-036: Invalid ARIA attribute or value<a class="anchor" href="#rs-a11y-036-invalid-aria-attribute-or-value" aria-label="Link to this section">#</a></h2>
+<p>Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2.</p>
+<p><strong>Failing input</strong></p>
+<pre class="code" data-lang="html"><code>/* index.html */
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;T&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;button aria-expandd=&quot;1&quot;&gt;Menu&lt;/button&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><strong>Result:</strong> <code>RS-011703d5</code> [high/confirmed] aria-expandd is not a valid ARIA attribute at <code>index.html:10</code></p>
+<p><strong>Passing input</strong></p>
+<pre class="code" data-lang="html"><code>/* index.html */
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;T&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;button aria-expanded=&quot;false&quot;&gt;Menu&lt;/button&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><strong>Result:</strong> rule did not fire</p>
+<h2 id="rs-a11y-036-invalid-aria-checked-value-invalid-aria-attribute-or-value">RS-A11Y-036 (invalid aria-checked value): Invalid ARIA attribute or value<a class="anchor" href="#rs-a11y-036-invalid-aria-checked-value-invalid-aria-attribute-or-value" aria-label="Link to this section">#</a></h2>
+<p>Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2.</p>
+<p><strong>Failing input</strong></p>
+<pre class="code" data-lang="html"><code>/* index.html */
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;T&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;div role=&quot;checkbox&quot; aria-checked=&quot;maybe&quot;&gt;On&lt;/div&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><strong>Result:</strong> <code>RS-379c1485</code> [high/confirmed] aria-checked=&quot;maybe&quot; is not a valid value at <code>index.html:10</code></p>
+<p><strong>Passing input</strong></p>
+<pre class="code" data-lang="html"><code>/* index.html */
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;T&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;div role=&quot;checkbox&quot; aria-checked=&quot;false&quot;&gt;On&lt;/div&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><strong>Result:</strong> rule did not fire</p>
+<h2 id="rs-a11y-037-focusable-content-inside-aria-hidden">RS-A11Y-037: Focusable content inside aria-hidden<a class="anchor" href="#rs-a11y-037-focusable-content-inside-aria-hidden" aria-label="Link to this section">#</a></h2>
+<p>Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2, 2.4.3.</p>
+<p><strong>Failing input</strong></p>
+<pre class="code" data-lang="html"><code>/* index.html */
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;T&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;div aria-hidden=&quot;true&quot;&gt;&lt;button&gt;y&lt;/button&gt;&lt;/div&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><strong>Result:</strong> <code>RS-91aef78d</code> [high/confirmed] Focusable content is inside aria-hidden=&quot;true&quot; at <code>index.html:10</code></p>
+<p><strong>Passing input</strong></p>
+<pre class="code" data-lang="html"><code>/* index.html */
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;T&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;div aria-hidden=&quot;true&quot;&gt;&lt;span&gt;y&lt;/span&gt;&lt;/div&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><strong>Result:</strong> rule did not fire</p>
 <h2 id="rs-dq-001-more-than-one-h1">RS-DQ-001: More than one h1<a class="anchor" href="#rs-dq-001-more-than-one-h1" aria-label="Link to this section">#</a></h2>
 <p>Category: content. Default severity: low. Criterion: WCAG 1.3.1.</p>
 <p><strong>Failing input</strong></p>
@@ -1853,14 +1989,14 @@ x
 <p><strong>Result:</strong> rule did not fire</p>
 <h2 id="guards-against-false-positives">Guards against false positives<a class="anchor" href="#guards-against-false-positives" aria-label="Link to this section">#</a></h2>
 <p>These inputs look suspicious but are correct. The rule must stay silent.</p>
-<ul><li><code>RS-A11Y-001</code>: prop spread may supply alt. Result: silent (correct)</li><li><code>RS-A11Y-005</code>: input wrapped by label. Result: silent (correct)</li><li><code>RS-A11Y-005</code>: hidden and submit inputs need no label. Result: silent (correct)</li><li><code>RS-A11Y-007</code>: div with role and tabindex. Result: silent (correct)</li><li><code>RS-A11Y-010</code>: outline none on :focus-visible replacement. Result: silent (correct)</li><li><code>RS-A11Y-013</code>: large text uses 3:1 threshold. Result: silent (correct)</li><li><code>RS-A11Y-013</code>: exactly passing ratio 4.54:1. Result: silent (correct)</li><li><code>RS-RESP-002</code>: width with max-width in same rule. Result: silent (correct)</li><li><code>RS-CONT-001</code>: descriptive link text containing the word here. Result: silent (correct)</li><li><code>RS-MOT-001</code>: no animation at all. Result: silent (correct)</li><li><code>RS-A11Y-004</code>: button with text. Result: silent (correct)</li><li><code>RS-A11Y-001</code>: img named by title is not reported (ACT 23a2a8 passed example). Result: silent (correct)</li><li><code>RS-A11Y-001</code>: img hidden from the accessibility tree. Result: silent (correct)</li><li><code>RS-A11Y-001</code>: role=img hidden from the accessibility tree. Result: silent (correct)</li><li><code>RS-A11Y-016</code>: id inside a code sample. Result: silent (correct)</li><li><code>RS-A11Y-004</code>: hidden button is not rendered. Result: silent (correct)</li><li><code>RS-A11Y-013</code>: text-shadow changes effective contrast, so the pair is not judged. Result: silent (correct)</li><li><code>RS-A11Y-004</code>: name supplied at runtime by data-l10n-id. Result: silent (correct)</li><li><code>RS-A11Y-005</code>: file input nested in a labelled button. Result: silent (correct)</li><li><code>RS-A11Y-008</code>: title may come from a template include. Result: silent (correct)</li><li><code>RS-A11Y-002</code>: &lt;html&gt; inside a code sample is not a document. Result: silent (correct)</li><li><code>RS-A11Y-010</code>: :active selector is not a focus style. Result: silent (correct)</li><li><code>RS-A11Y-010</code>: comment before a nested SCSS selector is not part of the selector. Result: silent (correct)</li><li><code>RS-A11Y-014</code>: pseudo-element is not an interactive target. Result: silent (correct)</li><li><code>RS-A11Y-014</code>: icon inside a larger control. Result: silent (correct)</li><li><code>RS-A11Y-015</code>: main may live in the template content. Result: silent (correct)</li><li><code>RS-A11Y-015</code>: fragment without html or head is not a document. Result: silent (correct)</li><li><code>RS-A11Y-004</code>: button named by a label for=id. Result: silent (correct)</li><li><code>RS-A11Y-010</code>: SCSS interpolation does not hide an :active selector. Result: silent (correct)</li><li><code>RS-A11Y-014</code>: spacer element is not interactive. Result: silent (correct)</li></ul>
+<ul><li><code>RS-A11Y-001</code>: prop spread may supply alt. Result: silent (correct)</li><li><code>RS-A11Y-005</code>: input wrapped by label. Result: silent (correct)</li><li><code>RS-A11Y-005</code>: hidden and submit inputs need no label. Result: silent (correct)</li><li><code>RS-A11Y-007</code>: div with role and tabindex. Result: silent (correct)</li><li><code>RS-A11Y-010</code>: outline none on :focus-visible replacement. Result: silent (correct)</li><li><code>RS-A11Y-013</code>: large text uses 3:1 threshold. Result: silent (correct)</li><li><code>RS-A11Y-013</code>: exactly passing ratio 4.54:1. Result: silent (correct)</li><li><code>RS-RESP-002</code>: width with max-width in same rule. Result: silent (correct)</li><li><code>RS-CONT-001</code>: descriptive link text containing the word here. Result: silent (correct)</li><li><code>RS-MOT-001</code>: no animation at all. Result: silent (correct)</li><li><code>RS-A11Y-004</code>: button with text. Result: silent (correct)</li><li><code>RS-A11Y-036</code>: dynamic aria-checked is not judged. Result: silent (correct)</li><li><code>RS-A11Y-035</code>: dynamic role is not judged. Result: silent (correct)</li><li><code>RS-A11Y-037</code>: hidden input inside aria-hidden is not focusable. Result: silent (correct)</li><li><code>RS-A11Y-001</code>: img named by title is not reported (ACT 23a2a8 passed example). Result: silent (correct)</li><li><code>RS-A11Y-001</code>: img hidden from the accessibility tree. Result: silent (correct)</li><li><code>RS-A11Y-001</code>: role=img hidden from the accessibility tree. Result: silent (correct)</li><li><code>RS-A11Y-016</code>: id inside a code sample. Result: silent (correct)</li><li><code>RS-A11Y-004</code>: hidden button is not rendered. Result: silent (correct)</li><li><code>RS-A11Y-013</code>: text-shadow changes effective contrast, so the pair is not judged. Result: silent (correct)</li><li><code>RS-A11Y-004</code>: name supplied at runtime by data-l10n-id. Result: silent (correct)</li><li><code>RS-A11Y-005</code>: file input nested in a labelled button. Result: silent (correct)</li><li><code>RS-A11Y-008</code>: title may come from a template include. Result: silent (correct)</li><li><code>RS-A11Y-002</code>: &lt;html&gt; inside a code sample is not a document. Result: silent (correct)</li><li><code>RS-A11Y-010</code>: :active selector is not a focus style. Result: silent (correct)</li><li><code>RS-A11Y-010</code>: comment before a nested SCSS selector is not part of the selector. Result: silent (correct)</li><li><code>RS-A11Y-014</code>: pseudo-element is not an interactive target. Result: silent (correct)</li><li><code>RS-A11Y-014</code>: icon inside a larger control. Result: silent (correct)</li><li><code>RS-A11Y-015</code>: main may live in the template content. Result: silent (correct)</li><li><code>RS-A11Y-015</code>: fragment without html or head is not a document. Result: silent (correct)</li><li><code>RS-A11Y-004</code>: button named by a label for=id. Result: silent (correct)</li><li><code>RS-A11Y-010</code>: SCSS interpolation does not hide an :active selector. Result: silent (correct)</li><li><code>RS-A11Y-014</code>: spacer element is not interactive. Result: silent (correct)</li></ul>
 </article>
 <nav class="pager" aria-label="Previous and next">
 <a class="prev" href="06-audit-rules-reference.html"><span>Previous</span>Audit rules reference</a>
 <a class="next" href="22-errors-and-exit-codes.html"><span>Next</span>Errors, exit codes and output modes</a>
 </nav>
 </main>
-<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#rs-a11y-001-image-has-no-alt-attribute">RS-A11Y-001: Image has no alt attribute</a></li><li class="l2"><a href="#rs-a11y-002-document-has-no-lang-attribute">RS-A11Y-002: Document has no lang attribute</a></li><li class="l2"><a href="#rs-a11y-003-viewport-meta-disables-zoom">RS-A11Y-003: Viewport meta disables zoom</a></li><li class="l2"><a href="#rs-a11y-004-button-or-link-has-no-accessible-name">RS-A11Y-004: Button or link has no accessible name</a></li><li class="l2"><a href="#rs-a11y-004-link-button-or-link-has-no-accessible-name">RS-A11Y-004 (link): Button or link has no accessible name</a></li><li class="l2"><a href="#rs-a11y-005-form-control-has-no-programmatic-label">RS-A11Y-005: Form control has no programmatic label</a></li><li class="l2"><a href="#rs-a11y-006-positive-tabindex">RS-A11Y-006: Positive tabindex</a></li><li class="l2"><a href="#rs-a11y-007-click-handler-on-non-interactive-element">RS-A11Y-007: Click handler on non-interactive element</a></li><li class="l2"><a href="#rs-a11y-008-document-has-no-title">RS-A11Y-008: Document has no title</a></li><li class="l2"><a href="#rs-a11y-009-heading-level-skipped">RS-A11Y-009: Heading level skipped</a></li><li class="l2"><a href="#rs-a11y-010-focus-indicator-removed">RS-A11Y-010: Focus indicator removed</a></li><li class="l2"><a href="#rs-a11y-011-hover-styles-without-focus-styles">RS-A11Y-011: Hover styles without focus styles</a></li><li class="l2"><a href="#rs-a11y-012-media-autoplays-without-muted-or-controls">RS-A11Y-012: Media autoplays without muted or controls</a></li><li class="l2"><a href="#rs-a11y-013-text-contrast-below-minimum-measured">RS-A11Y-013: Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-014-interactive-target-below-24x24-css-px">RS-A11Y-014: Interactive target below 24x24 CSS px</a></li><li class="l2"><a href="#rs-a11y-015-no-main-landmark">RS-A11Y-015: No main landmark</a></li><li class="l2"><a href="#rs-a11y-001-role-img-with-no-name-image-has-no-alt-attribute">RS-A11Y-001 (role=img with no name): Image has no alt attribute</a></li><li class="l2"><a href="#rs-a11y-013-tailwind-arbitrary-hex-pair-text-contrast-below-minimum-measured">RS-A11Y-013 (tailwind arbitrary hex pair): Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-013-jsx-style-object-text-contrast-below-minimum-measured">RS-A11Y-013 (jsx style object): Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-013-tailwind-named-colours-text-contrast-below-minimum-measured">RS-A11Y-013 (tailwind named colours): Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-013-tailwind-dark-pair-text-contrast-below-minimum-measured">RS-A11Y-013 (tailwind dark pair): Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-013-scss-variable-pair-text-contrast-below-minimum-measured">RS-A11Y-013 (scss variable pair): Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-013-css-module-file-text-contrast-below-minimum-measured">RS-A11Y-013 (css module file): Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-013-styled-components-template-text-contrast-below-minimum-measured">RS-A11Y-013 (styled-components template): Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-016-duplicate-id">RS-A11Y-016: Duplicate id</a></li><li class="l2"><a href="#rs-a11y-017-frame-has-no-title">RS-A11Y-017: Frame has no title</a></li><li class="l2"><a href="#rs-a11y-018-navigation-with-no-skip-link">RS-A11Y-018: Navigation with no skip link</a></li><li class="l2"><a href="#rs-a11y-019-email-or-telephone-field-has-no-autocomplete">RS-A11Y-019: Email or telephone field has no autocomplete</a></li><li class="l2"><a href="#rs-a11y-020-heading-has-no-text">RS-A11Y-020: Heading has no text</a></li><li class="l2"><a href="#rs-a11y-021-control-border-contrast-below-3-1">RS-A11Y-021: Control border contrast below 3:1</a></li><li class="l2"><a href="#rs-a11y-022-empty-lang-on-a-part-of-the-page">RS-A11Y-022: Empty lang on a part of the page</a></li><li class="l2"><a href="#rs-resp-001-no-viewport-meta-tag">RS-RESP-001: No viewport meta tag</a></li><li class="l2"><a href="#rs-resp-002-fixed-width-can-overflow-narrow-viewports">RS-RESP-002: Fixed width can overflow narrow viewports</a></li><li class="l2"><a href="#rs-resp-003-no-responsive-css-found">RS-RESP-003: No responsive CSS found</a></li><li class="l2"><a href="#rs-vis-001-very-small-text">RS-VIS-001: Very small text</a></li><li class="l2"><a href="#rs-perf-001-image-without-width-and-height">RS-PERF-001: Image without width and height</a></li><li class="l2"><a href="#rs-perf-002-oversized-image-asset">RS-PERF-002: Oversized image asset</a></li><li class="l2"><a href="#rs-mot-001-no-prefers-reduced-motion-handling">RS-MOT-001: No prefers-reduced-motion handling</a></li><li class="l2"><a href="#rs-tok-001-hard-coded-colours-no-design-tokens">RS-TOK-001: Hard-coded colours, no design tokens</a></li><li class="l2"><a href="#rs-cont-001-vague-link-text">RS-CONT-001: Vague link text</a></li><li class="l2"><a href="#rs-cont-002-placeholder-text-present">RS-CONT-002: Placeholder text present</a></li><li class="l2"><a href="#rs-trust-001-urgency-or-scarcity-wording-needs-review">RS-TRUST-001: Urgency or scarcity wording needs review</a></li><li class="l2"><a href="#rs-a11y-002-empty-lang-value-document-has-no-lang-attribute">RS-A11Y-002 (empty lang value): Document has no lang attribute</a></li><li class="l2"><a href="#rs-a11y-008-document-without-a-head-element-document-has-no-title">RS-A11Y-008 (document without a head element): Document has no title</a></li><li class="l2"><a href="#rs-a11y-004-link-whose-only-content-is-an-empty-alt-image-button-or-link-has-no-accessible-name">RS-A11Y-004 (link whose only content is an empty-alt image): Button or link has no accessible name</a></li><li class="l2"><a href="#rs-i18n-001-document-has-mixed-language-and-no-html-lang">RS-I18N-001: Document has mixed language and no html lang</a></li><li class="l2"><a href="#rs-i18n-002-physical-left-or-right-style-in-a-right-to-left-file">RS-I18N-002: Physical left or right style in a right-to-left file</a></li><li class="l2"><a href="#rs-i18n-003-fixed-pixel-width-near-long-text">RS-I18N-003: Fixed pixel width near long text</a></li><li class="l2"><a href="#rs-i18n-004-image-alt-is-a-sentence">RS-I18N-004: Image alt is a sentence</a></li><li class="l2"><a href="#rs-a11y-023-marquee-element">RS-A11Y-023: Marquee element</a></li><li class="l2"><a href="#rs-a11y-024-blinking-text">RS-A11Y-024: Blinking text</a></li><li class="l2"><a href="#rs-a11y-025-autofocus-moves-focus-on-load">RS-A11Y-025: Autofocus moves focus on load</a></li><li class="l2"><a href="#rs-a11y-026-new-window-with-no-warning">RS-A11Y-026: New window with no warning</a></li><li class="l2"><a href="#rs-a11y-027-data-table-has-no-header-cell">RS-A11Y-027: Data table has no header cell</a></li><li class="l2"><a href="#rs-a11y-028-interactive-control-nested-inside-another">RS-A11Y-028: Interactive control nested inside another</a></li><li class="l2"><a href="#rs-a11y-029-image-input-has-no-alt">RS-A11Y-029: Image input has no alt</a></li><li class="l2"><a href="#rs-a11y-030-aria-hidden-on-main-content">RS-A11Y-030: aria-hidden on main content</a></li><li class="l2"><a href="#rs-a11y-031-link-does-not-go-anywhere">RS-A11Y-031: Link does not go anywhere</a></li><li class="l2"><a href="#rs-a11y-032-select-has-no-label">RS-A11Y-032: Select has no label</a></li><li class="l2"><a href="#rs-a11y-033-fieldset-has-no-legend">RS-A11Y-033: Fieldset has no legend</a></li><li class="l2"><a href="#rs-a11y-034-accesskey-can-steal-a-shortcut">RS-A11Y-034: accesskey can steal a shortcut</a></li><li class="l2"><a href="#rs-dq-001-more-than-one-h1">RS-DQ-001: More than one h1</a></li><li class="l2"><a href="#rs-dq-002-justified-text">RS-DQ-002: Justified text</a></li><li class="l2"><a href="#rs-dq-003-font-size-in-points">RS-DQ-003: Font size in points</a></li><li class="l2"><a href="#rs-perf-003-parser-blocking-script-in-the-head">RS-PERF-003: Parser-blocking script in the head</a></li><li class="l2"><a href="#rs-perf-004-large-data-uri-image">RS-PERF-004: Large data-URI image</a></li><li class="l2"><a href="#rs-resp-004-viewport-width-is-a-fixed-pixel-count">RS-RESP-004: Viewport width is a fixed pixel count</a></li><li class="l2"><a href="#rs-mot-002-infinite-animation-and-no-reduced-motion-escape">RS-MOT-002: Infinite animation and no reduced-motion escape</a></li><li class="l2"><a href="#rs-cont-003-image-alt-is-a-file-name">RS-CONT-003: Image alt is a file name</a></li><li class="l2"><a href="#guards-against-false-positives">Guards against false positives</a></li></ul></nav>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#rs-a11y-001-image-has-no-alt-attribute">RS-A11Y-001: Image has no alt attribute</a></li><li class="l2"><a href="#rs-a11y-002-document-has-no-lang-attribute">RS-A11Y-002: Document has no lang attribute</a></li><li class="l2"><a href="#rs-a11y-003-viewport-meta-disables-zoom">RS-A11Y-003: Viewport meta disables zoom</a></li><li class="l2"><a href="#rs-a11y-004-button-or-link-has-no-accessible-name">RS-A11Y-004: Button or link has no accessible name</a></li><li class="l2"><a href="#rs-a11y-004-link-button-or-link-has-no-accessible-name">RS-A11Y-004 (link): Button or link has no accessible name</a></li><li class="l2"><a href="#rs-a11y-005-form-control-has-no-programmatic-label">RS-A11Y-005: Form control has no programmatic label</a></li><li class="l2"><a href="#rs-a11y-006-positive-tabindex">RS-A11Y-006: Positive tabindex</a></li><li class="l2"><a href="#rs-a11y-007-click-handler-on-non-interactive-element">RS-A11Y-007: Click handler on non-interactive element</a></li><li class="l2"><a href="#rs-a11y-008-document-has-no-title">RS-A11Y-008: Document has no title</a></li><li class="l2"><a href="#rs-a11y-009-heading-level-skipped">RS-A11Y-009: Heading level skipped</a></li><li class="l2"><a href="#rs-a11y-010-focus-indicator-removed">RS-A11Y-010: Focus indicator removed</a></li><li class="l2"><a href="#rs-a11y-011-hover-styles-without-focus-styles">RS-A11Y-011: Hover styles without focus styles</a></li><li class="l2"><a href="#rs-a11y-012-media-autoplays-without-muted-or-controls">RS-A11Y-012: Media autoplays without muted or controls</a></li><li class="l2"><a href="#rs-a11y-013-text-contrast-below-minimum-measured">RS-A11Y-013: Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-014-interactive-target-below-24x24-css-px">RS-A11Y-014: Interactive target below 24x24 CSS px</a></li><li class="l2"><a href="#rs-a11y-015-no-main-landmark">RS-A11Y-015: No main landmark</a></li><li class="l2"><a href="#rs-a11y-001-role-img-with-no-name-image-has-no-alt-attribute">RS-A11Y-001 (role=img with no name): Image has no alt attribute</a></li><li class="l2"><a href="#rs-a11y-013-tailwind-arbitrary-hex-pair-text-contrast-below-minimum-measured">RS-A11Y-013 (tailwind arbitrary hex pair): Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-013-jsx-style-object-text-contrast-below-minimum-measured">RS-A11Y-013 (jsx style object): Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-013-tailwind-named-colours-text-contrast-below-minimum-measured">RS-A11Y-013 (tailwind named colours): Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-013-tailwind-dark-pair-text-contrast-below-minimum-measured">RS-A11Y-013 (tailwind dark pair): Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-013-scss-variable-pair-text-contrast-below-minimum-measured">RS-A11Y-013 (scss variable pair): Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-013-css-module-file-text-contrast-below-minimum-measured">RS-A11Y-013 (css module file): Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-013-styled-components-template-text-contrast-below-minimum-measured">RS-A11Y-013 (styled-components template): Text contrast below minimum (measured)</a></li><li class="l2"><a href="#rs-a11y-016-duplicate-id">RS-A11Y-016: Duplicate id</a></li><li class="l2"><a href="#rs-a11y-017-frame-has-no-title">RS-A11Y-017: Frame has no title</a></li><li class="l2"><a href="#rs-a11y-018-navigation-with-no-skip-link">RS-A11Y-018: Navigation with no skip link</a></li><li class="l2"><a href="#rs-a11y-019-email-or-telephone-field-has-no-autocomplete">RS-A11Y-019: Email or telephone field has no autocomplete</a></li><li class="l2"><a href="#rs-a11y-020-heading-has-no-text">RS-A11Y-020: Heading has no text</a></li><li class="l2"><a href="#rs-a11y-021-control-border-contrast-below-3-1">RS-A11Y-021: Control border contrast below 3:1</a></li><li class="l2"><a href="#rs-a11y-022-empty-lang-on-a-part-of-the-page">RS-A11Y-022: Empty lang on a part of the page</a></li><li class="l2"><a href="#rs-resp-001-no-viewport-meta-tag">RS-RESP-001: No viewport meta tag</a></li><li class="l2"><a href="#rs-resp-002-fixed-width-can-overflow-narrow-viewports">RS-RESP-002: Fixed width can overflow narrow viewports</a></li><li class="l2"><a href="#rs-resp-003-no-responsive-css-found">RS-RESP-003: No responsive CSS found</a></li><li class="l2"><a href="#rs-vis-001-very-small-text">RS-VIS-001: Very small text</a></li><li class="l2"><a href="#rs-perf-001-image-without-width-and-height">RS-PERF-001: Image without width and height</a></li><li class="l2"><a href="#rs-perf-002-oversized-image-asset">RS-PERF-002: Oversized image asset</a></li><li class="l2"><a href="#rs-mot-001-no-prefers-reduced-motion-handling">RS-MOT-001: No prefers-reduced-motion handling</a></li><li class="l2"><a href="#rs-tok-001-hard-coded-colours-no-design-tokens">RS-TOK-001: Hard-coded colours, no design tokens</a></li><li class="l2"><a href="#rs-cont-001-vague-link-text">RS-CONT-001: Vague link text</a></li><li class="l2"><a href="#rs-cont-002-placeholder-text-present">RS-CONT-002: Placeholder text present</a></li><li class="l2"><a href="#rs-trust-001-urgency-or-scarcity-wording-needs-review">RS-TRUST-001: Urgency or scarcity wording needs review</a></li><li class="l2"><a href="#rs-a11y-002-empty-lang-value-document-has-no-lang-attribute">RS-A11Y-002 (empty lang value): Document has no lang attribute</a></li><li class="l2"><a href="#rs-a11y-008-document-without-a-head-element-document-has-no-title">RS-A11Y-008 (document without a head element): Document has no title</a></li><li class="l2"><a href="#rs-a11y-004-link-whose-only-content-is-an-empty-alt-image-button-or-link-has-no-accessible-name">RS-A11Y-004 (link whose only content is an empty-alt image): Button or link has no accessible name</a></li><li class="l2"><a href="#rs-i18n-001-document-has-mixed-language-and-no-html-lang">RS-I18N-001: Document has mixed language and no html lang</a></li><li class="l2"><a href="#rs-i18n-002-physical-left-or-right-style-in-a-right-to-left-file">RS-I18N-002: Physical left or right style in a right-to-left file</a></li><li class="l2"><a href="#rs-i18n-003-fixed-pixel-width-near-long-text">RS-I18N-003: Fixed pixel width near long text</a></li><li class="l2"><a href="#rs-i18n-004-image-alt-is-a-sentence">RS-I18N-004: Image alt is a sentence</a></li><li class="l2"><a href="#rs-a11y-023-marquee-element">RS-A11Y-023: Marquee element</a></li><li class="l2"><a href="#rs-a11y-024-blinking-text">RS-A11Y-024: Blinking text</a></li><li class="l2"><a href="#rs-a11y-025-autofocus-moves-focus-on-load">RS-A11Y-025: Autofocus moves focus on load</a></li><li class="l2"><a href="#rs-a11y-026-new-window-with-no-warning">RS-A11Y-026: New window with no warning</a></li><li class="l2"><a href="#rs-a11y-027-data-table-has-no-header-cell">RS-A11Y-027: Data table has no header cell</a></li><li class="l2"><a href="#rs-a11y-028-interactive-control-nested-inside-another">RS-A11Y-028: Interactive control nested inside another</a></li><li class="l2"><a href="#rs-a11y-029-image-input-has-no-alt">RS-A11Y-029: Image input has no alt</a></li><li class="l2"><a href="#rs-a11y-030-aria-hidden-on-main-content">RS-A11Y-030: aria-hidden on main content</a></li><li class="l2"><a href="#rs-a11y-031-link-does-not-go-anywhere">RS-A11Y-031: Link does not go anywhere</a></li><li class="l2"><a href="#rs-a11y-032-select-has-no-label">RS-A11Y-032: Select has no label</a></li><li class="l2"><a href="#rs-a11y-033-fieldset-has-no-legend">RS-A11Y-033: Fieldset has no legend</a></li><li class="l2"><a href="#rs-a11y-034-accesskey-can-steal-a-shortcut">RS-A11Y-034: accesskey can steal a shortcut</a></li><li class="l2"><a href="#rs-a11y-035-invalid-aria-role">RS-A11Y-035: Invalid ARIA role</a></li><li class="l2"><a href="#rs-a11y-036-invalid-aria-attribute-or-value">RS-A11Y-036: Invalid ARIA attribute or value</a></li><li class="l2"><a href="#rs-a11y-036-invalid-aria-checked-value-invalid-aria-attribute-or-value">RS-A11Y-036 (invalid aria-checked value): Invalid ARIA attribute or value</a></li><li class="l2"><a href="#rs-a11y-037-focusable-content-inside-aria-hidden">RS-A11Y-037: Focusable content inside aria-hidden</a></li><li class="l2"><a href="#rs-dq-001-more-than-one-h1">RS-DQ-001: More than one h1</a></li><li class="l2"><a href="#rs-dq-002-justified-text">RS-DQ-002: Justified text</a></li><li class="l2"><a href="#rs-dq-003-font-size-in-points">RS-DQ-003: Font size in points</a></li><li class="l2"><a href="#rs-perf-003-parser-blocking-script-in-the-head">RS-PERF-003: Parser-blocking script in the head</a></li><li class="l2"><a href="#rs-perf-004-large-data-uri-image">RS-PERF-004: Large data-URI image</a></li><li class="l2"><a href="#rs-resp-004-viewport-width-is-a-fixed-pixel-count">RS-RESP-004: Viewport width is a fixed pixel count</a></li><li class="l2"><a href="#rs-mot-002-infinite-animation-and-no-reduced-motion-escape">RS-MOT-002: Infinite animation and no reduced-motion escape</a></li><li class="l2"><a href="#rs-cont-003-image-alt-is-a-file-name">RS-CONT-003: Image alt is a file name</a></li><li class="l2"><a href="#guards-against-false-positives">Guards against false positives</a></li></ul></nav>
 </div>
 <footer class="site-foot">
 <div class="foot-in">

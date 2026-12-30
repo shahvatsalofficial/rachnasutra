@@ -4,7 +4,7 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 
 | Area | Status | Notes |
 |---|---|---|
-| Static audit CLI, 57 rules | implemented | Tests run in CI; failing and passing case per rule in `fixtures/rule-cases.mjs`. Comment text and inert HTML `<template>` content are not scanned. Hidden ancestors are skipped for missing-name rules. Print-only contrast is review-required. Twenty of them shipped in 0.18.0 (RS-A11Y-023 through RS-A11Y-034, RS-DQ-001 through RS-DQ-003, RS-PERF-003, RS-PERF-004, RS-RESP-004, RS-MOT-002, RS-CONT-003). |
+| Static audit CLI, 60 rules | implemented | Tests run in CI; failing and passing case per rule in `fixtures/rule-cases.mjs`. Comment text and inert HTML `<template>` content are not scanned. Hidden ancestors are skipped for missing-name rules. Print-only contrast is review-required. Twenty of them shipped in 0.18.0 (RS-A11Y-023 through RS-A11Y-034, RS-DQ-001 through RS-DQ-003, RS-PERF-003, RS-PERF-004, RS-RESP-004, RS-MOT-002, RS-CONT-003). |
 | Validation: ACT, axe-core, 12 real repositories, case study | implemented | `npm run bench` measures seen and held-out pinned ACT cases and axe-core into `bench/results.json`; every rule is measured or not measured with a reason. Older runs and the real-world audit are in `benchmarks/`. See `documents/rachnasutra/16-validation-and-benchmarks.md` |
 | Live host smoke tests | not done | `documents/rachnasutra/17-host-smoke-tests.md` |
 | Measured contrast (literal CSS pairs, inline styles) | implemented | Tailwind `dark:` pairs and same-file SCSS/Less variables are measured. Cascade, gradients, images not resolved. Unresolved values count as not measured |

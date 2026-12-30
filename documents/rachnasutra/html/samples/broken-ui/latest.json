@@ -4,7 +4,7 @@
     "name": "rachnasutra",
     "version": "0.21.0"
   },
-  "generatedAt": "2026-12-29T18:49:18.498Z",
+  "generatedAt": "2026-12-30T19:21:23.074Z",
   "root": "<project>\\fixtures\\intentionally-broken-ui",
   "mode": "static",
   "filesScanned": 2,
@@ -785,7 +785,7 @@
     {
       "category": "accessibility (static)",
       "state": "partial",
-      "checks": 34,
+      "checks": 37,
       "detail": "Source patterns and measured literal colour contrast only. Keyboard, screen-reader and axe runtime checks were not run."
     },
     {

@@ -77,6 +77,7 @@
     "case-studies",
     "documents/rachnasutra/*.md",
     "fixtures",
+    "data/aria.json",
     "examples",
     "locales",
     "samples",

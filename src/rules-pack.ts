@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
 
+import { ARIA_ATTRS, ARIA_ROLES, ariaValueOk, isDynamic } from './aria-data.js';
 import { excerpt } from './redact.js';
 import type { Category, Confidence, Severity } from './types.js';
 
@@ -48,6 +49,9 @@ export const EXTRA_RULES: PackRule[] = [
   { id: 'RS-A11Y-032', title: 'Select has no label', category: 'accessibility', severity: 'high', criterion: 'WCAG 1.3.1, 4.1.2' },
   { id: 'RS-A11Y-033', title: 'Fieldset has no legend', category: 'accessibility', severity: 'medium', criterion: 'WCAG 1.3.1' },
   { id: 'RS-A11Y-034', title: 'accesskey can steal a shortcut', category: 'accessibility', severity: 'low', criterion: 'WCAG 2.1.4' },
+  { id: 'RS-A11Y-035', title: 'Invalid ARIA role', category: 'accessibility', severity: 'high', criterion: 'WCAG 4.1.2' },
+  { id: 'RS-A11Y-036', title: 'Invalid ARIA attribute or value', category: 'accessibility', severity: 'high', criterion: 'WCAG 4.1.2' },
+  { id: 'RS-A11Y-037', title: 'Focusable content inside aria-hidden', category: 'accessibility', severity: 'high', criterion: 'WCAG 4.1.2, 2.4.3' },
   { id: 'RS-DQ-001', title: 'More than one h1', category: 'content', severity: 'low', criterion: 'WCAG 1.3.1' },
   { id: 'RS-DQ-002', title: 'Justified text', category: 'visual', severity: 'low', criterion: 'WCAG 1.4.8' },
   { id: 'RS-DQ-003', title: 'Font size in points', category: 'visual', severity: 'low', criterion: 'WCAG 1.4.4' },
@@ -74,7 +78,7 @@ function hit(doc: PackDoc, index: number, base: Omit<PackHit, 'file' | 'line' | 
 
 const hasFor = (text: string, id: string): boolean => new RegExp(`\\bfor\\s*=\\s*["']${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`, 'i').test(text);
 
-/** Twenty static checks. Each one is silent on the good-ui fixture. */
+/** Extra static checks. Each one is silent on the good-ui fixture. */
 export function extraHits(docs: readonly PackDoc[]): PackHit[] {
   const out: PackHit[] = [];
   const push = (h: PackHit): void => {
@@ -313,6 +317,61 @@ export function extraHits(docs: readonly PackDoc[]): PackHit[] {
           verification: 'Increase the browser text size. The text must grow.',
           limitations: 'A point size inside a print stylesheet is still flagged.',
         }));
+      }
+      for (const m of t.matchAll(/<([a-zA-Z][\w:-]*)\b([^>]{0,500})>/g)) {
+        const attrs = m[2];
+        const role = /\brole\s*=\s*(?:"([^"]*)"|'([^']*)'|\{([^{}]*)\})/i.exec(attrs);
+        if (role) {
+          const raw = role[1] ?? role[2] ?? role[3] ?? '';
+          if (role[3] === undefined && !isDynamic(raw)) {
+            const bad = raw.trim().split(/\s+/).filter(Boolean).find((name) => !ARIA_ROLES.has(name.toLowerCase()));
+            if (bad) {
+              push(hit(doc, m.index ?? 0, {
+                rule: 'RS-A11Y-035', category: 'accessibility', title: `Role "${bad}" is not a valid ARIA role`, severity: 'high', confidence: 'high',
+                criterion: 'WCAG 4.1.2',
+                user_impact: 'Assistive technology cannot tell what the control is.',
+                recommended_fix: 'Use a valid WAI-ARIA role, or a native HTML element.',
+                verification: 'Read the element with a screen reader. It must announce a real role.',
+                limitations: 'A role supplied only at runtime is not seen.',
+              }));
+            }
+          }
+        }
+        for (const a of attrs.matchAll(/\b(aria-[a-z0-9-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|\{([^{}]*)\})/gi)) {
+          const name = a[1].toLowerCase();
+          const raw = a[2] ?? a[3] ?? a[4] ?? '';
+          if (isDynamic(raw) || a[4] !== undefined) continue;
+          if (!ARIA_ATTRS[name] || !ariaValueOk(name, raw)) {
+            push(hit(doc, m.index ?? 0, {
+              rule: 'RS-A11Y-036', category: 'accessibility', title: ARIA_ATTRS[name] ? `${name}="${raw}" is not a valid value` : `${name} is not a valid ARIA attribute`, severity: 'high', confidence: 'high',
+              criterion: 'WCAG 4.1.2',
+              user_impact: 'Assistive technology ignores a misspelled attribute or an illegal value.',
+              recommended_fix: 'Use a WAI-ARIA attribute and a value from the spec.',
+              verification: 'Inspect the attribute. The name and value must match WAI-ARIA.',
+              limitations: 'A value supplied only at runtime is not seen.',
+            }));
+          }
+        }
+      }
+      for (const m of t.matchAll(/<([a-zA-Z][\w:-]*)\b([^>]{0,500}\baria-hidden\s*=\s*["']true["'][^>]{0,500})>/gi)) {
+        const name = m[1];
+        const start = (m.index ?? 0) + m[0].length;
+        const close = new RegExp(`</${name}\\s*>`, 'i').exec(t.slice(start));
+        const inner = t.slice(start, start + (close ? close.index : Math.min(2000, t.length - start)));
+        const hiddenInput = /^(?:input)$/i.test(name) && /\btype\s*=\s*["']hidden["']/i.test(m[2]);
+        const inert = /\bdisabled\b/i.test(m[2]) || hiddenInput;
+        const selfFocus = !inert && (/^(?:button|select|textarea|input)$/i.test(name) || /\bhref\s*=/.test(m[2]) || (/\btabindex\s*=\s*["']?(?!-1)-?\d/.test(m[2]) && !/\btabindex\s*=\s*["']?-1/.test(m[2])));
+        const childFocus = /<(?:button|select|textarea)\b(?![^>]*\bdisabled\b)/i.test(inner) || /<input\b(?![^>]*\b(?:disabled|type\s*=\s*["']hidden["']))/i.test(inner) || /<a\b[^>]*\bhref\s*=/i.test(inner) || /\btabindex\s*=\s*["']?(?!-1)-?\d/i.test(inner) || /\bcontenteditable\s*=\s*["']?true/i.test(inner);
+        if (selfFocus || childFocus) {
+          push(hit(doc, m.index ?? 0, {
+            rule: 'RS-A11Y-037', category: 'accessibility', title: 'Focusable content is inside aria-hidden="true"', severity: 'high', confidence: 'high',
+            criterion: 'WCAG 4.1.2, 2.4.3',
+            user_impact: 'Keyboard users can land on a control that a screen reader skips.',
+            recommended_fix: 'Remove aria-hidden, or take the control out of the tab order and hide it from focus.',
+            verification: 'Tab through the page. Focus must not land inside aria-hidden content.',
+            limitations: 'Focus set only by script is not seen. Nested custom elements are not expanded.',
+          }));
+        }
       }
       if (/animation-iteration-count\s*:\s*infinite\b/i.test(t) && !/prefers-reduced-motion/i.test(t)) {
         const m = /animation-iteration-count\s*:\s*infinite\b/i.exec(t);

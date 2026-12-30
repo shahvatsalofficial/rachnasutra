@@ -8,9 +8,9 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 
 | Measure | Value |
 |---|---|
-| Rules | 57 |
-| Modules in `src` | 48 |
-| Lines of TypeScript | 8,288 |
+| Rules | 60 |
+| Modules in `src` | 49 |
+| Lines of TypeScript | 8,443 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -51,6 +51,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | CLI | `src/index.ts` | 6 | Public Node API |
 | CLI | `src/migrate.ts` | 28 | Add the config schema pointer |
 | CLI | `src/setup.ts` | 143 | init and doctor helpers |
+| Engine | `src/aria-data.ts` | 93 | Dated WAI-ARIA 1.2 role and attribute lists |
 | Engine | `src/audit.ts` | 381 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
 | Engine | `src/baseline.ts` | 66 | Read and apply the baseline of accepted findings |
 | Engine | `src/benchmark.ts` | 116 | Judge the planted benchmark corpus |
@@ -65,8 +66,8 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/presets.ts` | 94 | Config presets, overrides and plugin loading |
 | Engine | `src/privacy.ts` | 30 | Replace file paths with stable placeholders |
 | Engine | `src/redact.ts` | 68 | Mask secrets in excerpts and report text |
-| Engine | `src/rule-help.ts` | 79 | Plain-language help for every rule |
-| Engine | `src/rules-pack.ts` | 331 | Rules added after 0.17.0 |
+| Engine | `src/rule-help.ts` | 82 | Plain-language help for every rule |
+| Engine | `src/rules-pack.ts` | 390 | Rules added after 0.17.0 |
 | Engine | `src/rules.ts` | 1116 | Core rules and the rule catalogue |
 | Engine | `src/syntax.ts` | 191 | Source conversions that keep line numbers, including blanked comments |
 | Engine | `src/token-compare.ts` | 226 | Compare a design token file with a project |
@@ -121,7 +122,7 @@ Agent instructions live in `skills/*/SKILL.md`.
 
 `rachnasutra mcp` reads JSON-RPC lines on stdin and answers on stdout through `src/mcp.ts`. It opens no socket.
 
-Tools: `audit`, `explain`, `plan_fixes`, `verify`, `tokens`. Rules available to `audit`: 57.
+Tools: `audit`, `explain`, `plan_fixes`, `verify`, `tokens`. Rules available to `audit`: 60.
 
 The handler answers each JSON-RPC line as it arrives and exits 0 when stdin closes. A bad line returns error -32700 and the server keeps running. Tool paths stay inside `--root` or the start folder. `plan_fixes` and `tokens` use the same local functions as the CLI. Live use inside an AI host has not been tested.
 

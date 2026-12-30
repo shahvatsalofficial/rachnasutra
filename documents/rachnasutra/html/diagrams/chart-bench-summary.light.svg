@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 354" width="1040" height="354" role="img" aria-labelledby="t d">
 <title id="t">Benchmark summary</title>
-<desc id="d">Seen cases 70% / 73%, held-out cases 67% / 55%.</desc>
+<desc id="d">Seen cases 73% / 73%, held-out cases 67% / 55%.</desc>
 <style>
 :root{--bg:#fbfaf7;--card:#ffffff;--fg:#1c1a17;--muted:#5b564f;--line:#bdb5a8;--brand:#8a3b12;--brand2:#f8e6da;--blue:#0b5cad;--blue2:#e4eefa;--green:#1d6b3f;--green2:#e2f3e9;--amber:#7a5200;--amber2:#fbf0d0;--red:#9a1f1f;--red2:#fbe4e4;--grid:#e7e2d8}
 text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;fill:var(--fg)}
@@ -26,8 +26,8 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans
 <rect x="214" y="70" width="14" height="14" rx="3" fill="var(--green)"/>
 <text x="234" y="82" class="ax" text-anchor="start">Recall</text>
 <text x="24" y="126" class="s" text-anchor="start">Seen ACT cases</text>
-<rect x="354" y="100" width="417.2" height="13" rx="3" fill="var(--blue)"/>
-<text x="779.2" y="112" class="ax" text-anchor="start">70%</text>
+<rect x="354" y="100" width="435.08" height="13" rx="3" fill="var(--blue)"/>
+<text x="797.0799999999999" y="112" class="ax" text-anchor="start">73%</text>
 <rect x="354" y="118" width="435.08" height="13" rx="3" fill="var(--green)"/>
 <text x="797.0799999999999" y="130" class="ax" text-anchor="start">73%</text>
 <text x="24" y="182" class="s" text-anchor="start">Held-out ACT cases</text>
@@ -36,8 +36,8 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans
 <rect x="354" y="174" width="327.8" height="13" rx="3" fill="var(--green)"/>
 <text x="689.8" y="186" class="ax" text-anchor="start">55%</text>
 <text x="24" y="238" class="s" text-anchor="start">RachnaSutra on shared cases</text>
-<rect x="354" y="212" width="458.92" height="13" rx="3" fill="var(--blue)"/>
-<text x="820.9200000000001" y="224" class="ax" text-anchor="start">77%</text>
+<rect x="354" y="212" width="476.8" height="13" rx="3" fill="var(--blue)"/>
+<text x="838.8" y="224" class="ax" text-anchor="start">80%</text>
 <rect x="354" y="230" width="435.08" height="13" rx="3" fill="var(--green)"/>
 <text x="797.0799999999999" y="242" class="ax" text-anchor="start">73%</text>
 <text x="24" y="294" class="s" text-anchor="start">axe-core on shared cases</text>

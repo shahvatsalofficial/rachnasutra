@@ -14,7 +14,7 @@ Counts come from `data/growth.json`, refreshed weekly from the GitHub and npm AP
 
 ## Share cards
 
-One card for the release and one for each report type. Each shows seen ACT precision 70% and recall 73% from `bench/results.json`.
+One card for the release and one for each report type. Each shows seen ACT precision 73% and recall 73% from `bench/results.json`.
 
 - Release 0.21.0: `docs/brand/cards/release.svg`
 - JSON report: `docs/brand/cards/json.svg`

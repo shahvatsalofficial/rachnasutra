@@ -12,7 +12,7 @@ RachnaSutra AI 0.21.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit re
 - Version: 0.21.0
 - Offline: Yes. A static audit reads local files and makes no network call.
 - Last release: 0.20.0 on 2026-12-14
-- Benchmark: Measured on version 0.21.0, 2026-12-30, commit ac38226044e9d265b94f9dcb9d687f2fdd72f2b5. Seen W3C ACT cases 70% / 73% precision / recall; held-out cases 67% / 55%; axe-core 94% / 89% against 77% / 73% on shared cases.
+- Benchmark: Measured on version 0.21.0, 2026-12-30, commit 6373cd74f0b4c97b70cc622968862a8887c90e71. Seen W3C ACT cases 73% / 73% precision / recall; held-out cases 67% / 55%; axe-core 94% / 89% against 80% / 73% on shared cases.
 - Product page: https://shahvatsal.com/open-source/rachnasutra
 
 ## Docs
@@ -229,15 +229,15 @@ All items below are backed by automated tests or captured output. See [Testing a
 Fixtures written by the author only prove the code does what the author intended, so the audit was also tested against inputs it did not write. Details, weaknesses included, are in [Validation and benchmarks](16-validation-and-benchmarks.md).
 
 <!-- gen:bench -->
-Measured on version 0.21.0, 2026-12-30, commit ac38226044e9d265b94f9dcb9d687f2fdd72f2b5. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
+Measured on version 0.21.0, 2026-12-30, commit 6373cd74f0b4c97b70cc622968862a8887c90e71. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
 
 | Benchmark | Cases | Precision / recall |
 |---|---|---|
-| Seen ACT cases (10 ACT rules, used to fix rules earlier) | 154 | 70% / 73% |
+| Seen ACT cases (10 ACT rules, used to fix rules earlier) | 154 | 73% / 73% |
 | Held-out ACT cases (7 ACT rules, never used to fix rules) | 79 | 67% / 55% |
-| RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 77% / 73% |
+| RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 80% / 73% |
 | axe-core 4.14.1 on the same cases | 146 | 94% / 89% |
-| Rules measured | 16 of 57 | the rest are listed as not measured |
+| Rules measured | 16 of 60 | the rest are listed as not measured |
 <!-- /gen:bench -->
 
 | Check | Result |
@@ -411,9 +411,9 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 <!-- gen:arch-counts -->
 | Measure | Value |
 |---|---|
-| Rules | 57 |
-| Modules in `src` | 48 |
-| Lines of TypeScript | 8,288 |
+| Rules | 60 |
+| Modules in `src` | 49 |
+| Lines of TypeScript | 8,443 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -456,6 +456,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | CLI | `src/index.ts` | 6 | Public Node API |
 | CLI | `src/migrate.ts` | 28 | Add the config schema pointer |
 | CLI | `src/setup.ts` | 143 | init and doctor helpers |
+| Engine | `src/aria-data.ts` | 93 | Dated WAI-ARIA 1.2 role and attribute lists |
 | Engine | `src/audit.ts` | 381 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
 | Engine | `src/baseline.ts` | 66 | Read and apply the baseline of accepted findings |
 | Engine | `src/benchmark.ts` | 116 | Judge the planted benchmark corpus |
@@ -470,8 +471,8 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/presets.ts` | 94 | Config presets, overrides and plugin loading |
 | Engine | `src/privacy.ts` | 30 | Replace file paths with stable placeholders |
 | Engine | `src/redact.ts` | 68 | Mask secrets in excerpts and report text |
-| Engine | `src/rule-help.ts` | 79 | Plain-language help for every rule |
-| Engine | `src/rules-pack.ts` | 331 | Rules added after 0.17.0 |
+| Engine | `src/rule-help.ts` | 82 | Plain-language help for every rule |
+| Engine | `src/rules-pack.ts` | 390 | Rules added after 0.17.0 |
 | Engine | `src/rules.ts` | 1116 | Core rules and the rule catalogue |
 | Engine | `src/syntax.ts` | 191 | Source conversions that keep line numbers, including blanked comments |
 | Engine | `src/token-compare.ts` | 226 | Compare a design token file with a project |
@@ -528,7 +529,7 @@ Agent instructions live in `skills/*/SKILL.md`.
 `rachnasutra mcp` reads JSON-RPC lines on stdin and answers on stdout through `src/mcp.ts`. It opens no socket.
 
 <!-- gen:arch-mcp -->
-Tools: `audit`, `explain`, `plan_fixes`, `verify`, `tokens`. Rules available to `audit`: 57.
+Tools: `audit`, `explain`, `plan_fixes`, `verify`, `tokens`. Rules available to `audit`: 60.
 <!-- /gen:arch-mcp -->
 
 The handler answers each JSON-RPC line as it arrives and exits 0 when stdin closes. A bad line returns error -32700 and the server keeps running. Tool paths stay inside `--root` or the start folder. `plan_fixes` and `tokens` use the same local functions as the CLI. Live use inside an AI host has not been tested.
@@ -1282,6 +1283,27 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 - **Fix:** remove `accesskey`, or provide a way to turn it off.
 - **Cannot see:** which letters the person's screen reader already uses.
 
+### RS-A11Y-035 Invalid ARIA role
+
+- **Trigger:** a `role` value that is not in the dated WAI-ARIA 1.2 list in `data/aria.json`.
+- **Why:** assistive technology cannot tell what the control is (4.1.2).
+- **Fix:** use a valid role, or a native HTML element.
+- **Cannot see:** a role supplied only at runtime. Template values such as `role={name}` are skipped.
+
+### RS-A11Y-036 Invalid ARIA attribute or value
+
+- **Trigger:** an `aria-*` name that is not in the dated list, or a value the attribute does not allow.
+- **Why:** assistive technology ignores a misspelled attribute or an illegal value (4.1.2).
+- **Fix:** use a WAI-ARIA attribute and a value from the spec.
+- **Cannot see:** a value supplied only at runtime. `aria-checked={x}` is skipped.
+
+### RS-A11Y-037 Focusable content inside aria-hidden
+
+- **Trigger:** a focusable element, or a focusable child, inside `aria-hidden="true"`.
+- **Why:** keyboard users can land on a control that a screen reader skips (4.1.2, 2.4.3).
+- **Fix:** remove `aria-hidden`, or take the control out of the tab order.
+- **Cannot see:** focus set only by script. Nested custom elements are not expanded.
+
 ### RS-DQ-001 More than one h1
 
 - **Trigger:** two or more `h1` elements in one file.
@@ -1666,7 +1688,7 @@ Regression tests for flags, gates, redaction, verification, CSS-in-JS lines, the
 
 ## Per-rule tests (added in 0.2.0)
 
-The rule tests come from `fixtures/rule-cases.mjs`: for each of the 57 rules a failing input (the rule must fire, with file and line evidence) and a passing input (the rule must stay silent), plus guard inputs that look wrong but are correct, including regressions found by the benchmarks. The same inputs generate [Rule examples](15-rule-examples.md). Independent validation beyond the author's own fixtures is on [Validation and benchmarks](16-validation-and-benchmarks.md). That page lists every rule as measured against an ACT rule or as not measured, with a reason.
+The rule tests come from `fixtures/rule-cases.mjs`: for each of the 60 rules a failing input (the rule must fire, with file and line evidence) and a passing input (the rule must stay silent), plus guard inputs that look wrong but are correct, including regressions found by the benchmarks. The same inputs generate [Rule examples](15-rule-examples.md). Independent validation beyond the author's own fixtures is on [Validation and benchmarks](16-validation-and-benchmarks.md). That page lists every rule as measured against an ACT rule or as not measured, with a reason.
 
 ## Sample run 1: intentionally broken fixture
 
@@ -2014,7 +2036,7 @@ Unpublish is only available for 72 hours, and only if nothing else depends on th
 
 | Area | Status | Notes |
 |---|---|---|
-| Static audit CLI, 57 rules | implemented | Tests and fixtures. Includes the 0.18.0 pack (marquee, blink, autofocus, new window, table headers, nested controls, image inputs, aria-hidden, dead links, select, fieldset, accesskey, extra h1, justify, point sizes, blocking scripts, data-URI images, fixed viewport width, infinite animation, file-name alt) |
+| Static audit CLI, 60 rules | implemented | Tests and fixtures. Includes the 0.18.0 pack (marquee, blink, autofocus, new window, table headers, nested controls, image inputs, aria-hidden, dead links, select, fieldset, accesskey, extra h1, justify, point sizes, blocking scripts, data-URI images, fixed viewport width, infinite animation, file-name alt) |
 | Measured colour contrast | implemented | Literal values only |
 | JSON, Markdown, HTML, SARIF reports | implemented | Escaping tested |
 | SARIF rule tags and help links | implemented | [Deployment and CI](11-deployment-and-ci.md) |
@@ -2036,7 +2058,7 @@ Unpublish is only available for 72 hours, and only if nothing else depends on th
 | Container image | implemented | `Dockerfile`, static CLI, no browser. Built on GitHub Actions Ubuntu. Not built on the maintainer PC |
 | API or local-model provider modes | planned | Skills use the host model today |
 | Report viewer dashboard | partial | One HTML report per run, plus `history` counts |
-| Rule examples and per-rule tests | implemented | 57 rules, one failing and one passing case each |
+| Rule examples and per-rule tests | implemented | 60 rules, one failing and one passing case each |
 | `fix`, baseline gate, disable comments with reasons, privacy modes | implemented | see [User guide](05-user-guide.md) |
 | `acr` draft conformance table | implemented | Markdown and HTML. Not a conformance claim. See [Deployment and CI](11-deployment-and-ci.md) |
 | Error codes, `--quiet`, shell completion | implemented | [Errors, exit codes and output modes](22-errors-and-exit-codes.md) |
@@ -2367,7 +2389,7 @@ A check never changes your source files. It only writes report files. The `fix` 
 
 ### What does it check?
 
-It has 57 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](06-audit-rules-reference.md).
+It has 60 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](06-audit-rules-reference.md).
 
 ### What does it not check?
 
@@ -4827,6 +4849,190 @@ Category: accessibility. Default severity: low. Criterion: WCAG 2.1.4.
 
 **Result:** rule did not fire
 
+## RS-A11Y-035: Invalid ARIA role
+
+Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div role="buton">Save</div>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-61673326` [high/confirmed] Role "buton" is not a valid ARIA role at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div role="button" tabindex="0">Save</div>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-036: Invalid ARIA attribute or value
+
+Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<button aria-expandd="1">Menu</button>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-011703d5` [high/confirmed] aria-expandd is not a valid ARIA attribute at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<button aria-expanded="false">Menu</button>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-036 (invalid aria-checked value): Invalid ARIA attribute or value
+
+Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div role="checkbox" aria-checked="maybe">On</div>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-379c1485` [high/confirmed] aria-checked="maybe" is not a valid value at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div role="checkbox" aria-checked="false">On</div>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-037: Focusable content inside aria-hidden
+
+Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2, 2.4.3.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div aria-hidden="true"><button>y</button></div>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-91aef78d` [high/confirmed] Focusable content is inside aria-hidden="true" at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div aria-hidden="true"><span>y</span></div>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
 ## RS-DQ-001: More than one h1
 
 Category: content. Default severity: low. Criterion: WCAG 1.3.1.
@@ -5139,6 +5345,9 @@ These inputs look suspicious but are correct. The rule must stay silent.
 - `RS-CONT-001`: descriptive link text containing the word here. Result: silent (correct)
 - `RS-MOT-001`: no animation at all. Result: silent (correct)
 - `RS-A11Y-004`: button with text. Result: silent (correct)
+- `RS-A11Y-036`: dynamic aria-checked is not judged. Result: silent (correct)
+- `RS-A11Y-035`: dynamic role is not judged. Result: silent (correct)
+- `RS-A11Y-037`: hidden input inside aria-hidden is not focusable. Result: silent (correct)
 - `RS-A11Y-001`: img named by title is not reported (ACT 23a2a8 passed example). Result: silent (correct)
 - `RS-A11Y-001`: img hidden from the accessibility tree. Result: silent (correct)
 - `RS-A11Y-001`: role=img hidden from the accessibility tree. Result: silent (correct)
@@ -5169,15 +5378,15 @@ This page answers one question: **how do we know the audit is right?** Test fixt
 The ACT Rules Community Group publishes machine-readable test cases ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) with expected outcomes `passed`, `failed` and `inapplicable`. A pinned, checksummed copy is in `bench/cases/act.json`. Each case page is audited in static mode. A `failed` case where our rule fires is a true positive; a `passed` or `inapplicable` case where it fires is a false positive. The tables and charts in this section are generated from `bench/results.json`.
 
 <!-- gen:bench -->
-Measured on version 0.21.0, 2026-12-30, commit ac38226044e9d265b94f9dcb9d687f2fdd72f2b5. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
+Measured on version 0.21.0, 2026-12-30, commit 6373cd74f0b4c97b70cc622968862a8887c90e71. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
 
 | Benchmark | Cases | Precision / recall |
 |---|---|---|
-| Seen ACT cases (10 ACT rules, used to fix rules earlier) | 154 | 70% / 73% |
+| Seen ACT cases (10 ACT rules, used to fix rules earlier) | 154 | 73% / 73% |
 | Held-out ACT cases (7 ACT rules, never used to fix rules) | 79 | 67% / 55% |
-| RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 77% / 73% |
+| RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 80% / 73% |
 | axe-core 4.14.1 on the same cases | 146 | 94% / 89% |
-| Rules measured | 16 of 57 | the rest are listed as not measured |
+| Rules measured | 16 of 60 | the rest are listed as not measured |
 
 ![Precision and recall on the seen and held-out cases](diagrams/chart-bench-summary.svg "Seen and held-out results, generated from bench/results.json.")
 
@@ -5189,7 +5398,7 @@ These ACT rules were used to find and fix defects in earlier releases, so this i
 
 | ACT rule | RachnaSutra rule | Cases | Precision | Recall |
 |---|---|---|---|---|
-| 23a2a8 Image has non-empty accessible name | RS-A11Y-001 | 18 | 60% | 60% |
+| 23a2a8 Image has non-empty accessible name | RS-A11Y-001 | 18 | 100% | 60% |
 | b5c3f8 HTML page has lang attribute | RS-A11Y-002 | 7 | 100% | 100% |
 | 2779a5 HTML page has non-empty title | RS-A11Y-008 | 11 | 83% | 100% |
 | b4f0c3 Meta viewport allows for zoom | RS-A11Y-003 | 11 | 100% | 75% |
@@ -5199,7 +5408,7 @@ These ACT rules were used to find and fix defects in earlier releases, so this i
 | 80f0bf Audio or video avoids automatically playing audio | RS-A11Y-012 | 8 | 40% | 100% |
 | afw4f7 Text has minimum contrast | RS-A11Y-013 | 28 | 46% | 63% |
 | oj04fd Element in sequential focus order has visible focus | RS-A11Y-010 | 9 | n/a | 0% |
-| **All** | | 154 | 70% | 73% |
+| **All** | | 154 | 73% | 73% |
 
 ### Held-out cases
 
@@ -5226,7 +5435,7 @@ axe-core 4.14.1 ran in jsdom 26.1.0 on the same cases, limited to the matching r
 
 | ACT rule | Cases | RachnaSutra precision / recall | axe-core precision / recall |
 |---|---|---|---|
-| 23a2a8 Image has non-empty accessible name | 18 | 60% / 60% | 100% / 80% |
+| 23a2a8 Image has non-empty accessible name | 18 | 100% / 60% | 100% / 80% |
 | b5c3f8 HTML page has lang attribute | 7 | 100% / 100% | 67% / 100% |
 | 2779a5 HTML page has non-empty title | 11 | 83% / 100% | 83% / 100% |
 | b4f0c3 Meta viewport allows for zoom | 11 | 100% / 75% | 100% / 100% |
@@ -5236,11 +5445,11 @@ axe-core 4.14.1 ran in jsdom 26.1.0 on the same cases, limited to the matching r
 | cae760 Iframe element has non-empty accessible name | 10 | 80% / 100% | 100% / 100% |
 | ffd0e9 Heading has non-empty accessible name | 15 | 75% / 38% | 100% / 100% |
 | 59796f Image button has non-empty accessible name | 12 | 50% / 100% | 100% / 100% |
-| **All shared** | 146 | 77% / 73% | 94% / 89% |
+| **All shared** | 146 | 80% / 73% | 94% / 89% |
 
 ### Every rule
 
-16 of 57 rules have an ACT match. The others are marked not measured with a reason. Each of them still has a failing and a passing fixture.
+16 of 60 rules have an ACT match. The others are marked not measured with a reason. Each of them still has a failing and a passing fixture.
 
 | Rule | What it checks | Status | Detail |
 |---|---|---|---|
@@ -5293,6 +5502,9 @@ axe-core 4.14.1 ran in jsdom 26.1.0 on the same cases, limited to the matching r
 | RS-A11Y-032 | Select has no label | not measured | shares ACT rule e086e5 with RS-A11Y-005, which already scores those cases |
 | RS-A11Y-033 | Fieldset has no legend | not measured | no ACT rule checks the same condition |
 | RS-A11Y-034 | accesskey can steal a shortcut | not measured | no ACT rule checks the same condition |
+| RS-A11Y-035 | Invalid ARIA role | not measured | no ACT rule checks the same condition |
+| RS-A11Y-036 | Invalid ARIA attribute or value | not measured | no ACT rule checks the same condition |
+| RS-A11Y-037 | Focusable content inside aria-hidden | not measured | no ACT rule checks the same condition |
 | RS-DQ-001 | More than one h1 | not measured | content rule; no ACT rule checks this condition |
 | RS-DQ-002 | Justified text | not measured | visual rule; no ACT rule checks this condition |
 | RS-DQ-003 | Font size in points | not measured | visual rule; no ACT rule checks this condition |
@@ -6734,6 +6946,7 @@ What changed for me: the GitHub Action now runs in any project.
 - Vue `@click` and `v-on:click`, and Angular `(click)`, count as click handlers. Style blocks in Vue, Svelte and Astro files are scanned for contrast, including SCSS.
 - Tailwind `dark:` colour pairs are measured as a second theme, falling back to the base class when only one side is overridden. Simple SCSS `$` and Less `@` variables in the same file are resolved. The finding title names the theme that failed. An unresolved value is counted as not measured.
 - The docs home hero keeps the same side gutter as other pages. On a narrow screen the report image is cropped from the top left so the summary stays readable.
+- Three ARIA rules report an invalid role, an invalid ARIA attribute or value, and focusable content inside `aria-hidden="true"`. Template values are skipped. New findings can fail an existing gate. A baseline run accepts them. The role and attribute lists are the dated file `data/aria.json`.
 - A scheduled report compares the Action default version with npm and prints NOT_RUN when npm cannot be reached. CI still fails when `package.json` and the Action default differ.
 - The Marketplace Action files for `rachnasutra-action` are generated by `scripts/build-action-repo.mjs`. A release workflow updates that repository and moves `v1` only after the Action tests pass. The live listing stays NOT_RUN until the owner creates the repository.
 - Share cards, a launch kit, a script-built demo GIF, a trending watchlist and public growth counts are generated from the data files. `--badge` adds the plain-text line Checked with RachnaSutra and stays off by default. A monthly workflow opens a pull request for the watchlist. A weekly workflow writes public stars, forks, clones and downloads, then opens a pull request.
@@ -7072,7 +7285,7 @@ Counts come from `data/growth.json`, refreshed weekly from the GitHub and npm AP
 
 ## Share cards
 
-One card for the release and one for each report type. Each shows seen ACT precision 70% and recall 73% from `bench/results.json`.
+One card for the release and one for each report type. Each shows seen ACT precision 73% and recall 73% from `bench/results.json`.
 
 - Release 0.21.0: `docs/brand/cards/release.svg`
 - JSON report: `docs/brand/cards/json.svg`

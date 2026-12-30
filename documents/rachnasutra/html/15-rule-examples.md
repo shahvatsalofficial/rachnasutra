@@ -2351,6 +2351,190 @@ Category: accessibility. Default severity: low. Criterion: WCAG 2.1.4.
 
 **Result:** rule did not fire
 
+## RS-A11Y-035: Invalid ARIA role
+
+Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div role="buton">Save</div>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-61673326` [high/confirmed] Role "buton" is not a valid ARIA role at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div role="button" tabindex="0">Save</div>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-036: Invalid ARIA attribute or value
+
+Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<button aria-expandd="1">Menu</button>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-011703d5` [high/confirmed] aria-expandd is not a valid ARIA attribute at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<button aria-expanded="false">Menu</button>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-036 (invalid aria-checked value): Invalid ARIA attribute or value
+
+Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div role="checkbox" aria-checked="maybe">On</div>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-379c1485` [high/confirmed] aria-checked="maybe" is not a valid value at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div role="checkbox" aria-checked="false">On</div>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-037: Focusable content inside aria-hidden
+
+Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2, 2.4.3.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div aria-hidden="true"><button>y</button></div>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-91aef78d` [high/confirmed] Focusable content is inside aria-hidden="true" at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div aria-hidden="true"><span>y</span></div>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
 ## RS-DQ-001: More than one h1
 
 Category: content. Default severity: low. Criterion: WCAG 1.3.1.
@@ -2663,6 +2847,9 @@ These inputs look suspicious but are correct. The rule must stay silent.
 - `RS-CONT-001`: descriptive link text containing the word here. Result: silent (correct)
 - `RS-MOT-001`: no animation at all. Result: silent (correct)
 - `RS-A11Y-004`: button with text. Result: silent (correct)
+- `RS-A11Y-036`: dynamic aria-checked is not judged. Result: silent (correct)
+- `RS-A11Y-035`: dynamic role is not judged. Result: silent (correct)
+- `RS-A11Y-037`: hidden input inside aria-hidden is not focusable. Result: silent (correct)
 - `RS-A11Y-001`: img named by title is not reported (ACT 23a2a8 passed example). Result: silent (correct)
 - `RS-A11Y-001`: img hidden from the accessibility tree. Result: silent (correct)
 - `RS-A11Y-001`: role=img hidden from the accessibility tree. Result: silent (correct)

@@ -7,15 +7,15 @@ This page answers one question: **how do we know the audit is right?** Test fixt
 The ACT Rules Community Group publishes machine-readable test cases ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) with expected outcomes `passed`, `failed` and `inapplicable`. A pinned, checksummed copy is in `bench/cases/act.json`. Each case page is audited in static mode. A `failed` case where our rule fires is a true positive; a `passed` or `inapplicable` case where it fires is a false positive. The tables and charts in this section are generated from `bench/results.json`.
 
 <!-- gen:bench -->
-Measured on version 0.21.0, 2026-12-30, commit ac38226044e9d265b94f9dcb9d687f2fdd72f2b5. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
+Measured on version 0.21.0, 2026-12-30, commit 6373cd74f0b4c97b70cc622968862a8887c90e71. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
 
 | Benchmark | Cases | Precision / recall |
 |---|---|---|
-| Seen ACT cases (10 ACT rules, used to fix rules earlier) | 154 | 70% / 73% |
+| Seen ACT cases (10 ACT rules, used to fix rules earlier) | 154 | 73% / 73% |
 | Held-out ACT cases (7 ACT rules, never used to fix rules) | 79 | 67% / 55% |
-| RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 77% / 73% |
+| RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 80% / 73% |
 | axe-core 4.14.1 on the same cases | 146 | 94% / 89% |
-| Rules measured | 16 of 57 | the rest are listed as not measured |
+| Rules measured | 16 of 60 | the rest are listed as not measured |
 
 ![Precision and recall on the seen and held-out cases](diagrams/chart-bench-summary.svg "Seen and held-out results, generated from bench/results.json.")
 
@@ -27,7 +27,7 @@ These ACT rules were used to find and fix defects in earlier releases, so this i
 
 | ACT rule | RachnaSutra rule | Cases | Precision | Recall |
 |---|---|---|---|---|
-| 23a2a8 Image has non-empty accessible name | RS-A11Y-001 | 18 | 60% | 60% |
+| 23a2a8 Image has non-empty accessible name | RS-A11Y-001 | 18 | 100% | 60% |
 | b5c3f8 HTML page has lang attribute | RS-A11Y-002 | 7 | 100% | 100% |
 | 2779a5 HTML page has non-empty title | RS-A11Y-008 | 11 | 83% | 100% |
 | b4f0c3 Meta viewport allows for zoom | RS-A11Y-003 | 11 | 100% | 75% |
@@ -37,7 +37,7 @@ These ACT rules were used to find and fix defects in earlier releases, so this i
 | 80f0bf Audio or video avoids automatically playing audio | RS-A11Y-012 | 8 | 40% | 100% |
 | afw4f7 Text has minimum contrast | RS-A11Y-013 | 28 | 46% | 63% |
 | oj04fd Element in sequential focus order has visible focus | RS-A11Y-010 | 9 | n/a | 0% |
-| **All** | | 154 | 70% | 73% |
+| **All** | | 154 | 73% | 73% |
 
 ### Held-out cases
 
@@ -64,7 +64,7 @@ axe-core 4.14.1 ran in jsdom 26.1.0 on the same cases, limited to the matching r
 
 | ACT rule | Cases | RachnaSutra precision / recall | axe-core precision / recall |
 |---|---|---|---|
-| 23a2a8 Image has non-empty accessible name | 18 | 60% / 60% | 100% / 80% |
+| 23a2a8 Image has non-empty accessible name | 18 | 100% / 60% | 100% / 80% |
 | b5c3f8 HTML page has lang attribute | 7 | 100% / 100% | 67% / 100% |
 | 2779a5 HTML page has non-empty title | 11 | 83% / 100% | 83% / 100% |
 | b4f0c3 Meta viewport allows for zoom | 11 | 100% / 75% | 100% / 100% |
@@ -74,11 +74,11 @@ axe-core 4.14.1 ran in jsdom 26.1.0 on the same cases, limited to the matching r
 | cae760 Iframe element has non-empty accessible name | 10 | 80% / 100% | 100% / 100% |
 | ffd0e9 Heading has non-empty accessible name | 15 | 75% / 38% | 100% / 100% |
 | 59796f Image button has non-empty accessible name | 12 | 50% / 100% | 100% / 100% |
-| **All shared** | 146 | 77% / 73% | 94% / 89% |
+| **All shared** | 146 | 80% / 73% | 94% / 89% |
 
 ### Every rule
 
-16 of 57 rules have an ACT match. The others are marked not measured with a reason. Each of them still has a failing and a passing fixture.
+16 of 60 rules have an ACT match. The others are marked not measured with a reason. Each of them still has a failing and a passing fixture.
 
 | Rule | What it checks | Status | Detail |
 |---|---|---|---|
@@ -131,6 +131,9 @@ axe-core 4.14.1 ran in jsdom 26.1.0 on the same cases, limited to the matching r
 | RS-A11Y-032 | Select has no label | not measured | shares ACT rule e086e5 with RS-A11Y-005, which already scores those cases |
 | RS-A11Y-033 | Fieldset has no legend | not measured | no ACT rule checks the same condition |
 | RS-A11Y-034 | accesskey can steal a shortcut | not measured | no ACT rule checks the same condition |
+| RS-A11Y-035 | Invalid ARIA role | not measured | no ACT rule checks the same condition |
+| RS-A11Y-036 | Invalid ARIA attribute or value | not measured | no ACT rule checks the same condition |
+| RS-A11Y-037 | Focusable content inside aria-hidden | not measured | no ACT rule checks the same condition |
 | RS-DQ-001 | More than one h1 | not measured | content rule; no ACT rule checks this condition |
 | RS-DQ-002 | Justified text | not measured | visual rule; no ACT rule checks this condition |
 | RS-DQ-003 | Font size in points | not measured | visual rule; no ACT rule checks this condition |

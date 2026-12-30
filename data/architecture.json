@@ -2,6 +2,7 @@
   "acr.ts": ["Reports", "Draft accessibility conformance report; only a named person can sign off"],
   "adapters.ts": ["Agents", "Host specs, install plan, install, uninstall, doctor and detection"],
   "agent-rules.ts": ["Agents", "Marked instruction block for agent rule files"],
+  "aria-data.ts": ["Engine", "Dated WAI-ARIA 1.2 role and attribute lists"],
   "audit.ts": ["Engine", "Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result"],
   "baseline.ts": ["Engine", "Read and apply the baseline of accepted findings"],
   "benchmark.ts": ["Engine", "Judge the planted benchmark corpus"],

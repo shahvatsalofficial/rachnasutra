@@ -1,7 +1,7 @@
 {
   "version": "0.21.0",
   "date": "2026-12-30",
-  "commit": "ac38226044e9d265b94f9dcb9d687f2fdd72f2b5",
+  "commit": "6373cd74f0b4c97b70cc622968862a8887c90e71",
   "cases": {
     "sha256": "1677357c85f7a3c61b0fda0f49a81deb93c3cc2dc3e1ba79b6020fc878c5b62c",
     "count": 233,
@@ -20,11 +20,11 @@
         "name": "Image has non-empty accessible name",
         "ours": "RS-A11Y-001",
         "TP": 3,
-        "FP": 2,
+        "FP": 0,
         "FN": 2,
-        "TN": 11,
+        "TN": 13,
         "cases": 18,
-        "precision": 0.6,
+        "precision": 1,
         "recall": 0.6
       },
       {
@@ -138,11 +138,11 @@
     ],
     "total": {
       "TP": 38,
-      "FP": 16,
+      "FP": 14,
       "FN": 14,
-      "TN": 86,
+      "TN": 88,
       "cases": 154,
-      "precision": 0.704,
+      "precision": 0.731,
       "recall": 0.731
     }
   },
@@ -251,11 +251,11 @@
           "name": "Image has non-empty accessible name",
           "ours": "RS-A11Y-001",
           "TP": 3,
-          "FP": 2,
+          "FP": 0,
           "FN": 2,
-          "TN": 11,
+          "TN": 13,
           "cases": 18,
-          "precision": 0.6,
+          "precision": 1,
           "recall": 0.6
         },
         {
@@ -369,11 +369,11 @@
       ],
       "total": {
         "TP": 41,
-        "FP": 12,
+        "FP": 10,
         "FN": 15,
-        "TN": 78,
+        "TN": 80,
         "cases": 146,
-        "precision": 0.774,
+        "precision": 0.804,
         "recall": 0.732
       }
     },
@@ -852,6 +852,24 @@
     {
       "rule": "RS-A11Y-034",
       "title": "accesskey can steal a shortcut",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-035",
+      "title": "Invalid ARIA role",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-036",
+      "title": "Invalid ARIA attribute or value",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-037",
+      "title": "Focusable content inside aria-hidden",
       "status": "not measured",
       "reason": "no ACT rule checks the same condition"
     },

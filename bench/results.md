@@ -1,6 +1,6 @@
 # Benchmark results
 
-Measured on version 0.21.0, 2026-12-30, commit ac38226044e9d265b94f9dcb9d687f2fdd72f2b5.
+Measured on version 0.21.0, 2026-12-30, commit 6373cd74f0b4c97b70cc622968862a8887c90e71.
 
 233 pinned W3C ACT test cases (CC BY 4.0, ACT Rules Community Group). axe-core 4.14.1 in jsdom 26.1.0.
 
@@ -8,7 +8,7 @@ Measured on version 0.21.0, 2026-12-30, commit ac38226044e9d265b94f9dcb9d687f2fd
 
 | ACT rule | RachnaSutra rule | Cases | Precision | Recall |
 |---|---|---|---|---|
-| 23a2a8 Image has non-empty accessible name | RS-A11Y-001 | 18 | 60% | 60% |
+| 23a2a8 Image has non-empty accessible name | RS-A11Y-001 | 18 | 100% | 60% |
 | b5c3f8 HTML page has lang attribute | RS-A11Y-002 | 7 | 100% | 100% |
 | 2779a5 HTML page has non-empty title | RS-A11Y-008 | 11 | 83% | 100% |
 | b4f0c3 Meta viewport allows for zoom | RS-A11Y-003 | 11 | 100% | 75% |
@@ -18,7 +18,7 @@ Measured on version 0.21.0, 2026-12-30, commit ac38226044e9d265b94f9dcb9d687f2fd
 | 80f0bf Audio or video avoids automatically playing audio | RS-A11Y-012 | 8 | 40% | 100% |
 | afw4f7 Text has minimum contrast | RS-A11Y-013 | 28 | 46% | 63% |
 | oj04fd Element in sequential focus order has visible focus | RS-A11Y-010 | 9 | n/a | 0% |
-| **All** | | 154 | 70% | 73% |
+| **All** | | 154 | 73% | 73% |
 
 ## Held-out cases
 
@@ -37,7 +37,7 @@ Measured on version 0.21.0, 2026-12-30, commit ac38226044e9d265b94f9dcb9d687f2fd
 
 | ACT rule | Cases | RachnaSutra precision / recall | axe-core precision / recall |
 |---|---|---|---|
-| 23a2a8 Image has non-empty accessible name | 18 | 60% / 60% | 100% / 80% |
+| 23a2a8 Image has non-empty accessible name | 18 | 100% / 60% | 100% / 80% |
 | b5c3f8 HTML page has lang attribute | 7 | 100% / 100% | 67% / 100% |
 | 2779a5 HTML page has non-empty title | 11 | 83% / 100% | 83% / 100% |
 | b4f0c3 Meta viewport allows for zoom | 11 | 100% / 75% | 100% / 100% |
@@ -47,7 +47,7 @@ Measured on version 0.21.0, 2026-12-30, commit ac38226044e9d265b94f9dcb9d687f2fd
 | cae760 Iframe element has non-empty accessible name | 10 | 80% / 100% | 100% / 100% |
 | ffd0e9 Heading has non-empty accessible name | 15 | 75% / 38% | 100% / 100% |
 | 59796f Image button has non-empty accessible name | 12 | 50% / 100% | 100% / 100% |
-| **All shared** | 146 | 77% / 73% | 94% / 89% |
+| **All shared** | 146 | 80% / 73% | 94% / 89% |
 
 ## Rules
 
@@ -102,6 +102,9 @@ Measured on version 0.21.0, 2026-12-30, commit ac38226044e9d265b94f9dcb9d687f2fd
 | RS-A11Y-032 | Select has no label | not measured | shares ACT rule e086e5 with RS-A11Y-005, which already scores those cases |
 | RS-A11Y-033 | Fieldset has no legend | not measured | no ACT rule checks the same condition |
 | RS-A11Y-034 | accesskey can steal a shortcut | not measured | no ACT rule checks the same condition |
+| RS-A11Y-035 | Invalid ARIA role | not measured | no ACT rule checks the same condition |
+| RS-A11Y-036 | Invalid ARIA attribute or value | not measured | no ACT rule checks the same condition |
+| RS-A11Y-037 | Focusable content inside aria-hidden | not measured | no ACT rule checks the same condition |
 | RS-DQ-001 | More than one h1 | not measured | content rule; no ACT rule checks this condition |
 | RS-DQ-002 | Justified text | not measured | visual rule; no ACT rule checks this condition |
 | RS-DQ-003 | Font size in points | not measured | visual rule; no ACT rule checks this condition |

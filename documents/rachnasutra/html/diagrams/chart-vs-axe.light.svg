@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1142" width="1040" height="1142" role="img" aria-labelledby="t d">
 <title id="t">RachnaSutra compared with axe-core on the same inputs</title>
-<desc id="d">RachnaSutra 77% / 73%, axe-core 94% / 89%.</desc>
+<desc id="d">RachnaSutra 80% / 73%, axe-core 94% / 89%.</desc>
 <style>
 :root{--bg:#fbfaf7;--card:#ffffff;--fg:#1c1a17;--muted:#5b564f;--line:#bdb5a8;--brand:#8a3b12;--brand2:#f8e6da;--blue:#0b5cad;--blue2:#e4eefa;--green:#1d6b3f;--green2:#e2f3e9;--amber:#7a5200;--amber2:#fbf0d0;--red:#9a1f1f;--red2:#fbe4e4;--grid:#e7e2d8}
 text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;fill:var(--fg)}
@@ -30,8 +30,8 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans
 <rect x="594" y="70" width="14" height="14" rx="3" fill="var(--red)"/>
 <text x="614" y="82" class="ax" text-anchor="start">axe-core recall</text>
 <text x="24" y="142" class="s" text-anchor="start">23a2a8 Image has non-empty accessible name</text>
-<rect x="354" y="100" width="357.59999999999997" height="13" rx="3" fill="var(--blue)"/>
-<text x="719.5999999999999" y="112" class="ax" text-anchor="start">60%</text>
+<rect x="354" y="100" width="596" height="13" rx="3" fill="var(--blue)"/>
+<text x="958" y="112" class="ax" text-anchor="start">100%</text>
 <rect x="354" y="118" width="357.59999999999997" height="13" rx="3" fill="var(--green)"/>
 <text x="719.5999999999999" y="130" class="ax" text-anchor="start">60%</text>
 <rect x="354" y="136" width="596" height="13" rx="3" fill="var(--amber)"/>
@@ -120,8 +120,8 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans
 <rect x="354" y="982" width="596" height="13" rx="3" fill="var(--red)"/>
 <text x="958" y="994" class="ax" text-anchor="start">100%</text>
 <text x="24" y="1062" class="s" text-anchor="start">All shared rules</text>
-<rect x="354" y="1020" width="458.92" height="13" rx="3" fill="var(--blue)"/>
-<text x="820.9200000000001" y="1032" class="ax" text-anchor="start">77%</text>
+<rect x="354" y="1020" width="476.8" height="13" rx="3" fill="var(--blue)"/>
+<text x="838.8" y="1032" class="ax" text-anchor="start">80%</text>
 <rect x="354" y="1038" width="435.08" height="13" rx="3" fill="var(--green)"/>
 <text x="797.0799999999999" y="1050" class="ax" text-anchor="start">73%</text>
 <rect x="354" y="1056" width="560.24" height="13" rx="3" fill="var(--amber)"/>

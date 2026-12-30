@@ -22,7 +22,7 @@ Run a static audit. Read the HTML report. Fix the first items. Run verify agains
 
 ## Honest results
 
-On 154 seen ACT cases the rules reach 70% precision and 73% recall. Those scores are not a conformance claim.
+On 154 seen ACT cases the rules reach 73% precision and 73% recall. Those scores are not a conformance claim.
 
 ## Try it
 
