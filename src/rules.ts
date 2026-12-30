@@ -102,6 +102,69 @@ const hasSpread = (attrs: string): boolean => /\{\s*\.\.\./.test(attrs);
 /** Element is removed from the accessibility tree or not rendered, so name rules do not apply. */
 const isHidden = (attrs: string): boolean =>
   /\baria-hidden\s*=\s*["']?true/i.test(attrs) || /(^|[\s"'])hidden(\s|=|$|\/)/i.test(attrs) || /display\s*:\s*none|visibility\s*:\s*hidden/i.test(attrs);
+const VOID_TAG = /^(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/i;
+/** Ranges covered by a hidden, aria-hidden or display:none ancestor, including the ancestor tag. */
+function hiddenRanges(text: string): [number, number][] {
+  const ranges: [number, number][] = [];
+  const stack: { name: string; hidden: boolean }[] = [];
+  let openAt = -1;
+  for (const m of text.matchAll(/<\/?([A-Za-z][\w:-]*)\b([^>]*)\/?>/g)) {
+    const close = m[0].startsWith('</');
+    const name = m[1];
+    if (close) {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].name.toLowerCase() !== name.toLowerCase()) continue;
+        const wasHidden = stack[i].hidden;
+        stack.length = i;
+        if (wasHidden && !stack.some((s) => s.hidden) && openAt >= 0) {
+          ranges.push([openAt, m.index + m[0].length]);
+          openAt = -1;
+        }
+        break;
+      }
+      continue;
+    }
+    const parentHidden = stack.some((s) => s.hidden);
+    const hidden = parentHidden || isHidden(m[2]);
+    if (hidden && openAt < 0) openAt = m.index;
+    if (VOID_TAG.test(name) || m[0].endsWith('/>')) {
+      if (hidden && !parentHidden) {
+        ranges.push([m.index, m.index + m[0].length]);
+        if (!stack.some((s) => s.hidden)) openAt = -1;
+      }
+      continue;
+    }
+    stack.push({ name, hidden });
+  }
+  if (openAt >= 0) ranges.push([openAt, text.length]);
+  return ranges;
+}
+const inHidden = (ranges: [number, number][], index: number): boolean => ranges.some(([a, b]) => index >= a && index < b);
+const focusBase = (part: string): string => part.replace(/:focus-visible|:focus-within|:focus\b/gi, '').replace(/\s+/g, ' ').trim().toLowerCase();
+const visibleFocus = (body: string): boolean => {
+  if (/box-shadow\s*:\s*(?!none\b)/i.test(body)) return true;
+  const outline = /(?:^|[;\s])outline\s*:\s*([^;]+)/i.exec(body);
+  if (outline && !/^(none|0)\b/i.test(outline[1].trim())) return true;
+  return /outline-width\s*:\s*(?!0\b)\d/i.test(body);
+};
+const printOnly = (query: string): boolean => {
+  const q = query.toLowerCase();
+  return /\bprint\b/.test(q) && !/\bnot\s+print\b/.test(q) && !/\bscreen\b|\ball\b/.test(q);
+};
+function printRanges(css: string): [number, number][] {
+  const out: [number, number][] = [];
+  for (const m of css.matchAll(/@media\b([^{]+)\{/gi)) {
+    if (!printOnly(m[1])) continue;
+    let depth = 1;
+    let i = m.index + m[0].length;
+    for (; i < css.length && depth; i++) {
+      if (css[i] === '{') depth++;
+      else if (css[i] === '}') depth--;
+    }
+    out.push([m.index, i]);
+  }
+  return out;
+}
 const nonEmptyAttr = (attrs: string, name: string): boolean => {
   const v = attrVal(attrs, name);
   return v !== undefined && v.trim() !== '';
@@ -369,12 +432,13 @@ export function runRules(ctx: RuleCtx): RawHit[] {
   // ---- markup rules ----
   for (const d of markup) guard(d.file.rel, () => {
     const t = d.text;
+    const hidden = hiddenRanges(t);
 
     for (const m of t.matchAll(tagRe('img'))) {
       if (hasSpread(m[2])) continue;
       const decorative = /\brole\s*=\s*["'](presentation|none)["']/i.test(m[2]);
       const named = nonEmptyAttr(m[2], 'aria-label') || nonEmptyAttr(m[2], 'aria-labelledby') || nonEmptyAttr(m[2], 'title');
-      if (!hasAttr(m[2], 'alt') && !isHidden(m[2]) && !decorative && !named) {
+      if (!hasAttr(m[2], 'alt') && !isHidden(m[2]) && !inHidden(hidden, m.index) && !decorative && !named) {
         push(mk(d, m.index, {
           rule: 'RS-A11Y-001', category: 'accessibility', title: 'Image has no alt attribute', severity: 'high', confidence: 'high',
           criterion: 'WCAG 2.2: 1.1.1 Non-text Content',
@@ -396,7 +460,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
     }
 
     for (const m of t.matchAll(tagRe('div|span|svg|i|figure'))) {
-      if (!/\brole\s*=\s*["']img["']/i.test(m[2]) || hasSpread(m[2]) || isHidden(m[2])) continue;
+      if (!/\brole\s*=\s*["']img["']/i.test(m[2]) || hasSpread(m[2]) || isHidden(m[2]) || inHidden(hidden, m.index)) continue;
       const named = nonEmptyAttr(m[2], 'aria-label') || nonEmptyAttr(m[2], 'aria-labelledby') || nonEmptyAttr(m[2], 'title') || nonEmptyAttr(m[2], 'alt');
       const after = t.slice(m.index, m.index + 600);
       const close = after.search(new RegExp(`</${m[1]}>`, 'i'));
@@ -434,7 +498,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
     }
 
     for (const m of t.matchAll(tagRe('iframe'))) {
-      if (hasSpread(m[2]) || isHidden(m[2])) continue;
+      if (hasSpread(m[2]) || isHidden(m[2]) || inHidden(hidden, m.index)) continue;
       if (!nonEmptyAttr(m[2], 'title') && !nonEmptyAttr(m[2], 'aria-label') && !nonEmptyAttr(m[2], 'aria-labelledby')) {
         push(mk(d, m.index, {
           rule: 'RS-A11Y-017', category: 'accessibility', title: 'Frame has no title', severity: 'high', confidence: 'high',
@@ -589,7 +653,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
 
     const labelledIds = new Set([...t.matchAll(/<label\b[^>]{0,2000}\b(?:for|htmlFor)\s*=\s*["']([^"']+)["']/gi)].map((x) => x[1]));
     for (const m of t.matchAll(/<button\b([^>]{0,2000})>([\s\S]{0,2000}?)<\/button>/gi)) {
-      if (labelledIds.has(attrVal(m[1], 'id') ?? '\u0000') || hasSpread(m[1]) || isHidden(m[1]) || nonEmptyAttr(m[1], 'aria-label') || nonEmptyAttr(m[1], 'aria-labelledby') || nonEmptyAttr(m[1], 'title')) continue;
+      if (labelledIds.has(attrVal(m[1], 'id') ?? '\u0000') || hasSpread(m[1]) || isHidden(m[1]) || inHidden(hidden, m.index) || nonEmptyAttr(m[1], 'aria-label') || nonEmptyAttr(m[1], 'aria-labelledby') || nonEmptyAttr(m[1], 'title')) continue;
       const cn = contentName(m[2]);
       if (cn === 'named' || cn === 'unknown') continue;
       push(mk(d, m.index, {
@@ -602,7 +666,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       }));
     }
     for (const m of t.matchAll(/<a\b([^>]{0,2000})>([\s\S]{0,2000}?)<\/a>/gi)) {
-      if (!hasAttr(m[1], 'href') || hasSpread(m[1]) || isHidden(m[1]) || nonEmptyAttr(m[1], 'aria-label') || nonEmptyAttr(m[1], 'aria-labelledby') || nonEmptyAttr(m[1], 'title')) continue;
+      if (!hasAttr(m[1], 'href') || hasSpread(m[1]) || isHidden(m[1]) || inHidden(hidden, m.index) || nonEmptyAttr(m[1], 'aria-label') || nonEmptyAttr(m[1], 'aria-labelledby') || nonEmptyAttr(m[1], 'title')) continue;
       const cn = contentName(m[2]);
       if (cn === 'named' || cn === 'unknown') continue;
       push(mk(d, m.index, {
@@ -636,7 +700,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       const a = m[2];
       const type = (attrVal(a, 'type') ?? 'text').toLowerCase();
       if (m[1].toLowerCase() === 'input' && ['hidden', 'submit', 'button', 'reset', 'image'].includes(type)) continue;
-      if (hasSpread(a) || isHidden(a) || nonEmptyAttr(a, 'aria-label') || nonEmptyAttr(a, 'aria-labelledby') || nonEmptyAttr(a, 'title')) continue;
+      if (hasSpread(a) || isHidden(a) || inHidden(hidden, m.index) || nonEmptyAttr(a, 'aria-label') || nonEmptyAttr(a, 'aria-labelledby') || nonEmptyAttr(a, 'title')) continue;
       const id = attrVal(a, 'id');
       // an id built by a template literal holds braces, which attrVal cannot read
       const key = id ?? /\bid\s*=\s*\{(`[^`]*`)\}/.exec(a)?.[1];
@@ -719,6 +783,16 @@ export function runRules(ctx: RuleCtx): RawHit[] {
   // ---- style rules ----
   const reducedMotion = styleBlocks.some((b) => /prefers-reduced-motion/.test(b.text));
   const hasFocusStyle = styleBlocks.some((b) => /:focus-visible/.test(b.text));
+  const focusReplacement = new Set<string>();
+  for (const b of styleBlocks) {
+    for (const m of b.text.replace(/#\{[^{}]*\}/g, (x) => 'X'.repeat(x.length)).matchAll(/(?<![^{}])([^{}]+)\{([^{}]*)\}/g)) {
+      const selector = cleanSelector(m[1]);
+      if (!visibleFocus(m[2])) continue;
+      for (const part of selector.split(',')) {
+        if (/:focus-visible|:focus\b/.test(part)) focusReplacement.add(focusBase(part));
+      }
+    }
+  }
   let firstMotion: { doc: Doc; index: number } | undefined;
   let firstHover: { doc: Doc; index: number } | undefined;
   let anyFocus = false;
@@ -737,6 +811,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
 
     if (/@media|@container|clamp\(|auto-fit|auto-fill|flex-wrap/.test(b.text)) anyResponsive = true;
     if (/:focus/.test(b.text)) anyFocus = true;
+    const printed = printRanges(b.text);
     if (!firstHover) {
       const m = /:hover/.exec(b.text);
       if (m) firstHover = { doc: b.doc, index: abs(m.index) };
@@ -775,12 +850,12 @@ export function runRules(ctx: RuleCtx): RawHit[] {
             hit(bodyAt + body.search(/color\s*:/), {
               rule: 'RS-A11Y-013', category: 'accessibility',
               title: `Text contrast ${ratio.toFixed(2)}:1 is below ${need}:1 (${shown(fg[1])} on ${shown(bg[1])})`,
-              severity: ratio < 3 ? 'high' : 'medium', confidence: 'high',
+              severity: ratio < 3 ? 'high' : 'medium', confidence: inHidden(printed, bodyAt) ? 'medium' : 'high',
               criterion: 'WCAG 2.2: 1.4.3 Contrast (Minimum)',
               user_impact: 'Low-vision users and anyone in bright light may be unable to read this text.',
               recommended_fix: `Darken the text or lighten the background until the ratio is at least ${need}:1.`,
               verification: 'Re-run the audit; spot-check the rendered colour pair with a contrast tool.',
-              limitations: 'Measured from the declarations in one rule, with custom properties that have a single value on :root. Cascade, opacity, gradients and images are not resolved.',
+              limitations: inHidden(printed, bodyAt) ? 'This pair is inside @media print, so screen contrast is not confirmed.' : 'Measured from the declarations in one rule, with custom properties that have a single value on :root. Cascade, opacity, gradients and images are not resolved.',
             });
           }
         }
@@ -810,7 +885,8 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       // focus outline removal
       if (/outline\s*:\s*(none|0)\b|outline-width\s*:\s*0/.test(body) && !/:focus-visible/.test(selector) && !/:not\(:focus/.test(selector)
         && (/:focus/.test(selector) || !/:active|:hover|:disabled|::|:before|:after/.test(selector))) {
-        const replaced = /box-shadow\s*:\s*(?!none)/.test(body) || /border(-color)?\s*:/.test(body) && /:focus/.test(selector);
+        const replaced = /box-shadow\s*:\s*(?!none)/.test(body) || /border(-color)?\s*:/.test(body) && /:focus/.test(selector)
+          || selector.split(',').every((part) => focusReplacement.has(focusBase(part)));
         if (!replaced) {
           hit(bodyAt + body.search(/outline/), {
             rule: 'RS-A11Y-010', category: 'accessibility', title: `Focus indicator removed (${selector.slice(0, 50)})`,

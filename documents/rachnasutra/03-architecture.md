@@ -11,7 +11,7 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 |---|---|
 | Rules | 57 |
 | Modules in `src` | 48 |
-| Lines of TypeScript | 8,173 |
+| Lines of TypeScript | 8,249 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -70,7 +70,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/redact.ts` | 68 | Mask secrets in excerpts and report text |
 | Engine | `src/rule-help.ts` | 79 | Plain-language help for every rule |
 | Engine | `src/rules-pack.ts` | 331 | Rules added after 0.17.0 |
-| Engine | `src/rules.ts` | 999 | Core rules and the rule catalogue |
+| Engine | `src/rules.ts` | 1075 | Core rules and the rule catalogue |
 | Engine | `src/syntax.ts` | 191 | Source conversions that keep line numbers, including blanked comments |
 | Engine | `src/token-compare.ts` | 226 | Compare a design token file with a project |
 | Engine | `src/tokens.ts` | 41 | Inventory of literal design values |
