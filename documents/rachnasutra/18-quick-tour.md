@@ -31,7 +31,7 @@ Wrote:
   rachnasutra-reports/latest.md
   rachnasutra-reports/latest.html
   rachnasutra-reports/latest.json
-Scanned 2 file(s). 22 finding(s): 0 critical, 8 high, 8 medium, 5 low, 1 info.
+Scanned 2 file(s). 23 finding(s): 0 critical, 8 high, 8 medium, 5 low, 2 info.
   RS-aa4b8fdf [high/confirmed] RS-A11Y-001 index.html:11 - Image has no alt attribute
   RS-e0515f76 [high/confirmed] RS-A11Y-003 index.html:5 - Viewport meta disables or limits zoom
   RS-a2af78b0 [high/confirmed] RS-A11Y-004 index.html:13 - Button has no accessible name
@@ -43,7 +43,7 @@ This is not a WCAG conformance statement.
 
 > **Note:** Your source files are never changed. The only files written are the reports in `rachnasutra-reports/`, which is git-ignored. Use `--no-report` if you want the summary only.
 
-Read each finding line like this: `RS-aa4b8fdf` is the stable ID, `[high/confirmed]` is severity and status, `RS-A11Y-001` is the rule, `index.html:11` is the exact file and line.
+Read each finding line like this: `RS-aa4b8fdf` is the stable ID, `[high/confirmed]` is severity and status, `RS-A11Y-001` is the rule, `index.html:11` is the exact file and line. Markdown and HTML also show the column.
 
 ## Step 2. Open the HTML report
 

@@ -3,6 +3,7 @@
 
 import { ARIA_ATTRS, ARIA_ROLES, ariaValueOk, isDynamic } from './aria-data.js';
 import { excerpt } from './redact.js';
+import { spanAt } from './syntax.js';
 import type { Category, Confidence, Severity } from './types.js';
 
 /** A catalogue row for one rule added after 0.17.0. */
@@ -22,7 +23,10 @@ export interface PackHit {
   confidence: Confidence;
   file: string;
   line?: number;
-  evidence: { path: string; line?: number; excerpt?: string }[];
+  column?: number;
+  endLine?: number;
+  endColumn?: number;
+  evidence: { path: string; line?: number; column?: number; endLine?: number; endColumn?: number; excerpt?: string }[];
   criterion?: string;
   user_impact: string;
   recommended_fix: string;
@@ -66,18 +70,12 @@ export const EXTRA_RULES: PackRule[] = [
   { id: 'RS-CONT-003', title: 'Image alt is a file name', category: 'content', severity: 'low', criterion: 'WCAG 1.1.1' },
 ];
 
-const lineAt = (text: string, index: number): number => {
-  let n = 1;
-  for (let i = 0; i < index && i < text.length; i++) if (text.charCodeAt(i) === 10) n++;
-  return n;
-};
-
 const lineText = (text: string, line: number): string => text.split(/\r?\n/)[line - 1] ?? '';
 
 function hit(doc: PackDoc, index: number, base: Omit<PackHit, 'file' | 'line' | 'evidence'>): PackHit {
-  const line = lineAt(doc.text, index);
-  const raw = lineText(doc.text, line).slice(0, 400);
-  return { ...base, file: doc.rel, line, evidence: [{ path: doc.rel, line, excerpt: excerpt(raw) }] };
+  const span = spanAt(doc.text, index);
+  const raw = lineText(doc.text, span.line).slice(0, 400);
+  return { ...base, file: doc.rel, ...span, evidence: [{ path: doc.rel, ...span, excerpt: excerpt(raw) }] };
 }
 
 const hasFor = (text: string, id: string): boolean => new RegExp(`\\bfor\\s*=\\s*["']${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`, 'i').test(text);

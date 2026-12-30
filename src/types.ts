@@ -16,6 +16,11 @@ export type Category =
 export interface Evidence {
   path: string;
   line?: number;
+  /** 1-based start column. */
+  column?: number;
+  endLine?: number;
+  /** 1-based exclusive end column, as SARIF defines it. */
+  endColumn?: number;
   /** Redacted excerpt; never contains secret values. */
   excerpt?: string;
   /** Redacted source lines around `line`, shown in the HTML report. */
@@ -33,6 +38,9 @@ export interface Finding {
   platform: 'web';
   file: string;
   line?: number;
+  column?: number;
+  endLine?: number;
+  endColumn?: number;
   evidence: Evidence[];
   criterion?: string;
   user_impact: string;

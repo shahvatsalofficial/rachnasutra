@@ -3,6 +3,7 @@ import { composite, contrastRatio, parseColor, type Rgb } from './color.js';
 import { TW_COLOR } from './tw-color.js';
 import { excerpt } from './redact.js';
 import { EXTRA_RULES, extraHits } from './rules-pack.js';
+import { spanAt } from './syntax.js';
 import type { Category, Confidence, Evidence, Severity, SourceFile } from './types.js';
 
 export interface RawHit {
@@ -14,6 +15,9 @@ export interface RawHit {
   confidence: Confidence;
   file: string;
   line?: number;
+  column?: number;
+  endLine?: number;
+  endColumn?: number;
   evidence: Evidence[];
   criterion?: string;
   user_impact: string;
@@ -287,8 +291,8 @@ function mk(
   index: number,
   base: Omit<RawHit, 'file' | 'line' | 'evidence'>,
 ): RawHit {
-  const line = lineAt(doc.text, index);
-  return { ...base, file: doc.file.rel, line, evidence: [{ path: doc.file.rel, line, excerpt: lineExcerpt(lineText(doc.source ?? doc.text, line)) }] };
+  const span = spanAt(doc.text, index);
+  return { ...base, file: doc.file.rel, ...span, evidence: [{ path: doc.file.rel, ...span, excerpt: lineExcerpt(lineText(doc.source ?? doc.text, span.line)) }] };
 }
 
 /**

@@ -4,7 +4,7 @@
     "name": "rachnasutra",
     "version": "0.21.0"
   },
-  "generatedAt": "2026-12-30T19:38:53.260Z",
+  "generatedAt": "2026-12-30T20:58:17.224Z",
   "root": "<project>\\fixtures\\good-ui",
   "mode": "static",
   "filesScanned": 2,
@@ -19,7 +19,8 @@
     "symlinks": 0,
     "overBudget": 0,
     "excluded": 0,
-    "unreadable": 0
+    "unreadable": 0,
+    "gitignore": 0
   },
   "truncated": false,
   "findings": [],

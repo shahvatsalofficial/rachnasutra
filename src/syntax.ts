@@ -184,8 +184,37 @@ export function jsonErrorOffset(text: string): number {
   return i;
 }
 
+let lineCacheText = '';
+let lineCacheStarts: number[] = [0];
+
+/** Newline offsets for one text. Cached so a file with many hits stays linear. */
+function lineStarts(text: string): number[] {
+  if (text === lineCacheText) return lineCacheStarts;
+  const starts = [0];
+  for (let i = 0; i < text.length; i++) if (text.charCodeAt(i) === 10) starts.push(i + 1);
+  lineCacheText = text;
+  lineCacheStarts = starts;
+  return starts;
+}
+
 /** 1-based line and column of an offset. */
 export function lineColumn(text: string, offset: number): { line: number; column: number } {
-  const before = text.slice(0, offset).split('\n');
-  return { line: before.length, column: before[before.length - 1].length + 1 };
+  const starts = lineStarts(text);
+  const at = Math.max(0, Math.min(offset, text.length));
+  let lo = 0;
+  let hi = starts.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (starts[mid] <= at) lo = mid;
+    else hi = mid - 1;
+  }
+  return { line: lo + 1, column: at - starts[lo] + 1 };
+}
+
+/** Start and exclusive end of a hit. A tag runs through its closing `>`. */
+export function spanAt(text: string, index: number, length?: number): { line: number; column: number; endLine: number; endColumn: number } {
+  const start = lineColumn(text, Math.max(0, index));
+  const len = length ?? (text[index] === '<' ? Math.max(1, (text.indexOf('>', index) < 0 ? index + 1 : text.indexOf('>', index) + 1) - index) : 1);
+  const end = lineColumn(text, Math.min(text.length, Math.max(0, index) + len));
+  return { line: start.line, column: start.column, endLine: end.line, endColumn: end.column };
 }

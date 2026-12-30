@@ -21,7 +21,7 @@ For GitHub, GitLab, Azure Pipelines, Jenkins, Bitbucket, CircleCI and reviewdog.
 ## Rules that hold for every format
 
 - The gate is the same: `--fail-on` decides the exit code, whatever the format. A scan that stopped early, could not read a file or found nothing does not pass.
-- `junit`, `gitlab`, `checkstyle`, `rdjson`, `csv`, `summary` and `pr-comment` hold no time stamp and no source code. The same code gives the same file.
+- `junit`, `gitlab`, `checkstyle`, `rdjson`, `csv`, `summary` and `pr-comment` hold no time stamp and no source code. The same code gives the same file. Checkstyle and rdjson include the 1-based column. rdjson `end.column` is exclusive, as SARIF defines it.
 - Silenced findings are left out. With a baseline, `junit` marks accepted findings as skipped, `csv` has a `baseline` column and `summary` counts them apart. `gitlab`, `checkstyle` and `rdjson` list them, because those tools compare runs themselves.
 - Only `junit` and `summary` can say in the file that a scan was partial. For the others, trust the exit code.
 - The tool makes no network call. `npx` needs the network once to fetch the package.

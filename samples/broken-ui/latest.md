@@ -1,6 +1,6 @@
 # RachnaSutra AI - UI/UX audit report
 
-- Generated: 2026-12-30T19:38:52.252Z
+- Generated: 2026-12-30T20:58:16.012Z
 - Mode: static (read-only, no network, no model)
 - Root: `<project>\fixtures\intentionally-broken-ui`
 - Files scanned: 2 (.html: 1, .css: 1)
@@ -8,8 +8,8 @@
 
 ## Executive summary
 
-22 finding(s): 0 critical, 8 high, 8 medium, 5 low, 1 info.
-13 confirmed by deterministic pattern or measurement; 9 need human or runtime review.
+23 finding(s): 0 critical, 8 high, 8 medium, 5 low, 2 info.
+13 confirmed by deterministic pattern or measurement; 10 need human or runtime review.
 
 This is a static review. It does not certify WCAG conformance and gives no quality score, because large areas were not evaluated (see Coverage).
 
@@ -22,11 +22,11 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 ## Fix these first
 
-1. **Image has no alt attribute** at `index.html:11`. Add a meaningful alt, or alt="" when the image is purely decorative.
-2. **Viewport meta disables or limits zoom** at `index.html:5`. Remove user-scalable=no and any maximum-scale below 2 from the viewport meta.
-3. **Button has no accessible name** at `index.html:13`. Add visible text or an aria-label describing the action.
-4. **Click handler on non-interactive &lt;div> without role or tabindex** at `index.html:12`. Use a real &lt;button> (or &lt;a href>); if impossible, add role, tabindex="0" and key handlers.
-5. **Focus indicator removed (button:focus, a:focus)** at `styles.css:2`. Keep the default outline or provide a clearly visible :focus-visible style with 3:1 contrast.
+1. **Image has no alt attribute** at `index.html:11:3`. Add a meaningful alt, or alt="" when the image is purely decorative.
+2. **Viewport meta disables or limits zoom** at `index.html:5:3`. Remove user-scalable=no and any maximum-scale below 2 from the viewport meta.
+3. **Button has no accessible name** at `index.html:13:3`. Add visible text or an aria-label describing the action.
+4. **Click handler on non-interactive &lt;div> without role or tabindex** at `index.html:12:3`. Use a real &lt;button> (or &lt;a href>); if impossible, add role, tabindex="0" and key handlers.
+5. **Focus indicator removed (button:focus, a:focus)** at `styles.css:2:25`. Keep the default outline or provide a clearly visible :focus-visible style with 3:1 contrast.
 
 ## Coverage
 
@@ -49,7 +49,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-A11Y-001 | Category: accessibility | Severity: **high** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 1.1.1 Non-text Content
-- Location: `index.html:11`
+- Location: `index.html:11:3`
 - Evidence: `<img src="hero.jpg">`
 - User impact: Screen-reader users hear the file name or nothing, and lose the information the image carries.
 - Fix: Add a meaningful alt, or alt="" when the image is purely decorative.
@@ -60,7 +60,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-A11Y-003 | Category: accessibility | Severity: **high** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 1.4.4 Resize Text
-- Location: `index.html:5`
+- Location: `index.html:5:3`
 - Evidence: `<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">`
 - User impact: Low-vision users cannot pinch-zoom to read text.
 - Fix: Remove user-scalable=no and any maximum-scale below 2 from the viewport meta.
@@ -71,7 +71,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-A11Y-004 | Category: accessibility | Severity: **high** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 4.1.2 Name, Role, Value
-- Location: `index.html:13`
+- Location: `index.html:13:3`
 - Evidence: `<button class="icon-btn"></button>`
 - User impact: Screen-reader users hear only "button" and cannot tell what it does.
 - Fix: Add visible text or an aria-label describing the action.
@@ -82,7 +82,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-A11Y-005 | Category: accessibility | Severity: **high** | Confidence: medium | Status: review-required
 - Criterion: WCAG 2.2: 1.3.1 Info and Relationships, 3.3.2 Labels or Instructions, 4.1.2
-- Location: `index.html:16`
+- Location: `index.html:16:5`
 - Evidence: `<input type="email" placeholder="Email">`
 - User impact: Screen-reader and voice-control users cannot identify the field; a placeholder alone disappears on input.
 - Fix: Associate a visible &lt;label for> (or wrap the control), or add aria-label when no visible label is possible.
@@ -93,7 +93,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-A11Y-007 | Category: accessibility | Severity: **high** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 2.1.1 Keyboard, 4.1.2 Name, Role, Value
-- Location: `index.html:12`
+- Location: `index.html:12:3`
 - Evidence: `<div class="card" onclick="openCart()">Open cart</div>`
 - User impact: Keyboard and assistive-technology users cannot reach or activate the control.
 - Fix: Use a real &lt;button> (or &lt;a href>); if impossible, add role, tabindex="0" and key handlers.
@@ -104,7 +104,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-A11Y-010 | Category: accessibility | Severity: **high** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 2.4.7 Focus Visible
-- Location: `styles.css:2`
+- Location: `styles.css:2:25`
 - Evidence: `button:focus, a:focus { outline: none; }`
 - User impact: Keyboard users cannot see where focus is.
 - Fix: Keep the default outline or provide a clearly visible :focus-visible style with 3:1 contrast.
@@ -115,7 +115,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-A11Y-013 | Category: accessibility | Severity: **high** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 1.4.3 Contrast (Minimum)
-- Location: `index.html:20`
+- Location: `index.html:20:6`
 - Evidence: `<p style="color:#aaaaaa;background:#ffffff">Light grey inline text</p>`
 - User impact: Low-vision users and anyone in bright light may be unable to read this text.
 - Fix: Darken the text or lighten the background until the ratio is at least 4.5:1 (3:1 for large text).
@@ -126,7 +126,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-A11Y-013 | Category: accessibility | Severity: **high** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 1.4.3 Contrast (Minimum)
-- Location: `styles.css:1`
+- Location: `styles.css:1:45`
 - Evidence: `.hero { width: 1200px; background: #ffffff; color: #999999; }`
 - User impact: Low-vision users and anyone in bright light may be unable to read this text.
 - Fix: Darken the text or lighten the background until the ratio is at least 4.5:1.
@@ -137,7 +137,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-A11Y-002 | Category: accessibility | Severity: **medium** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 3.1.1 Language of Page
-- Location: `index.html:2`
+- Location: `index.html:2:1`
 - Evidence: `<html>`
 - User impact: Screen readers may pronounce content with the wrong language rules.
 - Fix: Add lang to the &lt;html> element, for example &lt;html lang="en">.
@@ -148,7 +148,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-A11Y-006 | Category: accessibility | Severity: **medium** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 2.4.3 Focus Order
-- Location: `index.html:17`
+- Location: `index.html:17:24`
 - Evidence: `<input type="text" tabindex="3" aria-label="Name">`
 - User impact: Keyboard users tab through elements in a surprising order.
 - Fix: Use tabindex="0" or "-1" only, and fix the DOM order instead.
@@ -159,7 +159,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-A11Y-008 | Category: accessibility | Severity: **medium** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 2.4.2 Page Titled
-- Location: `index.html:2`
+- Location: `index.html:2:1`
 - Evidence: `<html>`
 - User impact: Users cannot tell tabs, history entries or search results apart.
 - Fix: Add a unique, descriptive &lt;title> in &lt;head>.
@@ -170,7 +170,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-A11Y-014 | Category: accessibility | Severity: **medium** | Confidence: low | Status: review-required
 - Criterion: WCAG 2.2: 2.5.8 Target Size (Minimum)
-- Location: `styles.css:3`
+- Location: `styles.css:3:13`
 - Evidence: `.icon-btn { width: 16px; height: 16px; }`
 - User impact: Users with tremor or on touch screens may mis-tap.
 - Fix: Make the target at least 24x24 CSS px (44x44 recommended for touch) or add spacing.
@@ -181,7 +181,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-A11Y-019 | Category: accessibility | Severity: **medium** | Confidence: medium | Status: review-required
 - Criterion: WCAG 2.2: 1.3.5 Identify Input Purpose
-- Location: `index.html:16`
+- Location: `index.html:16:5`
 - Evidence: `<input type="email" placeholder="Email">`
 - User impact: Browsers and password managers cannot fill the field, and users retype personal data.
 - Fix: Add autocomplete="email".
@@ -192,7 +192,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-MOT-001 | Category: motion | Severity: **medium** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 2.3.3 Animation from Interactions (AAA, best practice)
-- Location: `styles.css:6`
+- Location: `styles.css:6:8`
 - Evidence: `.fade { transition: opacity 0.4s; animation: spin 2s infinite; }`
 - User impact: Users with vestibular disorders may be made unwell by motion they asked the OS to reduce.
 - Fix: Wrap non-essential motion in @media (prefers-reduced-motion: no-preference) or disable it under reduce.
@@ -203,7 +203,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-RESP-002 | Category: responsive | Severity: **medium** | Confidence: medium | Status: review-required
 - Criterion: WCAG 2.2: 1.4.10 Reflow
-- Location: `styles.css:1`
+- Location: `styles.css:1:8`
 - Evidence: `.hero { width: 1200px; background: #ffffff; color: #999999; }`
 - User impact: On a 320px-wide screen this forces horizontal scrolling.
 - Fix: Use max-width with width: 100%, or relative units, and let content reflow.
@@ -213,7 +213,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 ### RS-9c3dab4b - No responsive CSS found (media/container queries, clamp, grid auto-fit, flex-wrap)
 
 - Rule: RS-RESP-003 | Category: responsive | Severity: **medium** | Confidence: medium | Status: review-required
-- Location: `styles.css:1`
+- Location: `styles.css:1:1`
 - Evidence: `.hero { width: 1200px; background: #ffffff; color: #999999; }`
 - User impact: Layouts may not adapt to phones, tablets or large displays.
 - Fix: Adopt a mobile-first approach with media or container queries and fluid sizing.
@@ -224,7 +224,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-A11Y-009 | Category: accessibility | Severity: **low** | Confidence: medium | Status: review-required
 - Criterion: WCAG 2.2: 1.3.1 Info and Relationships
-- Location: `index.html:10`
+- Location: `index.html:10:3`
 - Evidence: `<h3>Featured</h3>`
 - User impact: Heading navigation implies a broken outline; users may miss that sections are related.
 - Fix: Use sequential heading levels, and style headings with CSS rather than by level.
@@ -235,7 +235,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-A11Y-015 | Category: accessibility | Severity: **low** | Confidence: medium | Status: review-required
 - Criterion: WCAG 2.2: 1.3.1 Info and Relationships, 2.4.1 Bypass Blocks
-- Location: `index.html:8`
+- Location: `index.html:8:1`
 - Evidence: `<body>`
 - User impact: Keyboard and screen-reader users cannot jump straight to the primary content.
 - Fix: Wrap the primary content in &lt;main> and add a skip link if there is repeated navigation.
@@ -246,7 +246,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-CONT-001 | Category: content | Severity: **low** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 2.4.4 Link Purpose (In Context)
-- Location: `index.html:14`
+- Location: `index.html:14:3`
 - Evidence: `<a href="/sale">click here</a>`
 - User impact: Links listed out of context (screen-reader link lists) are indistinguishable.
 - Fix: Describe the destination in the link text, for example "Read the pricing guide".
@@ -256,7 +256,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 ### RS-d1c68f89 - Image has no explicit width and height
 
 - Rule: RS-PERF-001 | Category: performance | Severity: **low** | Confidence: medium | Status: review-required
-- Location: `index.html:11`
+- Location: `index.html:11:3`
 - Evidence: `<img src="hero.jpg">`
 - User impact: Late-loading images can shift layout (Cumulative Layout Shift) while the page renders.
 - Fix: Set width and height attributes (or CSS aspect-ratio) so the browser reserves space.
@@ -267,7 +267,7 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 
 - Rule: RS-VIS-001 | Category: visual | Severity: **low** | Confidence: high | Status: confirmed
 - Criterion: WCAG 2.2: 1.4.4 Resize Text (readability)
-- Location: `styles.css:4`
+- Location: `styles.css:4:9`
 - Evidence: `.note { font-size: 10px; }`
 - User impact: Small text is hard to read, especially on mobile and for low-vision users.
 - Fix: Use at least 12px for supplementary text and 16px for body text; prefer rem units.
@@ -277,7 +277,17 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 ### RS-081a88c1 - Urgency or scarcity wording needs review
 
 - Rule: RS-TRUST-001 | Category: trust | Severity: **info** | Confidence: low | Status: review-required
-- Location: `index.html:19`
+- Location: `index.html:19:21`
+- Evidence: `<p class="urgent">Hurry! Only 3 left in stock.</p>`
+- User impact: False scarcity or urgency is a dark pattern that manipulates users.
+- Fix: Confirm the claim is true and sourced from real data; otherwise remove it.
+- Verify: Human review of the data source behind the claim.
+- Limitations: Wording alone does not prove the claim is false.
+
+### RS-081a88c1-2 - Urgency or scarcity wording needs review
+
+- Rule: RS-TRUST-001 | Category: trust | Severity: **info** | Confidence: low | Status: review-required
+- Location: `index.html:19:28`
 - Evidence: `<p class="urgent">Hurry! Only 3 left in stock.</p>`
 - User impact: False scarcity or urgency is a dark pattern that manipulates users.
 - Fix: Confirm the claim is true and sourced from real data; otherwise remove it.
@@ -297,7 +307,7 @@ CSS custom properties: 0. Literal colour share: 100%.
 
 ## About this report
 
-- Tool: rachnasutra 0.21.0. Rule set: 64 rules (deb6ed0a). Date: 2026-12-30T19:38:52.252Z.
+- Tool: rachnasutra 0.21.0. Rule set: 64 rules (deb6ed0a). Date: 2026-12-30T20:58:16.012Z.
 - Not checked: browser runtime, visual review, screen-reader and keyboard testing, Core Web Vitals (lab and field).
 - Checked only in part: accessibility (static), responsive (static), design system, content, performance (static), motion.
 - Automated checks cover only a part of WCAG. Manual review is needed.

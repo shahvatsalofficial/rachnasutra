@@ -4,7 +4,7 @@
     {
       "id": "what-is-rachnasutra",
       "question": "What is RachnaSutra?",
-      "answer": "RachnaSutra AI is an offline UI/UX audit and accessibility audit for front-end code. It reads HTML, CSS and common component files, then writes a report that names the file, the line and the fix. It also ships agent skills for coding assistants. It needs no API key and no account.",
+      "answer": "RachnaSutra AI is an offline UI/UX audit and accessibility audit for front-end code. It reads HTML, CSS and common component files, then writes a report that names the file, the line, the column and the fix. It also ships agent skills for coding assistants. It needs no API key and no account.",
       "detail": "Measured on 2026-12-30. See the architecture page for what runs locally.",
       "source": "03-architecture.html"
     },
@@ -61,7 +61,7 @@
     {
       "id": "what-do-i-get",
       "question": "What do I get?",
-      "answer": "You get Markdown, HTML, JSON and SARIF reports. Each finding names the file, the line, the rule and a suggested fix. The HTML report starts with the items to fix first. A verify command compares a later run with a baseline. The same engine feeds the GitHub Action and the skills.",
+      "answer": "You get Markdown, HTML, JSON and SARIF reports. Each finding names the file, the line, the column, the rule and a suggested fix. The HTML report starts with the items to fix first. A verify command compares a later run with a baseline. The same engine feeds the GitHub Action and the skills.",
       "detail": "Checked on 2026-12-30. Report formats are listed in the user guide.",
       "source": "05-user-guide.html"
     },
@@ -103,7 +103,7 @@
     {
       "id": "how-to-read-a-result",
       "question": "How do I read a result?",
-      "answer": "Open the HTML report and start with the list of items to fix first. Each item shows the file, the line, the rule and the evidence. The coverage table says what ran, what partly ran, and what did not run. A check that did not run is never shown as a pass. Markdown has the same findings.",
+      "answer": "Open the HTML report and start with the list of items to fix first. Each item shows the file, the line, the column, the rule and the evidence. The coverage table says what ran, what partly ran, and what did not run. A check that did not run is never shown as a pass. Markdown has the same findings.",
       "detail": "Checked on 2026-12-30. The tutorial walks through one real report.",
       "source": "18-quick-tour.html"
     },

@@ -3,7 +3,7 @@ import { promises as fs, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { packageRoot } from './adapters.js';
 import { redact } from './redact.js';
-import { blankComments, blankInertTemplates, indentedToCss, jsonErrorOffset, lineColumn, looksLikeJsx, stripMdxCode } from './syntax.js';
+import { blankComments, blankInertTemplates, indentedToCss, jsonErrorOffset, lineColumn, looksLikeJsx, spanAt, stripMdxCode } from './syntax.js';
 import { exists, readText, walk, clearTextCache } from './fsutil.js';
 import { checkI18n, I18N_META } from './i18n-check.js';
 import { normalizeFramework } from './frameworks.js';
@@ -288,14 +288,15 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   const i18nSeen = new Set<string>();
   for (const doc of docs) {
     for (const hit of checkI18n(doc.source ?? doc.text, doc.file.rel)) {
-      const key = `${hit.rule}|${doc.file.rel}|${hit.line}`;
+      const key = `${hit.rule}|${doc.file.rel}|${hit.line}|${hit.index}`;
       if (i18nSeen.has(key)) continue;
       i18nSeen.add(key);
       const meta = I18N_META[hit.rule];
       if (!meta) continue;
+      const span = spanAt(doc.source ?? doc.text, hit.index);
       const next: RawHit = {
         rule: hit.rule, category: meta.category, title: hit.title, severity: meta.severity, confidence: 'medium',
-        file: doc.file.rel, line: hit.line, evidence: [{ path: doc.file.rel, line: hit.line }],
+        file: doc.file.rel, ...span, evidence: [{ path: doc.file.rel, ...span }],
         criterion: meta.criterion, user_impact: meta.user_impact, recommended_fix: meta.recommended_fix,
         verification: meta.verification, limitations: meta.limitations,
       };
@@ -305,13 +306,13 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
 
   raw.sort((a, b) =>
     SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity) ||
-    a.rule.localeCompare(b.rule) || a.file.localeCompare(b.file) || (a.line ?? 0) - (b.line ?? 0));
+    a.rule.localeCompare(b.rule) || a.file.localeCompare(b.file) || (a.line ?? 0) - (b.line ?? 0) || (a.column ?? 0) - (b.column ?? 0));
 
   const seen = new Set<string>();
   const findings: Finding[] = [];
   for (const h of raw) {
     const fp = fingerprint(h);
-    const key = `${fp}|${h.line ?? 0}`;
+    const key = `${fp}|${h.line ?? 0}|${h.column ?? 0}`;
     if (seen.has(key)) continue;
     seen.add(key);
     findings.push({

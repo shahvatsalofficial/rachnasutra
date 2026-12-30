@@ -146,7 +146,7 @@ const HOW_TO_READ_HTML = `<h2>How to read this</h2>
 <li>This is a static review. It is not a WCAG certificate and it has no quality score.</li>
 </ul>`;
 
-const loc = (f: Finding): string => `${f.file}${f.line ? `:${f.line}` : ''}`;
+const loc = (f: Finding): string => `${f.file}${f.line ? `:${f.line}${f.column ? `:${f.column}` : ''}` : ''}`;
 const effortLabel = (sev: string): string => (sev === 'low' || sev === 'info' ? 'S (under an hour)' : 'S-M (up to a few hours)');
 
 export function summarize(r: AuditResult): { bySeverity: Record<string, number>; byCategory: Record<string, number>; confirmed: number; reviewRequired: number } {
@@ -189,7 +189,7 @@ export function renderMarkdown(r: AuditResult): string {
   lines.push('## Fix these first', '');
   const first = topFixes(r);
   if (!first.length) lines.push('No confirmed findings. Review the items marked review-required, and complete the manual tests listed under Limitations.', '');
-  first.forEach((f, i) => lines.push(`${i + 1}. **${mdText(f.title)}** at \`${escMd(f.file)}${f.line ? `:${f.line}` : ''}\`. ${mdText(f.recommended_fix)}`));
+  first.forEach((f, i) => lines.push(`${i + 1}. **${mdText(f.title)}** at \`${escMd(loc(f))}\`. ${mdText(f.recommended_fix)}`));
   if (first.length) lines.push('');
   lines.push('## Coverage', '', '| Area | State | Detail |', '|---|---|---|');
   for (const c of r.coverage) lines.push(`| ${mdText(c.category)} | ${c.state} | ${mdText(c.detail)} |`);
@@ -199,7 +199,7 @@ export function renderMarkdown(r: AuditResult): string {
     lines.push(`### ${f.id} - ${mdText(f.title)}`, '');
     lines.push(`- Rule: ${f.rule} | Category: ${f.category} | Severity: **${f.severity}** | Confidence: ${f.confidence} | Status: ${f.status}`);
     if (f.criterion) lines.push(`- Criterion: ${mdText(f.criterion)}`);
-    lines.push(`- Location: \`${escMd(f.file)}${f.line ? `:${f.line}` : ''}\``);
+    lines.push(`- Location: \`${escMd(loc(f))}\``);
     for (const e of f.evidence) if (e.excerpt) lines.push(`- Evidence: \`${escMd(e.excerpt)}\``);
     lines.push(`- User impact: ${mdText(f.user_impact)}`);
     lines.push(`- Fix: ${mdText(f.recommended_fix)}`);
@@ -244,7 +244,7 @@ ${SEVERITY_ORDER.map((k) => `<div class="stat" role="listitem"><b>${s.bySeverity
 </div>
 <p>${r.findings.length} finding(s) across ${r.filesScanned} scanned file(s). This static review does not certify WCAG conformance and gives no quality score because large areas were not evaluated.</p>
 <h2>Fix these first</h2>
-${topFixes(r).length ? `<ol>${topFixes(r).map((f) => `<li><strong>${escHtml(f.title)}</strong> at <code>${escHtml(f.file)}${f.line ? `:${f.line}` : ''}</code>. ${escHtml(f.recommended_fix)}</li>`).join('')}</ol>` : '<p>No confirmed findings. Review the items marked review-required and complete the manual tests listed under Limitations.</p>'}
+${topFixes(r).length ? `<ol>${topFixes(r).map((f) => `<li><strong>${escHtml(f.title)}</strong> at <code>${escHtml(loc(f))}</code>. ${escHtml(f.recommended_fix)}</li>`).join('')}</ol>` : '<p>No confirmed findings. Review the items marked review-required and complete the manual tests listed under Limitations.</p>'}
 <h2>Coverage</h2>
 <div class="tablewrap"><table><caption class="muted">What was and was not evaluated</caption><thead><tr><th scope="col">Area</th><th scope="col">State</th><th scope="col">Detail</th></tr></thead><tbody>
 ${cov}
@@ -458,7 +458,7 @@ export function renderSarif(r: AuditResult): unknown {
         message: { text: `${f.title}. Fix: ${f.recommended_fix}` },
         partialFingerprints: { rachnasutra: f.fingerprint },
         ...(f.baselineState ? { baselineState: f.baselineState } : {}),
-        locations: [{ physicalLocation: { artifactLocation: { uri: fileUri(f.file) }, region: { startLine: f.line ?? 1 } } }],
+        locations: [{ physicalLocation: { artifactLocation: { uri: fileUri(f.file) }, region: { startLine: f.line ?? 1, ...(f.column ? { startColumn: f.column } : {}), ...(f.endLine ? { endLine: f.endLine } : {}), ...(f.endColumn ? { endColumn: f.endColumn } : {}) } } }],
         properties: { confidence: f.confidence, status: f.status, id: f.id },
       })),
     }],

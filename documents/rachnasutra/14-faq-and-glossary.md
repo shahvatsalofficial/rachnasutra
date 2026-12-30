@@ -82,7 +82,7 @@ No. `npx rachnasutra watch . --once` checks files that changed and prints how ma
 
 ### What is RachnaSutra AI?
 
-A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](18-quick-tour.md).
+A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line, the column and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](18-quick-tour.md).
 
 ### Can it write a conformance report?
 
@@ -158,7 +158,7 @@ No tool can promise that. WCAG is the main web accessibility standard. RachnaSut
 
 ### How do I read a result?
 
-Each line shows an ID, how serious it is, how sure the tool is, the rule, the file and line, and a short title. In the HTML report, start with "Fix these first". More: [user guide](05-user-guide.md).
+Each line shows an ID, how serious it is, how sure the tool is, the rule, the file, line and column, and a short title. In the HTML report, start with "Fix these first". More: [user guide](05-user-guide.md).
 
 ### What do "confirmed" and "review-required" mean?
 

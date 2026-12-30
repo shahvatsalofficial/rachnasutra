@@ -467,7 +467,10 @@
                   "uri": "index.html"
                 },
                 "region": {
-                  "startLine": 11
+                  "startLine": 11,
+                  "startColumn": 3,
+                  "endLine": 11,
+                  "endColumn": 23
                 }
               }
             }
@@ -494,7 +497,10 @@
                   "uri": "index.html"
                 },
                 "region": {
-                  "startLine": 5
+                  "startLine": 5,
+                  "startColumn": 3,
+                  "endLine": 5,
+                  "endColumn": 89
                 }
               }
             }
@@ -521,7 +527,10 @@
                   "uri": "index.html"
                 },
                 "region": {
-                  "startLine": 13
+                  "startLine": 13,
+                  "startColumn": 3,
+                  "endLine": 13,
+                  "endColumn": 28
                 }
               }
             }
@@ -548,7 +557,10 @@
                   "uri": "index.html"
                 },
                 "region": {
-                  "startLine": 16
+                  "startLine": 16,
+                  "startColumn": 5,
+                  "endLine": 16,
+                  "endColumn": 45
                 }
               }
             }
@@ -575,7 +587,10 @@
                   "uri": "index.html"
                 },
                 "region": {
-                  "startLine": 12
+                  "startLine": 12,
+                  "startColumn": 3,
+                  "endLine": 12,
+                  "endColumn": 42
                 }
               }
             }
@@ -602,7 +617,10 @@
                   "uri": "styles.css"
                 },
                 "region": {
-                  "startLine": 2
+                  "startLine": 2,
+                  "startColumn": 25,
+                  "endLine": 2,
+                  "endColumn": 26
                 }
               }
             }
@@ -629,7 +647,10 @@
                   "uri": "index.html"
                 },
                 "region": {
-                  "startLine": 20
+                  "startLine": 20,
+                  "startColumn": 6,
+                  "endLine": 20,
+                  "endColumn": 7
                 }
               }
             }
@@ -656,7 +677,10 @@
                   "uri": "styles.css"
                 },
                 "region": {
-                  "startLine": 1
+                  "startLine": 1,
+                  "startColumn": 45,
+                  "endLine": 1,
+                  "endColumn": 46
                 }
               }
             }
@@ -683,7 +707,10 @@
                   "uri": "index.html"
                 },
                 "region": {
-                  "startLine": 2
+                  "startLine": 2,
+                  "startColumn": 1,
+                  "endLine": 2,
+                  "endColumn": 7
                 }
               }
             }
@@ -710,7 +737,10 @@
                   "uri": "index.html"
                 },
                 "region": {
-                  "startLine": 17
+                  "startLine": 17,
+                  "startColumn": 24,
+                  "endLine": 17,
+                  "endColumn": 25
                 }
               }
             }
@@ -737,7 +767,10 @@
                   "uri": "index.html"
                 },
                 "region": {
-                  "startLine": 2
+                  "startLine": 2,
+                  "startColumn": 1,
+                  "endLine": 2,
+                  "endColumn": 7
                 }
               }
             }
@@ -764,7 +797,10 @@
                   "uri": "styles.css"
                 },
                 "region": {
-                  "startLine": 3
+                  "startLine": 3,
+                  "startColumn": 13,
+                  "endLine": 3,
+                  "endColumn": 14
                 }
               }
             }
@@ -791,7 +827,10 @@
                   "uri": "index.html"
                 },
                 "region": {
-                  "startLine": 16
+                  "startLine": 16,
+                  "startColumn": 5,
+                  "endLine": 16,
+                  "endColumn": 45
                 }
               }
             }
@@ -818,7 +857,10 @@
                   "uri": "styles.css"
                 },
                 "region": {
-                  "startLine": 6
+                  "startLine": 6,
+                  "startColumn": 8,
+                  "endLine": 6,
+                  "endColumn": 9
                 }
               }
             }
@@ -845,7 +887,10 @@
                   "uri": "styles.css"
                 },
                 "region": {
-                  "startLine": 1
+                  "startLine": 1,
+                  "startColumn": 8,
+                  "endLine": 1,
+                  "endColumn": 9
                 }
               }
             }
@@ -872,7 +917,10 @@
                   "uri": "styles.css"
                 },
                 "region": {
-                  "startLine": 1
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 2
                 }
               }
             }
@@ -899,7 +947,10 @@
                   "uri": "index.html"
                 },
                 "region": {
-                  "startLine": 10
+                  "startLine": 10,
+                  "startColumn": 3,
+                  "endLine": 10,
+                  "endColumn": 7
                 }
               }
             }
@@ -926,7 +977,10 @@
                   "uri": "index.html"
                 },
                 "region": {
-                  "startLine": 8
+                  "startLine": 8,
+                  "startColumn": 1,
+                  "endLine": 8,
+                  "endColumn": 7
                 }
               }
             }
@@ -953,7 +1007,10 @@
                   "uri": "index.html"
                 },
                 "region": {
-                  "startLine": 14
+                  "startLine": 14,
+                  "startColumn": 3,
+                  "endLine": 14,
+                  "endColumn": 19
                 }
               }
             }
@@ -980,7 +1037,10 @@
                   "uri": "index.html"
                 },
                 "region": {
-                  "startLine": 11
+                  "startLine": 11,
+                  "startColumn": 3,
+                  "endLine": 11,
+                  "endColumn": 23
                 }
               }
             }
@@ -1007,7 +1067,10 @@
                   "uri": "styles.css"
                 },
                 "region": {
-                  "startLine": 4
+                  "startLine": 4,
+                  "startColumn": 9,
+                  "endLine": 4,
+                  "endColumn": 10
                 }
               }
             }
@@ -1034,7 +1097,10 @@
                   "uri": "index.html"
                 },
                 "region": {
-                  "startLine": 19
+                  "startLine": 19,
+                  "startColumn": 21,
+                  "endLine": 19,
+                  "endColumn": 22
                 }
               }
             }
@@ -1043,6 +1109,36 @@
             "confidence": "low",
             "status": "review-required",
             "id": "RS-081a88c1"
+          }
+        },
+        {
+          "ruleId": "RS-TRUST-001",
+          "level": "note",
+          "message": {
+            "text": "Urgency or scarcity wording needs review. Fix: Confirm the claim is true and sourced from real data; otherwise remove it."
+          },
+          "partialFingerprints": {
+            "rachnasutra": "081a88c1fd44"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 28,
+                  "endLine": 19,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "confidence": "low",
+            "status": "review-required",
+            "id": "RS-081a88c1-2"
           }
         }
       ]

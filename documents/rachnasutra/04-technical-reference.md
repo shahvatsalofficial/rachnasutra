@@ -27,8 +27,8 @@ Defined in `src/types.ts`.
 | `severity` | enum | critical, high, medium, low, info |
 | `confidence` | enum | high, medium, low |
 | `status` | enum | `confirmed` when confidence is high, otherwise `review-required` |
-| `file`, `line` | string, number | Location, relative to the audited root |
-| `evidence` | array | `{ path, line, excerpt }`, with excerpt redacted and truncated to 160 characters |
+| `file`, `line`, `column`, `endLine`, `endColumn` | string, number | Location, relative to the audited root. Columns are 1-based. `endColumn` is exclusive, as SARIF defines it. Fingerprints do not use the column. |
+| `evidence` | array | `{ path, line, column, endLine, endColumn, excerpt }`, with excerpt redacted and truncated to 160 characters |
 | `criterion` | string | WCAG success criterion when applicable |
 | `user_impact`, `recommended_fix`, `verification`, `limitations` | string | Required narrative fields |
 | `fingerprint` | string | First 12 hex characters of SHA-256 over `rule|file|excerpt` |

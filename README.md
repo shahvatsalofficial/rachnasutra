@@ -103,7 +103,7 @@ Then ask your assistant: *"Use rachnasutra-prime to review this project's UI and
 ```bash
 git clone https://github.com/shahvatsalofficial/rachnasutra.git
 cd rachnasutra && npm install && npm run build
-node dist/cli.js audit fixtures/intentionally-broken-ui   # 22 findings with file:line evidence
+node dist/cli.js audit fixtures/intentionally-broken-ui   # 23 findings with file:line:column evidence
 node dist/cli.js audit fixtures/good-ui                   # 0 findings
 ```
 
@@ -181,7 +181,7 @@ Everything below is reproducible from this repository.
 | Every rule tested both ways | A failing and a passing input for all 64 rules, plus false-positive guards; the same inputs generate the docs | [rule examples](documents/rachnasutra/15-rule-examples.md) |
 | 12 public repositories | 1,360 files, 767 findings; manual check of 95 findings: **77% clearly real, 93% real or context-dependent**; 7 false-positive patterns found and fixed | [real-world.md](benchmarks/results/real-world.md) |
 | Before and after on a real template | 14 findings resolved, 0 introduced; axe-core agrees | [case study](case-studies/clean-blog/README.md) |
-| Intentionally flawed fixture | **22 findings**, each with file and line; identical on every run | [sample report](samples/broken-ui/latest.md) |
+| Intentionally flawed fixture | **23 findings**, each with file, line and column; identical on every run | [sample report](samples/broken-ui/latest.md) |
 | Correct fixture | **0 findings** | [sample report](samples/good-ui/latest.md) |
 | Contrast maths | Matches WCAG reference ratios (21:1 black on white; 4.54:1 for `#767676` on white) | [tests](https://github.com/shahvatsalofficial/rachnasutra/blob/main/test/rachnasutra.test.mjs) |
 | Security tests | Secret redaction, path traversal, report escaping, prompt-injection text in audited files | [security doc](documents/rachnasutra/08-security-and-privacy.md) |
@@ -249,7 +249,7 @@ What is **not** proven: the skills have not yet been verified inside live AI IDE
 Example output:
 
 ```text
-Scanned 2 file(s). 22 finding(s): 0 critical, 8 high, 8 medium, 5 low, 1 info.
+Scanned 2 file(s). 23 finding(s): 0 critical, 8 high, 8 medium, 5 low, 2 info.
   RS-aa4b8fdf [high/confirmed] RS-A11Y-001 index.html:11 - Image has no alt attribute
   RS-e89ec01d [high/confirmed] RS-A11Y-013 index.html:20 - Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff)
   RS-90bf4b7f [high/confirmed] RS-A11Y-010 styles.css:2 - Focus indicator removed (button:focus, a:focus)
@@ -380,7 +380,7 @@ Short answers in plain words. Tap a question. See also the [glossary](documents/
 <details>
 <summary>What is RachnaSutra?</summary>
 
-RachnaSutra AI is an offline UI/UX audit and accessibility audit for front-end code. It reads HTML, CSS and common component files, then writes a report that names the file, the line and the fix. It also ships agent skills for coding assistants. It needs no API key and no account. Measured on 2026-12-30. See the architecture page for what runs locally. More: [03-architecture.html](documents/rachnasutra/03-architecture.md).
+RachnaSutra AI is an offline UI/UX audit and accessibility audit for front-end code. It reads HTML, CSS and common component files, then writes a report that names the file, the line, the column and the fix. It also ships agent skills for coding assistants. It needs no API key and no account. Measured on 2026-12-30. See the architecture page for what runs locally. More: [03-architecture.html](documents/rachnasutra/03-architecture.md).
 
 </details>
 
@@ -436,7 +436,7 @@ It is for front-end developers, designers who read reports, and teams that want 
 <details>
 <summary>What do I get?</summary>
 
-You get Markdown, HTML, JSON and SARIF reports. Each finding names the file, the line, the rule and a suggested fix. The HTML report starts with the items to fix first. A verify command compares a later run with a baseline. The same engine feeds the GitHub Action and the skills. Checked on 2026-12-30. Report formats are listed in the user guide. More: [05-user-guide.html](documents/rachnasutra/05-user-guide.md).
+You get Markdown, HTML, JSON and SARIF reports. Each finding names the file, the line, the column, the rule and a suggested fix. The HTML report starts with the items to fix first. A verify command compares a later run with a baseline. The same engine feeds the GitHub Action and the skills. Checked on 2026-12-30. Report formats are listed in the user guide. More: [05-user-guide.html](documents/rachnasutra/05-user-guide.md).
 
 </details>
 
@@ -478,7 +478,7 @@ A static audit reads HTML, CSS and common front-end component files under the pa
 <details>
 <summary>How do I read a result?</summary>
 
-Open the HTML report and start with the list of items to fix first. Each item shows the file, the line, the rule and the evidence. The coverage table says what ran, what partly ran, and what did not run. A check that did not run is never shown as a pass. Markdown has the same findings. Checked on 2026-12-30. The tutorial walks through one real report. More: [18-quick-tour.html](documents/rachnasutra/18-quick-tour.md).
+Open the HTML report and start with the list of items to fix first. Each item shows the file, the line, the column, the rule and the evidence. The coverage table says what ran, what partly ran, and what did not run. A check that did not run is never shown as a pass. Markdown has the same findings. Checked on 2026-12-30. The tutorial walks through one real report. More: [18-quick-tour.html](documents/rachnasutra/18-quick-tour.md).
 
 </details>
 

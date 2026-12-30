@@ -8,7 +8,7 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 | Validation: ACT, axe-core, 12 real repositories, case study | implemented | `npm run bench` measures seen and held-out pinned ACT cases and axe-core into `bench/results.json`; every rule is measured or not measured with a reason. Older runs and the real-world audit are in `benchmarks/`. See `documents/rachnasutra/16-validation-and-benchmarks.md` |
 | Live host smoke tests | not done | `documents/rachnasutra/17-host-smoke-tests.md` |
 | Measured contrast (literal CSS pairs, inline styles) | implemented | Tailwind `dark:` pairs and same-file SCSS/Less variables are measured. Cascade, gradients, images not resolved. Unresolved values count as not measured |
-| JSON / Markdown / HTML / SARIF reports | implemented | HTML escaping tested |
+| JSON / Markdown / HTML / SARIF reports | implemented | HTML escaping tested. Findings carry 1-based `column`, `endLine` and exclusive `endColumn`. SARIF, rdjson and checkstyle include those positions. Fingerprints ignore the column. |
 | SARIF rule tags (WCAG) and help links | implemented | checked against the SARIF 2.1.0 schema; live Code Scanning display not tested here |
 | `pr-comment` format and shared workflow (one pull request comment) | implemented | format and workflow structure tested; the live comment on a real pull request is not yet seen |
 | JUnit, GitLab Code Quality, Checkstyle, rdjson, CSV and summary formats | implemented | tested for shape and escaping; pipelines on those services are not run |

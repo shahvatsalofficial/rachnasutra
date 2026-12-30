@@ -40,7 +40,7 @@ npx rachnasutra doctor          # checks this computer and the project
 ## Understand the console summary
 
 ```text
-Scanned 2 file(s). 22 finding(s): 0 critical, 8 high, 8 medium, 5 low, 1 info.
+Scanned 2 file(s). 23 finding(s): 0 critical, 8 high, 8 medium, 5 low, 2 info.
   RS-aa4b8fdf [high/confirmed] RS-A11Y-001 index.html:11 - Image has no alt attribute
 ```
 
@@ -81,7 +81,7 @@ In the HTML report:
 |---|---|
 | Severity | Fix order: critical and high first |
 | Status | `confirmed` can be acted on; `review-required` needs a quick human check |
-| Evidence | The exact line and excerpt |
+| Evidence | The exact line, column and excerpt |
 | Criterion | The WCAG success criterion to cite in tickets |
 | Fix | A specific change to make |
 | Verification | How to prove it is fixed |

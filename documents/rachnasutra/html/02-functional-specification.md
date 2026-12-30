@@ -103,7 +103,7 @@ Each finding has: ID (`RS-1a2b3c4d`, from the fingerprint, stable between runs),
 |---|---|
 | Clean install works without an API key | Met: no runtime dependencies, no key code |
 | `doctor` states what is available and unavailable | Met: static audit can pass or fail. Browser and visual print NOTE because doctor does not launch a browser |
-| Static audit on a flawed fixture is deterministic and evidenced | Met: 22 findings, identical across runs |
+| Static audit on a flawed fixture is deterministic and evidenced | Met: 23 findings, identical across runs |
 | JSON, Markdown, HTML reports validate and show coverage | Met: JSON validated against the contract in tests; coverage in every format |
 | Generated skill files are valid | Met: 13 of 13 pass `verify` |
 | No source changes or network use in default mode | Met: test asserts files unchanged and no reports directory created |

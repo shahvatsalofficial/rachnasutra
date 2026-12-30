@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 export interface I18nFinding {
   rule: string;
   line: number;
+  index: number;
   title: string;
 }
 
@@ -154,7 +155,7 @@ export function checkI18n(text: string, file: string): I18nFinding[] {
   collectFixedWidth(text, hits);
   collectAlt(text, hits);
   hits.sort((a, b) => a.index - b.index || a.rule.localeCompare(b.rule));
-  return hits.map((hit) => ({ rule: hit.rule, line: lineAt(text, hit.index), title: hit.title }));
+  return hits.map((hit) => ({ rule: hit.rule, line: lineAt(text, hit.index), index: hit.index, title: hit.title }));
 }
 
 function localePath(name: string): string {

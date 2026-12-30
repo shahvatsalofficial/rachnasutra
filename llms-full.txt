@@ -56,7 +56,7 @@ RachnaSutra AI 0.21.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit re
 - [Launch and growth](documents/rachnasutra/35-launch-and-growth.md)
 
 ## FAQ
-- [What is RachnaSutra?](https://shahvatsalofficial.github.io/rachnasutra/q-what-is-rachnasutra.html): RachnaSutra AI is an offline UI/UX audit and accessibility audit for front-end code. It reads HTML, CSS and common component files, then writes a report that names the file, the line and the fix. It also ships agent skills for coding assistants. It needs no API key and no account.
+- [What is RachnaSutra?](https://shahvatsalofficial.github.io/rachnasutra/q-what-is-rachnasutra.html): RachnaSutra AI is an offline UI/UX audit and accessibility audit for front-end code. It reads HTML, CSS and common component files, then writes a report that names the file, the line, the column and the fix. It also ships agent skills for coding assistants. It needs no API key and no account.
 - [Is it free?](https://shahvatsalofficial.github.io/rachnasutra/q-is-it-free.html): Yes. RachnaSutra AI is free and open source under the Apache-2.0 license. You can install it from npm, run the audit, and read the reports without paying and without an account. The docs site is free to read. There is no paid tier and no feature locked behind a login.
 - [Does it work offline?](https://shahvatsalofficial.github.io/rachnasutra/q-does-it-work-offline.html): Yes. A static audit reads files already on your disk and writes reports next to them. It does not open the network and it does not call a model. Browser mode is different: it opens the page you name, and that page may load its own resources. The static path works with the network off.
 - [Does it send my code or data anywhere?](https://shahvatsalofficial.github.io/rachnasutra/q-does-it-send-my-code.html): No. The command line tool does not upload your code, your reports, or usage data. A static audit makes no network call. Reports can contain short source excerpts, so treat a report as carefully as the source. You can hide excerpts and paths with flags. The docs site also has no analytics and loads no third-party scripts.
@@ -64,13 +64,13 @@ RachnaSutra AI 0.21.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit re
 - [How do I install it?](https://shahvatsalofficial.github.io/rachnasutra/q-how-do-i-install.html): You do not need a global install for a first run. In a front-end project, run npx rachnasutra audit . with Node.js 22 or newer. That command reads the project and writes reports. To keep the skills, use the skills install command after a dry run. The README quick start has the same command.
 - [What does it not do?](https://shahvatsalofficial.github.io/rachnasutra/q-what-does-it-not-do.html): It does not certify WCAG, the ADA, Section 508 or EN 301 549. A clean report is not proof that a site is accessible. Static checks cover only part of those standards, and a person still needs to review the result. The gaps page lists known misses and what you can do now.
 - [Who is it for?](https://shahvatsalofficial.github.io/rachnasutra/q-who-is-it-for.html): It is for front-end developers, designers who read reports, and teams that want a CI gate before a merge. A coding assistant can use the skills, but the command line works without one. It is not a legal review and not a full manual audit. Use it to find problems and check the fix.
-- [What do I get?](https://shahvatsalofficial.github.io/rachnasutra/q-what-do-i-get.html): You get Markdown, HTML, JSON and SARIF reports. Each finding names the file, the line, the rule and a suggested fix. The HTML report starts with the items to fix first. A verify command compares a later run with a baseline. The same engine feeds the GitHub Action and the skills.
+- [What do I get?](https://shahvatsalofficial.github.io/rachnasutra/q-what-do-i-get.html): You get Markdown, HTML, JSON and SARIF reports. Each finding names the file, the line, the column, the rule and a suggested fix. The HTML report starts with the items to fix first. A verify command compares a later run with a baseline. The same engine feeds the GitHub Action and the skills.
 - [Does it check WCAG?](https://shahvatsalofficial.github.io/rachnasutra/q-does-it-check-wcag.html): It checks a subset of WCAG-oriented rules, such as text alternatives, labels, language, zoom and measured contrast from literal CSS colours. It does not cover every WCAG success criterion. The rules reference lists each rule, and the benchmark page says which rules were measured. Do not treat a passing run as a WCAG conformance claim.
 - [How accurate are the checks?](https://shahvatsalofficial.github.io/rachnasutra/q-how-accurate.html): Accuracy is measured on pinned W3C ACT test cases and published with the date and the commit. The benchmark page shows precision and recall for cases already seen, and a separate score for cases kept aside. It also shows axe-core on the shared cases. Those numbers describe the test set only.
 - [Does it work in CI?](https://shahvatsalofficial.github.io/rachnasutra/q-does-it-work-in-ci.html): Yes. The GitHub Action runs the audit in another repository and can upload SARIF. The ci command exits with code 1 only for confirmed problems, so a merge gate can rely on that code. A reusable workflow can post one comment and edit it later. Fork pull requests get the job summary.
 - [Can my AI editor use it?](https://shahvatsalofficial.github.io/rachnasutra/q-ai-editor.html): Yes. Thirteen agent skills teach Claude Code, Cursor, Codex, Copilot and Gemini CLI how to run a review, ask before editing, and verify afterwards. The skills use the editor model. The command line tool does not call a model. Install the skills with a dry run first, then install them.
 - [What files does it read?](https://shahvatsalofficial.github.io/rachnasutra/q-what-files.html): A static audit reads HTML, CSS and common front-end component files under the path you give. It does not execute your app. Browser mode opens a page in a local browser and can run axe-core on the rendered result. Other tool configs can be imported as data. Script configs are not run.
-- [How do I read a result?](https://shahvatsalofficial.github.io/rachnasutra/q-how-to-read-a-result.html): Open the HTML report and start with the list of items to fix first. Each item shows the file, the line, the rule and the evidence. The coverage table says what ran, what partly ran, and what did not run. A check that did not run is never shown as a pass. Markdown has the same findings.
+- [How do I read a result?](https://shahvatsalofficial.github.io/rachnasutra/q-how-to-read-a-result.html): Open the HTML report and start with the list of items to fix first. Each item shows the file, the line, the column, the rule and the evidence. The coverage table says what ran, what partly ran, and what did not run. A check that did not run is never shown as a pass. Markdown has the same findings.
 - [What should I do about a false positive?](https://shahvatsalofficial.github.io/rachnasutra/q-false-positive.html): Read the evidence on the finding before you change code. If the rule is wrong for that line, open an issue with the file and the rule id. Do not hide a finding by deleting the report. The tests keep false-positive guards. A planted bad input must fail, and a clean input must pass.
 - [Does it work on Windows and Linux?](https://shahvatsalofficial.github.io/rachnasutra/q-windows-and-linux.html): Yes. Blocking CI runs on Windows and Linux. The command line tool is tested on both. macOS is not tested, because the owner uses Windows and those CI jobs are not run. If you use a Mac, the tool may work, but this project does not claim a macOS result. The support matrix says the same thing in one place.
 - [How do I report a bug?](https://shahvatsalofficial.github.io/rachnasutra/q-report-a-bug.html): Open a GitHub issue and use the bug form. Include the command you ran, the exit code, and a small file that shows the problem. Do not paste secrets or private customer code. For a rule that fired on good code, use the false positive form instead. Security problems go to the security policy, not to a public issue.
@@ -390,7 +390,7 @@ Each finding has: ID (`RS-1a2b3c4d`, from the fingerprint, stable between runs),
 |---|---|
 | Clean install works without an API key | Met: no runtime dependencies, no key code |
 | `doctor` states what is available and unavailable | Met: static audit can pass or fail. Browser and visual print NOTE because doctor does not launch a browser |
-| Static audit on a flawed fixture is deterministic and evidenced | Met: 22 findings, identical across runs |
+| Static audit on a flawed fixture is deterministic and evidenced | Met: 23 findings, identical across runs |
 | JSON, Markdown, HTML reports validate and show coverage | Met: JSON validated against the contract in tests; coverage in every format |
 | Generated skill files are valid | Met: 13 of 13 pass `verify` |
 | No source changes or network use in default mode | Met: test asserts files unchanged and no reports directory created |
@@ -413,7 +413,7 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 |---|---|
 | Rules | 64 |
 | Modules in `src` | 51 |
-| Lines of TypeScript | 8,820 |
+| Lines of TypeScript | 8,840 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -458,7 +458,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | CLI | `src/scan-scope.ts` | 100 | Resolve a folder, files, stdin, or local git changed and staged paths |
 | CLI | `src/setup.ts` | 143 | init and doctor helpers |
 | Engine | `src/aria-data.ts` | 93 | Dated WAI-ARIA 1.2 role and attribute lists |
-| Engine | `src/audit.ts` | 428 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
+| Engine | `src/audit.ts` | 429 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
 | Engine | `src/baseline.ts` | 66 | Read and apply the baseline of accepted findings |
 | Engine | `src/benchmark.ts` | 116 | Judge the planted benchmark corpus |
 | Engine | `src/cache.ts` | 90 | Content-hash cache for changed files |
@@ -467,20 +467,20 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/frameworks.ts` | 44 | Rewrite Vue, Svelte and Astro templates before the rules run |
 | Engine | `src/fsutil.ts` | 200 | Bounded, symlink-safe walk, safe path joins and text reading |
 | Engine | `src/gitignore.ts` | 81 | Read root and nested .gitignore files and match paths without calling git |
-| Engine | `src/i18n-check.ts` | 192 | Language and right-to-left checks |
+| Engine | `src/i18n-check.ts` | 193 | Language and right-to-left checks |
 | Engine | `src/named-colors.ts` | 28 | CSS named colours |
 | Engine | `src/offline.ts` | 18 | Offline guard and path to the bundled handbook |
 | Engine | `src/presets.ts` | 94 | Config presets, overrides and plugin loading |
 | Engine | `src/privacy.ts` | 30 | Replace file paths with stable placeholders |
 | Engine | `src/redact.ts` | 68 | Mask secrets in excerpts and report text |
 | Engine | `src/rule-help.ts` | 86 | Plain-language help for every rule |
-| Engine | `src/rules-pack.ts` | 480 | Rules added after 0.17.0 |
-| Engine | `src/rules.ts` | 1118 | Core rules and the rule catalogue |
-| Engine | `src/syntax.ts` | 191 | Source conversions that keep line numbers, including blanked comments |
+| Engine | `src/rules-pack.ts` | 478 | Rules added after 0.17.0 |
+| Engine | `src/rules.ts` | 1122 | Core rules and the rule catalogue |
+| Engine | `src/syntax.ts` | 199 | Source conversions that keep line numbers, including blanked comments |
 | Engine | `src/token-compare.ts` | 226 | Compare a design token file with a project |
 | Engine | `src/tokens.ts` | 41 | Inventory of literal design values |
 | Engine | `src/tw-color.ts` | 36 | Tailwind default palette |
-| Engine | `src/types.ts` | 131 | Result model |
+| Engine | `src/types.ts` | 139 | Result model |
 | Engine | `src/verify.ts` | 161 | Package integrity checks, report validation and baseline comparison |
 | Engine | `src/wcag.ts` | 132 | WCAG 2.2 criteria and coverage mapping |
 | Engine | `src/workspaces.ts` | 70 | Detect local monorepo workspaces |
@@ -612,8 +612,8 @@ Defined in `src/types.ts`.
 | `severity` | enum | critical, high, medium, low, info |
 | `confidence` | enum | high, medium, low |
 | `status` | enum | `confirmed` when confidence is high, otherwise `review-required` |
-| `file`, `line` | string, number | Location, relative to the audited root |
-| `evidence` | array | `{ path, line, excerpt }`, with excerpt redacted and truncated to 160 characters |
+| `file`, `line`, `column`, `endLine`, `endColumn` | string, number | Location, relative to the audited root. Columns are 1-based. `endColumn` is exclusive, as SARIF defines it. Fingerprints do not use the column. |
+| `evidence` | array | `{ path, line, column, endLine, endColumn, excerpt }`, with excerpt redacted and truncated to 160 characters |
 | `criterion` | string | WCAG success criterion when applicable |
 | `user_impact`, `recommended_fix`, `verification`, `limitations` | string | Required narrative fields |
 | `fingerprint` | string | First 12 hex characters of SHA-256 over `rule|file|excerpt` |
@@ -783,7 +783,7 @@ npx rachnasutra doctor          # checks this computer and the project
 ## Understand the console summary
 
 ```text
-Scanned 2 file(s). 22 finding(s): 0 critical, 8 high, 8 medium, 5 low, 1 info.
+Scanned 2 file(s). 23 finding(s): 0 critical, 8 high, 8 medium, 5 low, 2 info.
   RS-aa4b8fdf [high/confirmed] RS-A11Y-001 index.html:11 - Image has no alt attribute
 ```
 
@@ -824,7 +824,7 @@ In the HTML report:
 |---|---|
 | Severity | Fix order: critical and high first |
 | Status | `confirmed` can be acted on; `review-required` needs a quick human check |
-| Evidence | The exact line and excerpt |
+| Evidence | The exact line, column and excerpt |
 | Criterion | The WCAG success criterion to cite in tickets |
 | Fix | A specific change to make |
 | Verification | How to prove it is fixed |
@@ -1727,7 +1727,7 @@ The rule tests come from `fixtures/rule-cases.mjs`: for each of the 64 rules a f
 
 Command: `node dist/cli.js audit fixtures/intentionally-broken-ui`
 
-Result: **22 findings** (8 high, 8 medium, 5 low, 1 info) in 2 files.
+Result: **23 findings** (8 high, 8 medium, 5 low, 2 info) in 2 files.
 
 | ID | Severity / status | Rule | Location | Title |
 |---|---|---|---|---|
@@ -1753,6 +1753,7 @@ Result: **22 findings** (8 high, 8 medium, 5 low, 1 info) in 2 files.
 | RS-d1c68f89 | low / review-required | RS-PERF-001 | index.html:11 | Image has no explicit width and height |
 | RS-545e07e3 | low / confirmed | RS-VIS-001 | styles.css:4 | Very small text (10px) |
 | RS-081a88c1 | info / review-required | RS-TRUST-001 | index.html:19 | Urgency or scarcity wording needs review |
+| RS-081a88c1-2 | info / review-required | RS-TRUST-001 | index.html:19 | Urgency or scarcity wording needs review |
 
 Sample reports: [JSON](samples/broken-ui/latest.json), [Markdown](samples/broken-ui/latest.md), [HTML](samples/broken-ui/latest.html), [SARIF](samples/broken-ui/latest.sarif).
 
@@ -2356,7 +2357,7 @@ No. `npx rachnasutra watch . --once` checks files that changed and prints how ma
 
 ### What is RachnaSutra AI?
 
-A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](18-quick-tour.md).
+A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line, the column and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](18-quick-tour.md).
 
 ### Can it write a conformance report?
 
@@ -2432,7 +2433,7 @@ No tool can promise that. WCAG is the main web accessibility standard. RachnaSut
 
 ### How do I read a result?
 
-Each line shows an ID, how serious it is, how sure the tool is, the rule, the file and line, and a short title. In the HTML report, start with "Fix these first". More: [user guide](05-user-guide.md).
+Each line shows an ID, how serious it is, how sure the tool is, the rule, the file, line and column, and a short title. In the HTML report, start with "Fix these first". More: [user guide](05-user-guide.md).
 
 ### What do "confirmed" and "review-required" mean?
 
@@ -5937,7 +5938,7 @@ Wrote:
   rachnasutra-reports/latest.md
   rachnasutra-reports/latest.html
   rachnasutra-reports/latest.json
-Scanned 2 file(s). 22 finding(s): 0 critical, 8 high, 8 medium, 5 low, 1 info.
+Scanned 2 file(s). 23 finding(s): 0 critical, 8 high, 8 medium, 5 low, 2 info.
   RS-aa4b8fdf [high/confirmed] RS-A11Y-001 index.html:11 - Image has no alt attribute
   RS-e0515f76 [high/confirmed] RS-A11Y-003 index.html:5 - Viewport meta disables or limits zoom
   RS-a2af78b0 [high/confirmed] RS-A11Y-004 index.html:13 - Button has no accessible name
@@ -5949,7 +5950,7 @@ This is not a WCAG conformance statement.
 
 > **Note:** Your source files are never changed. The only files written are the reports in `rachnasutra-reports/`, which is git-ignored. Use `--no-report` if you want the summary only.
 
-Read each finding line like this: `RS-aa4b8fdf` is the stable ID, `[high/confirmed]` is severity and status, `RS-A11Y-001` is the rule, `index.html:11` is the exact file and line.
+Read each finding line like this: `RS-aa4b8fdf` is the stable ID, `[high/confirmed]` is severity and status, `RS-A11Y-001` is the rule, `index.html:11` is the exact file and line. Markdown and HTML also show the column.
 
 ## Step 2. Open the HTML report
 
@@ -6684,7 +6685,7 @@ For GitHub, GitLab, Azure Pipelines, Jenkins, Bitbucket, CircleCI and reviewdog.
 ## Rules that hold for every format
 
 - The gate is the same: `--fail-on` decides the exit code, whatever the format. A scan that stopped early, could not read a file or found nothing does not pass.
-- `junit`, `gitlab`, `checkstyle`, `rdjson`, `csv`, `summary` and `pr-comment` hold no time stamp and no source code. The same code gives the same file.
+- `junit`, `gitlab`, `checkstyle`, `rdjson`, `csv`, `summary` and `pr-comment` hold no time stamp and no source code. The same code gives the same file. Checkstyle and rdjson include the 1-based column. rdjson `end.column` is exclusive, as SARIF defines it.
 - Silenced findings are left out. With a baseline, `junit` marks accepted findings as skipped, `csv` has a `baseline` column and `summary` counts them apart. `gitlab`, `checkstyle` and `rdjson` list them, because those tools compare runs themselves.
 - Only `junit` and `summary` can say in the file that a scan was partial. For the others, trust the exit code.
 - The tool makes no network call. `npx` needs the network once to fetch the package.
@@ -7171,6 +7172,7 @@ What changed for me: the GitHub Action now runs in any project.
 - Four structure rules report a label that points at a missing id, a video with no captions track, a timed meta refresh, and a list child that is not a list item. A muted decorative video gives no captions finding. New findings can fail an existing gate. A baseline run accepts them.
 - `audit`, `accessibility`, `ci` and `export` accept one or more files, `--stdin-filename`, `--changed [base]` and `--staged`. A file, stdin, changed or staged scan is partial: JSON has `truncated: true`, project-wide rules stay off, and a gate needs `--allow-partial`. `--changed` outside a git checkout exits 2.
 - Scans now honour root and nested `.gitignore` files without calling git. JSON `skipped.gitignore` counts the files those rules skipped. `--no-gitignore` restores the old default, which skipped only the fixed folder list and output names from the root `.gitignore`.
+- Findings now carry `column`, `endLine` and `endColumn`. SARIF, rdjson and checkstyle include those positions. Fingerprints stay independent of column, so an old baseline still matches. Two hits on one line are listed separately. The planted broken fixture now reports 23 findings, because two urgency phrases on one line are listed apart.
 - A scheduled report compares the Action default version with npm and prints NOT_RUN when npm cannot be reached. CI still fails when `package.json` and the Action default differ.
 - The Marketplace Action files for `rachnasutra-action` are generated by `scripts/build-action-repo.mjs`. A release workflow updates that repository and moves `v1` only after the Action tests pass. The live listing stays NOT_RUN until the owner creates the repository.
 - Share cards, a launch kit, a script-built demo GIF, a trending watchlist and public growth counts are generated from the data files. `--badge` adds the plain-text line Checked with RachnaSutra and stays off by default. A monthly workflow opens a pull request for the watchlist. A weekly workflow writes public stars, forks, clones and downloads, then opens a pull request.
@@ -7542,7 +7544,7 @@ npx rachnasutra audit . --badge
 
 ## What is RachnaSutra?
 
-RachnaSutra AI is an offline UI/UX audit and accessibility audit for front-end code. It reads HTML, CSS and common component files, then writes a report that names the file, the line and the fix. It also ships agent skills for coding assistants. It needs no API key and no account.
+RachnaSutra AI is an offline UI/UX audit and accessibility audit for front-end code. It reads HTML, CSS and common component files, then writes a report that names the file, the line, the column and the fix. It also ships agent skills for coding assistants. It needs no API key and no account.
 
 Measured on 2026-12-30. See the architecture page for what runs locally.
 
@@ -7590,7 +7592,7 @@ Checked on 2026-12-30. Role guides are on the docs site.
 
 ## What do I get?
 
-You get Markdown, HTML, JSON and SARIF reports. Each finding names the file, the line, the rule and a suggested fix. The HTML report starts with the items to fix first. A verify command compares a later run with a baseline. The same engine feeds the GitHub Action and the skills.
+You get Markdown, HTML, JSON and SARIF reports. Each finding names the file, the line, the column, the rule and a suggested fix. The HTML report starts with the items to fix first. A verify command compares a later run with a baseline. The same engine feeds the GitHub Action and the skills.
 
 Checked on 2026-12-30. Report formats are listed in the user guide.
 
@@ -7626,7 +7628,7 @@ Checked on 2026-12-30. See the support matrix.
 
 ## How do I read a result?
 
-Open the HTML report and start with the list of items to fix first. Each item shows the file, the line, the rule and the evidence. The coverage table says what ran, what partly ran, and what did not run. A check that did not run is never shown as a pass. Markdown has the same findings.
+Open the HTML report and start with the list of items to fix first. Each item shows the file, the line, the column, the rule and the evidence. The coverage table says what ran, what partly ran, and what did not run. A check that did not run is never shown as a pass. Markdown has the same findings.
 
 Checked on 2026-12-30. The tutorial walks through one real report.
 

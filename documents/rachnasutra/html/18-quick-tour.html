@@ -57,7 +57,7 @@ cd sample</code></pre>
   rachnasutra-reports/latest.md
   rachnasutra-reports/latest.html
   rachnasutra-reports/latest.json
-Scanned 2 file(s). 22 finding(s): 0 critical, 8 high, 8 medium, 5 low, 1 info.
+Scanned 2 file(s). 23 finding(s): 0 critical, 8 high, 8 medium, 5 low, 2 info.
   RS-aa4b8fdf [high/confirmed] RS-A11Y-001 index.html:11 - Image has no alt attribute
   RS-e0515f76 [high/confirmed] RS-A11Y-003 index.html:5 - Viewport meta disables or limits zoom
   RS-a2af78b0 [high/confirmed] RS-A11Y-004 index.html:13 - Button has no accessible name
@@ -66,7 +66,7 @@ Scanned 2 file(s). 22 finding(s): 0 critical, 8 high, 8 medium, 5 low, 1 info.
 Not evaluated: browser runtime, visual review, screen-reader and keyboard testing, Core Web Vitals (lab and field).
 This is not a WCAG conformance statement.</code></pre>
 <blockquote class="callout callout-note"><strong>Note:</strong> Your source files are never changed. The only files written are the reports in <code>rachnasutra-reports/</code>, which is git-ignored. Use <code>--no-report</code> if you want the summary only.</blockquote>
-<p>Read each finding line like this: <code>RS-aa4b8fdf</code> is the stable ID, <code>[high/confirmed]</code> is severity and status, <code>RS-A11Y-001</code> is the rule, <code>index.html:11</code> is the exact file and line.</p>
+<p>Read each finding line like this: <code>RS-aa4b8fdf</code> is the stable ID, <code>[high/confirmed]</code> is severity and status, <code>RS-A11Y-001</code> is the rule, <code>index.html:11</code> is the exact file and line. Markdown and HTML also show the column.</p>
 <h2 id="step-2-open-the-html-report">Step 2. Open the HTML report<a class="anchor" href="#step-2-open-the-html-report" aria-label="Link to this section">#</a></h2>
 <p>Open <code>rachnasutra-reports/latest.html</code> in any browser. It is one self-contained file: no scripts, no network, works offline, has Auto, Light, Dark and Mix themes and severity filters, and is itself built to be accessible.</p>
 <figure class="shot"><a href="images/report-desktop.png" class="zoom" aria-label="Enlarge: The HTML report: how to read it, summary tiles, and the Fix these first list with file and line"><img src="images/report-desktop.png" alt="The HTML report: how to read it, summary tiles, and the Fix these first list with file and line" width="800" height="360" loading="lazy" decoding="async"></a><figcaption>The top of a real report. Start with Fix these first.</figcaption><span class="hint">Tap or click to enlarge</span></figure>

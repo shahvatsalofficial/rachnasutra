@@ -59,7 +59,7 @@ The rule tests come from `fixtures/rule-cases.mjs`: for each of the 64 rules a f
 
 Command: `node dist/cli.js audit fixtures/intentionally-broken-ui`
 
-Result: **22 findings** (8 high, 8 medium, 5 low, 1 info) in 2 files.
+Result: **23 findings** (8 high, 8 medium, 5 low, 2 info) in 2 files.
 
 | ID | Severity / status | Rule | Location | Title |
 |---|---|---|---|---|
@@ -85,6 +85,7 @@ Result: **22 findings** (8 high, 8 medium, 5 low, 1 info) in 2 files.
 | RS-d1c68f89 | low / review-required | RS-PERF-001 | index.html:11 | Image has no explicit width and height |
 | RS-545e07e3 | low / confirmed | RS-VIS-001 | styles.css:4 | Very small text (10px) |
 | RS-081a88c1 | info / review-required | RS-TRUST-001 | index.html:19 | Urgency or scarcity wording needs review |
+| RS-081a88c1-2 | info / review-required | RS-TRUST-001 | index.html:19 | Urgency or scarcity wording needs review |
 
 Sample reports: [JSON](samples/broken-ui/latest.json), [Markdown](samples/broken-ui/latest.md), [HTML](samples/broken-ui/latest.html), [SARIF](samples/broken-ui/latest.sarif).
 
