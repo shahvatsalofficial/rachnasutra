@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { judgeMenu, judgeTheme } from '../scripts/check-browser.mjs';
+import { judgeGutter, judgeMenu, judgeTheme } from '../scripts/check-browser.mjs';
 import { BUDGET, check, checkLinks, checkMenu, checkTracking, checkWording, weight } from '../scripts/check-site.mjs';
 import { DOCS, HTML, at, node, read, write } from '../scripts/lib/check.mjs';
 import { CHECKS } from '../scripts/run-checks.mjs';
@@ -65,5 +65,7 @@ test('site helpers judge menu, links, wording and weight', () => {
   assert.equal(judgeMenu('m', { taps: 3, shown: 7, clipped: 1, overlap: true }).length, 4);
   assert.deepEqual(judgeTheme('t', 'auto', 'dark', { choice: 'auto', theme: 'dark', stored: null, overflow: 0, violations: [] }), []);
   assert.equal(judgeTheme('t', 'mix', 'light', { choice: 'mix', theme: 'light', stored: 'mix', overflow: 9, violations: ['x'] }).length, 3);
+  assert.deepEqual(judgeGutter('h', { tight: [], overflow: 0 }), []);
+  assert.equal(judgeGutter('h', { tight: ['h1 too close'], overflow: 4 }).length, 2);
   assert.ok(check().length === 0);
 });

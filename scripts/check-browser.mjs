@@ -2,14 +2,45 @@
 // Copyright 2026 Vatsal Shah
 // Browser checks on 127.0.0.1 only: browser mode on the broken fixture, then the
 // docs site at 390 and 1440 px for DOM, geometry, axe and links.
-import { existsSync, mkdirSync, statSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { BrowserMissing, runBrowserAudit, serve } from '../dist/browser.js';
-import { HTML, at, list, main, read, unesc } from './lib/check.mjs';
+import { HTML, at, flag, list, main, read, rootArg, unesc } from './lib/check.mjs';
 import { MENU, THEMES } from './site.mjs';
 
 export const PAGES = [...MENU.map(([, p]) => p), '00-overview.html', '11-deployment-and-ci.html', '33-gaps-and-flows.html'];
 export const WIDTHS = [390, 1440];
+export const LAYOUT_WIDTHS = [320, 390, 768, 1440];
+export const GUTTER = 16;
+
+/** Judge home gutter and page overflow. Pure, so a planted-bad result can be tested. */
+export function judgeGutter(label, r) {
+  const errors = [];
+  for (const t of r.tight ?? []) errors.push(`${label}: ${t}`);
+  if ((r.overflow ?? 0) > 1) errors.push(`${label}: ${r.overflow}px wider than the viewport`);
+  return errors;
+}
+
+/** Visible headings, paragraphs and buttons closer than 16 px to either edge. Full-width bands are not measured. */
+export function measureHome(doc = document) {
+  const vw = doc.documentElement.clientWidth;
+  const tight = [];
+  for (const el of doc.querySelectorAll('h1, h2, h3, h4, p, button, a.btn')) {
+    if (el.closest('[data-bleed]') && el.hasAttribute('data-bleed')) continue;
+    const style = doc.defaultView.getComputedStyle(el);
+    if (style.display === 'none' || style.visibility === 'hidden') continue;
+    const box = el.getBoundingClientRect();
+    if (box.width < 1 || box.height < 1) continue;
+    const left = Math.round(box.left);
+    const right = Math.round(vw - box.right);
+    if (left < 16 || right < 16) {
+      const text = (el.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 40);
+      tight.push(`${el.tagName.toLowerCase()} "${text}" is ${left}px from the left and ${right}px from the right`);
+    }
+  }
+  return { tight, overflow: doc.documentElement.scrollWidth - vw };
+}
 
 /** Judge one rendered page. Pure, so a planted-bad result can be tested. */
 export function judgePage(label, r) {
@@ -67,10 +98,63 @@ async function launch(chromium) {
   return chromium.launch({ headless: true });
 }
 
+async function layoutErrors(browser, htmlDir, shots) {
+  const errors = [];
+  const site = await serve(htmlDir);
+  try {
+    for (const width of LAYOUT_WIDTHS) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce', colorScheme: 'light' });
+      await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => { errors.push(`external request ${r.request().url()}`); return r.abort(); });
+      const page = await context.newPage();
+      for (const name of PAGES) {
+        await page.goto(new URL(name, site.url).href, { waitUntil: 'load' });
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        if (name === 'index.html') {
+          const home = await page.evaluate(measureHome);
+          errors.push(...judgeGutter(`${name}@${width}`, home));
+        } else if (overflow > 1) {
+          errors.push(`${name}@${width}: ${overflow}px wider than the viewport`);
+        }
+      }
+      if (shots) await page.screenshot({ path: path.join(shots, `layout-${width}.png`) });
+      await context.close();
+    }
+  } finally {
+    await site.close();
+  }
+  return errors;
+}
+
+async function plantedLayout(browser) {
+  const dir = mkdtempSync(path.join(tmpdir(), 'rs-layout-'));
+  try {
+    cpSync(at(HTML, rootArg()), dir, { recursive: true });
+    const css = path.join(dir, 'docs.css');
+    writeFileSync(css, `${readFileSync(css, 'utf8')}\n.wrap,.hero,.home-main{padding-left:0!important;padding-right:0!important}\n`);
+    const errors = await layoutErrors(browser, dir);
+    return errors.length ? [] : ['planted zero padding did not fail the home gutter check'];
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 main(import.meta.url, 'check-browser', async () => {
+  const layoutOnly = flag('--layout-only') === true;
+  const htmlDir = at(HTML, rootArg());
   const shots = process.env.SHOTS || at('tmp/shots');
   mkdirSync(shots, { recursive: true });
-  const errors = brokenLinks();
+  const errors = layoutOnly ? [] : brokenLinks();
+  const { chromium } = await import('playwright');
+  const browser = await launch(chromium);
+  if (layoutOnly) {
+    try {
+      errors.push(...await layoutErrors(browser, htmlDir, shots));
+      errors.push(...await plantedLayout(browser));
+    } finally {
+      await browser.close();
+    }
+    return errors;
+  }
   // Lighthouse is left to the scheduled browser workflow.
   const load = (s) => (s === 'lighthouse' ? Promise.reject(new Error('skipped on pull requests')) : import(s));
   let run;
@@ -83,10 +167,8 @@ main(import.meta.url, 'check-browser', async () => {
   if (!run.findings.some((f) => f.rule.startsWith('axe/'))) errors.push('broken fixture produced no axe findings');
   if (!statSync(run.screenshot).size) errors.push('fixture screenshot is empty');
 
-  const { chromium } = await import('playwright');
   const { AxeBuilder } = await import('@axe-core/playwright');
-  const browser = await launch(chromium);
-  const site = await serve(at(HTML));
+  const site = await serve(htmlDir);
   try {
     for (const width of WIDTHS) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce', colorScheme: 'light' });

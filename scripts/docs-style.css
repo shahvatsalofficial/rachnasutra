@@ -525,7 +525,7 @@ dialog#lightbox::backdrop { background: rgba(10, 8, 6, .92) }
 }
 .hero {
   display: grid; grid-template-columns: 1fr; gap: 2rem;
-  align-items: center; padding: 2.4rem 0 2.2rem;
+  align-items: center; padding: 2.4rem var(--pad-x) 2.2rem;
 }
 .eyebrow {
   display: inline-flex; align-items: center; gap: .45rem;
@@ -570,6 +570,9 @@ dialog#lightbox::backdrop { background: rgba(10, 8, 6, .92) }
 .frame .bar i { width: .65rem; height: .65rem; border-radius: 50%; background: var(--line-strong); display: block }
 .frame .bar span { margin-left: .55rem; font-size: .75rem; color: var(--muted); font-family: var(--mono) }
 .frame img { display: block; width: 100%; height: auto }
+@media (max-width: 719px) {
+  .frame img { height: 14rem; object-fit: cover; object-position: top left }
+}
 .term {
   white-space: pre; background: var(--code-bg); color: var(--code-fg);
   border-radius: var(--radius); padding: 1rem 1.15rem;
@@ -679,7 +682,7 @@ article { overflow-wrap: break-word; min-width: 0 }
   }
   .content { padding: 2.2rem 0 3.5rem }
   .search { flex: 0 0 auto; width: 14rem; max-width: none }
-  .hero { gap: 2.4rem; padding: 3rem 0 2.8rem }
+  .hero { gap: 2.4rem; padding: 3rem var(--pad-x) 2.8rem }
   .foot-in { grid-template-columns: 1.5fr 1fr 1fr; gap: 2rem }
 }
 
@@ -690,7 +693,7 @@ article { overflow-wrap: break-word; min-width: 0 }
     padding: 0; background: none; border: 0; box-shadow: none; max-height: none; overflow: visible;
   }
   .topnav a { padding: .5rem .55rem; white-space: nowrap }
-  .hero { grid-template-columns: 1.05fr 1fr; gap: 3rem; padding: 4rem 0 3.4rem }
+  .hero { grid-template-columns: 1.05fr 1fr; gap: 3rem; padding: 4rem var(--pad-x) 3.4rem }
   .stats { grid-template-columns: repeat(5, 1fr); gap: .9rem; margin: 2rem 0 }
   .grid3 { grid-template-columns: repeat(3, 1fr); gap: 1.05rem }
   .section { padding: 3.4rem 0 .5rem }

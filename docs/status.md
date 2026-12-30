@@ -43,6 +43,7 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 | Doctor lines for browser and visual | implemented | Printed as NOTE, not OK. Exit code stays 0 |
 | `failOn: confirmed-critical` in config | implemented | Means confirmed high or confirmed critical. The name is historical |
 | Docs page title | implemented | No longer repeats "RachnaSutra AI Documentation" |
+| Docs home gutter | implemented | Home headings, paragraphs and buttons stay at least 16 px from both edges at 320, 390, 768 and 1440 px. The report image is cropped on a narrow screen |
 | Dockerfile | implemented | `node:22-bookworm-slim`, CLI entrypoint. Not a browser image. GitHub Actions builds it on Ubuntu |
 | Gujarati README | implemented | `README.gu.md`, short. Full docs stay English |
 | Tailwind named colours, CSS modules, styled-components | implemented for a fixed palette | `text-gray-400` / `bg-white` and the scales in `src/tw-color.ts`. `dark:` pairs are a second theme. `.module.css` is normal CSS. `styled`, `css`, `keyframes`, `createGlobalStyle` and `injectGlobal` templates are extracted. `css={{...}}` props and flat style objects in markup files are checked for contrast. Other CSS-in-JS is not |
