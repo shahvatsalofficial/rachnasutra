@@ -1,5 +1,6 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { ignoredBy, readIgnoreFile, type IgnoreRule } from './gitignore.js';
 import type { Asset, Corpus, SourceFile } from './types.js';
 
 const IGNORED_DIRS = new Set([
@@ -23,6 +24,8 @@ export interface WalkOptions {
   maxTotalBytes?: number;
   timeBudgetMs?: number;
   exclude?: string[];
+  /** When false, keep the old skip list and do not apply nested .gitignore rules. */
+  gitignore?: boolean;
 }
 
 const toPosix = (p: string): string => p.split(path.sep).join('/');
@@ -60,11 +63,24 @@ export async function walk(root: string, opts: WalkOptions = {}): Promise<Corpus
   const start = Date.now();
   const files: SourceFile[] = [];
   const assets: Asset[] = [];
-  const skipped = { ignoredDirs: 0, tooLarge: 0, binary: 0, symlinks: 0, overBudget: 0, excluded: 0, unreadable: 0 };
+  const skipped = { ignoredDirs: 0, tooLarge: 0, binary: 0, symlinks: 0, overBudget: 0, excluded: 0, unreadable: 0, gitignore: 0 };
+  const useGitignore = opts.gitignore !== false;
+  const rootRules: IgnoreRule[] = useGitignore ? await readIgnoreFile(path.resolve(root), '') : [];
   let truncated = false;
   const absRoot = path.resolve(root);
 
-  async function visit(dir: string): Promise<void> {
+  async function countIgnored(dir: string): Promise<number> {
+    let n = 0;
+    const entries = await fs.readdir(dir, { withFileTypes: true }).catch(() => []);
+    for (const e of entries) {
+      if (e.isSymbolicLink() || e.name === '.git') continue;
+      if (e.isDirectory()) n += await countIgnored(path.join(dir, e.name));
+      else if (e.isFile()) n++;
+    }
+    return n;
+  }
+
+  async function visit(dir: string, rules: IgnoreRule[]): Promise<void> {
     if (truncated) return;
     let entries;
     try {
@@ -74,6 +90,9 @@ export async function walk(root: string, opts: WalkOptions = {}): Promise<Corpus
       return;
     }
     const projectRoot = dir === absRoot || entries.some((e) => PROJECT_MARKERS.has(e.name));
+    const local = useGitignore && dir !== absRoot
+      ? [...rules, ...(await readIgnoreFile(dir, toPosix(path.relative(absRoot, dir))))]
+      : rules;
     entries.sort((a, b) => a.name.localeCompare(b.name));
     for (const e of entries) {
       if (Date.now() - start > timeBudgetMs || files.length >= maxFiles) {
@@ -92,13 +111,18 @@ export async function walk(root: string, opts: WalkOptions = {}): Promise<Corpus
         skipped.excluded++;
         continue;
       }
+      if (useGitignore && ignoredBy(rel, e.isDirectory(), local)) {
+        skipped.gitignore += e.isDirectory() ? await countIgnored(abs) : 1;
+        if (e.isDirectory()) skippedDirs.push(rel);
+        continue;
+      }
       if (e.isDirectory()) {
         if (IGNORED_DIRS.has(e.name) || (OUTPUT_DIRS.has(e.name) && (projectRoot || gitignored.has(e.name)))) {
           skippedDirs.push(rel);
           skipped.ignoredDirs++;
           continue;
         }
-        await visit(abs);
+        await visit(abs, local);
         continue;
       }
       if (!e.isFile()) continue;
@@ -129,7 +153,7 @@ export async function walk(root: string, opts: WalkOptions = {}): Promise<Corpus
     }
   }
 
-  await visit(absRoot);
+  await visit(absRoot, rootRules);
   return { root: absRoot, files, assets, skipped, skippedDirs, truncated };
 }
 

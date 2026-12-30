@@ -42,9 +42,10 @@ const FLAG_HELP: Record<string, string> = {
   'stdin-filename': '--stdin-filename <name>  audit the file read from stdin, using this name for the report',
   changed: '--changed [base]       audit files changed since base (default HEAD). Local git only.',
   staged: '--staged               audit files staged in the git index. Local git only.',
+  'no-gitignore': '--no-gitignore         scan files that .gitignore would skip. The old default skip list still applies.',
 };
 
-const AUDIT_FLAGS = ['json', 'no-report', 'out', 'format', 'fail-on', 'baseline', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'quiet', 'badge', 'stdin-filename', 'changed', 'staged'];
+const AUDIT_FLAGS = ['json', 'no-report', 'out', 'format', 'fail-on', 'baseline', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'quiet', 'badge', 'stdin-filename', 'changed', 'staged', 'no-gitignore'];
 
 const COMMANDS: Record<string, { usage: string; summary: string; flags: string[] }> = {
   init: { usage: 'init [path]', summary: 'Detect the project and AI hosts and propose a setup. Writes only with --apply.', flags: ['apply', 'yes', 'ci', 'dry-run'] },
@@ -57,7 +58,7 @@ const COMMANDS: Record<string, { usage: string; summary: string; flags: string[]
   accessibility: { usage: 'accessibility [path...]', summary: 'Audit limited to the accessibility rules.', flags: [...AUDIT_FLAGS, 'dry-run'] },
   ci: { usage: 'ci [path...]', summary: 'Audit with CI exit codes. Default gate: confirmed-critical.', flags: AUDIT_FLAGS },
   baseline: { usage: 'baseline [path]', summary: 'Accept current findings. A second run only removes fixed ones.', flags: ['baseline', 'force', 'dry-run', 'allow-empty', 'allow-partial'] },
-  export: { usage: 'export --format <name> [path...]', summary: 'Print one report format (default sarif).', flags: ['format', 'no-excerpts', 'redact-paths', 'stdin-filename', 'changed', 'staged'] },
+  export: { usage: 'export --format <name> [path...]', summary: 'Print one report format (default sarif).', flags: ['format', 'no-excerpts', 'redact-paths', 'stdin-filename', 'changed', 'staged', 'no-gitignore'] },
   'design-system': { usage: 'design-system inspect [path]', summary: 'Design token inventory.', flags: ['json', 'no-report', 'out', 'dry-run'] },
   tokens: { usage: 'tokens --compare <file> [path]', summary: 'Compare a DTCG or Figma token file with colours, spacing and type in code. No network.', flags: ['compare', 'json', 'no-report', 'out', 'dry-run'] },
   workspaces: { usage: 'workspaces [path]', summary: 'List npm, pnpm, yarn and nx package roots from local files.', flags: ['json'] },

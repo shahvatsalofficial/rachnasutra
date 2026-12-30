@@ -46,7 +46,7 @@ Defined in `src/types.ts`.
 - Always ignores: `node_modules`, `.git`, `.venv`, `venv`, `__pycache__`, `.next`, `.nuxt`, `.svelte-kit`, `.idea`, `.vscode`, `.rachnasutra`, `rachnasutra-reports`, `graphify-out`.
 - Ignores `dist`, `build`, `out`, `target`, `vendor`, `coverage` and `reports` only at the scan root or beside a project file (`package.json`, `pom.xml`, `Cargo.toml`, `composer.json`, `go.mod`, `build.gradle`). Elsewhere, such as `src/reports`, they are source folders.
 - Markup files: `.html`, `.htm`, `.jsx`, `.tsx`, `.vue`, `.svelte`, `.astro`, `.ejs`, `.hbs`, `.handlebars`, `.njk`, `.liquid`, `.twig`, `.erb`, `.cshtml`, `.razor`, `.php`, `.mdx`, and `.js`, `.mjs` or `.cjs` files that contain JSX. Style files: `.css`, `.scss`, `.sass`, `.styl`, `.less`, `.pcss`, `.postcss`. JSX in plain JavaScript is detected by a heuristic; list a misread file in `.rachnasutraignore`. Indented Sass and Stylus are converted line by line; multi-line selectors and mixins are read loosely.
-- A folder name listed in the root `.gitignore` marks an output folder as generated wherever it sits. `.rachnasutraignore` lists further path prefixes. Reports list the folders that were skipped.
+- Root and nested `.gitignore` files are read without calling git. Negation (`!keep.html`) and nested ignore files apply. JSON `skipped.gitignore` counts files those rules skipped. `--no-gitignore` restores the old skip list. A folder name listed in the root `.gitignore` still marks an output folder as generated wherever it sits. `.rachnasutraignore` lists further path prefixes. Reports list the folders that were skipped.
 - The configuration schema is `schemas/config.schema.json`.
 - Symlinks are counted and skipped.
 - User `exclude` entries match a path or a path prefix.

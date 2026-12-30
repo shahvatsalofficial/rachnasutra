@@ -169,6 +169,8 @@ export interface AuditOptions {
   partialReason?: string;
   /** Audit this text as one file. Used by --stdin-filename. */
   stdin?: { name: string; text: string };
+  /** When false, do not apply .gitignore rules. */
+  gitignore?: boolean;
 }
 
 /** Two redacted lines either side of each finding, for the HTML report. */
@@ -204,7 +206,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   const root = path.resolve(rootArg);
   clearTextCache();
   const config = opts.config ?? (await loadConfig(root));
-  const emptySkip = { ignoredDirs: 0, tooLarge: 0, binary: 0, symlinks: 0, overBudget: 0, excluded: 0, unreadable: 0 };
+  const emptySkip = { ignoredDirs: 0, tooLarge: 0, binary: 0, symlinks: 0, overBudget: 0, excluded: 0, unreadable: 0, gitignore: 0 };
   let corpus: Corpus;
   if (opts.stdin) {
     corpus = { root, files: [], assets: [], skipped: emptySkip, skippedDirs: [], truncated: false };
@@ -221,7 +223,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     }
     corpus = { root, files, assets: [], skipped, skippedDirs: [], truncated: false };
   } else {
-    corpus = await walk(root, { exclude: config.exclude, maxFiles: config.maxFiles, maxFileBytes: config.maxFileBytes, maxTotalBytes: config.maxTotalBytes, timeBudgetMs: config.timeBudgetMs });
+    corpus = await walk(root, { exclude: config.exclude, maxFiles: config.maxFiles, maxFileBytes: config.maxFileBytes, maxTotalBytes: config.maxTotalBytes, timeBudgetMs: config.timeBudgetMs, gitignore: opts.gitignore });
   }
 
   const docs: Doc[] = [];

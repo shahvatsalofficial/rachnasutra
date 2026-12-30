@@ -10,8 +10,8 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 | Measure | Value |
 |---|---|
 | Rules | 64 |
-| Modules in `src` | 50 |
-| Lines of TypeScript | 8,712 |
+| Modules in `src` | 51 |
+| Lines of TypeScript | 8,820 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -49,21 +49,22 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | CLI | `src/completion.ts` | 49 | Shell completion scripts |
 | CLI | `src/errors.ts` | 20 | Error codes |
 | CLI | `src/explain.ts` | 91 | Offline rule explanations |
-| CLI | `src/help.ts` | 113 | Per-command help and flag suggestions |
+| CLI | `src/help.ts` | 114 | Per-command help and flag suggestions |
 | CLI | `src/import-config.ts` | 354 | Read local Pa11y, axe and Lighthouse JSON |
 | CLI | `src/index.ts` | 6 | Public Node API |
 | CLI | `src/migrate.ts` | 28 | Add the config schema pointer |
 | CLI | `src/scan-scope.ts` | 100 | Resolve a folder, files, stdin, or local git changed and staged paths |
 | CLI | `src/setup.ts` | 143 | init and doctor helpers |
 | Engine | `src/aria-data.ts` | 93 | Dated WAI-ARIA 1.2 role and attribute lists |
-| Engine | `src/audit.ts` | 426 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
+| Engine | `src/audit.ts` | 428 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
 | Engine | `src/baseline.ts` | 66 | Read and apply the baseline of accepted findings |
 | Engine | `src/benchmark.ts` | 116 | Judge the planted benchmark corpus |
 | Engine | `src/cache.ts` | 90 | Content-hash cache for changed files |
 | Engine | `src/color.ts` | 139 | Colour parsing and WCAG contrast ratio |
 | Engine | `src/fix.ts` | 161 | Fix plans and the few safe automatic fixes |
 | Engine | `src/frameworks.ts` | 44 | Rewrite Vue, Svelte and Astro templates before the rules run |
-| Engine | `src/fsutil.ts` | 176 | Bounded, symlink-safe walk, safe path joins and text reading |
+| Engine | `src/fsutil.ts` | 200 | Bounded, symlink-safe walk, safe path joins and text reading |
+| Engine | `src/gitignore.ts` | 81 | Read root and nested .gitignore files and match paths without calling git |
 | Engine | `src/i18n-check.ts` | 192 | Language and right-to-left checks |
 | Engine | `src/named-colors.ts` | 28 | CSS named colours |
 | Engine | `src/offline.ts` | 18 | Offline guard and path to the bundled handbook |

@@ -139,6 +139,7 @@
     "check:compare": "node scripts/check-compare.mjs",
     "check:architecture": "node scripts/check-architecture.mjs",
     "check:scope": "npm run build && node --test test/scan-scope.test.mjs",
+    "check:gitignore": "npm run build && node --test test/gitignore.test.mjs",
     "flows": "node scripts/build-flows.mjs",
     "check:site-data": "node scripts/check-site-data.mjs",
     "check:site": "node scripts/check-site.mjs",

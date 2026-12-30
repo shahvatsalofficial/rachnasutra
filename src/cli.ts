@@ -43,7 +43,7 @@ const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, e
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
 const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff', 'budget', 'line', 'codeowners', 'compare', 'tolerance', 'mask', 'root', 'stdin-filename']);
-const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf', 'offline', 'once', 'badge', 'staged']);
+const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf', 'offline', 'once', 'badge', 'staged', 'no-gitignore']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
 /** Format name to renderer and file name. The order decides which one goes to standard output. */
@@ -383,7 +383,7 @@ async function main(): Promise<number> {
   }
   if (args.flags.apply && args.flags.suggest) throw new UsageError('Use --suggest or --apply, not both.');
   if (args.flags.once && cmd !== 'watch') throw new UsageError('--once applies to watch only.');
-  for (const flag of ['changed', 'staged', 'stdin-filename']) {
+  for (const flag of ['changed', 'staged', 'stdin-filename', 'no-gitignore']) {
     if (args.flags[flag] && !['audit', 'accessibility', 'ci', 'export'].includes(cmd)) throw new UsageError(`--${flag} does not apply to ${cmd}.`);
   }
   const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix', 'acr', 'support-bundle', 'migrate', 'import', 'tokens', 'workspaces', 'cache', 'watch', 'agents', 'browser-check'].includes(cmd) || (cmd === 'verify' && args.flags.report);
@@ -531,7 +531,7 @@ async function main(): Promise<number> {
       const baselinePath = args.flags.baseline || config.baseline ? await baselineFile(target, config.baseline, args.flags.baseline) : undefined;
       const accepted = baselinePath ? await readBaseline(baselinePath) : null;
       if (baselinePath && !accepted) throw new UsageError(`No baseline at ${baselinePath}. Create it with: rachnasutra baseline`, 'RS-E003');
-      const res = await runAudit(target, { config, uncapped: Boolean(accepted), ...(cmd === 'accessibility' ? { categories: ['accessibility'] } : {}), ...(scope?.partial ? { partial: true, partialReason: scope.reason, only: scope.only, stdin: scope.stdin } : {}) });
+      const res = await runAudit(target, { config, uncapped: Boolean(accepted), gitignore: !args.flags['no-gitignore'], ...(cmd === 'accessibility' ? { categories: ['accessibility'] } : {}), ...(scope?.partial ? { partial: true, partialReason: scope.reason, only: scope.only, stdin: scope.stdin } : {}) });
       const browserErrors: string[] = [];
       if (cmd === 'audit' && args.flags.mode === 'browser') {
         try {
@@ -617,7 +617,7 @@ async function main(): Promise<number> {
     }
 
     case 'export': {
-      const res = await runAudit(target, scope?.partial ? { partial: true, partialReason: scope.reason, only: scope.only, stdin: scope.stdin } : {});
+      const res = await runAudit(target, { gitignore: !args.flags['no-gitignore'], ...(scope?.partial ? { partial: true, partialReason: scope.reason, only: scope.only, stdin: scope.stdin } : {}) });
       if (args.flags['no-excerpts']) stripSource(res);
       if (args.flags['redact-paths']) redactPaths(res);
       const format = String(args.flags.format ?? 'sarif');

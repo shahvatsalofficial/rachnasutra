@@ -63,7 +63,7 @@ export interface Corpus {
   root: string;
   files: SourceFile[];
   assets: Asset[];
-  skipped: { ignoredDirs: number; tooLarge: number; binary: number; symlinks: number; overBudget: number; excluded: number; unreadable: number };
+  skipped: { ignoredDirs: number; tooLarge: number; binary: number; symlinks: number; overBudget: number; excluded: number; unreadable: number; gitignore: number };
   /** Relative paths of the folders that were not entered. */
   skippedDirs: string[];
   truncated: boolean;
