@@ -31,7 +31,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans
 <path d="M340 181 L360 181" fill="none" stroke="var(--muted)" stroke-width="1.8"  marker-end="url(#ah)"/>
 <rect x="360" y="96" width="148" height="170" rx="12" fill="var(--brand2)" stroke="var(--brand)" stroke-width="1.6"/>
 <text x="434" y="148" class="t" text-anchor="middle">Apply rules</text>
-<text x="434" y="167" class="s" text-anchor="middle">33 rules, pure functions</text>
+<text x="434" y="167" class="s" text-anchor="middle">57 rules, pure functions</text>
 <text x="434" y="186" class="s" text-anchor="middle">of file text</text>
 <text x="434" y="205" class="s" text-anchor="middle">contrast is measured,</text>
 <text x="434" y="224" class="s" text-anchor="middle">not guessed</text>

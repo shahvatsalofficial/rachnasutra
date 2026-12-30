@@ -4,6 +4,9 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+## 0.20.1
+
+- `RS-A11Y-013` uses the 3:1 large-text limit for inline `style` attributes (24px, or 18.66px bold), as it already did for CSS rules. This removes a false positive. Thanks @ciweilanqiu (#104, fixes #98).
 - npm Dependabot pull requests that only bump a patch or minor dependency, and whose required checks pass, are set to auto-merge. A GitHub Actions pin change stays open, because the workflow token cannot merge a workflow file. A major bump, a `0.x` minor bump, or any other file also stays open. The published package version is not changed by those merges.
 - The GitHub Pages docs site shows a plain-language consent bar. Allow analytics loads Google Tag Manager `GTM-5B9T9DKQ` and Google Analytics 4 `G-NCE7N2K8JZ`. No thanks keeps them off. The CLI still has no telemetry. Theme and the choice stay in local storage.
 - The validation page now leads with version 0.20.0. The planted-corpus result stays separate from the 0.2.0 ACT tables. ACT precision stays 71% and recall stays 65%. The axe comparison stays 92% / 83% against 81% / 73%. Open gaps stay listed: contrast recall 25%, focus recall 0%, `role="img"` on a div, no independent re-test.

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RachnaSutra AI audit report</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2264%22%20height%3D%2264%22%20role%3D%22img%22%20aria-labelledby%3D%22t%22%3E%3Ctitle%20id%3D%22t%22%3ERachnaSutra%20AI%3C%2Ftitle%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fv%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%2264%22%20y2%3D%2264%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238A3B12%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23C2571A%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url(%23fv)%22%2F%3E%3Cpath%20d%3D%22M21%2048V17h13.5a9%209%200%200%201%200%2018H21%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M34%2036c5%202%206%209%2011%2012%22%20fill%3D%22none%22%20stroke%3D%22%23F6C9A8%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E%0A">
 <style>
 :root{color-scheme:light;--bg:#fbfaf8;--fg:#1d1b19;--muted:#5b564f;--card:#fff;--line:#d9d4cc;--accent:#8a3b12;--hit:#fbeee4;--crit:#8f1d1d;--high:#a1400b;--med:#7a5a00;--low:#245c3a;--info:#33506b}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141210;--fg:#f2eee8;--muted:#b8b0a5;--card:#1d1a17;--line:#3a352f;--accent:#f0a070;--hit:#3a2a1f;--crit:#ff9a9a;--high:#ffb27a;--med:#f0d070;--low:#8fd6a8;--info:#9cc4e8}}
@@ -23,6 +24,7 @@ fieldset label:has(:checked){border-color:var(--accent)}input{accent-color:var(-
 .card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:.8rem 0}.card h3{margin:.1rem 0 .4rem;font-size:1.05rem}
 .note{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem}
 .ctx{border:1px solid var(--line);border-radius:.4rem;padding:.3rem 0;white-space:normal}.ctx>span{display:flex;gap:.8rem;padding:0 .6rem;white-space:pre-wrap}.ctx i{font-style:normal;color:var(--muted);min-width:3ch;text-align:right}.ctx>.hit{background:var(--hit);font-weight:600}
+.brandline{display:flex;align-items:center;gap:.75rem}.brandline svg{width:2rem;height:2rem;display:block}.logo-mono{display:none}
 dt{font-weight:600;margin-top:.5rem}dd{margin:0}code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.88em;white-space:pre-wrap;overflow-wrap:anywhere}pre{margin:.2rem 0}
 a{color:var(--accent)}a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 body:has(#f-s-critical:not(:checked)) .f.s-critical{display:none}
@@ -33,17 +35,18 @@ body:has(#f-s-info:not(:checked)) .f.s-info{display:none}
 body:has(#f-st-confirmed:not(:checked)) .f.st-confirmed{display:none}
 body:has(#f-st-review-required:not(:checked)) .f.st-review-required{display:none}
 @media print{:root,:root .top{color-scheme:light!important;--bg:#fbfaf8!important;--fg:#1d1b19!important;--muted:#5b564f!important;--card:#fff!important;--line:#d9d4cc!important;--accent:#8a3b12!important;--hit:#fbeee4!important;--crit:#8f1d1d!important;--high:#a1400b!important;--med:#7a5a00!important;--low:#245c3a!important;--info:#33506b!important}
+.logo-color{display:none!important}.logo-mono{display:block!important}
 fieldset,.filter-note{display:none}tr.f.f{display:table-row!important}article.f.f{display:block!important}
 body{font-size:11pt}main,.top>div{max-width:none}.card,tr,.ctx{break-inside:avoid}h2,h3{break-after:avoid}.ctx>.hit{print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <header class="top"><div>
-<h1>RachnaSutra AI audit report</h1>
+<div class="brandline"><span class="logo-color"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="logo-color-title"><title id="logo-color-title">RachnaSutra AI logo</title><defs><linearGradient id="mc" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A3B12"/><stop offset="1" stop-color="#C2571A"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#mc)"/><rect x="4.5" y="4.5" width="55" height="55" rx="11" fill="none" stroke="#F6C9A8" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="2.6 3.4" stroke-linecap="round"/><path d="M21 48V17h13.5a9 9 0 0 1 0 18H21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33.5 35.5C41 37 40 46 46.5 47.5S55 45 55 41" fill="none" stroke="#F6C9A8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="55" cy="37.2" r="2.7" fill="#F6C9A8"/></svg></span><span class="logo-mono"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="logo-mono-title"><title id="logo-mono-title">RachnaSutra AI logo (single colour, uses currentColor)</title><defs><mask id="logo-mono-mask"><rect width="64" height="64" fill="#fff"/><rect x="4.5" y="4.5" width="55" height="55" rx="11" fill="none" stroke="#000" stroke-opacity="1" stroke-width="1.2" stroke-dasharray="2.6 3.4" stroke-linecap="round"/><path d="M21 48V17h13.5a9 9 0 0 1 0 18H21" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33.5 35.5C41 37 40 46 46.5 47.5S55 45 55 41" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="55" cy="37.2" r="2.7" fill="#000"/></mask></defs><rect width="64" height="64" rx="15" fill="currentColor" mask="url(#logo-mono-mask)"/></svg></span><h1>RachnaSutra AI audit report</h1></div>
 <fieldset><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked> Auto</label><label><input type="radio" name="theme" id="t-light"> Light</label><label><input type="radio" name="theme" id="t-dark"> Dark</label><label><input type="radio" name="theme" id="t-mix"> Mix</label></fieldset>
 </div></header>
 <main>
-<p class="muted">Static mode &middot; read-only &middot; 2026-12-06T19:17:34.845Z &middot; rachnasutra 0.13.0</p>
+<p class="muted">Static mode &middot; read-only &middot; 2026-12-30T18:16:10.431Z &middot; rachnasutra 0.20.1</p>
 <h2>How to read this</h2>
 <ul>
 <li><strong>Confirmed</strong> means the tool saw this in the file. Fix it.</li>
@@ -51,6 +54,8 @@ body{font-size:11pt}main,.top>div{max-width:none}.card,tr,.ctx{break-inside:avoi
 <li>Start with <strong>Fix these first</strong>. The table lists every finding.</li>
 <li>This is a static review. It is not a WCAG certificate and it has no quality score.</li>
 </ul>
+<h2>What this audit did NOT check</h2>
+<p>It did not run a screen reader. It did not judge whether the words are good. It did not open a browser unless you asked for browser mode. Skipped files and timed-out files are listed when that happened. This is not a conformance claim and it is not a score.</p>
 <h2>Summary</h2>
 <div class="grid" role="list">
 <div class="stat" role="listitem"><b>0</b>critical</div>
@@ -82,7 +87,7 @@ body{font-size:11pt}main,.top>div{max-width:none}.card,tr,.ctx{break-inside:avoi
 <h2>Limitations</h2>
 <ul><li>Static analysis reads source text only. Nothing was rendered, executed or sent over a network.</li><li>Findings are review aids. Automated checks cannot establish WCAG conformance; manual testing is required.</li><li>CSS frameworks, CSS-in-JS and runtime-injected markup are only partly visible.</li><li>No numeric quality score is given because category coverage is partial.</li></ul>
 <footer><h2>About this report</h2>
-<ul><li>Tool: rachnasutra 0.13.0. Rule set: 33 rules (44a4867b). Date: 2026-12-06T19:17:34.845Z.</li><li>Not checked: browser runtime, visual review, screen-reader and keyboard testing, Core Web Vitals (lab and field).</li><li>Checked only in part: accessibility (static), responsive (static), design system, content, performance (static), motion.</li><li>Automated checks cover only a part of WCAG. Manual review is needed.</li></ul></footer>
+<ul><li>Tool: rachnasutra 0.20.1. Rule set: 57 rules (658207c1). Date: 2026-12-30T18:16:10.431Z.</li><li>Not checked: browser runtime, visual review, screen-reader and keyboard testing, Core Web Vitals (lab and field).</li><li>Checked only in part: accessibility (static), responsive (static), design system, content, performance (static), motion.</li><li>Automated checks cover only a part of WCAG. Manual review is needed.</li></ul></footer>
 </main>
 </body>
 </html>

@@ -2,9 +2,9 @@
   "schemaVersion": "1.1.0",
   "tool": {
     "name": "rachnasutra",
-    "version": "0.13.0"
+    "version": "0.20.1"
   },
-  "generatedAt": "2026-12-06T19:17:34.060Z",
+  "generatedAt": "2026-12-30T18:16:09.217Z",
   "root": "<project>\\fixtures\\intentionally-broken-ui",
   "mode": "static",
   "filesScanned": 2,
@@ -241,9 +241,9 @@
       "confidence": "high",
       "criterion": "WCAG 2.2: 1.4.3 Contrast (Minimum)",
       "user_impact": "Low-vision users and anyone in bright light may be unable to read this text.",
-      "recommended_fix": "Darken the text or lighten the background until the ratio is at least 4.5:1 (3:1 for large text).",
+      "recommended_fix": "Darken the text or lighten the background until the ratio is at least 4.5:1.",
       "verification": "Re-run the audit; spot-check the rendered colour pair with a contrast tool.",
-      "limitations": "Measured from literal inline declarations. Large-text exemption is not applied to inline styles.",
+      "limitations": "Measured from literal inline declarations. The large-text exemption (3:1 for ≥24px or ≥18.66px bold) is applied to inline styles.",
       "file": "index.html",
       "line": 20,
       "evidence": [
@@ -785,13 +785,13 @@
     {
       "category": "accessibility (static)",
       "state": "partial",
-      "checks": 22,
+      "checks": 34,
       "detail": "Source patterns and measured literal colour contrast only. Keyboard, screen-reader and axe runtime checks were not run."
     },
     {
       "category": "responsive (static)",
       "state": "partial",
-      "checks": 3,
+      "checks": 5,
       "detail": "Viewport meta, fixed widths and responsive CSS presence. No viewport was rendered."
     },
     {
@@ -803,19 +803,19 @@
     {
       "category": "content",
       "state": "partial",
-      "checks": 3,
+      "checks": 8,
       "detail": "Link text, placeholder copy and urgency wording only. No tone or localisation review."
     },
     {
       "category": "performance (static)",
       "state": "partial",
-      "checks": 2,
+      "checks": 4,
       "detail": "Image dimensions and asset size only. Core Web Vitals were not measured."
     },
     {
       "category": "motion",
       "state": "partial",
-      "checks": 1,
+      "checks": 2,
       "detail": "CSS reduced-motion handling only."
     },
     {

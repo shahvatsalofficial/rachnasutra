@@ -4,13 +4,13 @@
   "runs": [
     {
       "properties": {
-        "ruleSet": "44a4867b",
+        "ruleSet": "658207c1",
         "notice": "Automated checks cover only a part of WCAG. Manual review is needed."
       },
       "tool": {
         "driver": {
           "name": "RachnaSutra AI",
-          "version": "0.13.0",
+          "version": "0.20.1",
           "informationUri": "https://github.com/shahvatsalofficial/rachnasutra",
           "rules": [
             {
@@ -20,6 +20,10 @@
                 "text": "Image has no alt attribute"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-001-image-has-no-alt-attribute",
+              "help": {
+                "text": "Who is affected: Screen reader users; People on slow connections\n\nTest by hand: Turn on a screen reader and move to the image. It should read useful text or skip a decorative image.\n\nTypical fix time: minutes",
+                "markdown": "**Who is affected:** Screen reader users; People on slow connections\n\n**Test by hand:** Turn on a screen reader and move to the image. It should read useful text or skip a decorative image.\n\n**Typical fix time:** minutes"
+              },
               "properties": {
                 "category": "accessibility",
                 "criterion": "WCAG 1.1.1",
@@ -37,6 +41,10 @@
                 "text": "Document has no lang attribute"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-002-document-has-no-lang-attribute",
+              "help": {
+                "text": "Who is affected: Screen reader users; People who translate pages\n\nTest by hand: Open the page source. The html element needs a lang value such as en.\n\nTypical fix time: minutes",
+                "markdown": "**Who is affected:** Screen reader users; People who translate pages\n\n**Test by hand:** Open the page source. The html element needs a lang value such as en.\n\n**Typical fix time:** minutes"
+              },
               "properties": {
                 "category": "accessibility",
                 "criterion": "WCAG 3.1.1",
@@ -54,6 +62,10 @@
                 "text": "Viewport meta disables zoom"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-003-viewport-meta-disables-zoom",
+              "help": {
+                "text": "Who is affected: People with low vision; Mobile users\n\nTest by hand: On a phone, pinch to zoom the page. It must zoom.\n\nTypical fix time: minutes",
+                "markdown": "**Who is affected:** People with low vision; Mobile users\n\n**Test by hand:** On a phone, pinch to zoom the page. It must zoom.\n\n**Typical fix time:** minutes"
+              },
               "properties": {
                 "category": "accessibility",
                 "criterion": "WCAG 1.4.4",
@@ -71,6 +83,10 @@
                 "text": "Button or link has no accessible name"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-004-button-or-link-has-no-accessible-name",
+              "help": {
+                "text": "Who is affected: Screen reader users; Voice control users\n\nTest by hand: Tab to the control with a screen reader on. It must say what the control does, not just \"button\".\n\nTypical fix time: minutes",
+                "markdown": "**Who is affected:** Screen reader users; Voice control users\n\n**Test by hand:** Tab to the control with a screen reader on. It must say what the control does, not just \"button\".\n\n**Typical fix time:** minutes"
+              },
               "properties": {
                 "category": "accessibility",
                 "criterion": "WCAG 4.1.2, 2.4.4",
@@ -89,6 +105,10 @@
                 "text": "Form control has no programmatic label"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-005-form-control-has-no-programmatic-label",
+              "help": {
+                "text": "Who is affected: Screen reader users; Voice control users; People who click the label to focus a field\n\nTest by hand: Click the label text. The field must get focus. With a screen reader, the field name must be read.\n\nTypical fix time: minutes",
+                "markdown": "**Who is affected:** Screen reader users; Voice control users; People who click the label to focus a field\n\n**Test by hand:** Click the label text. The field must get focus. With a screen reader, the field name must be read.\n\n**Typical fix time:** minutes"
+              },
               "properties": {
                 "category": "accessibility",
                 "criterion": "WCAG 1.3.1, 3.3.2, 4.1.2",
@@ -108,6 +128,10 @@
                 "text": "Positive tabindex"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-006-positive-tabindex",
+              "help": {
+                "text": "Who is affected: Keyboard-only users; Screen reader users\n\nTest by hand: Press Tab through the page. The focus must move in the order you read.\n\nTypical fix time: minutes",
+                "markdown": "**Who is affected:** Keyboard-only users; Screen reader users\n\n**Test by hand:** Press Tab through the page. The focus must move in the order you read.\n\n**Typical fix time:** minutes"
+              },
               "properties": {
                 "category": "accessibility",
                 "criterion": "WCAG 2.4.3",
@@ -125,6 +149,10 @@
                 "text": "Click handler on non-interactive element"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-007-click-handler-on-non-interactive-element",
+              "help": {
+                "text": "Who is affected: Keyboard-only users; Screen reader users; Switch device users\n\nTest by hand: Tab to the element and press Enter or Space. It must act, and a screen reader must call it a button or link.\n\nTypical fix time: an hour",
+                "markdown": "**Who is affected:** Keyboard-only users; Screen reader users; Switch device users\n\n**Test by hand:** Tab to the element and press Enter or Space. It must act, and a screen reader must call it a button or link.\n\n**Typical fix time:** an hour"
+              },
               "properties": {
                 "category": "accessibility",
                 "criterion": "WCAG 2.1.1, 4.1.2",
@@ -143,6 +171,10 @@
                 "text": "Document has no title"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-008-document-has-no-title",
+              "help": {
+                "text": "Who is affected: Screen reader users; People with many tabs open\n\nTest by hand: Read the browser tab text. It must say what the page is.\n\nTypical fix time: minutes",
+                "markdown": "**Who is affected:** Screen reader users; People with many tabs open\n\n**Test by hand:** Read the browser tab text. It must say what the page is.\n\n**Typical fix time:** minutes"
+              },
               "properties": {
                 "category": "accessibility",
                 "criterion": "WCAG 2.4.2",
@@ -160,6 +192,10 @@
                 "text": "Heading level skipped"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-009-heading-level-skipped",
+              "help": {
+                "text": "Who is affected: Screen reader users\n\nTest by hand: List the headings with a screen reader. Levels must not jump, for example h2 straight to h4.\n\nTypical fix time: minutes",
+                "markdown": "**Who is affected:** Screen reader users\n\n**Test by hand:** List the headings with a screen reader. Levels must not jump, for example h2 straight to h4.\n\n**Typical fix time:** minutes"
+              },
               "properties": {
                 "category": "accessibility",
                 "criterion": "WCAG 1.3.1",
@@ -177,6 +213,10 @@
                 "text": "Focus indicator removed"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-010-focus-indicator-removed",
+              "help": {
+                "text": "Who is affected: Keyboard-only users; People with low vision\n\nTest by hand: Press Tab. You must always see where the focus is.\n\nTypical fix time: an hour",
+                "markdown": "**Who is affected:** Keyboard-only users; People with low vision\n\n**Test by hand:** Press Tab. You must always see where the focus is.\n\n**Typical fix time:** an hour"
+              },
               "properties": {
                 "category": "accessibility",
                 "criterion": "WCAG 2.4.7",
@@ -194,6 +234,10 @@
                 "text": "Text contrast below minimum (measured)"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-013-text-contrast-below-minimum-measured",
+              "help": {
+                "text": "Who is affected: People with low vision; People in bright light; People with colour vision differences\n\nTest by hand: Check the text and background colours with a contrast checker. Ratio must be at least 4.5 to 1 (3 to 1 for large text).\n\nTypical fix time: minutes",
+                "markdown": "**Who is affected:** People with low vision; People in bright light; People with colour vision differences\n\n**Test by hand:** Check the text and background colours with a contrast checker. Ratio must be at least 4.5 to 1 (3 to 1 for large text).\n\n**Typical fix time:** minutes"
+              },
               "properties": {
                 "category": "accessibility",
                 "criterion": "WCAG 1.4.3",
@@ -211,6 +255,10 @@
                 "text": "Interactive target below 24x24 CSS px"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-014-interactive-target-below-24x24-css-px",
+              "help": {
+                "text": "Who is affected: Mobile users; People with tremor or limited dexterity\n\nTest by hand: Tap each small control with a thumb. It must be easy to hit without touching a neighbour.\n\nTypical fix time: an hour",
+                "markdown": "**Who is affected:** Mobile users; People with tremor or limited dexterity\n\n**Test by hand:** Tap each small control with a thumb. It must be easy to hit without touching a neighbour.\n\n**Typical fix time:** an hour"
+              },
               "properties": {
                 "category": "accessibility",
                 "criterion": "WCAG 2.5.8",
@@ -228,6 +276,10 @@
                 "text": "No main landmark"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-015-no-main-landmark",
+              "help": {
+                "text": "Who is affected: Screen reader users; Keyboard-only users\n\nTest by hand: With a screen reader, list the landmarks. A main region must exist.\n\nTypical fix time: minutes",
+                "markdown": "**Who is affected:** Screen reader users; Keyboard-only users\n\n**Test by hand:** With a screen reader, list the landmarks. A main region must exist.\n\n**Typical fix time:** minutes"
+              },
               "properties": {
                 "category": "accessibility",
                 "criterion": "WCAG 1.3.1, 2.4.1",
@@ -246,6 +298,10 @@
                 "text": "Email or telephone field has no autocomplete"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-a11y-019-email-or-telephone-field-has-no-autocomplete",
+              "help": {
+                "text": "Who is affected: People with memory or motor difficulties; Mobile users\n\nTest by hand: Tap the field. The browser should offer to fill it in.\n\nTypical fix time: minutes",
+                "markdown": "**Who is affected:** People with memory or motor difficulties; Mobile users\n\n**Test by hand:** Tap the field. The browser should offer to fill it in.\n\n**Typical fix time:** minutes"
+              },
               "properties": {
                 "category": "accessibility",
                 "criterion": "WCAG 1.3.5",
@@ -263,6 +319,10 @@
                 "text": "Fixed width can overflow narrow viewports"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-resp-002-fixed-width-can-overflow-narrow-viewports",
+              "help": {
+                "text": "Who is affected: Mobile users; People with low vision\n\nTest by hand: Narrow the window to 320 pixels. Nothing may force sideways scrolling.\n\nTypical fix time: an hour",
+                "markdown": "**Who is affected:** Mobile users; People with low vision\n\n**Test by hand:** Narrow the window to 320 pixels. Nothing may force sideways scrolling.\n\n**Typical fix time:** an hour"
+              },
               "properties": {
                 "category": "responsive",
                 "criterion": "WCAG 1.4.10",
@@ -280,6 +340,10 @@
                 "text": "No responsive CSS found"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-resp-003-no-responsive-css-found",
+              "help": {
+                "text": "Who is affected: Mobile users\n\nTest by hand: Resize the window from wide to narrow. The layout must adapt.\n\nTypical fix time: a day or more",
+                "markdown": "**Who is affected:** Mobile users\n\n**Test by hand:** Resize the window from wide to narrow. The layout must adapt.\n\n**Typical fix time:** a day or more"
+              },
               "properties": {
                 "category": "responsive",
                 "tags": [
@@ -294,6 +358,10 @@
                 "text": "Very small text"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-vis-001-very-small-text",
+              "help": {
+                "text": "Who is affected: People with low vision; Older readers\n\nTest by hand: Read the text at normal distance on a phone. It must be comfortable.\n\nTypical fix time: minutes",
+                "markdown": "**Who is affected:** People with low vision; Older readers\n\n**Test by hand:** Read the text at normal distance on a phone. It must be comfortable.\n\n**Typical fix time:** minutes"
+              },
               "properties": {
                 "category": "visual",
                 "tags": [
@@ -308,6 +376,10 @@
                 "text": "Image without width and height"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-perf-001-image-without-width-and-height",
+              "help": {
+                "text": "Who is affected: Everyone on a slow connection; People with low vision\n\nTest by hand: Reload on a slow connection. The text must not jump when the image loads.\n\nTypical fix time: minutes",
+                "markdown": "**Who is affected:** Everyone on a slow connection; People with low vision\n\n**Test by hand:** Reload on a slow connection. The text must not jump when the image loads.\n\n**Typical fix time:** minutes"
+              },
               "properties": {
                 "category": "performance",
                 "tags": [
@@ -322,6 +394,10 @@
                 "text": "No prefers-reduced-motion handling"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-mot-001-no-prefers-reduced-motion-handling",
+              "help": {
+                "text": "Who is affected: People with vestibular disorders; People who feel ill from motion\n\nTest by hand: Turn on \"reduce motion\" in your system settings and reload. Large movement must stop.\n\nTypical fix time: an hour",
+                "markdown": "**Who is affected:** People with vestibular disorders; People who feel ill from motion\n\n**Test by hand:** Turn on \"reduce motion\" in your system settings and reload. Large movement must stop.\n\n**Typical fix time:** an hour"
+              },
               "properties": {
                 "category": "motion",
                 "criterion": "WCAG 2.3.3",
@@ -339,6 +415,10 @@
                 "text": "Vague link text"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-cont-001-vague-link-text",
+              "help": {
+                "text": "Who is affected: Screen reader users; Voice control users; Keyboard-only users\n\nTest by hand: List the links with a screen reader. Each must make sense out of context.\n\nTypical fix time: minutes",
+                "markdown": "**Who is affected:** Screen reader users; Voice control users; Keyboard-only users\n\n**Test by hand:** List the links with a screen reader. Each must make sense out of context.\n\n**Typical fix time:** minutes"
+              },
               "properties": {
                 "category": "content",
                 "criterion": "WCAG 2.4.4",
@@ -356,6 +436,10 @@
                 "text": "Urgency or scarcity wording needs review"
               },
               "helpUri": "https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html#rs-trust-001-urgency-or-scarcity-wording-needs-review",
+              "help": {
+                "text": "Who is affected: Anyone who may feel pressured; Customers (trust)\n\nTest by hand: Read the wording as a customer. A countdown or \"only 2 left\" claim must be true.\n\nTypical fix time: minutes",
+                "markdown": "**Who is affected:** Anyone who may feel pressured; Customers (trust)\n\n**Test by hand:** Read the wording as a customer. A countdown or \"only 2 left\" claim must be true.\n\n**Typical fix time:** minutes"
+              },
               "properties": {
                 "category": "trust",
                 "tags": [
@@ -533,7 +617,7 @@
           "ruleId": "RS-A11Y-013",
           "level": "error",
           "message": {
-            "text": "Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff). Fix: Darken the text or lighten the background until the ratio is at least 4.5:1 (3:1 for large text)."
+            "text": "Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff). Fix: Darken the text or lighten the background until the ratio is at least 4.5:1."
           },
           "partialFingerprints": {
             "rachnasutra": "e89ec01d75d2"
