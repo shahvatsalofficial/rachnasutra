@@ -53,6 +53,7 @@ RachnaSutra AI 0.21.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit re
 - [Browser checks, frameworks, and the measured Lighthouse run](documents/rachnasutra/32-browser-checks.md)
 - [Gaps, flows and use cases](documents/rachnasutra/33-gaps-and-flows.md)
 - [Changelog](documents/rachnasutra/34-changelog.md)
+- [Launch and growth](documents/rachnasutra/35-launch-and-growth.md)
 
 ## FAQ
 - [What is RachnaSutra?](https://shahvatsalofficial.github.io/rachnasutra/q-what-is-rachnasutra.html): RachnaSutra AI is an offline UI/UX audit and accessibility audit for front-end code. It reads HTML, CSS and common component files, then writes a report that names the file, the line and the fix. It also ships agent skills for coding assistants. It needs no API key and no account.
@@ -412,7 +413,7 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 |---|---|
 | Rules | 57 |
 | Modules in `src` | 47 |
-| Lines of TypeScript | 7,954 |
+| Lines of TypeScript | 7,964 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -445,11 +446,11 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Browser | `src/stories.ts` | 54 | Storybook index reading |
 | Browser | `src/watch.ts` | 54 | Watch mode diff and local report page |
 | CLI | `src/bundle.ts` | 101 | Support bundle zip with redacted config |
-| CLI | `src/cli.ts` | 1178 | Argument parsing, command dispatch, exit codes and output |
+| CLI | `src/cli.ts` | 1187 | Argument parsing, command dispatch, exit codes and output |
 | CLI | `src/completion.ts` | 49 | Shell completion scripts |
 | CLI | `src/errors.ts` | 20 | Error codes |
 | CLI | `src/explain.ts` | 91 | Offline rule explanations |
-| CLI | `src/help.ts` | 108 | Per-command help and flag suggestions |
+| CLI | `src/help.ts` | 109 | Per-command help and flag suggestions |
 | CLI | `src/import-config.ts` | 354 | Read local Pa11y, axe and Lighthouse JSON |
 | CLI | `src/index.ts` | 6 | Public Node API |
 | CLI | `src/migrate.ts` | 28 | Add the config schema pointer |
@@ -5712,6 +5713,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 What changed for me: the GitHub Action now runs in any project.
 
+- Share cards, a launch kit, a script-built demo GIF, a trending watchlist and public growth counts are generated from the data files. `--badge` adds the plain-text line Checked with RachnaSutra and stays off by default. A monthly workflow opens a pull request for the watchlist. A weekly workflow writes public stars, forks, clones and downloads, then opens a pull request.
 - `llms.txt`, `llms-full.txt`, Markdown mirrors, crawler rules and the facts block are generated from the data files. A weekly workflow scores 20 buyer questions locally and stays report only.
 - README, the docs home, the docs footer and llms.txt link to the RachnaSutra product page. The URL is kept in `scripts/product-page.mjs`. A weekly workflow reports whether that page answers.
 - Answer pages now cover the questions people ask before they install. Each answer starts with 40 to 60 words, carries a date, and uses benchmark numbers only from the data files. `faq.json`, the README FAQ and `llms-full.txt` use the same questions.
@@ -6029,6 +6031,52 @@ Initial release.
 - Reports: JSON, Markdown, HTML, SARIF 2.1.0; report schema 1.0.0
 - 13 Agent Skills
 - Browser and visual audits report `not-available` (exit 3); nothing is faked
+
+
+# Launch and growth
+
+Public growth numbers, share cards and the optional Checked with RachnaSutra badge. This site has no tracking.
+
+## Growth
+
+Counts come from `data/growth.json`, refreshed weekly from the GitHub and npm APIs.
+
+![GitHub stars by snapshot](diagrams/chart-growth.svg "Public star counts from data/growth.json.")
+
+| Date | Stars | Forks | Clones | npm downloads |
+|---|---|---|---|---|
+| 2026-12-30 | 7 | 1 | not available | 229 |
+
+## Share cards
+
+One card for the release and one for each report type. Each shows seen ACT precision 70% and recall 73% from `bench/results.json`.
+
+- Release 0.21.0: `docs/brand/cards/release.svg`
+- JSON report: `docs/brand/cards/json.svg`
+- Markdown report: `docs/brand/cards/markdown.svg`
+- HTML report: `docs/brand/cards/html.svg`
+- SARIF report: `docs/brand/cards/sarif.svg`
+
+## Checked with RachnaSutra badge
+
+Off by default. Plain text, no tracking and no network call.
+
+```bash
+npx rachnasutra audit . --badge
+```
+
+## Watchlist
+
+- WCAG 2.2 checks in front-end code
+- Measured text contrast from CSS colour pairs
+- A CI gate that fails only on confirmed findings
+- Offline audits with no telemetry
+- Known misses published with sources
+- Windows and Linux support, macOS not tested
+- Safe use of UI audit skills in AI editors
+- Provenance and package verification
+- One engine for CLI, Action and skills
+- A clean report is not a WCAG certificate
 
 ## Answer pages
 

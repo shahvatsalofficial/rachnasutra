@@ -41,7 +41,7 @@ const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, e
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
 const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff', 'budget', 'line', 'codeowners', 'compare', 'tolerance', 'mask']);
-const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf', 'offline', 'once']);
+const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf', 'offline', 'once', 'badge']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
 /** Format name to renderer and file name. The order decides which one goes to standard output. */
@@ -280,6 +280,15 @@ function textSummary(r: AuditResult): string {
   return lines.join('\n');
 }
 
+const BADGE = 'Checked with RachnaSutra';
+
+function withBadge(text: string, format: string, args: Args): string {
+  if (!args.flags.badge) return text;
+  if (format === 'html') return text.replace('</body>', `<p>${BADGE}</p>\n</body>`);
+  if (format === 'md') return `${text.trimEnd()}\n\n${BADGE}\n`;
+  return text;
+}
+
 async function emitAudit(res: AuditResult, args: Args): Promise<void> {
   let formats = formatList(args.flags);
   const outDir = args.flags.out ? path.resolve(String(args.flags.out)) : undefined;
@@ -287,19 +296,19 @@ async function emitAudit(res: AuditResult, args: Args): Promise<void> {
   if (!outDir) {
     const one = args.flags.json ? 'json' : FORMATS.find((f) => formats.includes(f));
     if (one) write(OUTPUT[one].render(res));
-    else if (!args.flags.quiet) write(textSummary(res));
+    else if (!args.flags.quiet) write(`${textSummary(res)}${args.flags.badge ? '\nChecked with RachnaSutra' : ''}`);
     return;
   }
   const written: string[] = [];
   if (!args.flags['dry-run']) await fs.mkdir(outDir, { recursive: true });
   for (const f of formats) {
     const file = path.join(outDir, OUTPUT[f].file);
-    if (!args.flags['dry-run']) await fs.writeFile(file, OUTPUT[f].render(res), 'utf8');
+    if (!args.flags['dry-run']) await fs.writeFile(file, withBadge(OUTPUT[f].render(res), f, args), 'utf8');
     written.push(file);
   }
   const html = written.find((w) => w.endsWith('.html'));
   const hint = html && !args.flags['dry-run'] ? `\n\nOpen the report in your browser: ${html}` : '';
-  if (!args.flags.quiet) write(`${args.flags['dry-run'] ? 'Would write' : 'Wrote'}:\n${written.map((w) => `  ${w}`).join('\n')}\n${textSummary(res)}${hint}`);
+  if (!args.flags.quiet) write(`${args.flags['dry-run'] ? 'Would write' : 'Wrote'}:\n${written.map((w) => `  ${w}`).join('\n')}\n${textSummary(res)}${hint}${args.flags.badge ? '\nChecked with RachnaSutra' : ''}`);
 }
 
 async function writeReadable(dir: string, base: string, md: string, html: string, dry: boolean): Promise<void> {

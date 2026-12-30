@@ -36,8 +36,21 @@ Offline UI/UX and accessibility audit for front-end code. No API key.
 
 Install and run, in one line: `npx rachnasutra audit .`
 
+<!-- gen:first-success -->
+## First success in 60 seconds
+
+1. Install Node.js 22 or newer.
+2. Run `npx rachnasutra audit fixtures/good-ui`.
+3. The command exits 0 on that clean fixture and writes no findings.
+
+![Terminal demo of the first-run audit](docs/brand/demo.gif)
+
+Optional plain-text badge: `npx rachnasutra audit . --badge`. Growth numbers and share cards: [Launch and growth](documents/rachnasutra/35-launch-and-growth.md).
+<!-- /gen:first-success -->
+
 ## Contents
 
+- [First success in 60 seconds](#first-success-in-60-seconds)
 - [Quick start](#quick-start)
 - [Benchmarks](#benchmarks)
 - [Compare](#compare)

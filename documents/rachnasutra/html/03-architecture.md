@@ -10,7 +10,7 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 |---|---|
 | Rules | 57 |
 | Modules in `src` | 47 |
-| Lines of TypeScript | 7,954 |
+| Lines of TypeScript | 7,964 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -41,11 +41,11 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Browser | `src/stories.ts` | 54 | Storybook index reading |
 | Browser | `src/watch.ts` | 54 | Watch mode diff and local report page |
 | CLI | `src/bundle.ts` | 101 | Support bundle zip with redacted config |
-| CLI | `src/cli.ts` | 1178 | Argument parsing, command dispatch, exit codes and output |
+| CLI | `src/cli.ts` | 1187 | Argument parsing, command dispatch, exit codes and output |
 | CLI | `src/completion.ts` | 49 | Shell completion scripts |
 | CLI | `src/errors.ts` | 20 | Error codes |
 | CLI | `src/explain.ts` | 91 | Offline rule explanations |
-| CLI | `src/help.ts` | 108 | Per-command help and flag suggestions |
+| CLI | `src/help.ts` | 109 | Per-command help and flag suggestions |
 | CLI | `src/import-config.ts` | 354 | Read local Pa11y, axe and Lighthouse JSON |
 | CLI | `src/index.ts` | 6 | Public Node API |
 | CLI | `src/migrate.ts` | 28 | Add the config schema pointer |

@@ -18,6 +18,7 @@ main(import.meta.url, 'ci-smoke', () => {
   expect('git status', diff, 0);
   if (diff.stdout.trim()) errors.push(`generated files are stale:\n${diff.stdout.slice(0, 800)}`);
   expect('good fixture', cli('audit', 'fixtures/good-ui', '--no-report', '--fail-on', 'info'), 0);
+  expect('first-run', node([at('scripts/first-run.mjs')]), 0);
   expect('broken fixture', cli('audit', 'fixtures/intentionally-broken-ui', '--no-report', '--fail-on', 'high'), 1);
   expect('broken fixture gate', cli('ci', 'fixtures/intentionally-broken-ui', '--no-report', '--fail-on=high'), 1);
   expect('production dependencies', npm(['ls', '--omit=dev', '--depth=0'], { cwd: ROOT }), 0);

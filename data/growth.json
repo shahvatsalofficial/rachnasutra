@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "note": "Public counts only. Clones stay null when the traffic API cannot be read. No tracking in the tool or on the site.",
+  "sources": {
+    "stars": "https://api.github.com/repos/shahvatsalofficial/rachnasutra",
+    "forks": "https://api.github.com/repos/shahvatsalofficial/rachnasutra",
+    "clones": "https://api.github.com/repos/shahvatsalofficial/rachnasutra/traffic/clones",
+    "downloads": "https://api.npmjs.org/downloads/point/last-week/rachnasutra"
+  },
+  "snapshots": [
+    { "date": "2026-12-30", "stars": 7, "forks": 1, "clones": null, "downloads": 229 }
+  ]
+}

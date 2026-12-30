@@ -8,6 +8,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 What changed for me: the GitHub Action now runs in any project.
 
+- Share cards, a launch kit, a script-built demo GIF, a trending watchlist and public growth counts are generated from the data files. `--badge` adds the plain-text line Checked with RachnaSutra and stays off by default. A monthly workflow opens a pull request for the watchlist. A weekly workflow writes public stars, forks, clones and downloads, then opens a pull request.
 - `llms.txt`, `llms-full.txt`, Markdown mirrors, crawler rules and the facts block are generated from the data files. A weekly workflow scores 20 buyer questions locally and stays report only.
 - README, the docs home, the docs footer and llms.txt link to the RachnaSutra product page. The URL is kept in `scripts/product-page.mjs`. A weekly workflow reports whether that page answers.
 - Answer pages now cover the questions people ask before they install. Each answer starts with 40 to 60 words, carries a date, and uses benchmark numbers only from the data files. `faq.json`, the README FAQ and `llms-full.txt` use the same questions.

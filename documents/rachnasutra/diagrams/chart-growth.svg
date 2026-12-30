@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200" role="img" aria-labelledby="gt gd">
+<title id="gt">GitHub stars by snapshot</title>
+<desc id="gd">Public star counts from data/growth.json.</desc>
+<rect width="640" height="200" fill="#F8FAFC"/>
+<rect x="40" y="40" width="28" height="120" fill="#38BDF8"/><text x="40" y="180" font-size="10" fill="#0F172A">12-30</text>
+</svg>

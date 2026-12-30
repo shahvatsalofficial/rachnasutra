@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "ethics": [
+    "No bought stars.",
+    "No star-for-star trades.",
+    "No vote rings.",
+    "No fake accounts.",
+    "No hidden text written for AI engines.",
+    "Follow every community's rules.",
+    "Say plainly that you built the tool.",
+    "No tracking in the tool or on the Pages site."
+  ],
+  "listingLimit": 160,
+  "listingText": "RachnaSutra AI - Offline UI/UX audit and accessibility audit for front-end code.",
+  "posts": [
+    {
+      "id": "show-hn",
+      "channel": "Show HN",
+      "limit": 2000,
+      "titleLimit": 80,
+      "rules": "https://news.ycombinator.com/showhn.html",
+      "ruleNote": "Something people can try, made by the poster. No asking friends to upvote.",
+      "title": "Show HN: RachnaSutra, offline UI and accessibility audit",
+      "body": "I built RachnaSutra because I wanted a report that names the file, the line and the fix. It reads front-end code and writes Markdown, HTML, JSON and SARIF. It needs no API key.\n\nOn {{cases}} seen ACT cases the rules reach {{precision}} precision and {{recall}} recall. Those numbers describe the test set only. A clean report is not a WCAG certificate.\n\nTry it: npx rachnasutra audit fixtures/good-ui\n\nI would like feedback on the report and the CI gate."
+    },
+    {
+      "id": "reddit-webdev",
+      "channel": "Reddit r/webdev",
+      "limit": 3000,
+      "titleLimit": 300,
+      "rules": "https://www.reddit.com/r/webdev/about/rules",
+      "ruleNote": "Disclose that you made it and keep self-promotion within the community rules.",
+      "title": "I made an offline UI and accessibility audit CLI (Apache-2.0)",
+      "body": "Disclosure: I built this.\n\nRachnaSutra reads HTML, CSS and common component files, then writes a report with file and line evidence. A static audit makes no network call.\n\nSeen ACT cases: {{precision}} precision and {{recall}} recall on {{cases}} cases, measured {{date}}.\n\nRun npx rachnasutra audit fixtures/good-ui to see a clean first run. Feedback on false positives is welcome."
+    },
+    {
+      "id": "reddit-accessibility",
+      "channel": "Reddit r/accessibility",
+      "limit": 3000,
+      "titleLimit": 300,
+      "rules": "https://www.reddit.com/r/accessibility/about/rules",
+      "ruleNote": "Lead with what the tool does and does not prove. Disclose ownership.",
+      "title": "What a static accessibility scan can and cannot prove",
+      "body": "I built RachnaSutra, an open-source UI and accessibility audit for front-end code.\n\nA static scan can catch missing names, labels and some contrast pairs. It cannot certify WCAG, and it cannot replace a person with a keyboard and a screen reader.\n\nThe published seen-case scores are {{precision}} precision and {{recall}} recall. Code is Apache-2.0. I am curious which misses you still find after an automated pass."
+    },
+    {
+      "id": "devto",
+      "channel": "dev.to",
+      "limit": 6000,
+      "titleLimit": 128,
+      "rules": "https://dev.to/code-of-conduct",
+      "ruleNote": "Write useful content, disclose that you made the tool, and avoid spam.",
+      "title": "Auditing UI and accessibility from source with RachnaSutra",
+      "body": "I am the author of RachnaSutra, an Apache-2.0 command line tool for UI and accessibility review.\n\n## The problem\n\nA score does not tell you which line to change. A report should name the file, the line and the fix.\n\n## The approach\n\nRun a static audit. Read the HTML report. Fix the first items. Run verify against the baseline.\n\n## Honest results\n\nOn {{cases}} seen ACT cases the rules reach {{precision}} precision and {{recall}} recall. Those scores are not a conformance claim.\n\n## Try it\n\nRun npx rachnasutra audit fixtures/good-ui and open the report."
+    },
+    {
+      "id": "linkedin",
+      "channel": "LinkedIn",
+      "limit": 3000,
+      "titleLimit": 120,
+      "rules": "https://www.linkedin.com/legal/professional-community-policies",
+      "ruleNote": "Be accurate about who built it and what it does.",
+      "title": "RachnaSutra: find UI problems and prove the fix",
+      "body": "I built RachnaSutra, an open-source tool that audits front-end code for UI and accessibility problems.\n\nIt runs offline, needs no API key, and writes a report with file and line evidence. Seen ACT cases: {{precision}} precision and {{recall}} recall.\n\nIf your team wants a CI gate that fails only on confirmed problems, I would value your feedback."
+    },
+    {
+      "id": "product-hunt",
+      "channel": "Product Hunt",
+      "limit": 500,
+      "titleLimit": 60,
+      "rules": "https://www.producthunt.com/launch",
+      "ruleNote": "Tagline and description stay within the length limits. Do not ask for upvotes.",
+      "title": "Offline UI and accessibility audit for front-end code",
+      "body": "I built RachnaSutra to audit front-end code and write a report with file and line evidence. No API key. Apache-2.0. Seen ACT cases: {{precision}} precision and {{recall}} recall."
+    }
+  ],
+  "listings": [
+    { "id": "awesome-a11y", "place": "awesome-a11y", "kind": "awesome-list", "url": "https://github.com/brunopulis/awesome-a11y", "status": "NOT_RUN" },
+    { "id": "awesome-nodejs", "place": "awesome-nodejs", "kind": "awesome-list", "url": "https://github.com/sindresorhus/awesome-nodejs", "status": "NOT_RUN" },
+    { "id": "alternativeto", "place": "AlternativeTo", "kind": "directory", "url": "https://alternativeto.net/", "status": "NOT_RUN" },
+    { "id": "product-hunt", "place": "Product Hunt", "kind": "launch-site", "url": "https://www.producthunt.com/", "status": "NOT_RUN" },
+    { "id": "stackshare", "place": "StackShare", "kind": "directory", "url": "https://stackshare.io/", "status": "NOT_RUN" },
+    { "id": "javascript-weekly", "place": "JavaScript Weekly", "kind": "newsletter", "url": "https://javascriptweekly.com/", "status": "NOT_RUN" },
+    { "id": "shop-talk", "place": "ShopTalk Show", "kind": "podcast", "url": "https://shoptalkshow.com/", "status": "NOT_RUN" }
+  ]
+}

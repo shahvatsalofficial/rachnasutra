@@ -142,7 +142,9 @@
     "repo-metadata:apply": "node scripts/apply-repo-metadata.mjs",
     "check:aeo": "node scripts/check-aeo.mjs",
     "check:product-page": "node scripts/check-product-page.mjs",
-    "check:aieo": "node scripts/check-aieo.mjs"
+    "check:aieo": "node scripts/check-aieo.mjs",
+    "check:launch": "node scripts/check-launch.mjs",
+    "first-run": "npm run build && node scripts/first-run.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",

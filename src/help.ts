@@ -26,6 +26,7 @@ const FLAG_HELP: Record<string, string> = {
   list: '--list                 explain: print every rule id and title',
   signoff: '--signoff <file>       acr: JSON of human decisions, keyed by criterion',
   quiet: '--quiet                print no summary; reports, --json and errors still print',
+  badge: '--badge                add the plain-text line Checked with RachnaSutra. Off by default. No network.',
   budget: '--budget <n>           history: exit 1 when high or critical findings exceed n',
   line: '--line <n>             repro: the line to keep, with a few lines around it',
   codeowners: '--codeowners <file>    owners: a CODEOWNERS file (default CODEOWNERS, then .github/CODEOWNERS)',
@@ -39,7 +40,7 @@ const FLAG_HELP: Record<string, string> = {
   once: '--once                 watch: print changed files and exit. Do not keep a server open.',
 };
 
-const AUDIT_FLAGS = ['json', 'no-report', 'out', 'format', 'fail-on', 'baseline', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'quiet'];
+const AUDIT_FLAGS = ['json', 'no-report', 'out', 'format', 'fail-on', 'baseline', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'quiet', 'badge'];
 
 const COMMANDS: Record<string, { usage: string; summary: string; flags: string[] }> = {
   init: { usage: 'init [path]', summary: 'Detect the project and AI hosts and propose a setup. Writes only with --apply.', flags: ['apply', 'yes', 'ci', 'dry-run'] },

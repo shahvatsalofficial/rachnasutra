@@ -15,6 +15,7 @@ import { check as checkProduct } from './check-product-page.mjs';
 import { PRODUCT_LINK, PRODUCT_PAGE } from './product-page.mjs';
 import { renderRobots, writeMirrors } from './aieo.mjs';
 import { check as checkAieo } from './check-aieo.mjs';
+import { check as checkLaunch } from './check-launch.mjs';
 import { readJson } from './lib/check.mjs';
 
 await generate();
@@ -35,7 +36,7 @@ const GROUPS = [
   ['Understand', ['01', '02', '03', '07', '21']],
   ['Reference', ['04', '06', '15', '22', '14', '25']],
   ['Trust and evidence', ['08', '09', '10', '16', '30', '31', '32', '33', '17']],
-  ['Operate and contribute', ['11', '27', '26', '28', '29', '34', '12', '13']],
+  ['Operate and contribute', ['11', '27', '26', '28', '29', '34', '35', '12', '13']],
 ];
 const files = readdirSync(srcDir).filter((f) => /^\d\d-.*\.md$/.test(f)).sort();
 const loaded = files.map((f) => {
@@ -233,7 +234,7 @@ for (const name of ['google-site-verification.html', 'BingSiteAuth.xml', 'indexn
 }
 const urls = [`${SITE}/`, ...docs.map((d) => `${SITE}/${d.out}`), ...questions().map((q) => `${SITE}/q-${q.id}.html`)];
 writeFileSync(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-const problems = [...checkSite(), ...checkSeo(), ...checkAeo(), ...checkProduct(), ...checkAieo()];
+const problems = [...checkSite(), ...checkSeo(), ...checkAeo(), ...checkProduct(), ...checkAieo(), ...checkLaunch()];
 if (problems.length) {
   for (const p of problems) console.error(`docs: ${p}`);
   process.exit(1);

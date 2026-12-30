@@ -9,6 +9,7 @@ import { DOCS, fill, json, read, readJson, write } from './lib/check.mjs';
 import { CHANGELOG_PAGE, changelogPage, readmeMenu } from './site.mjs';
 import { INDEX, blocks as siteBlocks, index as siteIndex } from './site-data.mjs';
 import { applyAieo } from './aieo.mjs';
+import { applyLaunch } from './build-launch.mjs';
 
 // Pins for the copy-paste example. Kept apart from the workflows so a
 // Dependabot update to a workflow does not make the generated docs stale.
@@ -78,5 +79,6 @@ export function generate() {
 
   write(CHANGELOG_PAGE, changelogPage(read('CHANGELOG.md')));
   put('README.md', 'site-menu', `**Live site:** ${readmeMenu()}`);
+  applyLaunch();
   applyAieo();
 }
