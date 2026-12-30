@@ -412,8 +412,8 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 | Measure | Value |
 |---|---|
 | Rules | 64 |
-| Modules in `src` | 49 |
-| Lines of TypeScript | 8,537 |
+| Modules in `src` | 50 |
+| Lines of TypeScript | 8,712 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -447,17 +447,18 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Browser | `src/stories.ts` | 54 | Storybook index reading |
 | Browser | `src/watch.ts` | 54 | Watch mode diff and local report page |
 | CLI | `src/bundle.ts` | 101 | Support bundle zip with redacted config |
-| CLI | `src/cli.ts` | 1201 | Argument parsing, command dispatch, exit codes and output |
+| CLI | `src/cli.ts` | 1226 | Argument parsing, command dispatch, exit codes and output |
 | CLI | `src/completion.ts` | 49 | Shell completion scripts |
 | CLI | `src/errors.ts` | 20 | Error codes |
 | CLI | `src/explain.ts` | 91 | Offline rule explanations |
-| CLI | `src/help.ts` | 110 | Per-command help and flag suggestions |
+| CLI | `src/help.ts` | 113 | Per-command help and flag suggestions |
 | CLI | `src/import-config.ts` | 354 | Read local Pa11y, axe and Lighthouse JSON |
 | CLI | `src/index.ts` | 6 | Public Node API |
 | CLI | `src/migrate.ts` | 28 | Add the config schema pointer |
+| CLI | `src/scan-scope.ts` | 100 | Resolve a folder, files, stdin, or local git changed and staged paths |
 | CLI | `src/setup.ts` | 143 | init and doctor helpers |
 | Engine | `src/aria-data.ts` | 93 | Dated WAI-ARIA 1.2 role and attribute lists |
-| Engine | `src/audit.ts` | 381 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
+| Engine | `src/audit.ts` | 426 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
 | Engine | `src/baseline.ts` | 66 | Read and apply the baseline of accepted findings |
 | Engine | `src/benchmark.ts` | 116 | Judge the planted benchmark corpus |
 | Engine | `src/cache.ts` | 90 | Content-hash cache for changed files |
@@ -473,7 +474,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/redact.ts` | 68 | Mask secrets in excerpts and report text |
 | Engine | `src/rule-help.ts` | 86 | Plain-language help for every rule |
 | Engine | `src/rules-pack.ts` | 480 | Rules added after 0.17.0 |
-| Engine | `src/rules.ts` | 1116 | Core rules and the rule catalogue |
+| Engine | `src/rules.ts` | 1118 | Core rules and the rule catalogue |
 | Engine | `src/syntax.ts` | 191 | Source conversions that keep line numbers, including blanked comments |
 | Engine | `src/token-compare.ts` | 226 | Compare a design token file with a project |
 | Engine | `src/tokens.ts` | 41 | Inventory of literal design values |
@@ -635,6 +636,7 @@ Defined in `src/types.ts`.
 - User `exclude` entries match a path or a path prefix.
 - Image files (png, jpg, gif, webp, avif, svg) are measured for size; raster images are not read as text.
 - Defaults: 5,000 files, 512 KB per file, 15 s. The report records `truncated` when a limit stops the walk.
+- `audit` accepts a folder, one or more files, `--stdin-filename`, `--changed [base]` and `--staged`. File, stdin, changed and staged scans are partial: `truncated` is true, project-wide rules such as RS-RESP-003 stay off, and a gate needs `--allow-partial`. `--changed` and `--staged` use local git only.
 - `safeJoin(root, rel)` resolves a path and throws if it escapes the root.
 
 ## Rule engine (`src/rules.ts`)
@@ -6397,7 +6399,7 @@ A clean result is not a pass when the scan was partial. Exit 5 says so. Pass `--
 
 ### RS-E001: a command, flag, value or path was not valid
 
-Cause: a typo, a flag that needs a value, a flag that does not apply to the command, a missing folder, or `completion` without a shell.
+Cause: a typo, a flag that needs a value, a flag that does not apply to the command, a missing folder, `--changed` or `--staged` outside a git checkout, or `completion` without a shell.
 Fix: read the message. It names the flag and often suggests the right spelling. `rachnasutra <command> --help` lists the flags of one command.
 
 ### RS-E002: the config file is missing, unreadable or invalid
@@ -6417,7 +6419,7 @@ Fix: run again with `--verbose` and open an issue with the output. Do not paste 
 
 ### RS-E020: the gate could not see the whole project
 
-Cause: the scan stopped at a file, size or time limit, or some files could not be read, or no supported file was found.
+Cause: the scan stopped at a file, size or time limit, some files could not be read, no supported file was found, or the run covered only files, stdin, or git changes.
 Fix: raise `maxFiles`, `maxTotalBytes`, `timeBudgetMs` or `fileTimeLimitMs`, add `exclude` entries, or check the path. `--allow-partial` and `--allow-empty` accept the gap on purpose.
 
 ### RS-E021: the baseline was not written
@@ -6522,7 +6524,7 @@ Find what you see, then do the fix. Every error line starts with a code such as 
 | What you see | Why | Fix |
 |---|---|---|
 | `Scanned 0 file(s)` | No supported files in that path, or all are excluded | Check the path and `exclude` in the config file |
-| `truncated` is true | A limit was reached | Check a smaller folder, or raise `maxFiles` |
+| `truncated` is true | A limit was reached, or the scan was a file, stdin, changed or staged run | Scan the folder, raise `maxFiles`, or pass `--allow-partial` on a gate |
 | `Not listed: N finding(s)` | A report lists 15 findings per rule and file | Fix some and run again, or use a baseline, which lists all |
 | Many "no label" findings in a component library | A wrapper adds the labels | Treat them as review-required, or silence with a reason |
 | A warning you think is wrong | A false positive | [Silence it with a reason](20-adopt-legacy.md) and [report it](https://github.com/shahvatsalofficial/rachnasutra/issues) |
@@ -7166,6 +7168,7 @@ What changed for me: the GitHub Action now runs in any project.
 - The docs home hero keeps the same side gutter as other pages. On a narrow screen the report image is cropped from the top left so the summary stays readable.
 - Three ARIA rules report an invalid role, an invalid ARIA attribute or value, and focusable content inside `aria-hidden="true"`. Template values are skipped. New findings can fail an existing gate. A baseline run accepts them. The role and attribute lists are the dated file `data/aria.json`.
 - Four structure rules report a label that points at a missing id, a video with no captions track, a timed meta refresh, and a list child that is not a list item. A muted decorative video gives no captions finding. New findings can fail an existing gate. A baseline run accepts them.
+- `audit`, `accessibility`, `ci` and `export` accept one or more files, `--stdin-filename`, `--changed [base]` and `--staged`. A file, stdin, changed or staged scan is partial: JSON has `truncated: true`, project-wide rules stay off, and a gate needs `--allow-partial`. `--changed` outside a git checkout exits 2.
 - A scheduled report compares the Action default version with npm and prints NOT_RUN when npm cannot be reached. CI still fails when `package.json` and the Action default differ.
 - The Marketplace Action files for `rachnasutra-action` are generated by `scripts/build-action-repo.mjs`. A release workflow updates that repository and moves `v1` only after the Action tests pass. The live listing stays NOT_RUN until the owner creates the repository.
 - Share cards, a launch kit, a script-built demo GIF, a trending watchlist and public growth counts are generated from the data files. `--badge` adds the plain-text line Checked with RachnaSutra and stays off by default. A monthly workflow opens a pull request for the watchlist. A weekly workflow writes public stars, forks, clones and downloads, then opens a pull request.

@@ -10,7 +10,7 @@ import { normalizeFramework } from './frameworks.js';
 import { PRESETS, resolveConfig } from './presets.js';
 import { MARKUP_EXT, RULE_CATALOG, STYLE_EXT, runRules, type Directive, type Doc, type RawHit } from './rules.js';
 import { inspectTokens } from './tokens.js';
-import type { AuditConfig, AuditResult, CoverageEntry, Finding, Severity } from './types.js';
+import type { AuditConfig, AuditResult, Corpus, CoverageEntry, Finding, Severity, SourceFile } from './types.js';
 
 export const SEVERITY_ORDER: Severity[] = ['critical', 'high', 'medium', 'low', 'info'];
 
@@ -164,6 +164,11 @@ export interface AuditOptions {
   uncapped?: boolean;
   /** When set, only these relative paths are read. Other files stay on disk and are not audited. */
   only?: ReadonlySet<string>;
+  /** File, stdin, changed or staged scan. Project-wide rules stay off. */
+  partial?: boolean;
+  partialReason?: string;
+  /** Audit this text as one file. Used by --stdin-filename. */
+  stdin?: { name: string; text: string };
 }
 
 /** Two redacted lines either side of each finding, for the HTML report. */
@@ -199,10 +204,48 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   const root = path.resolve(rootArg);
   clearTextCache();
   const config = opts.config ?? (await loadConfig(root));
-  const corpus = await walk(root, { exclude: config.exclude, maxFiles: config.maxFiles, maxFileBytes: config.maxFileBytes, maxTotalBytes: config.maxTotalBytes, timeBudgetMs: config.timeBudgetMs });
+  const emptySkip = { ignoredDirs: 0, tooLarge: 0, binary: 0, symlinks: 0, overBudget: 0, excluded: 0, unreadable: 0 };
+  let corpus: Corpus;
+  if (opts.stdin) {
+    corpus = { root, files: [], assets: [], skipped: emptySkip, skippedDirs: [], truncated: false };
+  } else if (opts.partial && opts.only) {
+    const files: SourceFile[] = [];
+    const skipped = { ...emptySkip };
+    for (const rel of opts.only) {
+      const abs = path.resolve(root, rel);
+      const stat = await fs.lstat(abs).catch(() => null);
+      if (!stat) continue;
+      if (stat.isSymbolicLink()) { skipped.symlinks++; continue; }
+      if (!stat.isFile()) continue;
+      files.push({ rel: rel.split('\\').join('/'), abs, size: stat.size, ext: path.extname(rel).toLowerCase() });
+    }
+    corpus = { root, files, assets: [], skipped, skippedDirs: [], truncated: false };
+  } else {
+    corpus = await walk(root, { exclude: config.exclude, maxFiles: config.maxFiles, maxFileBytes: config.maxFileBytes, maxTotalBytes: config.maxTotalBytes, timeBudgetMs: config.timeBudgetMs });
+  }
 
   const docs: Doc[] = [];
   const fileTypes: Record<string, number> = {};
+  if (opts.stdin) {
+    const name = opts.stdin.name.split('\\').join('/');
+    const ext = path.extname(name).toLowerCase() || '.html';
+    const file = { rel: name, abs: path.join(root, name), size: Buffer.byteLength(opts.stdin.text), ext };
+    const text = opts.stdin.text;
+    const prepared = normalizeFramework(text, ext) ?? text;
+    const isMarkup = MARKUP_EXT.has(ext) || (JS_EXT.has(ext) && looksLikeJsx(text));
+    const isStyle = STYLE_EXT.has(ext);
+    if (isMarkup || isStyle) {
+      fileTypes[ext] = 1;
+      const scanned = ext === '.mdx' ? stripMdxCode(prepared) : ext === '.sass' || ext === '.styl' ? indentedToCss(prepared) : prepared;
+      const uncommented = blankComments(scanned, ext);
+      const visible = ext === '.html' || ext === '.htm' ? blankInertTemplates(uncommented) : uncommented;
+      docs.push({ file, text: visible, source: text, kind: isMarkup ? 'markup' : 'style', isHtmlDoc: ext === '.html' || ext === '.htm' });
+    }
+    const extracted = extractCssInJs(text);
+    if (extracted && CODE_EXT.has(ext)) {
+      docs.push({ file, text: blankComments(extracted, '.css'), source: text, kind: 'style', isHtmlDoc: false });
+    }
+  }
   for (const f of corpus.files) {
     if (opts.only && !opts.only.has(f.rel.split('\\').join('/'))) continue;
     let isMarkup = MARKUP_EXT.has(f.ext);
@@ -237,6 +280,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   const raw = runRules({
     docs, assets: corpus.assets, imageBudgetBytes: (config.imageBudgetKb ?? 500) * 1024,
     maxPerRule: opts.uncapped ? Infinity : undefined, suppressed: silenced, overflow, directives, unmeasured, timedOut, fileTimeLimitMs: config.fileTimeLimitMs,
+    projectWide: !opts.partial,
   }).filter(wanted);
 
   const i18nSeen = new Set<string>();
@@ -324,6 +368,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
 
   const notes: string[] = [];
   const gaps = [
+    ...(opts.partial ? [`this scan covered only ${opts.partialReason ?? 'part of the project'}. Project-wide rules were not run`] : []),
     ...(corpus.truncated ? ['the file or time limit was reached'] : []),
     ...(timedOut.size ? [`rules timed out on ${[...timedOut].slice(0, 10).join(', ')}`] : []),
     ...(corpus.skipped.unreadable ? [`${corpus.skipped.unreadable} file(s) or folder(s) could not be read`] : []),
@@ -361,7 +406,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     filesScanned: docs.length,
     fileTypes,
     skipped: corpus.skipped,
-    truncated: corpus.truncated || timedOut.size > 0,
+    truncated: Boolean(opts.partial) || corpus.truncated || timedOut.size > 0,
     findings,
     ...(suppressed.length ? { suppressed } : {}),
     ...(capped.length ? { capped } : {}),

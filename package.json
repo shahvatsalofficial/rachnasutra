@@ -138,6 +138,7 @@
     "compare": "npm run build && node bench/compare.mjs",
     "check:compare": "node scripts/check-compare.mjs",
     "check:architecture": "node scripts/check-architecture.mjs",
+    "check:scope": "npm run build && node --test test/scan-scope.test.mjs",
     "flows": "node scripts/build-flows.mjs",
     "check:site-data": "node scripts/check-site-data.mjs",
     "check:site": "node scripts/check-site.mjs",

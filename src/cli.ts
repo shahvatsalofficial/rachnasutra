@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { promises as fs } from 'node:fs';
+import { existsSync, promises as fs } from 'node:fs';
 import path from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { HOSTS, detectHosts, doctor, install, packageRoot, planInstall, uninstall } from './adapters.js';
@@ -37,12 +37,13 @@ import { redactPaths } from './privacy.js';
 import { PARTIAL_NOTICE, historyBadge, renderCompareHtml, renderFixPlanHtml, renderFixPlanMarkdown, renderHistoryHtml, renderAcrHtml, renderHistoryMarkdown, renderHistorySummary, renderHtml, renderJson, renderMarkdown, renderSarif, renderTokensHtml, renderTokensMarkdown, renderVerifyHtml, renderVerifyMarkdown, type HistoryRow } from './report.js';
 import type { AuditResult, Severity } from './types.js';
 import { compareToReport, verifyPackage } from './verify.js';
+import { resolveScope, type ScanScope } from './scan-scope.js';
 
 const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, error: 5 } as const;
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
-const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff', 'budget', 'line', 'codeowners', 'compare', 'tolerance', 'mask', 'root']);
-const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf', 'offline', 'once', 'badge']);
+const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff', 'budget', 'line', 'codeowners', 'compare', 'tolerance', 'mask', 'root', 'stdin-filename']);
+const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf', 'offline', 'once', 'badge', 'staged']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
 /** Format name to renderer and file name. The order decides which one goes to standard output. */
@@ -72,7 +73,7 @@ Deterministic commands (no AI, no network, read-only unless noted):
   skills list                 list bundled skills
   skills install --host <id>  install skills into a project (--target, --dry-run, --force)
   skills uninstall --host <id>  remove files RachnaSutra installed
-  audit [path]                static UI/UX audit; writes Markdown, HTML and JSON reports to ./rachnasutra-reports
+  audit [path...]             static UI/UX audit of a folder, files, stdin, or git changes
                               (--format <list> and --out <dir> to choose; --no-report to only print a summary)
   accessibility [path]        static accessibility rules only (WCAG 2.2 AA oriented)
   design-system inspect [path]  token inventory; writes tokens.md and tokens.html to ./rachnasutra-reports
@@ -159,6 +160,16 @@ function parse(argv: string[]): Args {
     // "--baseline" alone means the default or configured file; a separate value must be a .json path
     if (key === 'baseline' && eq < 0 && !argv[i + 1]?.endsWith('.json')) {
       flags[key] = true;
+    } else if (key === 'changed') {
+      if (eq >= 0) {
+        const value = a.slice(eq + 1);
+        if (!value || value.startsWith('-')) throw new UsageError('--changed needs a git ref, or no value.');
+        flags[key] = value;
+      } else {
+        const next = argv[i + 1];
+        if (!next || next.startsWith('--') || existsSync(next)) flags[key] = true;
+        else { flags[key] = next; i++; }
+      }
     } else if (VALUE_FLAGS.has(key)) {
       const value = eq < 0 ? argv[++i] : a.slice(eq + 1);
       if (!value || value.startsWith('--')) throw new UsageError(`--${key} needs a value.`);
@@ -169,7 +180,7 @@ function parse(argv: string[]): Args {
     } else if (PLANNED_FLAGS.has(key)) {
       throw new UsageError(`--${key} is not implemented.`);
     } else {
-      const close = suggest(key, [...VALUE_FLAGS, ...BOOL_FLAGS]);
+      const close = suggest(key, [...VALUE_FLAGS, ...BOOL_FLAGS, 'changed']);
       throw new UsageError(`Unknown flag --${key}.${close ? ` Did you mean --${close}?` : ''} See: rachnasutra --help`);
     }
   }
@@ -241,7 +252,7 @@ async function baselineFile(root: string, configured: string | undefined, flag: 
 /** Why a clean result cannot be trusted as a pass, if it cannot. */
 function gateGap(r: AuditResult, flags: Args['flags']): string | undefined {
   if (!flags['allow-partial']) {
-    if (r.truncated) return 'The scan stopped at a file, size or time limit. Raise maxFiles, maxTotalBytes, timeBudgetMs or fileTimeLimitMs, add exclude entries, or pass --allow-partial.';
+    if (r.truncated) return 'The scan was partial or stopped at a file, size or time limit. Scan the whole folder, raise maxFiles, maxTotalBytes, timeBudgetMs or fileTimeLimitMs, add exclude entries, or pass --allow-partial.';
     if (r.skipped.unreadable) return `${r.skipped.unreadable} file(s) or folder(s) could not be read. Pass --allow-partial to accept this.`;
   }
   if (!r.filesScanned && !flags['allow-empty']) return 'No supported file was scanned. Check the path, or pass --allow-empty.';
@@ -346,7 +357,7 @@ async function main(): Promise<number> {
     throw new UsageError('--url and --routes need audit --mode browser, or visual.');
   }
   const sub = ['skills', 'design-system', 'config', 'visual'].includes(cmd) ? args.pos.shift() : undefined;
-  const target = path.resolve(args.pos[0] ?? '.');
+  let target = path.resolve(args.pos[0] ?? '.');
   if (args.flags.baseline && !['audit', 'accessibility', 'ci', 'baseline'].includes(cmd)) throw new UsageError(`--baseline does not apply to ${cmd}.`);
   for (const flag of ['no-excerpts', 'redact-paths']) {
     if (args.flags[flag] && !['audit', 'accessibility', 'ci', 'export'].includes(cmd)) throw new UsageError(`--${flag} does not apply to ${cmd}.`);
@@ -372,8 +383,22 @@ async function main(): Promise<number> {
   }
   if (args.flags.apply && args.flags.suggest) throw new UsageError('Use --suggest or --apply, not both.');
   if (args.flags.once && cmd !== 'watch') throw new UsageError('--once applies to watch only.');
+  for (const flag of ['changed', 'staged', 'stdin-filename']) {
+    if (args.flags[flag] && !['audit', 'accessibility', 'ci', 'export'].includes(cmd)) throw new UsageError(`--${flag} does not apply to ${cmd}.`);
+  }
   const readsProject = ['audit', 'accessibility', 'ci', 'export', 'design-system', 'init', 'config', 'visual', 'baseline', 'fix', 'acr', 'support-bundle', 'migrate', 'import', 'tokens', 'workspaces', 'cache', 'watch', 'agents', 'browser-check'].includes(cmd) || (cmd === 'verify' && args.flags.report);
-  if (readsProject) await requireDir(target);
+  let scope: ScanScope | undefined;
+  if (['audit', 'accessibility', 'ci', 'export'].includes(cmd)) {
+    scope = await resolveScope({
+      cwd: process.cwd(),
+      paths: args.pos,
+      ...(args.flags.changed !== undefined ? { changed: args.flags.changed } : {}),
+      staged: Boolean(args.flags.staged),
+      ...(typeof args.flags['stdin-filename'] === 'string' ? { stdinName: args.flags['stdin-filename'] } : {}),
+    });
+    target = scope.root;
+    if (!scope.partial) await requireDir(target);
+  } else if (readsProject) await requireDir(target);
 
   if (cmd === 'visual' || (cmd === 'audit' && args.flags.mode === 'browser')) {
     try {
@@ -506,7 +531,7 @@ async function main(): Promise<number> {
       const baselinePath = args.flags.baseline || config.baseline ? await baselineFile(target, config.baseline, args.flags.baseline) : undefined;
       const accepted = baselinePath ? await readBaseline(baselinePath) : null;
       if (baselinePath && !accepted) throw new UsageError(`No baseline at ${baselinePath}. Create it with: rachnasutra baseline`, 'RS-E003');
-      const res = await runAudit(target, { config, uncapped: Boolean(accepted), ...(cmd === 'accessibility' ? { categories: ['accessibility'] } : {}) });
+      const res = await runAudit(target, { config, uncapped: Boolean(accepted), ...(cmd === 'accessibility' ? { categories: ['accessibility'] } : {}), ...(scope?.partial ? { partial: true, partialReason: scope.reason, only: scope.only, stdin: scope.stdin } : {}) });
       const browserErrors: string[] = [];
       if (cmd === 'audit' && args.flags.mode === 'browser') {
         try {
@@ -592,7 +617,7 @@ async function main(): Promise<number> {
     }
 
     case 'export': {
-      const res = await runAudit(target);
+      const res = await runAudit(target, scope?.partial ? { partial: true, partialReason: scope.reason, only: scope.only, stdin: scope.stdin } : {});
       if (args.flags['no-excerpts']) stripSource(res);
       if (args.flags['redact-paths']) redactPaths(res);
       const format = String(args.flags.format ?? 'sarif');

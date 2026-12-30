@@ -19,7 +19,7 @@ A clean result is not a pass when the scan was partial. Exit 5 says so. Pass `--
 
 ### RS-E001: a command, flag, value or path was not valid
 
-Cause: a typo, a flag that needs a value, a flag that does not apply to the command, a missing folder, or `completion` without a shell.
+Cause: a typo, a flag that needs a value, a flag that does not apply to the command, a missing folder, `--changed` or `--staged` outside a git checkout, or `completion` without a shell.
 Fix: read the message. It names the flag and often suggests the right spelling. `rachnasutra <command> --help` lists the flags of one command.
 
 ### RS-E002: the config file is missing, unreadable or invalid
@@ -39,7 +39,7 @@ Fix: run again with `--verbose` and open an issue with the output. Do not paste 
 
 ### RS-E020: the gate could not see the whole project
 
-Cause: the scan stopped at a file, size or time limit, or some files could not be read, or no supported file was found.
+Cause: the scan stopped at a file, size or time limit, some files could not be read, no supported file was found, or the run covered only files, stdin, or git changes.
 Fix: raise `maxFiles`, `maxTotalBytes`, `timeBudgetMs` or `fileTimeLimitMs`, add `exclude` entries, or check the path. `--allow-partial` and `--allow-empty` accept the gap on purpose.
 
 ### RS-E021: the baseline was not written

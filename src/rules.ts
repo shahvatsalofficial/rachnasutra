@@ -222,6 +222,8 @@ export interface RuleCtx {
   fileTimeLimitMs?: number;
   /** Receives the files on which the rules were stopped. */
   timedOut?: Set<string>;
+  /** When false, skip rules that need the whole project, such as RS-RESP-003. */
+  projectWide?: boolean;
 }
 
 // the only use of vm: its timeout can stop a pattern that is already running. No file content is evaluated.
@@ -987,7 +989,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
   });
 
   const styleDocs = styleBlocks.length > 0;
-  if (styleDocs && firstMotion && !reducedMotion) {
+  if (ctx.projectWide !== false && styleDocs && firstMotion && !reducedMotion) {
     push(mk(firstMotion.doc, firstMotion.index, {
       rule: 'RS-MOT-001', category: 'motion', title: 'Animations or transitions exist but no prefers-reduced-motion handling', severity: 'medium', confidence: 'high',
       criterion: 'WCAG 2.2: 2.3.3 Animation from Interactions (AAA, best practice)',
@@ -997,7 +999,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       limitations: 'Motion may be handled in JavaScript; only CSS was scanned.',
     }));
   }
-  if (firstHover && !anyFocus) {
+  if (ctx.projectWide !== false && firstHover && !anyFocus) {
     push(mk(firstHover.doc, firstHover.index, {
       rule: 'RS-A11Y-011', category: 'accessibility', title: ':hover styles exist but no :focus or :focus-visible styles', severity: 'medium', confidence: 'medium',
       criterion: 'WCAG 2.2: 2.4.7 Focus Visible',
@@ -1007,7 +1009,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       limitations: 'Default browser focus rings may still apply.',
     }));
   }
-  if (anyStyle && !anyResponsive && markup.length) {
+  if (ctx.projectWide !== false && anyStyle && !anyResponsive && markup.length) {
     const d = styleBlocks[0].doc;
     push(mk(d, 0, {
       rule: 'RS-RESP-003', category: 'responsive', title: 'No responsive CSS found (media/container queries, clamp, grid auto-fit, flex-wrap)', severity: 'medium', confidence: 'medium',
@@ -1017,7 +1019,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       limitations: 'CSS frameworks (Tailwind, Bootstrap) supply responsive rules not visible in source CSS.',
     }));
   }
-  if (anyStyle && cssVars === 0 && colors.size >= 12) {
+  if (ctx.projectWide !== false && anyStyle && cssVars === 0 && colors.size >= 12) {
     const d = styleBlocks[0].doc;
     push(mk(d, 0, {
       rule: 'RS-TOK-001', category: 'design-system', title: `${colors.size} distinct hard-coded colours and no CSS custom properties`, severity: 'low', confidence: 'medium',

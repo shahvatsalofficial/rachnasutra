@@ -133,7 +133,7 @@ Prime selects only the specialists a task needs. See [docs/agent-catalog.md](doc
 rachnasutra init [path] [--apply] [--ci] [--yes]   # propose a setup; writes only with --apply
 rachnasutra doctor | hosts
 rachnasutra skills list | install --host <id> | uninstall --host <id>
-rachnasutra audit [path] [--no-report] [--format json,md,html,sarif,junit,gitlab,checkstyle,rdjson,csv,summary,pr-comment] [--out dir] [--fail-on high]   # default: MD + HTML + JSON in ./rachnasutra-reports
+rachnasutra audit [path...] [--no-report] [--format json,md,html,sarif,junit,gitlab,checkstyle,rdjson,csv,summary,pr-comment] [--out dir] [--fail-on high]   # folder, files, --stdin-filename, --changed or --staged
 rachnasutra accessibility [path]
 rachnasutra design-system inspect [path]             # tokens.md + tokens.html in ./rachnasutra-reports
 rachnasutra plan-fixes --report rachnasutra-reports/latest.json   # fix-plan.md + fix-plan.html

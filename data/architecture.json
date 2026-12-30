@@ -37,6 +37,7 @@
   "rule-help.ts": ["Engine", "Plain-language help for every rule"],
   "rules-pack.ts": ["Engine", "Rules added after 0.17.0"],
   "rules.ts": ["Engine", "Core rules and the rule catalogue"],
+  "scan-scope.ts": ["CLI", "Resolve a folder, files, stdin, or local git changed and staged paths"],
   "setup.ts": ["CLI", "init and doctor helpers"],
   "stories.ts": ["Browser", "Storybook index reading"],
   "syntax.ts": ["Engine", "Source conversions that keep line numbers, including blanked comments"],

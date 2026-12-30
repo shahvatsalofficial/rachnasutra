@@ -9,8 +9,8 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 | Measure | Value |
 |---|---|
 | Rules | 64 |
-| Modules in `src` | 49 |
-| Lines of TypeScript | 8,537 |
+| Modules in `src` | 50 |
+| Lines of TypeScript | 8,712 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -42,17 +42,18 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Browser | `src/stories.ts` | 54 | Storybook index reading |
 | Browser | `src/watch.ts` | 54 | Watch mode diff and local report page |
 | CLI | `src/bundle.ts` | 101 | Support bundle zip with redacted config |
-| CLI | `src/cli.ts` | 1201 | Argument parsing, command dispatch, exit codes and output |
+| CLI | `src/cli.ts` | 1226 | Argument parsing, command dispatch, exit codes and output |
 | CLI | `src/completion.ts` | 49 | Shell completion scripts |
 | CLI | `src/errors.ts` | 20 | Error codes |
 | CLI | `src/explain.ts` | 91 | Offline rule explanations |
-| CLI | `src/help.ts` | 110 | Per-command help and flag suggestions |
+| CLI | `src/help.ts` | 113 | Per-command help and flag suggestions |
 | CLI | `src/import-config.ts` | 354 | Read local Pa11y, axe and Lighthouse JSON |
 | CLI | `src/index.ts` | 6 | Public Node API |
 | CLI | `src/migrate.ts` | 28 | Add the config schema pointer |
+| CLI | `src/scan-scope.ts` | 100 | Resolve a folder, files, stdin, or local git changed and staged paths |
 | CLI | `src/setup.ts` | 143 | init and doctor helpers |
 | Engine | `src/aria-data.ts` | 93 | Dated WAI-ARIA 1.2 role and attribute lists |
-| Engine | `src/audit.ts` | 381 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
+| Engine | `src/audit.ts` | 426 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
 | Engine | `src/baseline.ts` | 66 | Read and apply the baseline of accepted findings |
 | Engine | `src/benchmark.ts` | 116 | Judge the planted benchmark corpus |
 | Engine | `src/cache.ts` | 90 | Content-hash cache for changed files |
@@ -68,7 +69,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/redact.ts` | 68 | Mask secrets in excerpts and report text |
 | Engine | `src/rule-help.ts` | 86 | Plain-language help for every rule |
 | Engine | `src/rules-pack.ts` | 480 | Rules added after 0.17.0 |
-| Engine | `src/rules.ts` | 1116 | Core rules and the rule catalogue |
+| Engine | `src/rules.ts` | 1118 | Core rules and the rule catalogue |
 | Engine | `src/syntax.ts` | 191 | Source conversions that keep line numbers, including blanked comments |
 | Engine | `src/token-compare.ts` | 226 | Compare a design token file with a project |
 | Engine | `src/tokens.ts` | 41 | Inventory of literal design values |

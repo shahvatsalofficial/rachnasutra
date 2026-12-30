@@ -52,6 +52,7 @@ Defined in `src/types.ts`.
 - User `exclude` entries match a path or a path prefix.
 - Image files (png, jpg, gif, webp, avif, svg) are measured for size; raster images are not read as text.
 - Defaults: 5,000 files, 512 KB per file, 15 s. The report records `truncated` when a limit stops the walk.
+- `audit` accepts a folder, one or more files, `--stdin-filename`, `--changed [base]` and `--staged`. File, stdin, changed and staged scans are partial: `truncated` is true, project-wide rules such as RS-RESP-003 stay off, and a gate needs `--allow-partial`. `--changed` and `--staged` use local git only.
 - `safeJoin(root, rel)` resolves a path and throws if it escapes the root.
 
 ## Rule engine (`src/rules.ts`)
