@@ -52,6 +52,10 @@ export const EXTRA_RULES: PackRule[] = [
   { id: 'RS-A11Y-035', title: 'Invalid ARIA role', category: 'accessibility', severity: 'high', criterion: 'WCAG 4.1.2' },
   { id: 'RS-A11Y-036', title: 'Invalid ARIA attribute or value', category: 'accessibility', severity: 'high', criterion: 'WCAG 4.1.2' },
   { id: 'RS-A11Y-037', title: 'Focusable content inside aria-hidden', category: 'accessibility', severity: 'high', criterion: 'WCAG 4.1.2, 2.4.3' },
+  { id: 'RS-A11Y-038', title: 'Label points at a missing id', category: 'accessibility', severity: 'high', criterion: 'WCAG 1.3.1, 3.3.2' },
+  { id: 'RS-A11Y-039', title: 'Video has no captions track', category: 'accessibility', severity: 'high', criterion: 'WCAG 1.2.2' },
+  { id: 'RS-A11Y-040', title: 'Page refreshes or redirects on a timer', category: 'accessibility', severity: 'high', criterion: 'WCAG 2.2.1' },
+  { id: 'RS-A11Y-041', title: 'List contains a child that is not a list item', category: 'accessibility', severity: 'medium', criterion: 'WCAG 1.3.1' },
   { id: 'RS-DQ-001', title: 'More than one h1', category: 'content', severity: 'low', criterion: 'WCAG 1.3.1' },
   { id: 'RS-DQ-002', title: 'Justified text', category: 'visual', severity: 'low', criterion: 'WCAG 1.4.8' },
   { id: 'RS-DQ-003', title: 'Font size in points', category: 'visual', severity: 'low', criterion: 'WCAG 1.4.4' },
@@ -77,6 +81,41 @@ function hit(doc: PackDoc, index: number, base: Omit<PackHit, 'file' | 'line' | 
 }
 
 const hasFor = (text: string, id: string): boolean => new RegExp(`\\bfor\\s*=\\s*["']${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`, 'i').test(text);
+
+const attrOf = (attrs: string, name: string): string | undefined => {
+  const m = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|\\{([^{}]*)\\})`, 'i').exec(attrs);
+  return m ? (m[1] ?? m[2] ?? m[3]) : undefined;
+};
+
+/** True when a ul or ol has a direct child that is not li, script or template. */
+function brokenList(inner: string): boolean {
+  let i = 0;
+  while (i < inner.length) {
+    if (/\s/.test(inner[i])) { i++; continue; }
+    if (inner.startsWith('<!--', i)) { const end = inner.indexOf('-->', i + 4); i = end < 0 ? inner.length : end + 3; continue; }
+    if (inner[i] !== '<') return true;
+    const tag = /^<\/?([a-zA-Z][\w:-]*)\b[^>]*>/.exec(inner.slice(i));
+    if (!tag) { i++; continue; }
+    const name = tag[1].toLowerCase();
+    const closing = inner[i + 1] === '/';
+    if (!closing && name !== 'li' && name !== 'script' && name !== 'template') return true;
+    i += tag[0].length;
+    if (closing || /\/>$/.test(tag[0]) || name === 'br' || name === 'img' || name === 'input' || name === 'meta' || name === 'link') continue;
+    let depth = 1;
+    const open = new RegExp(`<${name}\\b`, 'gi');
+    const close = new RegExp(`</${name}\\s*>`, 'gi');
+    while (depth > 0 && i < inner.length) {
+      open.lastIndex = i;
+      close.lastIndex = i;
+      const nextOpen = open.exec(inner);
+      const nextClose = close.exec(inner);
+      if (!nextClose) return false;
+      if (nextOpen && nextOpen.index < nextClose.index) { depth++; i = nextOpen.index + nextOpen[0].length; }
+      else { depth--; i = nextClose.index + nextClose[0].length; }
+    }
+  }
+  return false;
+}
 
 /** Extra static checks. Each one is silent on the good-ui fixture. */
 export function extraHits(docs: readonly PackDoc[]): PackHit[] {
@@ -370,6 +409,57 @@ export function extraHits(docs: readonly PackDoc[]): PackHit[] {
             recommended_fix: 'Remove aria-hidden, or take the control out of the tab order and hide it from focus.',
             verification: 'Tab through the page. Focus must not land inside aria-hidden content.',
             limitations: 'Focus set only by script is not seen. Nested custom elements are not expanded.',
+          }));
+        }
+      }
+      const ids = new Set([...t.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].map((x) => x[1]));
+      const page = /<html\b/i.test(t);
+      for (const m of t.matchAll(/<label\b([^>]{0,500})>/gi)) {
+        const target = attrOf(m[1], 'for') ?? attrOf(m[1], 'htmlFor');
+        if (target === undefined || isDynamic(target) || /[{}]/.test(m[1])) continue;
+        if (!target.trim() || !ids.has(target)) {
+          push(hit(doc, m.index ?? 0, {
+            rule: 'RS-A11Y-038', category: 'accessibility', title: target.trim() ? `Label points at missing id "${target}"` : 'Label has an empty for attribute', severity: 'high', confidence: page ? 'high' : 'medium',
+            criterion: 'WCAG 1.3.1, 3.3.2',
+            user_impact: 'The label is not tied to a control, so a screen reader cannot name the field from it.',
+            recommended_fix: 'Point the label at the control id, or wrap the control in the label.',
+            verification: 'Click the label. Focus must move to the matching control.',
+            limitations: 'An id that lives in another file is not seen. A fragment without html is review-required.',
+          }));
+        }
+      }
+      for (const m of t.matchAll(/<video\b([^>]{0,500})>([\s\S]*?)<\/video>/gi)) {
+        const attrs = m[1];
+        if (/\bmuted\b/i.test(attrs) || isDynamic(attrOf(attrs, 'src') ?? '')) continue;
+        if (/<track\b[^>]*\bkind\s*=\s*["']captions["']/i.test(m[2])) continue;
+        push(hit(doc, m.index ?? 0, {
+          rule: 'RS-A11Y-039', category: 'accessibility', title: 'Video has no captions track', severity: 'high', confidence: /<track\b/i.test(m[2]) ? 'medium' : 'high',
+          criterion: 'WCAG 1.2.2',
+          user_impact: 'People who cannot hear the audio miss the spoken content.',
+          recommended_fix: 'Add <track kind="captions">, or mark a silent decorative video muted.',
+          verification: 'Play the video with the sound off. Captions must show the speech.',
+          limitations: 'A captions file named only at runtime is not seen. A muted video is treated as decorative.',
+        }));
+      }
+      for (const m of t.matchAll(/<meta\b[^>]{0,400}\bhttp-equiv\s*=\s*["']refresh["'][^>]*>/gi)) {
+        push(hit(doc, m.index ?? 0, {
+          rule: 'RS-A11Y-040', category: 'accessibility', title: 'Page refreshes or redirects on a timer', severity: 'high', confidence: 'high',
+          criterion: 'WCAG 2.2.1',
+          user_impact: 'The page can change before the person finishes reading it.',
+          recommended_fix: 'Remove the refresh. Let the person choose when to reload or leave.',
+          verification: 'Leave the page open. It must not reload or redirect on its own.',
+          limitations: 'A refresh started only by script is not seen.',
+        }));
+      }
+      for (const m of t.matchAll(/<(ul|ol)\b([^>]{0,300})>([\s\S]*?)<\/\1>/gi)) {
+        if (brokenList(m[3])) {
+          push(hit(doc, m.index ?? 0, {
+            rule: 'RS-A11Y-041', category: 'accessibility', title: `A <${m[1]}> contains a child that is not a list item`, severity: 'medium', confidence: /\{/.test(m[3]) ? 'medium' : 'high',
+            criterion: 'WCAG 1.3.1',
+            user_impact: 'A screen reader may not announce the list or its item count.',
+            recommended_fix: 'Put every direct child in an <li>.',
+            verification: 'Read the list with a screen reader. It must announce a list and each item.',
+            limitations: 'Items inserted only by script are not seen. A template expression inside the list is review-required.',
           }));
         }
       }

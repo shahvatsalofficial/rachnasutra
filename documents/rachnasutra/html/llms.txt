@@ -12,7 +12,7 @@ RachnaSutra AI 0.21.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit re
 - Version: 0.21.0
 - Offline: Yes. A static audit reads local files and makes no network call.
 - Last release: 0.20.0 on 2026-12-14
-- Benchmark: Measured on version 0.21.0, 2026-12-30, commit 6373cd74f0b4c97b70cc622968862a8887c90e71. Seen W3C ACT cases 73% / 73% precision / recall; held-out cases 67% / 55%; axe-core 94% / 89% against 80% / 73% on shared cases.
+- Benchmark: Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e9faa3c9. Seen W3C ACT cases 73% / 73% precision / recall; held-out cases 67% / 55%; axe-core 94% / 89% against 80% / 73% on shared cases.
 - Product page: https://shahvatsal.com/open-source/rachnasutra
 
 ## Docs

@@ -178,7 +178,7 @@ Everything below is reproducible from this repository.
 | Evidence | Result | Where |
 |---|---|---|
 | Automated tests | All tests pass on every pull request; the CI badge above is the live result. Blocking CI is Windows and Linux on Node 22, 24 and 26. macOS is not tested: GitHub cancels those jobs before a runner starts | [test-results.txt](https://github.com/shahvatsalofficial/rachnasutra/blob/main/documents/rachnasutra/evidence/test-results.txt) |
-| Every rule tested both ways | A failing and a passing input for all 60 rules, plus false-positive guards; the same inputs generate the docs | [rule examples](documents/rachnasutra/15-rule-examples.md) |
+| Every rule tested both ways | A failing and a passing input for all 64 rules, plus false-positive guards; the same inputs generate the docs | [rule examples](documents/rachnasutra/15-rule-examples.md) |
 | 12 public repositories | 1,360 files, 767 findings; manual check of 95 findings: **77% clearly real, 93% real or context-dependent**; 7 false-positive patterns found and fixed | [real-world.md](benchmarks/results/real-world.md) |
 | Before and after on a real template | 14 findings resolved, 0 introduced; axe-core agrees | [case study](case-studies/clean-blog/README.md) |
 | Intentionally flawed fixture | **22 findings**, each with file and line; identical on every run | [sample report](samples/broken-ui/latest.md) |
@@ -190,7 +190,7 @@ Everything below is reproducible from this repository.
 ### Benchmarks
 
 <!-- gen:bench -->
-Measured on version 0.21.0, 2026-12-30, commit 6373cd74f0b4c97b70cc622968862a8887c90e71. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
+Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e9faa3c9. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
 
 | Benchmark | Cases | Precision / recall |
 |---|---|---|
@@ -198,7 +198,7 @@ Measured on version 0.21.0, 2026-12-30, commit 6373cd74f0b4c97b70cc622968862a888
 | Held-out ACT cases (7 ACT rules, never used to fix rules) | 79 | 67% / 55% |
 | RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 80% / 73% |
 | axe-core 4.14.1 on the same cases | 146 | 94% / 89% |
-| Rules measured | 16 of 60 | the rest are listed as not measured |
+| Rules measured | 16 of 64 | the rest are listed as not measured |
 <!-- /gen:bench -->
 
 Run `npm run bench` to measure again. Details: [Validation and benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md).

@@ -1,7 +1,7 @@
 {
   "version": "0.21.0",
   "date": "2026-12-30",
-  "commit": "6373cd74f0b4c97b70cc622968862a8887c90e71",
+  "commit": "32b3d89ca48084ecf10e2804c219d9c2e9faa3c9",
   "cases": {
     "sha256": "1677357c85f7a3c61b0fda0f49a81deb93c3cc2dc3e1ba79b6020fc878c5b62c",
     "count": 233,
@@ -870,6 +870,30 @@
     {
       "rule": "RS-A11Y-037",
       "title": "Focusable content inside aria-hidden",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-038",
+      "title": "Label points at a missing id",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-039",
+      "title": "Video has no captions track",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-040",
+      "title": "Page refreshes or redirects on a timer",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-041",
+      "title": "List contains a child that is not a list item",
       "status": "not measured",
       "reason": "no ACT rule checks the same condition"
     },

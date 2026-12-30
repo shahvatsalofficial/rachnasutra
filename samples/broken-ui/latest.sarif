@@ -4,7 +4,7 @@
   "runs": [
     {
       "properties": {
-        "ruleSet": "c61fac1f",
+        "ruleSet": "deb6ed0a",
         "notice": "Automated checks cover only a part of WCAG. Manual review is needed."
       },
       "tool": {

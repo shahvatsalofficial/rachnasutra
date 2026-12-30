@@ -4,7 +4,7 @@
     "name": "rachnasutra",
     "version": "0.21.0"
   },
-  "generatedAt": "2026-12-30T19:21:24.388Z",
+  "generatedAt": "2026-12-30T19:38:53.260Z",
   "root": "<project>\\fixtures\\good-ui",
   "mode": "static",
   "filesScanned": 2,
@@ -27,7 +27,7 @@
     {
       "category": "accessibility (static)",
       "state": "partial",
-      "checks": 37,
+      "checks": 41,
       "detail": "Source patterns and measured literal colour contrast only. Keyboard, screen-reader and axe runtime checks were not run."
     },
     {

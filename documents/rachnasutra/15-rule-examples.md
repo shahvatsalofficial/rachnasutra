@@ -2535,6 +2535,190 @@ Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2, 2.4.3.
 
 **Result:** rule did not fire
 
+## RS-A11Y-038: Label points at a missing id
+
+Category: accessibility. Default severity: high. Criterion: WCAG 1.3.1, 3.3.2.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<label for="nope">Name</label>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-2f25a5db` [high/confirmed] Label points at missing id "nope" at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<label for="name">Name</label><input id="name">
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-039: Video has no captions track
+
+Category: accessibility. Default severity: high. Criterion: WCAG 1.2.2.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<video controls src="a.mp4"></video>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-12a42b53` [high/confirmed] Video has no captions track at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<video controls src="a.mp4"><track kind="captions" src="a.vtt" srclang="en" label="English"></video>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-040: Page refreshes or redirects on a timer
+
+Category: accessibility. Default severity: high. Criterion: WCAG 2.2.1.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+<meta http-equiv="refresh" content="5"></head>
+<body>
+<main>
+x
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-3683acd2` [high/confirmed] Page refreshes or redirects on a timer at `index.html:7`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+x
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-041: List contains a child that is not a list item
+
+Category: accessibility. Default severity: medium. Criterion: WCAG 1.3.1.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<ul><div>x</div></ul>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-a6680eae` [medium/confirmed] A <ul> contains a child that is not a list item at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<ul><li>x</li></ul>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
 ## RS-DQ-001: More than one h1
 
 Category: content. Default severity: low. Criterion: WCAG 1.3.1.
@@ -2850,6 +3034,8 @@ These inputs look suspicious but are correct. The rule must stay silent.
 - `RS-A11Y-036`: dynamic aria-checked is not judged. Result: silent (correct)
 - `RS-A11Y-035`: dynamic role is not judged. Result: silent (correct)
 - `RS-A11Y-037`: hidden input inside aria-hidden is not focusable. Result: silent (correct)
+- `RS-A11Y-038`: label pointing at an id that exists. Result: silent (correct)
+- `RS-A11Y-039`: muted decorative video needs no captions. Result: silent (correct)
 - `RS-A11Y-001`: img named by title is not reported (ACT 23a2a8 passed example). Result: silent (correct)
 - `RS-A11Y-001`: img hidden from the accessibility tree. Result: silent (correct)
 - `RS-A11Y-001`: role=img hidden from the accessibility tree. Result: silent (correct)

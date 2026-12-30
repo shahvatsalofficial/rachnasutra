@@ -1,6 +1,6 @@
 # Benchmark results
 
-Measured on version 0.21.0, 2026-12-30, commit 6373cd74f0b4c97b70cc622968862a8887c90e71.
+Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e9faa3c9.
 
 233 pinned W3C ACT test cases (CC BY 4.0, ACT Rules Community Group). axe-core 4.14.1 in jsdom 26.1.0.
 
@@ -105,6 +105,10 @@ Measured on version 0.21.0, 2026-12-30, commit 6373cd74f0b4c97b70cc622968862a888
 | RS-A11Y-035 | Invalid ARIA role | not measured | no ACT rule checks the same condition |
 | RS-A11Y-036 | Invalid ARIA attribute or value | not measured | no ACT rule checks the same condition |
 | RS-A11Y-037 | Focusable content inside aria-hidden | not measured | no ACT rule checks the same condition |
+| RS-A11Y-038 | Label points at a missing id | not measured | no ACT rule checks the same condition |
+| RS-A11Y-039 | Video has no captions track | not measured | no ACT rule checks the same condition |
+| RS-A11Y-040 | Page refreshes or redirects on a timer | not measured | no ACT rule checks the same condition |
+| RS-A11Y-041 | List contains a child that is not a list item | not measured | no ACT rule checks the same condition |
 | RS-DQ-001 | More than one h1 | not measured | content rule; no ACT rule checks this condition |
 | RS-DQ-002 | Justified text | not measured | visual rule; no ACT rule checks this condition |
 | RS-DQ-003 | Font size in points | not measured | visual rule; no ACT rule checks this condition |

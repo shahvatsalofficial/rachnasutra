@@ -28,7 +28,8 @@ test('coverage matrix lists 55 WCAG 2.2 A/AA criteria and never says Automated',
   assert.ok(!WCAG_22.some((c) => c.num === '4.1.1'));
   const rows = buildMatrix();
   assert.equal(rows.find((r) => r.num === '1.1.1').state, 'Partial');
-  assert.equal(rows.find((r) => r.num === '1.2.2').state, 'Manual');
+  assert.equal(rows.find((r) => r.num === '1.2.2').state, 'Partial');
+  assert.equal(rows.find((r) => r.num === '1.2.1').state, 'Manual');
   assert.ok(rows.every((r) => r.state !== 'Automated'));
   assert.match(renderChecklistMarkdown(), /Sign-off/);
 });

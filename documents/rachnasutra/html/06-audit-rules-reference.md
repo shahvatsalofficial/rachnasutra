@@ -342,6 +342,34 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 - **Fix:** remove `aria-hidden`, or take the control out of the tab order.
 - **Cannot see:** focus set only by script. Nested custom elements are not expanded.
 
+### RS-A11Y-038 Label points at a missing id
+
+- **Trigger:** a `label` whose `for` or `htmlFor` does not match an id in the same file.
+- **Why:** the label is not tied to a control (1.3.1, 3.3.2).
+- **Fix:** point the label at the control id, or wrap the control.
+- **Cannot see:** an id that lives in another file. A fragment without `html` is review-required. Template values are skipped.
+
+### RS-A11Y-039 Video has no captions track
+
+- **Trigger:** a `video` with no `<track kind="captions">`.
+- **Why:** people who cannot hear the audio miss the speech (1.2.2).
+- **Fix:** add a captions track, or mark a silent decorative video `muted`.
+- **Cannot see:** captions supplied only at runtime. A muted video is treated as decorative.
+
+### RS-A11Y-040 Page refreshes or redirects on a timer
+
+- **Trigger:** `<meta http-equiv="refresh">`.
+- **Why:** the page can change before the person finishes reading (2.2.1).
+- **Fix:** remove the refresh. Let the person choose when to leave.
+- **Cannot see:** a refresh started only by script.
+
+### RS-A11Y-041 List contains a child that is not a list item
+
+- **Trigger:** a `ul` or `ol` whose direct child is not `li`, `script` or `template`.
+- **Why:** a screen reader may not announce the list (1.3.1).
+- **Fix:** put every direct child in an `li`.
+- **Cannot see:** items inserted only by script. A template expression inside the list is review-required.
+
 ### RS-DQ-001 More than one h1
 
 - **Trigger:** two or more `h1` elements in one file.
