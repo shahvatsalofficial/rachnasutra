@@ -38,7 +38,7 @@
   "rules.ts": ["Engine", "Core rules and the rule catalogue"],
   "setup.ts": ["CLI", "init and doctor helpers"],
   "stories.ts": ["Browser", "Storybook index reading"],
-  "syntax.ts": ["Engine", "Source conversions that keep line numbers"],
+  "syntax.ts": ["Engine", "Source conversions that keep line numbers, including blanked comments"],
   "token-compare.ts": ["Engine", "Compare a design token file with a project"],
   "tokens.ts": ["Engine", "Inventory of literal design values"],
   "tw-color.ts": ["Engine", "Tailwind default palette"],

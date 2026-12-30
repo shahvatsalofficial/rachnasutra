@@ -1,6 +1,102 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Vatsal Shah
+
 /** Small source conversions that keep line numbers, so findings still point at the real line. */
 
 const blank = (s: string): string => s.replace(/[^\r\n]/g, ' ');
+
+const MARKUP_COMMENT_EXT = new Set(['.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte', '.astro', '.ejs', '.hbs', '.handlebars', '.njk', '.liquid', '.twig', '.erb', '.cshtml', '.razor', '.php', '.mdx']);
+const STYLE_COMMENT_EXT = new Set(['.css', '.scss', '.sass', '.styl', '.less', '.pcss', '.postcss']);
+const JS_COMMENT_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.mdx', '.astro']);
+const SLASH_LINE_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.mdx', '.astro', '.scss', '.sass', '.styl', '.less']);
+
+const keepBreaks = (text: string, from: number, to: number, out: string[]): void => {
+  for (let i = from; i < to; i++) out[i] = text[i] === '\n' || text[i] === '\r' ? text[i] : ' ';
+};
+
+/**
+ * Blank comment text in place. Length and line breaks stay the same, so later findings keep the real line.
+ * Strings are skipped, so `"http://x"` and `"/*"` do not hide the code after them.
+ */
+export function blankComments(text: string, ext: string): string {
+  const markup = MARKUP_COMMENT_EXT.has(ext);
+  const style = STYLE_COMMENT_EXT.has(ext);
+  const js = JS_COMMENT_EXT.has(ext);
+  const slashLine = SLASH_LINE_EXT.has(ext);
+  if (!markup && !style && !js) return text;
+  const out = text.split('');
+  const n = text.length;
+  let i = 0;
+  while (i < n) {
+    const c = text[i];
+    const next = text[i + 1];
+    if (c === '"' || c === "'" || ((js || markup) && c === '`')) {
+      const q = c;
+      i++;
+      while (i < n) {
+        if (text[i] === '\\') { i += 2; continue; }
+        if (text[i] === q) { i++; break; }
+        if (q !== '`' && (text[i] === '\n' || text[i] === '\r')) break;
+        i++;
+      }
+      continue;
+    }
+    if (markup && text.startsWith('<!--', i)) {
+      const end = text.indexOf('-->', i + 4);
+      const stop = end < 0 ? n : end + 3;
+      keepBreaks(text, i, stop, out);
+      i = stop;
+      continue;
+    }
+    if ((markup || js) && c === '{' && next === '/' && text[i + 2] === '*') {
+      const end = text.indexOf('*/', i + 3);
+      let stop = end < 0 ? n : end + 2;
+      if (end >= 0 && text[stop] === '}') stop++;
+      keepBreaks(text, i, stop, out);
+      i = stop;
+      continue;
+    }
+    if ((style || js || markup) && c === '/' && next === '*') {
+      const end = text.indexOf('*/', i + 2);
+      const stop = end < 0 ? n : end + 2;
+      keepBreaks(text, i, stop, out);
+      i = stop;
+      continue;
+    }
+    if (slashLine && c === '/' && next === '/') {
+      let stop = i + 2;
+      while (stop < n && text[stop] !== '\n' && text[stop] !== '\r') stop++;
+      keepBreaks(text, i, stop, out);
+      i = stop;
+      continue;
+    }
+    i++;
+  }
+  return out.join('');
+}
+
+/** Native HTML `<template>` content is inert until cloned. Vue and Angular templates are not blanked here. */
+export function blankInertTemplates(text: string): string {
+  const out = text.split('');
+  const open = /<template\b[^>]*>/gi;
+  let m: RegExpExecArray | null;
+  while ((m = open.exec(text))) {
+    const innerStart = m.index + m[0].length;
+    let depth = 1;
+    const tag = /<\/?template\b[^>]*>/gi;
+    tag.lastIndex = innerStart;
+    let close: RegExpExecArray | null;
+    let innerEnd = text.length;
+    while ((close = tag.exec(text))) {
+      if (close[0][1] === '/') depth--;
+      else depth++;
+      if (depth === 0) { innerEnd = close.index; break; }
+    }
+    keepBreaks(text, innerStart, innerEnd, out);
+    open.lastIndex = innerEnd;
+  }
+  return out.join('');
+}
 
 const STRINGS_AND_COMMENTS = /'(?:\\.|[^'\\\r\n])*'|"(?:\\.|[^"\\\r\n])*"|`(?:\\.|[^`\\])*`|\/\/[^\r\n]*|\/\*[\s\S]*?(?:\*\/|$(?![\s\S]))/g;
 

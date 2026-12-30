@@ -3,7 +3,7 @@ import { promises as fs, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { packageRoot } from './adapters.js';
 import { redact } from './redact.js';
-import { indentedToCss, jsonErrorOffset, lineColumn, looksLikeJsx, stripMdxCode } from './syntax.js';
+import { blankComments, blankInertTemplates, indentedToCss, jsonErrorOffset, lineColumn, looksLikeJsx, stripMdxCode } from './syntax.js';
 import { exists, readText, walk, clearTextCache } from './fsutil.js';
 import { checkI18n, I18N_META } from './i18n-check.js';
 import { normalizeFramework } from './frameworks.js';
@@ -218,11 +218,13 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
       const scanned = SERVER_TAG_EXT.has(f.ext) ? prepared.replace(/<[?%][\s\S]*?[?%]>/g, (x) => x.replace(/[^\r\n]/g, 'T'))
         : f.ext === '.mdx' ? stripMdxCode(prepared)
           : f.ext === '.sass' || f.ext === '.styl' ? indentedToCss(prepared) : prepared;
-      docs.push({ file: f, text: scanned, source: text, kind: isMarkup ? 'markup' : 'style', isHtmlDoc: f.ext === '.html' || f.ext === '.htm' });
+      const uncommented = blankComments(scanned, f.ext);
+      const visible = f.ext === '.html' || f.ext === '.htm' ? blankInertTemplates(uncommented) : uncommented;
+      docs.push({ file: f, text: visible, source: text, kind: isMarkup ? 'markup' : 'style', isHtmlDoc: f.ext === '.html' || f.ext === '.htm' });
     }
     const extracted = extractCssInJs(text);
     if (extracted && CODE_EXT.has(f.ext)) {
-      docs.push({ file: f, text: extracted, source: text, kind: 'style', isHtmlDoc: false });
+      docs.push({ file: f, text: blankComments(extracted, '.css'), source: text, kind: 'style', isHtmlDoc: false });
     }
   }
 

@@ -11,7 +11,7 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 |---|---|
 | Rules | 57 |
 | Modules in `src` | 48 |
-| Lines of TypeScript | 8,075 |
+| Lines of TypeScript | 8,173 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -54,7 +54,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | CLI | `src/index.ts` | 6 | Public Node API |
 | CLI | `src/migrate.ts` | 28 | Add the config schema pointer |
 | CLI | `src/setup.ts` | 143 | init and doctor helpers |
-| Engine | `src/audit.ts` | 379 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
+| Engine | `src/audit.ts` | 381 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
 | Engine | `src/baseline.ts` | 66 | Read and apply the baseline of accepted findings |
 | Engine | `src/benchmark.ts` | 116 | Judge the planted benchmark corpus |
 | Engine | `src/cache.ts` | 90 | Content-hash cache for changed files |
@@ -71,7 +71,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/rule-help.ts` | 79 | Plain-language help for every rule |
 | Engine | `src/rules-pack.ts` | 331 | Rules added after 0.17.0 |
 | Engine | `src/rules.ts` | 999 | Core rules and the rule catalogue |
-| Engine | `src/syntax.ts` | 95 | Source conversions that keep line numbers |
+| Engine | `src/syntax.ts` | 191 | Source conversions that keep line numbers, including blanked comments |
 | Engine | `src/token-compare.ts` | 226 | Compare a design token file with a project |
 | Engine | `src/tokens.ts` | 41 | Inventory of literal design values |
 | Engine | `src/tw-color.ts` | 36 | Tailwind default palette |
