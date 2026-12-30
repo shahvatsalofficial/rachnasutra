@@ -83,7 +83,7 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 
 ### RS-A11Y-013 Text contrast below minimum (measured)
 
-- **Trigger:** a rule block, or an inline style, with literal text and background colours whose ratio is below 4.5:1 (3:1 for large text). CSS Color 4 notations in sRGB are read, see-through text is blended with the background, and `var()` is followed when the name has one value on `:root`. Disabled controls are exempt.
+- **Trigger:** a rule block, or an inline style, with literal text and background colours whose ratio is below 4.5:1 (3:1 for large text). CSS Color 4 notations in sRGB are read, see-through text is blended with the background, and `var()` is followed when the name has one value on `:root`. Tailwind `dark:` pairs are a second theme. Simple SCSS and Less variables in the same file are resolved. The title names the theme that failed. Disabled controls are exempt.
 - **Why:** low-vision users cannot read the text (1.4.3).
 - **Fix:** darken text or lighten background to reach the threshold.
 - **Skipped when** the same rule has `text-shadow`, `opacity`, a gradient, `filter`, `mix-blend-mode` or a background image, because the real contrast then differs from the declared pair.

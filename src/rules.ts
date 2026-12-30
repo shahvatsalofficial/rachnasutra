@@ -318,16 +318,39 @@ function resolveVars(value: string, vars: Map<string, string>, depth = 0): strin
   return next === value ? value : resolveVars(next, vars, depth + 1);
 }
 
+const PREPROC_SKIP = /^(?:media|import|charset|supports|keyframes|font-face|page|namespace|layer|container|use|forward|mixin|include|function|return|if|else|each|for|while)$/i;
+
+/** Simple SCSS `$name` and Less `@name` colours declared in one stylesheet. A name with two values stays unresolved. */
+function preprocVariables(text: string): Map<string, string> {
+  const seen = new Map<string, Set<string>>();
+  for (const m of text.matchAll(/(?:^|[;\s{])([$@][A-Za-z_][\w-]{0,99})\s*:\s*([^;{}]{1,200})/g)) {
+    const name = m[1];
+    if (name.startsWith('@') && PREPROC_SKIP.test(name.slice(1))) continue;
+    const value = m[2].replace(/!\s*default/i, '').trim();
+    if (!seen.has(name)) seen.set(name, new Set());
+    seen.get(name)?.add(value.toLowerCase());
+  }
+  return new Map([...seen].filter(([, values]) => values.size === 1).map(([name, values]) => [name, [...values][0]]));
+}
+
+/** Replace `$name` and `@name` with the value declared in the same file. */
+function resolvePreproc(value: string, vars: Map<string, string>, depth = 0): string {
+  if (depth > 5 || !/[$@]/.test(value)) return value;
+  const next = value.replace(/(?<![\w-])([$@][A-Za-z_][\w-]{0,99})\b/g, (all, name: string) => vars.get(name) ?? all);
+  return next === value ? value : resolvePreproc(next, vars, depth + 1);
+}
+
 /** The colour a declaration value paints. The background shorthand may put other words after it. */
-function colorValue(raw: string, vars: Map<string, string>): Rgb | null {
-  const v = resolveVars(raw.replace(/!\s*important/i, '').trim(), vars);
+function colorValue(raw: string, vars: Map<string, string>, preproc?: Map<string, string>): Rgb | null {
+  const resolved = preproc ? resolvePreproc(raw, preproc) : raw;
+  const v = resolveVars(resolved.replace(/!\s*important/i, '').trim(), vars);
   return parseColor(v) ?? parseColor(/^(?:#[0-9a-fA-F]+|[a-zA-Z-]+\([^()]{0,100}\)|[a-zA-Z]+)(?=\s|$)/.exec(v)?.[0] ?? '');
 }
 
 /** Text over background, or null when either cannot be measured. See-through text is blended first. */
-function textRatio(fg: string, bg: string, vars: Map<string, string>): number | null {
-  const f = colorValue(fg, vars);
-  const g = colorValue(bg, vars);
+function textRatio(fg: string, bg: string, vars: Map<string, string>, preproc?: Map<string, string>): number | null {
+  const f = colorValue(fg, vars, preproc);
+  const g = colorValue(bg, vars, preproc);
   // what shows through a see-through background is unknown
   if (!f || !g || g.a !== undefined) return null;
   return contrastRatio(composite(f, g), g);
@@ -344,16 +367,27 @@ const DISABLED_SELECTOR = /:disabled|\[disabled|\[aria-disabled\s*=\s*["']?true|
 const disabledSelector = (selector: string): boolean =>
   selector.split(',').every((part) => DISABLED_SELECTOR.test(part.replace(/:not\([^()]{0,100}\)/g, '')));
 
+/** One Tailwind colour utility, with an optional `dark:` prefix. Opacity modifiers stay unresolved. */
+function twUtility(cls: string, variant: '' | 'dark', prop: 'text' | 'bg'): string | undefined {
+  const prefix = variant ? `${variant}:` : '';
+  const hex = new RegExp(`(?:^|\\s)${prefix}${prop}-\\[(#[0-9a-fA-F]{3,6})\\]`).exec(cls);
+  if (hex) return hex[1];
+  const name = new RegExp(`(?:^|\\s)${prefix}${prop}-([a-z]+(?:-\\d{2,3})?)(?=\\s|$)`).exec(cls);
+  if (!name || name[1].includes('/')) return undefined;
+  return TW_COLOR[name[1]];
+}
+
 /** Tailwind arbitrary hex utilities and JSX style objects. Named palettes and the cascade are not resolved. */
 function reportUtilityContrast(d: Doc, t: string, vars: Map<string, string>, push: (h: RawHit) => void, unmeasured: (what: string) => void): void {
-  const judge = (index: number, fgRaw: string, bgRaw: string, where: string): void => {
+  const judge = (index: number, fgRaw: string, bgRaw: string, where: string, theme?: string): void => {
     if (isDisabled(tagAround(t, index))) return;
     const ratio = textRatio(fgRaw, bgRaw, vars);
     if (ratio === null) return unmeasured(`${d.file.rel}:${lineAt(t, index)}`);
     if (ratio >= 4.5) return;
+    const named = theme ? `${theme} theme: ` : '';
     push(mk(d, index, {
       rule: 'RS-A11Y-013', category: 'accessibility',
-      title: `Text contrast ${ratio.toFixed(2)}:1 is below 4.5:1 (${fgRaw} on ${bgRaw})`,
+      title: `Text contrast ${ratio.toFixed(2)}:1 is below 4.5:1 (${named}${fgRaw} on ${bgRaw})`,
       severity: ratio < 3 ? 'high' : 'medium', confidence: 'medium',
       criterion: 'WCAG 2.2: 1.4.3 Contrast (Minimum)',
       user_impact: 'Low-vision users and anyone in bright light may be unable to read this text.',
@@ -364,13 +398,17 @@ function reportUtilityContrast(d: Doc, t: string, vars: Map<string, string>, pus
   };
   for (const m of t.matchAll(/\b(?:class|className)\s*=\s*(?:"([^"]*)"|'([^']*)'|\{`([^`]*)`\})/g)) {
     const cls = m[1] ?? m[2] ?? m[3] ?? '';
-    const fgHex = /(?:^|\s)text-\[(#[0-9a-fA-F]{3,6})\]/.exec(cls);
-    const bgHex = /(?:^|\s)bg-\[(#[0-9a-fA-F]{3,6})\]/.exec(cls);
-    const fgName = /(?:^|\s)text-([a-z]+(?:-\d{2,3})?)(?=\s|$)/.exec(cls);
-    const bgName = /(?:^|\s)bg-([a-z]+(?:-\d{2,3})?)(?=\s|$)/.exec(cls);
-    const fg = fgHex?.[1] ?? (fgName && !fgName[1].includes('/') ? TW_COLOR[fgName[1]] : undefined);
-    const bg = bgHex?.[1] ?? (bgName && !bgName[1].includes('/') ? TW_COLOR[bgName[1]] : undefined);
-    if (fg && bg) judge(m.index, fg, bg, 'Tailwind utilities on one class string. Opacity modifiers, CSS variables and the cascade are not resolved.');
+    const lightFg = twUtility(cls, '', 'text');
+    const lightBg = twUtility(cls, '', 'bg');
+    const hasDark = /(?:^|\s)dark:(?:text|bg)-/.test(cls);
+    const darkFg = twUtility(cls, 'dark', 'text') ?? lightFg;
+    const darkBg = twUtility(cls, 'dark', 'bg') ?? lightBg;
+    const where = 'Tailwind utilities on one class string. Opacity modifiers, CSS variables and the cascade are not resolved.';
+    if (lightFg && lightBg) judge(m.index, lightFg, lightBg, where, hasDark ? 'light' : undefined);
+    if (hasDark && darkFg && darkBg) judge(m.index, darkFg, darkBg, where, 'dark');
+    else if (hasDark && (lightFg || lightBg || twUtility(cls, 'dark', 'text') || twUtility(cls, 'dark', 'bg'))) {
+      unmeasured(`${d.file.rel}:${lineAt(t, m.index)}`);
+    }
   }
   for (const m of t.matchAll(/\b(?:style|css)=\{\{([\s\S]{0,2000}?)\}\}|\b(?:styled(?:\.\w+|\([^()]{0,500}\))|css)\(\{([^{}]*)\}\)/g)) {
     const body = m[1] ?? m[2];
@@ -825,6 +863,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       const k = m[0].toLowerCase();
       colors.set(k, (colors.get(k) ?? 0) + 1);
     }
+    const preproc = preprocVariables(b.text);
 
     // SCSS interpolation (#{...}) contains braces; blank it out with same-length filler so offsets stay valid
     for (const m of b.text.replace(/#\{[^{}]*\}/g, (x) => 'X'.repeat(x.length)).matchAll(/(?<![^{}])([^{}]+)\{([^{}]*)\}/g)) {
@@ -837,7 +876,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       const fg = /(?:^|[;\s])color\s*:\s*([^;]{1,200})/.exec(body);
       const bg = /(?:^|[;\s])background(?:-color)?\s*:\s*([^;]{1,200})/.exec(body);
       if (fg && bg && !disabledSelector(selector)) {
-        const ratio = /text-shadow|opacity|gradient|filter|mix-blend|background-image/i.test(body) ? null : textRatio(fg[1], bg[1], vars);
+        const ratio = /text-shadow|opacity|gradient|filter|mix-blend|background-image/i.test(body) ? null : textRatio(fg[1], bg[1], vars, preproc);
         if (ratio === null) unmeasured(`${b.doc.file.rel}: ${selector.slice(0, 40)}`);
         else {
           const shown = (v: string): string => v.replace(/!\s*important/i, '').trim();
@@ -847,9 +886,11 @@ export function runRules(ctx: RuleCtx): RawHit[] {
           const large = size >= 24 || (bold && size >= 18.66);
           const need = large ? 3 : 4.5;
           if (ratio < need) {
+            const theme = /[$@][A-Za-z_]/.test(`${fg[1]} ${bg[1]}`) ? (b.doc.file.ext === '.less' ? 'less' : 'scss') : '';
+            const named = theme ? `${theme} theme: ` : '';
             hit(bodyAt + body.search(/color\s*:/), {
               rule: 'RS-A11Y-013', category: 'accessibility',
-              title: `Text contrast ${ratio.toFixed(2)}:1 is below ${need}:1 (${shown(fg[1])} on ${shown(bg[1])})`,
+              title: `Text contrast ${ratio.toFixed(2)}:1 is below ${need}:1 (${named}${shown(fg[1])} on ${shown(bg[1])})`,
               severity: ratio < 3 ? 'high' : 'medium', confidence: inHidden(printed, bodyAt) ? 'medium' : 'high',
               criterion: 'WCAG 2.2: 1.4.3 Contrast (Minimum)',
               user_impact: 'Low-vision users and anyone in bright light may be unable to read this text.',
@@ -864,7 +905,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       const borderPaint = /(?:^|[;\s])border-color\s*:\s*(#[0-9a-fA-F]{3,6}\b|white|black|red|gray|grey|silver)\b|border\s*:\s*[^;{}]{0,200}?\s(#[0-9a-fA-F]{3,6}\b|white|black|red|gray|grey|silver)\b/.exec(body);
       if (bg && borderPaint && !disabledSelector(selector) && /button|input|select|textarea|(^|[\s.#])a($|[\s:.,])|btn/i.test(selector) && !/text-shadow|opacity|gradient|filter|mix-blend/i.test(body)) {
         const edge = parseColor(borderPaint[1] ?? borderPaint[2]);
-        const fill = colorValue(bg[1], vars);
+        const fill = colorValue(bg[1], vars, preproc);
         if (edge && fill && fill.a === undefined) {
           const ratio = contrastRatio(composite(edge, fill), fill);
           if (ratio < 3) {

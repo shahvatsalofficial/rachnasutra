@@ -413,7 +413,7 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 |---|---|
 | Rules | 57 |
 | Modules in `src` | 48 |
-| Lines of TypeScript | 8,247 |
+| Lines of TypeScript | 8,288 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -472,7 +472,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/redact.ts` | 68 | Mask secrets in excerpts and report text |
 | Engine | `src/rule-help.ts` | 79 | Plain-language help for every rule |
 | Engine | `src/rules-pack.ts` | 331 | Rules added after 0.17.0 |
-| Engine | `src/rules.ts` | 1075 | Core rules and the rule catalogue |
+| Engine | `src/rules.ts` | 1116 | Core rules and the rule catalogue |
 | Engine | `src/syntax.ts` | 191 | Source conversions that keep line numbers, including blanked comments |
 | Engine | `src/token-compare.ts` | 226 | Compare a design token file with a project |
 | Engine | `src/tokens.ts` | 41 | Inventory of literal design values |
@@ -1044,7 +1044,7 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 
 ### RS-A11Y-013 Text contrast below minimum (measured)
 
-- **Trigger:** a rule block, or an inline style, with literal text and background colours whose ratio is below 4.5:1 (3:1 for large text). CSS Color 4 notations in sRGB are read, see-through text is blended with the background, and `var()` is followed when the name has one value on `:root`. Disabled controls are exempt.
+- **Trigger:** a rule block, or an inline style, with literal text and background colours whose ratio is below 4.5:1 (3:1 for large text). CSS Color 4 notations in sRGB are read, see-through text is blended with the background, and `var()` is followed when the name has one value on `:root`. Tailwind `dark:` pairs are a second theme. Simple SCSS and Less variables in the same file are resolved. The title names the theme that failed. Disabled controls are exempt.
 - **Why:** low-vision users cannot read the text (1.4.3).
 - **Fix:** darken text or lighten background to reach the threshold.
 - **Skipped when** the same rule has `text-shadow`, `opacity`, a gradient, `filter`, `mix-blend-mode` or a background image, because the real contrast then differs from the declared pair.
@@ -3211,6 +3211,50 @@ export const Card = () => <p className="text-gray-900 bg-white">Price</p>;
 
 **Result:** rule did not fire
 
+## RS-A11Y-013 (tailwind dark pair): Text contrast below minimum (measured)
+
+Category: accessibility. Default severity: high. Criterion: WCAG 1.4.3.
+
+**Failing input**
+
+```html
+/* index.html */
+<p class="text-gray-900 bg-white dark:text-gray-700 dark:bg-gray-900">Price</p>
+```
+
+**Result:** `RS-6f9b73d6` [high/review-required] Text contrast 1.72:1 is below 4.5:1 (dark theme: #374151 on #111827) at `index.html:1`
+
+**Passing input**
+
+```html
+/* index.html */
+<p class="text-gray-900 bg-white dark:text-gray-100 dark:bg-gray-900">Price</p>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-013 (scss variable pair): Text contrast below minimum (measured)
+
+Category: accessibility. Default severity: high. Criterion: WCAG 1.4.3.
+
+**Failing input**
+
+```html
+/* a.scss */
+$c:#bbb; .a{ .b{color:$c;background:#fff} }
+```
+
+**Result:** `RS-61c71299` [high/confirmed] Text contrast 1.92:1 is below 4.5:1 (scss theme: $c on #fff) at `a.scss:1`
+
+**Passing input**
+
+```html
+/* a.scss */
+$c:#111; .a{ .b{color:$c;background:#fff} }
+```
+
+**Result:** rule did not fire
+
 ## RS-A11Y-013 (css module file): Text contrast below minimum (measured)
 
 Category: accessibility. Default severity: high. Criterion: WCAG 1.4.3.
@@ -4104,6 +4148,975 @@ Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2, 2.4.4.
 <body>
 <main>
 <a href="/w3c"><img src="a.png" alt="W3C home" width="10" height="10"></a>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-I18N-001: Document has mixed language and no html lang
+
+Category: content. Default severity: medium. Criterion: WCAG 3.1.1.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html>
+<head><title>T</title></head>
+<body><main><p>Hello નમસ્તે</p></main></body>
+</html>
+```
+
+**Result:** `RS-820e70f1` [medium/review-required] html element is missing a lang attribute at `index.html:2`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="gu">
+<head><title>T</title></head>
+<body><main><p>Hello નમસ્તે</p></main></body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-I18N-002: Physical left or right style in a right-to-left file
+
+Category: content. Default severity: medium. Criterion: WCAG 1.3.2.
+
+**Failing input**
+
+```html
+/* page.html */
+<html dir="rtl"><style>p{margin-left:8px}</style></html>
+```
+
+**Result:** `RS-17bd8e31` [medium/review-required] Physical CSS property margin-left in an RTL document at `page.html:1`
+
+**Passing input**
+
+```html
+/* page.html */
+<html dir="rtl"><style>p{margin-inline-start:8px}</style></html>
+```
+
+**Result:** rule did not fire
+
+## RS-I18N-003: Fixed pixel width near long text
+
+Category: responsive. Default severity: low. Criterion: WCAG 1.4.4.
+
+**Failing input**
+
+```html
+/* card.html */
+<p style="width:240px">This sentence is definitely longer than forty characters.</p>
+```
+
+**Result:** `RS-2a9708e1` [low/review-required] Fixed px width beside text longer than 40 characters at `card.html:1`
+
+**Passing input**
+
+```html
+/* card.html */
+<p style="max-width:240px">This sentence is definitely longer than forty characters.</p>
+```
+
+**Result:** rule did not fire
+
+## RS-I18N-004: Image alt is a sentence
+
+Category: content. Default severity: low. Criterion: WCAG 1.1.1.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<img src="a.png" alt="Please open the settings page from the menu now" width="10" height="10">
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-f014a1fa` [low/review-required] Image alt reads as a long sentence at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<img src="a.png" alt="Ceramic mug" width="10" height="10">
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-023: Marquee element
+
+Category: accessibility. Default severity: medium. Criterion: WCAG 2.2.2.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<marquee>Sale</marquee>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-b2c1bac4` [medium/confirmed] Marquee moves text on its own at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<p>Sale</p>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-024: Blinking text
+
+Category: accessibility. Default severity: medium. Criterion: WCAG 2.2.2.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<blink>Sale</blink>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-93178190` [medium/confirmed] Text is set to blink at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<p>Sale</p>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-025: Autofocus moves focus on load
+
+Category: accessibility. Default severity: low. Criterion: WCAG 2.4.3.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<input autofocus type="text" aria-label="Search">
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-a9776da0` [low/confirmed] autofocus moves focus when the page loads at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<input type="text" aria-label="Search">
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-026: New window with no warning
+
+Category: accessibility. Default severity: low. Criterion: WCAG 3.2.5.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<a href="https://example.com" target="_blank">Docs</a>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-e66187fc` [low/review-required] Link opens a new window without rel="noopener" at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<a href="https://example.com" target="_blank" rel="noopener">Docs</a>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-027: Data table has no header cell
+
+Category: accessibility. Default severity: medium. Criterion: WCAG 1.3.1.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<table><tr><td>A</td></tr></table>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-7a89ce0c` [medium/review-required] Table has data cells and no header cell at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<table><tr><th>Name</th></tr><tr><td>A</td></tr></table>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-028: Interactive control nested inside another
+
+Category: accessibility. Default severity: high. Criterion: WCAG 4.1.2.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<a href="/a">Go <button type="button">Stop</button></a>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-46b266b5` [high/review-required] A link or button contains another link or button at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<a href="/a">Go</a> <button type="button">Stop</button>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-029: Image input has no alt
+
+Category: accessibility. Default severity: high. Criterion: WCAG 1.1.1.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<input type="image" src="go.png">
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-ced9f12e` [high/confirmed] Image button has no alt at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<input type="image" src="go.png" alt="Submit form">
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-030: aria-hidden on main content
+
+Category: accessibility. Default severity: high. Criterion: WCAG 1.3.1.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<h1 aria-hidden="true">Title</h1>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-c4da18cb` [high/confirmed] aria-hidden="true" on main content at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<h1>Title</h1>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-031: Link does not go anywhere
+
+Category: accessibility. Default severity: medium. Criterion: WCAG 2.1.1.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<a href="#">More</a>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-59b0f6bc` [medium/confirmed] Link target is # or javascript: at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<a href="/more">More</a>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-032: Select has no label
+
+Category: accessibility. Default severity: high. Criterion: WCAG 1.3.1, 4.1.2.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<select name="c"><option>A</option></select>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-df46b404` [high/review-required] Select has no programmatic label at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<label for="c">City</label><select id="c" name="c"><option>A</option></select>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-033: Fieldset has no legend
+
+Category: accessibility. Default severity: medium. Criterion: WCAG 1.3.1.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<fieldset><input aria-label="A"></fieldset>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-80190211` [medium/confirmed] Fieldset has no legend at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<fieldset><legend>Size</legend><input aria-label="A"></fieldset>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-A11Y-034: accesskey can steal a shortcut
+
+Category: accessibility. Default severity: low. Criterion: WCAG 2.1.4.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<a href="/home" accesskey="h">Home</a>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-ce970e3b` [low/review-required] accesskey may override a browser or assistive shortcut at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<a href="/home">Home</a>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-DQ-001: More than one h1
+
+Category: content. Default severity: low. Criterion: WCAG 1.3.1.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<h1>One</h1><h1>Two</h1>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-75360c8a` [low/review-required] Page has 2 h1 elements at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<h1>One</h1><h2>Two</h2>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-DQ-002: Justified text
+
+Category: visual. Default severity: low. Criterion: WCAG 1.4.8.
+
+**Failing input**
+
+```css
+/* a.css */
+p { text-align: justify; }
+```
+
+**Result:** `RS-b5d6fc53` [low/confirmed] Text is justified at `a.css:1`
+
+**Passing input**
+
+```css
+/* a.css */
+p { text-align: left; }
+```
+
+**Result:** rule did not fire
+
+## RS-DQ-003: Font size in points
+
+Category: visual. Default severity: low. Criterion: WCAG 1.4.4.
+
+**Failing input**
+
+```css
+/* a.css */
+p { font-size: 12pt; }
+```
+
+**Result:** `RS-18f494fe` [low/confirmed] Font size uses points at `a.css:1`
+
+**Passing input**
+
+```css
+/* a.css */
+p { font-size: 1rem; }
+```
+
+**Result:** rule did not fire
+
+## RS-PERF-003: Parser-blocking script in the head
+
+Category: performance. Default severity: low.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+<script src="app.js"></script></head>
+<body>
+<main>
+x
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-19155aeb` [low/review-required] Script in the head blocks parsing at `index.html:7`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+<script src="app.js" defer></script></head>
+<body>
+<main>
+x
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-PERF-004: Large data-URI image
+
+Category: performance. Default severity: medium.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<img alt="Chart" src="data:image/png;base64,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA">
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-cb6cc293` [medium/confirmed] Inline image is larger than 500 base64 characters at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<img alt="Chart" src="chart.png" width="10" height="10">
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-RESP-004: Viewport width is a fixed pixel count
+
+Category: responsive. Default severity: medium. Criterion: WCAG 1.4.10.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=980">
+<title>T</title>
+</head>
+<body>
+<main>
+x
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-b39e188c` [medium/confirmed] Viewport width is a fixed pixel number at `index.html:5`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+x
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-MOT-002: Infinite animation and no reduced-motion escape
+
+Category: motion. Default severity: medium. Criterion: WCAG 2.3.3.
+
+**Failing input**
+
+```css
+/* a.css */
+.spin { animation-iteration-count: infinite; }
+```
+
+**Result:** `RS-8efcfceb` [medium/review-required] Animation runs forever and the file has no reduced-motion query at `a.css:1`
+
+**Passing input**
+
+```css
+/* a.css */
+.spin { animation-iteration-count: infinite; }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+```
+
+**Result:** rule did not fire
+
+## RS-CONT-003: Image alt is a file name
+
+Category: content. Default severity: low. Criterion: WCAG 1.1.1.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<img src="a.png" alt="hero.png" width="10" height="10">
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-70a070f3` [low/confirmed] Image alt is a file name (hero.png) at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<img src="a.png" alt="Red mug" width="10" height="10">
 </main>
 </body>
 </html>
@@ -5719,6 +6732,7 @@ What changed for me: the GitHub Action now runs in any project.
 - Comment text is blanked before the rules run, and inert `<template>` content in HTML files is not scanned. Line numbers stay the same. `rachnasutra-disable` comments still work.
 - A removed focus outline is not reported when the same selector has a visible `:focus-visible` or `:focus` replacement. Missing-name rules skip content inside `hidden`, `aria-hidden="true"` and `display:none`. Contrast inside `@media print` is review-required.
 - Vue `@click` and `v-on:click`, and Angular `(click)`, count as click handlers. Style blocks in Vue, Svelte and Astro files are scanned for contrast, including SCSS.
+- Tailwind `dark:` colour pairs are measured as a second theme, falling back to the base class when only one side is overridden. Simple SCSS `$` and Less `@` variables in the same file are resolved. The finding title names the theme that failed. An unresolved value is counted as not measured.
 - A scheduled report compares the Action default version with npm and prints NOT_RUN when npm cannot be reached. CI still fails when `package.json` and the Action default differ.
 - The Marketplace Action files for `rachnasutra-action` are generated by `scripts/build-action-repo.mjs`. A release workflow updates that repository and moves `v1` only after the Action tests pass. The live listing stays NOT_RUN until the owner creates the repository.
 - Share cards, a launch kit, a script-built demo GIF, a trending watchlist and public growth counts are generated from the data files. `--badge` adds the plain-text line Checked with RachnaSutra and stays off by default. A monthly workflow opens a pull request for the watchlist. A weekly workflow writes public stars, forks, clones and downloads, then opens a pull request.

@@ -7,7 +7,7 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 | Static audit CLI, 57 rules | implemented | Tests run in CI; failing and passing case per rule in `fixtures/rule-cases.mjs`. Comment text and inert HTML `<template>` content are not scanned. Hidden ancestors are skipped for missing-name rules. Print-only contrast is review-required. Twenty of them shipped in 0.18.0 (RS-A11Y-023 through RS-A11Y-034, RS-DQ-001 through RS-DQ-003, RS-PERF-003, RS-PERF-004, RS-RESP-004, RS-MOT-002, RS-CONT-003). |
 | Validation: ACT, axe-core, 12 real repositories, case study | implemented | `npm run bench` measures seen and held-out pinned ACT cases and axe-core into `bench/results.json`; every rule is measured or not measured with a reason. Older runs and the real-world audit are in `benchmarks/`. See `documents/rachnasutra/16-validation-and-benchmarks.md` |
 | Live host smoke tests | not done | `documents/rachnasutra/17-host-smoke-tests.md` |
-| Measured contrast (literal CSS pairs, inline styles) | implemented | cascade, gradients, images not resolved |
+| Measured contrast (literal CSS pairs, inline styles) | implemented | Tailwind `dark:` pairs and same-file SCSS/Less variables are measured. Cascade, gradients, images not resolved. Unresolved values count as not measured |
 | JSON / Markdown / HTML / SARIF reports | implemented | HTML escaping tested |
 | SARIF rule tags (WCAG) and help links | implemented | checked against the SARIF 2.1.0 schema; live Code Scanning display not tested here |
 | `pr-comment` format and shared workflow (one pull request comment) | implemented | format and workflow structure tested; the live comment on a real pull request is not yet seen |
@@ -45,7 +45,7 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 | Docs page title | implemented | No longer repeats "RachnaSutra AI Documentation" |
 | Dockerfile | implemented | `node:22-bookworm-slim`, CLI entrypoint. Not a browser image. GitHub Actions builds it on Ubuntu |
 | Gujarati README | implemented | `README.gu.md`, short. Full docs stay English |
-| Tailwind named colours, CSS modules, styled-components | implemented for a fixed palette | `text-gray-400` / `bg-white` and the scales in `src/tw-color.ts`. `.module.css` is normal CSS. `styled`, `css`, `keyframes`, `createGlobalStyle` and `injectGlobal` templates are extracted. `css={{...}}` props and flat style objects in markup files are checked for contrast. Other CSS-in-JS is not |
+| Tailwind named colours, CSS modules, styled-components | implemented for a fixed palette | `text-gray-400` / `bg-white` and the scales in `src/tw-color.ts`. `dark:` pairs are a second theme. `.module.css` is normal CSS. `styled`, `css`, `keyframes`, `createGlobalStyle` and `injectGlobal` templates are extracted. `css={{...}}` props and flat style objects in markup files are checked for contrast. Other CSS-in-JS is not |
 | Report viewer dashboard | partial | self-contained HTML report, plus `history` counts |
 | `watch` | implemented | `--once` prints changed files. Without `--once` the report is on 127.0.0.1 only. macOS is not in CI |
 | `agents` | implemented | marked block in four files with `--apply`. Live host smoke is not done |
