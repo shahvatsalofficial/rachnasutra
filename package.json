@@ -115,6 +115,8 @@
     "diagrams": "npm run build && node scripts/gen-diagrams.mjs",
     "images": "node scripts/capture-images.mjs",
     "check:action": "node scripts/check-action.mjs",
+    "action-repo": "node scripts/build-action-repo.mjs",
+    "check:action-repo": "node scripts/check-action-repo.mjs",
     "checks": "node scripts/run-checks.mjs",
     "check:gate": "node scripts/ci-gate.mjs",
     "check:browser": "node scripts/check-browser.mjs",
