@@ -55,5 +55,5 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 ## Known limits
 
 - Browser mode needs Playwright, which is not installed with the package.
-- The MCP handler answers each JSON-RPC line as it arrives. Live host smoke is not done.
+- MCP tools publish a description, input schema and read-only annotations. Paths stay inside `--root`. `plan_fixes` and `tokens` use the CLI functions. `ping` is answered. Live host smoke is not done.
 - macOS is not tested in CI.

@@ -83,11 +83,11 @@
     {
       "id": "mcp-batch",
       "missing": "Live MCP use inside an AI host has not been tested.",
-      "why": "The handler answers each line, but no recorded host session exists yet.",
+      "why": "The handler answers each line and the tools have schemas, but no recorded host session exists yet.",
       "workaround": "Use the CLI commands directly from an agent.",
       "planned": "yes",
       "source": "docs/status.md",
-      "quote": "The MCP handler answers each JSON-RPC line as it arrives. Live host smoke is not done.",
+      "quote": "MCP tools publish a description, input schema and read-only annotations. Paths stay inside `--root`. `plan_fixes` and `tokens` use the CLI functions. `ping` is answered. Live host smoke is not done.",
       "issue": "https://github.com/shahvatsalofficial/rachnasutra/issues/102"
     },
     {

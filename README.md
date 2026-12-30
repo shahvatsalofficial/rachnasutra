@@ -550,7 +550,7 @@ See [CITATION.cff](CITATION.cff), or use GitHub's "Cite this repository".
 | Host adapters have not been smoke tested in live AI hosts. | Each host needs a manual or recorded live session. | Follow the protocol in documents/rachnasutra/17-host-smoke-tests.md. | yes | `ROADMAP.md` | [#99](https://github.com/shahvatsalofficial/rachnasutra/issues/99) |
 | Angular, Solid and Qwik templates use the general scan. | No dedicated rewrite exists for those frameworks yet. | Check the rendered output with browser mode. | yes | `ROADMAP.md` | [#100](https://github.com/shahvatsalofficial/rachnasutra/issues/100) |
 | Browser mode needs a separate Playwright install. | The package keeps zero runtime dependencies. | Install Playwright in the project before using browser mode. | no | `docs/status.md` | [#101](https://github.com/shahvatsalofficial/rachnasutra/issues/101) |
-| Live MCP use inside an AI host has not been tested. | The handler answers each line, but no recorded host session exists yet. | Use the CLI commands directly from an agent. | yes | `docs/status.md` | [#102](https://github.com/shahvatsalofficial/rachnasutra/issues/102) |
+| Live MCP use inside an AI host has not been tested. | The handler answers each line and the tools have schemas, but no recorded host session exists yet. | Use the CLI commands directly from an agent. | yes | `docs/status.md` | [#102](https://github.com/shahvatsalofficial/rachnasutra/issues/102) |
 | macOS is not tested in CI. | CI runs on Windows and Linux. | Use Windows or Linux, or the Docker image. | no | `docs/status.md` | [#103](https://github.com/shahvatsalofficial/rachnasutra/issues/103) |
 <!-- /gen:gaps -->
 

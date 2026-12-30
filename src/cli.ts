@@ -13,6 +13,7 @@ import { assertOffline, docsPath } from './offline.js';
 import { PRESETS } from './presets.js';
 import { compareTokens, renderTokenCompareHtml, renderTokenCompareMarkdown } from './token-compare.js';
 import { serveStdio } from './mcp.js';
+import { mcpError, resolveInside } from './mcp-path.js';
 import { AGENT_FILES, agentBlock, upsertMarked } from './agent-rules.js';
 import { diffFindings, renderWatchPage, startLocalReport, type WatchFinding } from './watch.js';
 import { detectWorkspaces } from './workspaces.js';
@@ -40,7 +41,7 @@ import { compareToReport, verifyPackage } from './verify.js';
 const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, error: 5 } as const;
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
-const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff', 'budget', 'line', 'codeowners', 'compare', 'tolerance', 'mask']);
+const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff', 'budget', 'line', 'codeowners', 'compare', 'tolerance', 'mask', 'root']);
 const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf', 'offline', 'once', 'badge']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
@@ -77,7 +78,7 @@ Deterministic commands (no AI, no network, read-only unless noted):
   design-system inspect [path]  token inventory; writes tokens.md and tokens.html to ./rachnasutra-reports
   tokens --compare <file> [path]  DTCG or Figma file vs code; no network; writes tokens-compare.md and tokens-compare.html
   workspaces [path]           list npm, pnpm, yarn and nx package roots from local files
-  mcp                         JSON-RPC on stdin. Tools: audit, explain, plan_fixes, verify, tokens. No socket.
+  mcp [--root dir]            JSON-RPC on stdin. Tools: audit, explain, plan_fixes, verify, tokens. No socket.
   docs                        print the path of the bundled handbook. Does not use the network.
   watch [path]                re-audit files whose size or mtime changed. --once prints and exits. Otherwise serves the report on 127.0.0.1.
   agents [path]               print a marked block for CLAUDE.md, AGENTS.md, Copilot and Cursor. --apply writes only that block.
@@ -1085,12 +1086,35 @@ async function main(): Promise<number> {
 
     case 'mcp': {
       if (process.stdin.isTTY) throw new UsageError('mcp reads JSON-RPC on stdin. It does not open a socket.');
+      const workspace = path.resolve(String(args.flags.root ?? '.'));
+      const arg = (argsIn: unknown, key: string, fallback = ''): string => (typeof argsIn === 'object' && argsIn && key in argsIn ? String((argsIn as Record<string, unknown>)[key]) : fallback);
       const deps = {
-        audit: (args: unknown) => runAudit(typeof args === 'object' && args && 'path' in args ? String((args as { path: unknown }).path) : '.'),
-        explain: (args: unknown) => explainRule(typeof args === 'object' && args && 'id' in args ? String((args as { id: unknown }).id) : '') ?? { error: 'unknown rule' },
-        planFixes: () => ({ note: 'pass a saved report to plan-fixes on the CLI' }),
+        audit: async (toolArgs: unknown) => {
+          try {
+            const folder = await resolveInside(workspace, arg(toolArgs, 'path', '.'));
+            const res = await runAudit(folder);
+            if (!res.filesScanned) return { isError: true, error: 'no files were scanned', filesScanned: 0, findings: [] };
+            return res;
+          } catch (err) { return mcpError(err); }
+        },
+        explain: (toolArgs: unknown) => explainRule(arg(toolArgs, 'id')) ?? { error: 'unknown rule' },
+        planFixes: async (toolArgs: unknown) => {
+          try {
+            const reportPath = await resolveInside(workspace, arg(toolArgs, 'report'));
+            const rep = JSON.parse(await fs.readFile(reportPath, 'utf8')) as AuditResult;
+            const effort = (sev: string): string => (sev === 'low' || sev === 'info' ? 'S' : 'S-M');
+            const order = [...rep.findings].sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity));
+            return { items: order.map((f, i) => ({ n: i + 1, severity: f.severity, id: f.id, file: f.file, line: f.line, recommended_fix: f.recommended_fix, effort: effort(f.severity), status: f.status })) };
+          } catch (err) { return mcpError(err); }
+        },
         verify: () => verifyPackage(),
-        tokens: () => ({ note: 'use tokens --compare on the CLI with a local JSON file' }),
+        tokens: async (toolArgs: unknown) => {
+          try {
+            const folder = await resolveInside(workspace, arg(toolArgs, 'path', '.'));
+            const file = await resolveInside(workspace, arg(toolArgs, 'compare'));
+            return await compareTokens(folder, await fs.readFile(file, 'utf8'));
+          } catch (err) { return mcpError(err); }
+        },
       };
       await serveStdio(deps);
       return EXIT.ok;

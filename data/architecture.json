@@ -22,6 +22,7 @@
   "i18n-check.ts": ["Engine", "Language and right-to-left checks"],
   "import-config.ts": ["CLI", "Read local Pa11y, axe and Lighthouse JSON"],
   "index.ts": ["CLI", "Public Node API"],
+  "mcp-path.ts": ["Agents", "Keep MCP tool paths inside the workspace root"],
   "mcp.ts": ["Agents", "JSON-RPC handler for the MCP server on stdin"],
   "migrate.ts": ["CLI", "Add the config schema pointer"],
   "named-colors.ts": ["Engine", "CSS named colours"],

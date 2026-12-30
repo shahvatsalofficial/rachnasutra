@@ -9,8 +9,8 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 | Measure | Value |
 |---|---|
 | Rules | 57 |
-| Modules in `src` | 47 |
-| Lines of TypeScript | 7,973 |
+| Modules in `src` | 48 |
+| Lines of TypeScript | 8,075 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -35,17 +35,18 @@ Every file in `src` is listed here. The list and line counts are generated from 
 |---|---|---|---|
 | Agents | `src/adapters.ts` | 288 | Host specs, install plan, install, uninstall, doctor and detection |
 | Agents | `src/agent-rules.ts` | 28 | Marked instruction block for agent rule files |
-| Agents | `src/mcp.ts` | 67 | JSON-RPC handler for the MCP server on stdin |
+| Agents | `src/mcp-path.ts` | 32 | Keep MCP tool paths inside the workspace root |
+| Agents | `src/mcp.ts` | 112 | JSON-RPC handler for the MCP server on stdin |
 | Browser | `src/browser.ts` | 399 | Optional Playwright audit served on 127.0.0.1, with axe-core and Lighthouse |
 | Browser | `src/pixel-diff.ts` | 131 | Pixel comparison for visual checks |
 | Browser | `src/stories.ts` | 54 | Storybook index reading |
 | Browser | `src/watch.ts` | 54 | Watch mode diff and local report page |
 | CLI | `src/bundle.ts` | 101 | Support bundle zip with redacted config |
-| CLI | `src/cli.ts` | 1177 | Argument parsing, command dispatch, exit codes and output |
+| CLI | `src/cli.ts` | 1201 | Argument parsing, command dispatch, exit codes and output |
 | CLI | `src/completion.ts` | 49 | Shell completion scripts |
 | CLI | `src/errors.ts` | 20 | Error codes |
 | CLI | `src/explain.ts` | 91 | Offline rule explanations |
-| CLI | `src/help.ts` | 109 | Per-command help and flag suggestions |
+| CLI | `src/help.ts` | 110 | Per-command help and flag suggestions |
 | CLI | `src/import-config.ts` | 354 | Read local Pa11y, axe and Lighthouse JSON |
 | CLI | `src/index.ts` | 6 | Public Node API |
 | CLI | `src/migrate.ts` | 28 | Add the config schema pointer |
@@ -122,7 +123,7 @@ Agent instructions live in `skills/*/SKILL.md`.
 
 Tools: `audit`, `explain`, `plan_fixes`, `verify`, `tokens`. Rules available to `audit`: 57.
 
-The handler answers each JSON-RPC line as it arrives and exits 0 when stdin closes. A bad line returns error -32700 and the server keeps running. `plan_fixes` and `tokens` point to the matching CLI commands. Live use inside an AI host has not been tested.
+The handler answers each JSON-RPC line as it arrives and exits 0 when stdin closes. A bad line returns error -32700 and the server keeps running. Tool paths stay inside `--root` or the start folder. `plan_fixes` and `tokens` use the same local functions as the CLI. Live use inside an AI host has not been tested.
 
 ## GitHub Action
 

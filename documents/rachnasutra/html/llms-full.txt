@@ -412,8 +412,8 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 | Measure | Value |
 |---|---|
 | Rules | 57 |
-| Modules in `src` | 47 |
-| Lines of TypeScript | 7,973 |
+| Modules in `src` | 48 |
+| Lines of TypeScript | 8,075 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -440,17 +440,18 @@ Every file in `src` is listed here. The list and line counts are generated from 
 |---|---|---|---|
 | Agents | `src/adapters.ts` | 288 | Host specs, install plan, install, uninstall, doctor and detection |
 | Agents | `src/agent-rules.ts` | 28 | Marked instruction block for agent rule files |
-| Agents | `src/mcp.ts` | 67 | JSON-RPC handler for the MCP server on stdin |
+| Agents | `src/mcp-path.ts` | 32 | Keep MCP tool paths inside the workspace root |
+| Agents | `src/mcp.ts` | 112 | JSON-RPC handler for the MCP server on stdin |
 | Browser | `src/browser.ts` | 399 | Optional Playwright audit served on 127.0.0.1, with axe-core and Lighthouse |
 | Browser | `src/pixel-diff.ts` | 131 | Pixel comparison for visual checks |
 | Browser | `src/stories.ts` | 54 | Storybook index reading |
 | Browser | `src/watch.ts` | 54 | Watch mode diff and local report page |
 | CLI | `src/bundle.ts` | 101 | Support bundle zip with redacted config |
-| CLI | `src/cli.ts` | 1177 | Argument parsing, command dispatch, exit codes and output |
+| CLI | `src/cli.ts` | 1201 | Argument parsing, command dispatch, exit codes and output |
 | CLI | `src/completion.ts` | 49 | Shell completion scripts |
 | CLI | `src/errors.ts` | 20 | Error codes |
 | CLI | `src/explain.ts` | 91 | Offline rule explanations |
-| CLI | `src/help.ts` | 109 | Per-command help and flag suggestions |
+| CLI | `src/help.ts` | 110 | Per-command help and flag suggestions |
 | CLI | `src/import-config.ts` | 354 | Read local Pa11y, axe and Lighthouse JSON |
 | CLI | `src/index.ts` | 6 | Public Node API |
 | CLI | `src/migrate.ts` | 28 | Add the config schema pointer |
@@ -530,7 +531,7 @@ Agent instructions live in `skills/*/SKILL.md`.
 Tools: `audit`, `explain`, `plan_fixes`, `verify`, `tokens`. Rules available to `audit`: 57.
 <!-- /gen:arch-mcp -->
 
-The handler answers each JSON-RPC line as it arrives and exits 0 when stdin closes. A bad line returns error -32700 and the server keeps running. `plan_fixes` and `tokens` point to the matching CLI commands. Live use inside an AI host has not been tested.
+The handler answers each JSON-RPC line as it arrives and exits 0 when stdin closes. A bad line returns error -32700 and the server keeps running. Tool paths stay inside `--root` or the start folder. `plan_fixes` and `tokens` use the same local functions as the CLI. Live use inside an AI host has not been tested.
 
 ## GitHub Action
 
@@ -5698,7 +5699,7 @@ Each exit code and the next step to take.
 | Host adapters have not been smoke tested in live AI hosts. | Each host needs a manual or recorded live session. | Follow the protocol in documents/rachnasutra/17-host-smoke-tests.md. | yes | `ROADMAP.md` | [#99](https://github.com/shahvatsalofficial/rachnasutra/issues/99) |
 | Angular, Solid and Qwik templates use the general scan. | No dedicated rewrite exists for those frameworks yet. | Check the rendered output with browser mode. | yes | `ROADMAP.md` | [#100](https://github.com/shahvatsalofficial/rachnasutra/issues/100) |
 | Browser mode needs a separate Playwright install. | The package keeps zero runtime dependencies. | Install Playwright in the project before using browser mode. | no | `docs/status.md` | [#101](https://github.com/shahvatsalofficial/rachnasutra/issues/101) |
-| Live MCP use inside an AI host has not been tested. | The handler answers each line, but no recorded host session exists yet. | Use the CLI commands directly from an agent. | yes | `docs/status.md` | [#102](https://github.com/shahvatsalofficial/rachnasutra/issues/102) |
+| Live MCP use inside an AI host has not been tested. | The handler answers each line and the tools have schemas, but no recorded host session exists yet. | Use the CLI commands directly from an agent. | yes | `docs/status.md` | [#102](https://github.com/shahvatsalofficial/rachnasutra/issues/102) |
 | macOS is not tested in CI. | CI runs on Windows and Linux. | Use Windows or Linux, or the Docker image. | no | `docs/status.md` | [#103](https://github.com/shahvatsalofficial/rachnasutra/issues/103) |
 <!-- /gen:gaps -->
 
@@ -5714,6 +5715,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 What changed for me: the GitHub Action now runs in any project.
 
 - `mcp` answers each JSON-RPC line while stdin stays open. A bad line returns error -32700. The process exits 0 when stdin closes.
+- MCP tools now publish a description, input schema and read-only annotations. Paths stay inside `--root`. A missing folder or a path outside the root returns `isError: true`. `ping` is answered.
 - A scheduled report compares the Action default version with npm and prints NOT_RUN when npm cannot be reached. CI still fails when `package.json` and the Action default differ.
 - The Marketplace Action files for `rachnasutra-action` are generated by `scripts/build-action-repo.mjs`. A release workflow updates that repository and moves `v1` only after the Action tests pass. The live listing stays NOT_RUN until the owner creates the repository.
 - Share cards, a launch kit, a script-built demo GIF, a trending watchlist and public growth counts are generated from the data files. `--badge` adds the plain-text line Checked with RachnaSutra and stays off by default. A monthly workflow opens a pull request for the watchlist. A weekly workflow writes public stars, forks, clones and downloads, then opens a pull request.
