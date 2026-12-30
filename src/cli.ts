@@ -12,7 +12,7 @@ import { auditCache, changedPaths } from './cache.js';
 import { assertOffline, docsPath } from './offline.js';
 import { PRESETS } from './presets.js';
 import { compareTokens, renderTokenCompareHtml, renderTokenCompareMarkdown } from './token-compare.js';
-import { handleMessage } from './mcp.js';
+import { serveStdio } from './mcp.js';
 import { AGENT_FILES, agentBlock, upsertMarked } from './agent-rules.js';
 import { diffFindings, renderWatchPage, startLocalReport, type WatchFinding } from './watch.js';
 import { detectWorkspaces } from './workspaces.js';
@@ -1085,12 +1085,6 @@ async function main(): Promise<number> {
 
     case 'mcp': {
       if (process.stdin.isTTY) throw new UsageError('mcp reads JSON-RPC on stdin. It does not open a socket.');
-      const text = await new Promise<string>((resolve, reject) => {
-        const chunks: Buffer[] = [];
-        process.stdin.on('data', (chunk) => chunks.push(Buffer.from(chunk)));
-        process.stdin.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
-        process.stdin.on('error', reject);
-      });
       const deps = {
         audit: (args: unknown) => runAudit(typeof args === 'object' && args && 'path' in args ? String((args as { path: unknown }).path) : '.'),
         explain: (args: unknown) => explainRule(typeof args === 'object' && args && 'id' in args ? String((args as { id: unknown }).id) : '') ?? { error: 'unknown rule' },
@@ -1098,11 +1092,7 @@ async function main(): Promise<number> {
         verify: () => verifyPackage(),
         tokens: () => ({ note: 'use tokens --compare on the CLI with a local JSON file' }),
       };
-      for (const line of text.split(/\r?\n/)) {
-        if (!line.trim()) continue;
-        const out = await handleMessage(line, deps);
-        if (out) process.stdout.write(`${out}\n`);
-      }
+      await serveStdio(deps);
       return EXIT.ok;
     }
 

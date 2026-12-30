@@ -2,6 +2,8 @@
 // Copyright 2026 Vatsal Shah
 
 // Live host smoke in Claude Code, Cursor, Codex and Copilot is not done.
+import { createInterface } from 'node:readline';
+import type { Readable, Writable } from 'node:stream';
 
 export const TOOLS = ['audit', 'explain', 'plan_fixes', 'verify', 'tokens'] as const;
 export type McpTool = (typeof TOOLS)[number];
@@ -29,9 +31,16 @@ const dispatch: Record<McpTool, keyof McpDeps> = {
   tokens: 'tokens',
 };
 
+const parseError = (): string => JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } });
+
 /** One JSON-RPC line. Notifications return null. No socket is opened. */
 export async function handleMessage(line: string, deps: McpDeps): Promise<string | null> {
-  const msg = JSON.parse(line) as Rpc;
+  let msg: Rpc;
+  try {
+    msg = JSON.parse(line) as Rpc;
+  } catch {
+    return parseError();
+  }
   if (msg.id === undefined) return null;
   const reply = (result: unknown): string => JSON.stringify({ jsonrpc: '2.0', id: msg.id, result });
   const fail = (message: string): string => JSON.stringify({ jsonrpc: '2.0', id: msg.id, error: { code: -32601, message } });
@@ -45,4 +54,14 @@ export async function handleMessage(line: string, deps: McpDeps): Promise<string
     return reply({ content: [{ type: 'text', text: JSON.stringify(value) }] });
   }
   return fail(`Unknown method "${msg.method ?? ''}".`);
+}
+
+/** Read stdin line by line and answer as each line arrives. Exit when stdin closes. */
+export async function serveStdio(deps: McpDeps, input: Readable = process.stdin, output: Writable = process.stdout): Promise<void> {
+  const rl = createInterface({ input });
+  for await (const line of rl) {
+    if (!line.trim()) continue;
+    const out = await handleMessage(line, deps);
+    if (out) output.write(`${out}\n`);
+  }
 }
