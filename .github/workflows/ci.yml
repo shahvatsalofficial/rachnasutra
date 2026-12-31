@@ -255,6 +255,32 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  precommit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - name: Pin pre-commit
+        run: python -m pip install pre-commit==4.0.1
+      - name: Hook patterns and try-repo on planted files
+        run: npm run check:precommit
+
   docker:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -313,7 +339,7 @@ jobs:
 
   ci-gate:
     if: always()
-    needs: [test, coverage, workflow-lint, dependency-review, zizmor, secret-scan, licences, codeql, browser, landmarks, vscode, docker, action-consumer]
+    needs: [test, coverage, workflow-lint, dependency-review, zizmor, secret-scan, licences, codeql, browser, landmarks, vscode, precommit, docker, action-consumer]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
 
@@ -26,28 +27,44 @@ function filesFlag(argv) {
   return parseFileList(raw);
 }
 
+function positional(argv) {
+  const files = [];
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '--files') { i++; continue; }
+    if (arg.startsWith('--')) continue;
+    if (arg.length > MAX_NAME || arg.includes('\0')) return null;
+    files.push(arg);
+    if (files.length > MAX_FILES) return null;
+  }
+  return files;
+}
+
 const argv = process.argv.slice(2);
 const started = performance.now();
-const files = filesFlag(argv);
+const flagged = filesFlag(argv);
+const listed = positional(argv);
 const parsedMs = performance.now() - started;
-if (files === null) process.exit(2);
+if (flagged === null || listed === null) process.exit(2);
+const files = [...new Set([...(flagged ?? []), ...listed])];
 
 // --self-test only parses the comma list. It must not spawn an audit.
 // The printed time is the parse, not Node process startup.
 if (argv.includes('--self-test')) {
-  process.stdout.write(`parsed=${files.length} ms=${parsedMs.toFixed(3)}\n`);
+  process.stdout.write(`parsed=${(flagged ?? []).length} ms=${parsedMs.toFixed(3)}\n`);
   process.exit(0);
 }
-
-if (files.length === 0) process.exit(0);
 
 const { spawnSync } = await import('node:child_process');
 const path = await import('node:path');
 const { fileURLToPath } = await import('node:url');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cli = path.join(root, 'dist', 'cli.js');
-const run = spawnSync(process.execPath, [cli, 'ci', '--fail-on', 'confirmed-critical'], {
-  cwd: root,
+const args = files.length
+  ? [cli, 'ci', '--fail-on', 'high', '--allow-partial', '--no-report', ...files]
+  : [cli, 'ci', '--fail-on', 'high', '--no-report', '.'];
+const run = spawnSync(process.execPath, args, {
+  cwd: process.cwd(),
   stdio: 'inherit',
 });
 process.exit(run.status === null ? 1 : run.status);

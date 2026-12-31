@@ -12,6 +12,9 @@ coverage/
 *.vsix
 .vscode-test/
 scratch-vscode.vsix
+scratch-precommit-*/
+scratch-precommit-hook-*/
+.pre-commit-home/
 
 # Agent scratch. Delete these. Never commit them.
 scratch/

@@ -196,6 +196,10 @@ Add the marketplace with `claude plugin marketplace add shahvatsalofficial/rachn
 
 Yes. The editor extension runs the same static engine as the command line, including Vue, Svelte and Astro files. It underlines findings, offers a safe fix when one exists, and links the rule page. CI builds a package. The Marketplace listing is not done. More: [CI setup](11-deployment-and-ci.md).
 
+### Can I run it with pre-commit?
+
+Yes. Add the four-line recipe from the README to `.pre-commit-config.yaml`. The hook runs on the same file types the command line reads and passes those names to the CLI. A high finding fails the commit. The scan stays offline. More: [CI setup](11-deployment-and-ci.md).
+
 ### How do I use it in CI?
 
 CI means checks that run by themselves on each change. Add the step `npx rachnasutra ci .` to your pipeline. It fails when it is sure of a high or critical problem. It prints the report as JSON text. More: [CI setup](11-deployment-and-ci.md).

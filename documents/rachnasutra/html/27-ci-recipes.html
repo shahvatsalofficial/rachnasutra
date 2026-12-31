@@ -110,13 +110,15 @@ npx --yes rachnasutra ci .</code></pre>
 <h2 id="short-text-for-a-chat">Short text for a chat<a class="anchor" href="#short-text-for-a-chat" aria-label="Link to this section">#</a></h2>
 <pre class="code" data-lang="bash"><code>npx --yes rachnasutra export --format summary .</code></pre>
 <p>It shows the counts and the first five open findings. File names come from the repository, so read it before you paste it.</p>
+<h2 id="pre-commit">pre-commit<a class="anchor" href="#pre-commit" aria-label="Link to this section">#</a></h2>
+<p>Add the README recipe to <code>.pre-commit-config.yaml</code>. The hook id is <code>rachnasutra</code>. It runs on the same file types the CLI reads and passes those file names to <code>rachnasutra ci --fail-on high --allow-partial</code>. A high finding fails the commit. <code>npm run check:precommit</code> checks that the hook patterns equal the CLI extension list and runs <code>pre-commit try-repo</code> on a planted-bad file and a clean file.</p>
 </article>
 <nav class="pager" aria-label="Previous and next">
 <a class="prev" href="11-deployment-and-ci.html"><span>Previous</span>Deployment and CI</a>
 <a class="next" href="26-support-matrix.html"><span>Next</span>Support matrix</a>
 </nav>
 </main>
-<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#which-one-do-i-use">Which one do I use?</a></li><li class="l2"><a href="#rules-that-hold-for-every-format">Rules that hold for every format</a></li><li class="l2"><a href="#gitlab">GitLab</a></li><li class="l2"><a href="#azure-pipelines">Azure Pipelines</a></li><li class="l2"><a href="#jenkins">Jenkins</a></li><li class="l2"><a href="#bitbucket-pipelines">Bitbucket Pipelines</a></li><li class="l2"><a href="#circleci">CircleCI</a></li><li class="l2"><a href="#reviewdog">reviewdog</a></li><li class="l2"><a href="#short-text-for-a-chat">Short text for a chat</a></li></ul></nav>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#which-one-do-i-use">Which one do I use?</a></li><li class="l2"><a href="#rules-that-hold-for-every-format">Rules that hold for every format</a></li><li class="l2"><a href="#gitlab">GitLab</a></li><li class="l2"><a href="#azure-pipelines">Azure Pipelines</a></li><li class="l2"><a href="#jenkins">Jenkins</a></li><li class="l2"><a href="#bitbucket-pipelines">Bitbucket Pipelines</a></li><li class="l2"><a href="#circleci">CircleCI</a></li><li class="l2"><a href="#reviewdog">reviewdog</a></li><li class="l2"><a href="#short-text-for-a-chat">Short text for a chat</a></li><li class="l2"><a href="#pre-commit">pre-commit</a></li></ul></nav>
 </div>
 <footer class="site-foot">
 <div class="foot-in">

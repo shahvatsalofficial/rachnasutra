@@ -25,6 +25,7 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 | Dependabot npm auto-merge | implemented | Off until `AUTOMERGE_ENABLED` is `true`. Safe bumps merge after `ci-gate`; workflow pins need the automation GitHub App. |
 | 13 Agent Skills | implemented | structure validated by `verify` |
 | Claude Code plugin | implemented | `.claude-plugin/plugin.json` and `marketplace.json` list the skills and the MCP server. `npm run check:plugin` validates the pinned schemas. Live Claude CLI install runs when that CLI is present |
+| pre-commit framework | implemented | `.pre-commit-hooks.yaml` passes file names to the CLI. Hook patterns equal the CLI extension list. CI runs `pre-commit try-repo` with pin 4.0.1 against a temp hook repo that includes the built CLI |
 | Install / uninstall adapters | implemented | hash-tracked, backup on conflict |
 | Claude Code, Cursor, Codex, Copilot hosts | adapter | not smoke-tested in live hosts |
 | Gemini CLI host | experimental | path unconfirmed |

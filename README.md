@@ -96,6 +96,16 @@ npx rachnasutra skills install --host claude --target . --dry-run
 npx rachnasutra skills install --host claude --target .
 ```
 
+pre-commit:
+
+```yaml
+repos:
+  - repo: https://github.com/shahvatsalofficial/rachnasutra
+    rev: v0.21.0
+    hooks:
+      - id: rachnasutra
+```
+
 Claude Code plugin, from a checkout that has been built with `npm run build`:
 
 ```bash
@@ -529,6 +539,13 @@ No. The docs site has no analytics, no cookies and no third-party scripts. Your 
 <summary>Does it work in VS Code?</summary>
 
 Yes. The VS Code extension uses the same static engine as the command line. It underlines findings in the open file, offers the safe automatic fixes, and links each rule to the docs page. Continuous integration builds an install package. The Marketplace listing is not published yet. A scan makes no network call. Checked on 2026-12-30. See the VS Code folder in the repository. More: [11-deployment-and-ci.html](documents/rachnasutra/11-deployment-and-ci.md).
+
+</details>
+
+<details>
+<summary>Can I run it with pre-commit?</summary>
+
+Yes. Add the README recipe to your pre-commit config. The hook checks the same file types as the command line and passes those file names to the CLI. A high finding fails the commit. The scan makes no network call. Continuous integration runs try-repo on a planted bad file and a clean file. Checked on 2026-12-30. See the deployment page. More: [11-deployment-and-ci.html](documents/rachnasutra/11-deployment-and-ci.md).
 
 </details>
 
