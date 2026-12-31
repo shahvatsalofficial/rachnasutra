@@ -194,6 +194,8 @@ jobs:
         run: npm run check:browser
       - name: Home gutter and overflow at 320, 390, 768 and 1440 px
         run: npm run check:layout
+      - name: HTML report order, axe, search and copy
+        run: npm run check:report
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

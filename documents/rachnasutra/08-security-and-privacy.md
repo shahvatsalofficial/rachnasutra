@@ -27,7 +27,7 @@ When skills run inside an AI IDE, the code the assistant reads is processed by t
 | T3 | Path traversal through flags or config | `safeJoin`; output and install targets resolved and contained | "security: traversal rejected..." |
 | T4 | Symlink escape | Symlinks are never followed | Walk implementation; counted in `skipped.symlinks` |
 | T5 | Secret leakage into reports | Redaction on excerpts and rendered text | "redact masks secrets; excerpts never leak them" |
-| T6 | Script injection in HTML or Markdown report | All dynamic values escaped; no scripts; no remote assets | "repository text cannot add HTML or remote images to any report" |
+| T6 | Script injection in HTML or Markdown report | All dynamic values escaped; one inline script with no remote assets | "repository text cannot add HTML or remote images to any report" |
 | T7 | Table or markup breakage in Markdown | Cell escaping | Same test |
 | T8 | Overwriting user-edited files | Hash manifest, conflict detection, backup, `--force` | "install/uninstall: dry-run, hash tracking, conflict, preserve edits" |
 | T9 | Resource exhaustion on huge repositories | File, size and time budgets; hit caps per rule and file | "walk skips node_modules, respects file limit and flags truncation" |
@@ -43,7 +43,7 @@ When skills run inside an AI IDE, the code the assistant reads is processed by t
 3. **Bounded work.** Defaults of 5,000 files, 512 KB per file, 100 MB in total, 15 seconds to read the tree and 10 seconds of rule time per file. A file that times out makes the scan partial, so a gate does not pass.
 4. **Redaction patterns.** AWS keys, GitHub tokens (classic and fine-grained), OpenAI-style keys, Slack tokens, Google API keys, private key headers, Stripe and npm tokens, JWTs, bearer tokens, passwords in URLs and connection strings, quoted credential assignments, upper-case environment assignments, and unquoted YAML or properties values after a credential name. Unquoted values that contain spaces, quotes or brackets are not recognised.
    `--no-excerpts` leaves source text out. `--redact-paths` replaces file paths with placeholders; excerpts can still mention paths, so use both before sharing outside your team. A test places marker secrets in a sample project and fails if one appears in any output file.
-5. **Report safety.** HTML uses no inline scripts and no external requests, so it can be opened offline and emailed safely.
+5. **Report safety.** HTML uses one inline script for search and copy, and no external requests, so it can be opened offline and emailed safely. Without script every finding is still listed.
 6. **CI permissions.** Workflows start with read access; a job that needs to write (publishing, Pages, security results) asks for it itself. [Checks on this repository](11-deployment-and-ci.md#checks-on-this-repository) lists the scans.
 7. **No elevated credentials** are used for pull requests from forks.
 

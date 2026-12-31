@@ -11,7 +11,7 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 |---|---|
 | Rules | 64 |
 | Modules in `src` | 51 |
-| Lines of TypeScript | 8,840 |
+| Lines of TypeScript | 8,888 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -74,7 +74,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/rule-help.ts` | 86 | Plain-language help for every rule |
 | Engine | `src/rules-pack.ts` | 478 | Rules added after 0.17.0 |
 | Engine | `src/rules.ts` | 1122 | Core rules and the rule catalogue |
-| Engine | `src/syntax.ts` | 199 | Source conversions that keep line numbers, including blanked comments |
+| Engine | `src/syntax.ts` | 220 | Source conversions that keep line numbers, including blanked comments |
 | Engine | `src/token-compare.ts` | 226 | Compare a design token file with a project |
 | Engine | `src/tokens.ts` | 41 | Inventory of literal design values |
 | Engine | `src/tw-color.ts` | 36 | Tailwind default palette |
@@ -86,7 +86,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Reports | `src/compare-report.ts` | 99 | Compare two saved audit reports |
 | Reports | `src/formats.ts` | 139 | JUnit, GitLab, Checkstyle, rdjson, CSV and other CI formats |
 | Reports | `src/owners.ts` | 81 | Group findings by CODEOWNERS |
-| Reports | `src/report.ts` | 547 | JSON, Markdown, HTML and SARIF renderers with escaping |
+| Reports | `src/report.ts` | 574 | JSON, Markdown, HTML and SARIF renderers with escaping |
 <!-- /gen:arch-modules -->
 
 Agent instructions live in `skills/*/SKILL.md`.
@@ -117,7 +117,7 @@ Agent instructions live in `skills/*/SKILL.md`.
 | Browser mode to network | Pages under test | Files are served on 127.0.0.1; Playwright is optional |
 | MCP client to CLI | JSON-RPC lines on stdin | No socket is opened; unknown tools are rejected |
 | Skills to AI host | Repository text read by the model | Skills instruct treating content as data and asking before actions |
-| Reports to viewers | Report content | HTML escaping, no scripts, no remote assets |
+| Reports to viewers | Report content | HTML escaping, one inline script, no remote assets |
 | Release to npm | Commits and workflow runs | Only a commit on main that passed `ci-gate` is published |
 
 ## Browser mode

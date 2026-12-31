@@ -20,13 +20,17 @@ fieldset label:has(:checked){border-color:var(--accent)}input{accent-color:var(-
 .muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.7rem}.stat b{display:block;font-size:1.5rem}
 .tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+.tablewrap:focus-visible,button:focus-visible,summary:focus-visible,input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.search{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}input[type=search]{flex:1;min-width:12rem;padding:.4rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:var(--card);color:var(--fg)}
+button.copy{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:.4rem;padding:.15rem .5rem;cursor:pointer}
+details.filegroup,details.tablebox{margin:.8rem 0}details.card>summary{cursor:pointer}
 .f th{white-space:nowrap}.sev{font-weight:600}.sev-critical{color:var(--crit)}.sev-high{color:var(--high)}.sev-medium{color:var(--med)}.sev-low{color:var(--low)}.sev-info{color:var(--info)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:.8rem 0}.card h3{margin:.1rem 0 .4rem;font-size:1.05rem}
 .note{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem}
 .ctx{border:1px solid var(--line);border-radius:.4rem;padding:.3rem 0;white-space:normal}.ctx>span{display:flex;gap:.8rem;padding:0 .6rem;white-space:pre-wrap}.ctx i{font-style:normal;color:var(--muted);min-width:3ch;text-align:right}.ctx>.hit{background:var(--hit);font-weight:600}
 .brandline{display:flex;align-items:center;gap:.75rem}.brandline svg{width:2rem;height:2rem;display:block}.logo-mono{display:none}
 dt{font-weight:600;margin-top:.5rem}dd{margin:0}code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.88em;white-space:pre-wrap;overflow-wrap:anywhere}pre{margin:.2rem 0}
-a{color:var(--accent)}a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 body:has(#f-s-critical:not(:checked)) .f.s-critical{display:none}
 body:has(#f-s-high:not(:checked)) .f.s-high{display:none}
 body:has(#f-s-medium:not(:checked)) .f.s-medium{display:none}
@@ -36,7 +40,8 @@ body:has(#f-st-confirmed:not(:checked)) .f.st-confirmed{display:none}
 body:has(#f-st-review-required:not(:checked)) .f.st-review-required{display:none}
 @media print{:root,:root .top{color-scheme:light!important;--bg:#fbfaf8!important;--fg:#1d1b19!important;--muted:#5b564f!important;--card:#fff!important;--line:#d9d4cc!important;--accent:#8a3b12!important;--hit:#fbeee4!important;--crit:#8f1d1d!important;--high:#a1400b!important;--med:#7a5a00!important;--low:#245c3a!important;--info:#33506b!important}
 .logo-color{display:none!important}.logo-mono{display:block!important}
-fieldset,.filter-note{display:none}tr.f.f{display:table-row!important}article.f.f{display:block!important}
+fieldset,.filter-note,.search,button.copy{display:none}tr.f.f{display:table-row!important}details.f.f,article.f.f{display:block!important}
+details>*{display:block!important}details.card>summary,details.filegroup>summary,details.tablebox>summary{display:list-item!important}
 body{font-size:11pt}main,.top>div{max-width:none}.card,tr,.ctx{break-inside:avoid}h2,h3{break-after:avoid}.ctx>.hit{print-color-adjust:exact}}
 </style>
 </head>
@@ -46,16 +51,7 @@ body{font-size:11pt}main,.top>div{max-width:none}.card,tr,.ctx{break-inside:avoi
 <fieldset><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked> Auto</label><label><input type="radio" name="theme" id="t-light"> Light</label><label><input type="radio" name="theme" id="t-dark"> Dark</label><label><input type="radio" name="theme" id="t-mix"> Mix</label></fieldset>
 </div></header>
 <main>
-<p class="muted">Static mode &middot; read-only &middot; 2026-12-30T20:58:17.224Z &middot; rachnasutra 0.21.0</p>
-<h2>How to read this</h2>
-<ul>
-<li><strong>Confirmed</strong> means the tool saw this in the file. Fix it.</li>
-<li><strong>Review required</strong> means a person should check. It may be fine.</li>
-<li>Start with <strong>Fix these first</strong>. The table lists every finding.</li>
-<li>This is a static review. It is not a WCAG certificate and it has no quality score.</li>
-</ul>
-<h2>What this audit did NOT check</h2>
-<p>It did not run a screen reader. It did not judge whether the words are good. It did not open a browser unless you asked for browser mode. Skipped files and timed-out files are listed when that happened. This is not a conformance claim and it is not a score.</p>
+<p class="muted">Static mode &middot; read-only &middot; 2026-12-31T04:09:02.994Z &middot; rachnasutra 0.21.0</p>
 <h2>Summary</h2>
 <div class="grid" role="list">
 <div class="stat" role="listitem"><b>0</b>critical</div>
@@ -67,10 +63,13 @@ body{font-size:11pt}main,.top>div{max-width:none}.card,tr,.ctx{break-inside:avoi
 <div class="stat" role="listitem"><b>0</b>review required</div>
 </div>
 <p>0 finding(s) across 2 scanned file(s). This static review does not certify WCAG conformance and gives no quality score because large areas were not evaluated.</p>
+<p>It did not run a screen reader. It did not judge whether the words are good. It did not open a browser unless you asked for browser mode. This is not a conformance claim and it is not a score.</p>
 <h2>Fix these first</h2>
 <p>No confirmed findings. Review the items marked review-required and complete the manual tests listed under Limitations.</p>
+<h2>Findings</h2>
+<p>No findings from the static rules. This does not mean the UI is accessible or well designed.</p>
 <h2>Coverage</h2>
-<div class="tablewrap"><table><caption class="muted">What was and was not evaluated</caption><thead><tr><th scope="col">Area</th><th scope="col">State</th><th scope="col">Detail</th></tr></thead><tbody>
+<div class="tablewrap" tabindex="0"><table><caption class="muted">What was and was not evaluated</caption><thead><tr><th scope="col">Area</th><th scope="col">State</th><th scope="col">Detail</th></tr></thead><tbody>
 <tr><th scope="row">accessibility (static)</th><td>partial</td><td>Source patterns and measured literal colour contrast only. Keyboard, screen-reader and axe runtime checks were not run.</td></tr>
 <tr><th scope="row">responsive (static)</th><td>partial</td><td>Viewport meta, fixed widths and responsive CSS presence. No viewport was rendered.</td></tr>
 <tr><th scope="row">design system</th><td>partial</td><td>Token inventory from literal CSS values; no Figma, Storybook or component API inspection.</td></tr>
@@ -82,12 +81,22 @@ body{font-size:11pt}main,.top>div{max-width:none}.card,tr,.ctx{break-inside:avoi
 <tr><th scope="row">screen-reader and keyboard testing</th><td>not-run</td><td>Manual testing required.</td></tr>
 <tr><th scope="row">Core Web Vitals (lab and field)</th><td>not-run</td><td>No measurement taken.</td></tr>
 </tbody></table></div>
-<h2>Findings</h2>
-<p>No findings from the static rules. This does not mean the UI is accessible or well designed.</p>
+<h2>What this audit did NOT check</h2>
+<p>It did not run a screen reader. It did not judge whether the words are good. It did not open a browser unless you asked for browser mode. Skipped files and timed-out files are listed when that happened. This is not a conformance claim and it is not a score.</p>
+<details><summary>How to read this</summary>
+
+<ul>
+<li><strong>Confirmed</strong> means the tool saw this in the file. Fix it.</li>
+<li><strong>Review required</strong> means a person should check. It may be fine.</li>
+<li>Start with <strong>Fix these first</strong>. The table lists every finding.</li>
+<li>This is a static review. It is not a WCAG certificate and it has no quality score.</li>
+</ul>
+</details>
 <h2>Limitations</h2>
 <ul><li>Static analysis reads source text only. Nothing was rendered, executed or sent over a network.</li><li>Findings are review aids. Automated checks cannot establish WCAG conformance; manual testing is required.</li><li>CSS frameworks, CSS-in-JS and runtime-injected markup are only partly visible.</li><li>No numeric quality score is given because category coverage is partial.</li></ul>
 <footer><h2>About this report</h2>
-<ul><li>Tool: rachnasutra 0.21.0. Rule set: 64 rules (deb6ed0a). Date: 2026-12-30T20:58:17.224Z.</li><li>Not checked: browser runtime, visual review, screen-reader and keyboard testing, Core Web Vitals (lab and field).</li><li>Checked only in part: accessibility (static), responsive (static), design system, content, performance (static), motion.</li><li>Automated checks cover only a part of WCAG. Manual review is needed.</li></ul></footer>
+<ul><li>Tool: rachnasutra 0.21.0. Rule set: 64 rules (deb6ed0a). Date: 2026-12-31T04:09:02.994Z.</li><li>Not checked: browser runtime, visual review, screen-reader and keyboard testing, Core Web Vitals (lab and field).</li><li>Checked only in part: accessibility (static), responsive (static), design system, content, performance (static), motion.</li><li>Automated checks cover only a part of WCAG. Manual review is needed.</li></ul></footer>
 </main>
+<script>(function(){var q=document.getElementById("q");function apply(){var s=(q&&q.value||"").toLowerCase();document.querySelectorAll("[data-find]").forEach(function(el){var hay=(el.getAttribute("data-find")||"").toLowerCase();el.hidden=Boolean(s)&&hay.indexOf(s)<0;});}if(q)q.addEventListener("input",apply);document.querySelectorAll("[data-copy]").forEach(function(btn){btn.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();var t=btn.getAttribute("data-copy")||"";if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t);else{var i=document.createElement("textarea");i.value=t;document.body.appendChild(i);i.select();document.execCommand("copy");i.remove();}});});})();</script>
 </body>
 </html>

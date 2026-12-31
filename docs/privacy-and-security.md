@@ -16,7 +16,7 @@
 | Malicious repo content steering the agent | skills and CLI treat file text as data; the CLI never executes audited code |
 | Path traversal via config, host or output flags | `safeJoin`, containment checks |
 | Secret leakage into reports | redaction on excerpts and report text |
-| Report XSS | HTML escaping, no inline scripts, no remote assets |
+| Report XSS | HTML escaping, one inline script, no remote assets |
 | Overwriting user edits | conflict detection, backups, `--force` required |
 | Resource exhaustion | file, size and time budgets |
 

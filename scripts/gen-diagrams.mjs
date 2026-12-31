@@ -165,16 +165,16 @@ Svg.prototype.save = function save(name) {
 
 // ---------- 7. report anatomy ----------
 {
-  const s = new Svg(1040, 600, 'Anatomy of an audit report', 'A mock layout of the HTML report with seven numbered parts: how to read, summary tiles, fix these first, coverage, findings table, detail cards and limitations.');
+  const s = new Svg(1040, 600, 'Anatomy of an audit report', 'A mock layout of the HTML report with seven numbered parts: summary tiles, fix these first, grouped findings, coverage, what was not checked, how to read and limitations.');
   s.heading('Anatomy of the HTML report', 'The same sections appear in the Markdown report');
   s.add('<rect x="24" y="80" width="560" height="500" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.6"/>');
   const bars = [
-    [100, 'How to read this', 40, 'blue'],
-    [150, 'Summary tiles', 60, 'plain'],
-    [220, 'Fix these first', 80, 'green'],
-    [310, 'Coverage', 70, 'amber'],
-    [390, 'Findings table', 80, 'brand'],
-    [480, 'Detail cards', 52, 'blue'],
+    [100, 'Summary tiles', 60, 'plain'],
+    [170, 'Fix these first', 80, 'green'],
+    [260, 'Grouped findings', 80, 'brand'],
+    [350, 'Coverage', 70, 'amber'],
+    [430, 'What was not checked', 40, 'blue'],
+    [480, 'How to read this', 40, 'blue'],
     [540, 'Limitations', 28, 'red'],
   ];
   bars.forEach(([y, label, h, tone], i) => {
@@ -183,17 +183,17 @@ Svg.prototype.save = function save(name) {
     s.text(72, y + 24, label, 't');
     if (label === 'Summary tiles') for (let k = 0; k < 7; k++) s.add(`<rect x="${60 + k * 70}" y="${y + 32}" width="60" height="20" rx="5" fill="var(--line)" opacity=".45"/>`);
     if (label === 'Fix these first') { s.rect(60, y + 36, 380, 8, 'var(--line)'); s.rect(60, y + 52, 320, 8, 'var(--line)'); s.rect(60, y + 68, 350, 8, 'var(--line)'); }
-    if (label === 'Findings table') { s.rect(60, y + 36, 480, 8, 'var(--line)'); s.rect(60, y + 52, 480, 8, 'var(--line)'); s.rect(60, y + 68, 480, 8, 'var(--line)'); }
+    if (label === 'Grouped findings') { s.rect(60, y + 36, 480, 8, 'var(--line)'); s.rect(60, y + 52, 480, 8, 'var(--line)'); s.rect(60, y + 68, 480, 8, 'var(--line)'); }
     s.add(`<circle cx="${44 + 8}" cy="${y + 8}" r="12" fill="${stroke}"/>`);
     s.text(52, y + 12.5, String(i + 1), 'n', 'middle');
   });
   const notes = [
-    ['1 How to read this', 'Four plain rules: confirmed vs review required, where to start, what the report is not'],
-    ['2 Summary tiles', 'Counts by severity, plus confirmed and review-required totals'],
-    ['3 Fix these first', 'Up to five confirmed findings, each with file:line and the exact fix'],
+    ['1 Summary tiles', 'Counts by severity, plus confirmed and review-required totals'],
+    ['2 Fix these first', 'Up to five confirmed findings, each with file:line and the exact fix'],
+    ['3 Grouped findings', 'Findings by file, collapsed until opened, with search and copy'],
     ['4 Coverage', 'Evaluated, partial, not-run: nothing unrun is shown as a pass'],
-    ['5 Findings table', 'Every finding: ID, severity, rule, location, status'],
-    ['6 Detail cards', 'Evidence excerpt, WCAG criterion, user impact, fix, how to verify, limits'],
+    ['5 What was not checked', 'Screen reader, wording and browser stay listed as not checked'],
+    ['6 How to read this', 'Four plain rules: confirmed vs review required, where to start, what the report is not'],
     ['7 Limitations', 'Static review only; not a WCAG certificate; no invented score'],
   ];
   notes.forEach(([t, d], i) => {
