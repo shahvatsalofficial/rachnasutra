@@ -4,7 +4,7 @@
 
 An Agent Skill is a folder with a `SKILL.md` file: YAML frontmatter (`name`, `description`) plus instructions that an AI assistant loads when the task matches. RachnaSutra's canonical skills live in `skills/`. Long reference material sits in each skill's `references/` folder so the main file stays short.
 
-The format follows the open Agent Skills specification (https://agentskills.io/specification). Host-specific install locations are listed in [Technical reference](04-technical-reference.md) and the compatibility table.
+The format follows the open Agent Skills specification (https://agentskills.io/specification). Host-specific install locations are listed in [Technical reference](04-technical-reference.md) and the compatibility table. Claude Code can also install the same skills and the local MCP server with `claude plugin marketplace add shahvatsalofficial/rachnasutra` and `claude plugin install rachnasutra@rachnasutra`. `npm run check:plugin` checks those manifests.
 
 ## The 13 skills
 

@@ -96,6 +96,13 @@ npx rachnasutra skills install --host claude --target . --dry-run
 npx rachnasutra skills install --host claude --target .
 ```
 
+Claude Code plugin, from a checkout that has been built with `npm run build`:
+
+```bash
+claude plugin marketplace add shahvatsalofficial/rachnasutra
+claude plugin install rachnasutra@rachnasutra
+```
+
 Then ask your assistant: *"Use rachnasutra-prime to review this project's UI and suggest the most valuable accessible and responsive improvements with source evidence."*
 
 ## Try it on the bundled fixtures

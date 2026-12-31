@@ -1,0 +1,28 @@
+{
+  "name": "rachnasutra",
+  "version": "0.21.0",
+  "description": "Offline UI/UX and accessibility audit skills, plus the local MCP server.",
+  "author": {
+    "name": "Vatsal Shah",
+    "url": "https://shahvatsal.com"
+  },
+  "homepage": "https://shahvatsalofficial.github.io/rachnasutra/",
+  "repository": "https://github.com/shahvatsalofficial/rachnasutra",
+  "license": "Apache-2.0",
+  "skills": [
+    "./skills/rachnasutra-access",
+    "./skills/rachnasutra-adapt",
+    "./skills/rachnasutra-audit",
+    "./skills/rachnasutra-canvas",
+    "./skills/rachnasutra-content",
+    "./skills/rachnasutra-convert",
+    "./skills/rachnasutra-flow",
+    "./skills/rachnasutra-motion",
+    "./skills/rachnasutra-prime",
+    "./skills/rachnasutra-speed",
+    "./skills/rachnasutra-tokens",
+    "./skills/rachnasutra-verify",
+    "./skills/rachnasutra-vision"
+  ],
+  "mcpServers": "./.mcp.json"
+}

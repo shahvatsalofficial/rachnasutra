@@ -188,6 +188,10 @@ It is a warning about code that is actually fine. You can silence one with a com
 
 Open an issue on the [GitHub issues page](https://github.com/shahvatsalofficial/rachnasutra/issues). Say what you ran, what you saw and your Node.js version. Add a tiny code sample. Never paste passwords, keys or private code. More: [troubleshooting](24-troubleshooting.md).
 
+### How do I install the Claude Code plugin?
+
+Add the marketplace with `claude plugin marketplace add shahvatsalofficial/rachnasutra`, then run `claude plugin install rachnasutra@rachnasutra`. That loads the 13 skills and the local MCP server. Build the checkout first with `npm run build` when you install from source. More: [skills](07-skills-and-agents.md).
+
 ### Does it work in VS Code?
 
 Yes. The editor extension runs the same static engine as the command line, including Vue, Svelte and Astro files. It underlines findings, offers a safe fix when one exists, and links the rule page. CI builds a package. The Marketplace listing is not done. More: [CI setup](11-deployment-and-ci.md).

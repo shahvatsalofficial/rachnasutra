@@ -24,6 +24,7 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 | CodeQL, dependency review, audit, zizmor, actionlint, coverage floor | implemented | `.github/workflows/ci.yml`; `ci-gate` needs every pull request job and is the one required check |
 | Dependabot npm auto-merge | implemented | Off until `AUTOMERGE_ENABLED` is `true`. Safe bumps merge after `ci-gate`; workflow pins need the automation GitHub App. |
 | 13 Agent Skills | implemented | structure validated by `verify` |
+| Claude Code plugin | implemented | `.claude-plugin/plugin.json` and `marketplace.json` list the skills and the MCP server. `npm run check:plugin` validates the pinned schemas. Live Claude CLI install runs when that CLI is present |
 | Install / uninstall adapters | implemented | hash-tracked, backup on conflict |
 | Claude Code, Cursor, Codex, Copilot hosts | adapter | not smoke-tested in live hosts |
 | Gemini CLI host | experimental | path unconfirmed |

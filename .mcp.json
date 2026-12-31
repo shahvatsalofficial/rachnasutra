@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "rachnasutra": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/plugin-mcp.mjs"
+      ]
+    }
+  }
+}

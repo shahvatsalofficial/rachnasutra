@@ -1,0 +1,15 @@
+{
+  "name": "rachnasutra",
+  "description": "Offline UI/UX and accessibility audit skills, plus the local MCP server.",
+  "owner": {
+    "name": "Vatsal Shah"
+  },
+  "plugins": [
+    {
+      "name": "rachnasutra",
+      "source": "./",
+      "description": "Offline UI/UX and accessibility audit skills, plus the local MCP server.",
+      "version": "0.21.0"
+    }
+  ]
+}
