@@ -1,7 +1,7 @@
 {
   "version": "0.22.0",
   "date": "2026-12-31",
-  "commit": "78551ef0c0186536ccf8c68e35402889490cdf1d",
+  "commit": "83d686a134ef712bf647c3c3edc297a889dc8cd1",
   "cases": {
     "sha256": "1677357c85f7a3c61b0fda0f49a81deb93c3cc2dc3e1ba79b6020fc878c5b62c",
     "count": 120,
@@ -88,7 +88,7 @@
           "measured": true
         },
         "installBytes": {
-          "value": 2603364,
+          "value": 2605782,
           "source": "npm pack",
           "date": "2026-12-31",
           "measured": true

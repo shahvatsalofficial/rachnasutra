@@ -5,11 +5,11 @@ How RachnaSutra compares with other tools on the same test cases. Every number o
 ## Measured comparison
 
 <!-- gen:compare -->
-Measured on version 0.22.0, 2026-12-31, commit 78551ef0c0186536ccf8c68e35402889490cdf1d, on 120 shared W3C ACT cases from 8 ACT rules. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/comparison.json).
+Measured on version 0.22.0, 2026-12-31, commit 83d686a134ef712bf647c3c3edc297a889dc8cd1, on 120 shared W3C ACT cases from 8 ACT rules. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/comparison.json).
 
 | Tool | Precision | Recall | Reads | Needs a running page | Needs network | Runtime dependencies | Install size | Output formats |
 |---|---|---|---|---|---|---|---|---|
-| RachnaSutra 0.22.0 | 80% | 80% | 25 source file types | no | no | 0 | 2,603,364 bytes | json, md, sarif, html, junit, gitlab, checkstyle, rdjson, csv, summary, pr-comment |
+| RachnaSutra 0.22.0 | 80% | 80% | 25 source file types | no | no | 0 | 2,605,782 bytes | json, md, sarif, html, junit, gitlab, checkstyle, rdjson, csv, summary, pr-comment |
 | axe-core 4.14.1 | 93% | 86% | rendered DOM | yes | no | 0 | 3,437,349 bytes | json |
 | Lighthouse 13.9.1 | 93% | 86% | rendered page | yes | no | 19 | 84,509,560 bytes | json, html, csv |
 | Pa11y 10.0.0 | 58% | 84% | rendered page | yes | no | 9 | 33,234,344 bytes | cli, csv, html, json, tsv |
