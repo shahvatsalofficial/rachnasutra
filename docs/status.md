@@ -21,7 +21,7 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 | Error codes, `--quiet`, `completion` | implemented | `RS-E###` on every error; bash, zsh, fish and PowerShell scripts. No colour or cursor codes are ever printed |
 | Privacy and hostile-file limits | implemented | no network in static mode (tested); per-file time limit; size and total limits; partial scans never pass a gate |
 | CodeQL, dependency review, audit, zizmor, actionlint, coverage floor | implemented | `.github/workflows/ci.yml`; `ci-gate` needs every pull request job and is the one required check |
-| Dependabot npm auto-merge | implemented | Off until `AUTOMERGE_ENABLED` is `true`. Safe bumps merge after `ci-gate`; workflow pins need the automation GitHub App. |
+| Dependabot npm auto-merge | implemented | Off until `AUTOMERGE_ENABLED` is `true`. Safe npm bumps merge after `ci-gate`; Actions, Docker and major updates are merged by hand. |
 | 13 Agent Skills | implemented | structure validated by `verify` |
 | Install / uninstall adapters | implemented | hash-tracked, backup on conflict |
 | Claude Code, Cursor, Codex, Copilot hosts | adapter | not smoke-tested in live hosts |

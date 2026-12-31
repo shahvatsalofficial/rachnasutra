@@ -91,10 +91,19 @@ export async function resolveScope(opts: {
   }
   if (stats.some((s) => !s.stat)) throw new UsageError(`No such path: ${stats.find((s) => !s.stat)?.p}`);
   if (stats.some((s) => s.stat?.isDirectory())) throw new UsageError('Mix of files and folders is not supported. Pass one folder, or files only.');
-  const only = new Set(stats.map((s) => {
-    const rel = toPosix(path.relative(cwd, s.abs));
-    if (!rel || rel.startsWith('..')) throw new UsageError(`File is outside the scan root: ${s.p}`);
-    return rel;
-  }));
-  return { root: cwd, only, partial: true, reason: 'selected files' };
+  // Files under the current folder keep it as the root. Otherwise the root is the files' shared parent.
+  const inside = (dir: string, file: string): boolean => {
+    const rel = path.relative(dir, file);
+    return rel !== '' && rel !== '..' && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel);
+  };
+  let root = cwd;
+  if (!stats.every((s) => inside(cwd, s.abs))) {
+    root = path.dirname(stats[0].abs);
+    while (!stats.every((s) => inside(root, s.abs))) {
+      if (path.dirname(root) === root) throw new UsageError('Files must be on the same drive.');
+      root = path.dirname(root);
+    }
+  }
+  const only = new Set(stats.map((s) => toPosix(path.relative(root, s.abs))));
+  return { root, only, partial: true, reason: 'selected files' };
 }

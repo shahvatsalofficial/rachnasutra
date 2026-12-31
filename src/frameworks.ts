@@ -27,11 +27,11 @@ function keepBoundAlt(text: string): string {
  */
 export function normalizeFramework(text: string, ext: string): string | null {
   if (ext === '.vue') {
-    const noScript = text.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, (block) => block.replace(/[^\r\n]/g, ' '));
+    const noScript = text.replace(/<script\b[^>]*>[\s\S]*?<\/script[^>]*>/gi, (block) => block.replace(/[^\r\n]/g, ' '));
     return keepBoundAlt(noScript);
   }
   if (ext === '.svelte') {
-    const noScript = text.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, (block) => block.replace(/[^\r\n]/g, ' '));
+    const noScript = text.replace(/<script\b[^>]*>[\s\S]*?<\/script[^>]*>/gi, (block) => block.replace(/[^\r\n]/g, ' '));
     return keepBoundAlt(noScript.replace(/\{[#/:][^}]*\}/g, (block) => block.replace(/[^\r\n]/g, ' ')));
   }
   if (ext === '.astro') {

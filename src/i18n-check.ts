@@ -82,7 +82,7 @@ function collectPhysical(text: string, hits: Hit[]): void {
 
 function collectFixedWidth(text: string, hits: Hit[]): void {
   const nodes: number[] = [];
-  for (const match of text.matchAll(/>([^<]+)</g)) {
+  for (const match of text.matchAll(/>([^<>]+)</g)) {
     const raw = match[1] ?? '';
     if (raw.trim().length > LONG_TEXT) nodes.push(match.index + 1);
   }

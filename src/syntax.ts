@@ -103,7 +103,7 @@ const STRINGS_AND_COMMENTS = /'(?:\\.|[^'\\\r\n])*'|"(?:\\.|[^"\\\r\n])*"|`(?:\\
 /** Plain .js files count as markup only when they clearly contain JSX. HTML inside strings does not count. */
 export function looksLikeJsx(source: string): boolean {
   const text = source.replace(STRINGS_AND_COMMENTS, '""');
-  return /(?:\breturn|=>|[(=?:&|])\s*\(?\s*<(?:>|[A-Za-z][\w.:-]*[\s/>])/.test(text) && /<\/[A-Za-z][\w.:-]*>|<\/>|\/>/.test(text);
+  return /(?:\breturn|=>|[(=?:&|])\s*(?:\(\s*)?<(?:>|[A-Za-z][\w.:-]*[\s/>])/.test(text) && /<\/[A-Za-z][\w.:-]*>|<\/>|\/>/.test(text);
 }
 
 /** Code samples in MDX are examples, not the page. */
@@ -114,7 +114,7 @@ export const stripMdxCode = (text: string): string => text.replace(/^[ \t]*(```|
  * shortcut: selectors continued over several lines and mixin calls are read loosely; use the compiled CSS if that matters.
  */
 export function indentedToCss(text: string): string {
-  const lines = text.split(/\r?\n/).map((l) => l.replace(/\/\/.*$/, '').trimEnd());
+  const lines = text.split(/\r?\n/).map((l) => l.split('//')[0].trimEnd());
   const indent = (l: string): number => l.length - l.trimStart().length;
   const open: number[] = [];
   const out = lines.map(() => '');
@@ -135,7 +135,7 @@ export function indentedToCss(text: string): string {
       out[i] = `${lines[i]}{`;
       open.push(depth);
     } else {
-      const decl = /^(\s*)([\w-]+)(?:\s*:\s*|\s+)(.+?);?$/.exec(lines[i]);
+      const decl = /^(\s*)([\w-]+)(?:\s*:\s*|\s+)(\S.*?);?$/.exec(lines[i]);
       out[i] = decl ? `${decl[1]}${decl[2]}: ${decl[3]};` : lines[i];
     }
     last = i;

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { followUps } from '../scripts/after-gate.mjs';
 import { workflows } from '../scripts/check-repo-settings.mjs';
-import { decide, isSafeBump, needsWorkflowToken, reviewDocker, reviewFiles, reviewLock, reviewPackage, reviewWorkflow } from '../scripts/dependabot-automerge.mjs';
+import { decide, isSafeBump, reviewFiles, reviewLock, reviewPackage } from '../scripts/dependabot-automerge.mjs';
 import { read, readJson, section } from '../scripts/lib/check.mjs';
 
 const table = readJson('test/fixtures/automerge/table.json');
@@ -36,21 +36,12 @@ test('package.json and lockfile changes are checked key by key', () => {
   assert.match(reviewFiles({ 'package.json': { before: '{', after: '{}' } }), /could not be read/);
 });
 
-test('workflow and Docker updates follow their own rules', () => {
-  const w = (sha, v) => `steps:\n      - uses: github/codeql-action/init@${sha.repeat(40)} # v${v}\n`;
-  const f = '.github/workflows/codeql.yml';
-  assert.equal(reviewWorkflow(w('a', '4.39.5'), w('b', '4.39.6'), f), null);
-  assert.match(reviewWorkflow(w('a', '4.39.5'), w('b', '5.0.0'), f), /unsafe/);
-  assert.match(reviewWorkflow(w('a', '4.39.5'), 'steps:\n      - run: curl x\n', f), /unexpected/);
-  assert.equal(needsWorkflowToken([f]), true);
-  const input = { ...table[0].input, files: { [f]: { before: w('a', '4.39.5'), after: w('b', '4.39.6') } } };
-  assert.equal(decide(input).action, 'hold');
-  assert.equal(decide({ ...input, appToken: true }).action, 'merge');
+test('GitHub Actions and Docker updates are never auto-merged', () => {
+  for (const f of ['.github/workflows/codeql.yml', 'action/action.yml', 'Dockerfile']) {
+    assert.match(reviewFiles({ [f]: { before: 'a', after: 'b' } }), /merged by hand/);
+    assert.equal(decide({ ...table[0].input, files: { [f]: { before: 'a', after: 'b' } } }).action, 'hold');
+  }
   assert.equal(decide({ ...table[0].input, commits: ['dependabot[bot]', 'someone'] }).action, 'hold');
-  const d = (tag, h) => `FROM node:${tag}@sha256:${h.repeat(64)}\nWORKDIR /app\n`;
-  assert.equal(reviewDocker(d('26-slim', 'a'), d('26-slim', 'b')), null);
-  assert.equal(reviewDocker(d('26.1.0-slim', 'a'), d('26.1.1-slim', 'b')), null);
-  assert.match(reviewDocker(d('26-slim', 'a'), d('27-slim', 'b')), /unsafe/);
 });
 
 test('the auto-merge workflow runs trusted code only', () => {

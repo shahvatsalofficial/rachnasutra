@@ -5,14 +5,11 @@
 // dependency bump, ci-gate passed and main requires ci-gate.
 import { isDeepStrictEqual } from 'node:util';
 import { readFileSync } from 'node:fs';
-import { REQUIRED } from './ci-gate.mjs';
 import { flag, gh, main } from './lib/check.mjs';
 import { api, gateRun, repo } from './lib/github.mjs';
 
 const BOT = 'dependabot[bot]';
 const WORKFLOW = /^(\.github\/workflows\/[^/]+|action\/action)\.ya?ml$/;
-const USES = /^(\s*(?:- )?uses: )([^@\s]+)@([0-9a-f]{40}) # v(\d+\.\d+\.\d+)\s*$/;
-const FROM = /^FROM ([a-z0-9./_-]+):([A-Za-z0-9._-]+)@sha256:([0-9a-f]{64})\s*$/;
 const MARKER = '<!-- rachnasutra-automerge -->';
 
 export function parseSemver(version) {
@@ -28,8 +25,6 @@ export function isSafeBump(from, to, { minor = true } = {}) {
   if (a.minor !== b.minor) return minor && a.major > 0 && b.minor > a.minor;
   return b.patch >= a.patch;
 }
-
-export const needsWorkflowToken = (files) => files.some((f) => WORKFLOW.test(f));
 
 function rangeBump(from, to, opts) {
   const re = /^([\^~]?)(\d+\.\d+\.\d+)$/;
@@ -77,40 +72,6 @@ export function reviewLock(before, after) {
   return null;
 }
 
-function lineReview(before, after, file, check) {
-  const a = before.split('\n');
-  const b = after.split('\n');
-  if (a.length !== b.length) return `${file}: lines added or removed`;
-  for (let i = 0; i < a.length; i++) {
-    if (a[i] === b[i]) continue;
-    const why = check(a[i], b[i]);
-    if (why) return `${file}: ${why}`;
-  }
-  return null;
-}
-
-export function reviewWorkflow(before, after, file) {
-  return lineReview(before, after, file, (x, y) => {
-    const p = USES.exec(x);
-    const n = USES.exec(y);
-    if (!p || !n || p[1] !== n[1] || p[2] !== n[2]) return `unexpected line ${y.trim()}`;
-    return isSafeBump(p[4], n[4]) ? null : `unsafe action bump ${p[4]} -> ${n[4]}`;
-  });
-}
-
-export function reviewDocker(before, after) {
-  return lineReview(before, after, 'Dockerfile', (x, y) => {
-    const p = FROM.exec(x);
-    const n = FROM.exec(y);
-    if (!p || !n || p[1] !== n[1]) return `unexpected line ${y.trim()}`;
-    if (p[2] === n[2]) return null;
-    const t = /^(\d+\.\d+\.\d+)(.*)$/;
-    const a = t.exec(p[2]);
-    const b = t.exec(n[2]);
-    return a && b && a[2] === b[2] && isSafeBump(a[1], b[1], { minor: false }) ? null : `unsafe image change ${p[2]} -> ${n[2]}`;
-  });
-}
-
 export function reviewFiles(files) {
   const names = Object.keys(files ?? {});
   if (!names.length) return 'pull request changes no files';
@@ -121,8 +82,7 @@ export function reviewFiles(files) {
     try {
       if (name === 'package.json') why = reviewPackage(before, after);
       else if (name === 'package-lock.json') why = reviewLock(before, after);
-      else if (WORKFLOW.test(name)) why = reviewWorkflow(before, after, name);
-      else if (name === 'Dockerfile') why = REQUIRED.includes('docker') ? reviewDocker(before, after) : 'Docker build is not in ci-gate';
+      else if (WORKFLOW.test(name) || name === 'Dockerfile') why = `${name}: GitHub Actions and Docker updates are merged by hand`;
       else why = `unexpected file ${name}`;
     } catch {
       why = `${name} could not be read`;
@@ -146,7 +106,6 @@ export function decide(s) {
   if (s.gate?.conclusion !== 'success' || s.gate.head_sha !== s.sha) return hold(`ci-gate is ${s.gate?.conclusion ?? 'missing'}`);
   const why = reviewFiles(s.files);
   if (why) return hold(why);
-  if (needsWorkflowToken(Object.keys(s.files)) && !s.appToken) return hold('workflow updates need the GitHub App token');
   return { action: 'merge', reason: 'safe dependency update' };
 }
 
@@ -159,7 +118,7 @@ function content(file, ref) {
 
 function gather(number) {
   const pr = api(`pulls/${number}`);
-  const s = { author: pr.user?.login, enabled: process.env.AUTOMERGE_ENABLED ?? '', sha: pr.head.sha, appToken: Boolean(process.env.APP_TOKEN), autoMerge: Boolean(pr.auto_merge), state: pr.state };
+  const s = { author: pr.user?.login, enabled: process.env.AUTOMERGE_ENABLED ?? '', sha: pr.head.sha, autoMerge: Boolean(pr.auto_merge), state: pr.state };
   if (s.author !== BOT || s.enabled !== 'true') return s;
   try { s.rules = api('rules/branches/main'); } catch { s.rules = null; }
   if (!requiresGate(s.rules)) return s;
@@ -198,7 +157,6 @@ main(import.meta.url, 'dependabot-automerge', () => {
     if (!d.quiet) flagPr(number, d.reason);
     return [];
   }
-  const env = { ...process.env, GH_TOKEN: process.env.APP_TOKEN || process.env.GH_TOKEN };
-  gh(['pr', 'merge', String(number), '--repo', repo(), '--auto', '--squash', '--match-head-commit', s.sha], { env });
+  gh(['pr', 'merge', String(number), '--repo', repo(), '--auto', '--squash', '--match-head-commit', s.sha]);
   return [];
 });

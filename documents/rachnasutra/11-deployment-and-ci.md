@@ -203,7 +203,7 @@ The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull 
 | `repo-settings.yml` | weekly, manual | never. It reports drift in the job summary |
 | `bench.yml` | weekly, manual | the benchmark cannot run. New numbers open a pull request |
 
-Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates. When `AUTOMERGE_ENABLED` is `true`, a safe Dependabot update is set to auto-merge after `ci-gate` passes. Workflow updates use a GitHub App token. Anything unsafe or failed stays open with the `needs-attention` label. See [Dependency updates](../../CONTRIBUTING.md#dependency-updates).
+Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates. When `AUTOMERGE_ENABLED` is `true`, a safe Dependabot update is set to auto-merge after `ci-gate` passes. GitHub Actions, Docker and major updates are always merged by hand. Anything unsafe or failed stays open with the `needs-attention` label. See [Dependency updates](../../CONTRIBUTING.md#dependency-updates).
 
 ## Release and distribution
 

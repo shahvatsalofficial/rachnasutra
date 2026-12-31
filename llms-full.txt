@@ -413,7 +413,7 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 |---|---|
 | Rules | 64 |
 | Modules in `src` | 51 |
-| Lines of TypeScript | 8,840 |
+| Lines of TypeScript | 8,875 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -455,7 +455,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | CLI | `src/import-config.ts` | 354 | Read local Pa11y, axe and Lighthouse JSON |
 | CLI | `src/index.ts` | 6 | Public Node API |
 | CLI | `src/migrate.ts` | 28 | Add the config schema pointer |
-| CLI | `src/scan-scope.ts` | 100 | Resolve a folder, files, stdin, or local git changed and staged paths |
+| CLI | `src/scan-scope.ts` | 109 | Resolve a folder, files, stdin, or local git changed and staged paths |
 | CLI | `src/setup.ts` | 143 | init and doctor helpers |
 | Engine | `src/aria-data.ts` | 93 | Dated WAI-ARIA 1.2 role and attribute lists |
 | Engine | `src/audit.ts` | 429 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
@@ -475,8 +475,8 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/redact.ts` | 68 | Mask secrets in excerpts and report text |
 | Engine | `src/rule-help.ts` | 86 | Plain-language help for every rule |
 | Engine | `src/rules-pack.ts` | 478 | Rules added after 0.17.0 |
-| Engine | `src/rules.ts` | 1122 | Core rules and the rule catalogue |
-| Engine | `src/syntax.ts` | 199 | Source conversions that keep line numbers, including blanked comments |
+| Engine | `src/rules.ts` | 1127 | Core rules and the rule catalogue |
+| Engine | `src/syntax.ts` | 220 | Source conversions that keep line numbers, including blanked comments |
 | Engine | `src/token-compare.ts` | 226 | Compare a design token file with a project |
 | Engine | `src/tokens.ts` | 41 | Inventory of literal design values |
 | Engine | `src/tw-color.ts` | 36 | Tailwind default palette |
@@ -2011,7 +2011,7 @@ The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull 
 | `repo-settings.yml` | weekly, manual | never. It reports drift in the job summary |
 | `bench.yml` | weekly, manual | the benchmark cannot run. New numbers open a pull request |
 
-Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates. When `AUTOMERGE_ENABLED` is `true`, a safe Dependabot update is set to auto-merge after `ci-gate` passes. Workflow updates use a GitHub App token. Anything unsafe or failed stays open with the `needs-attention` label. See [Dependency updates](../../CONTRIBUTING.md#dependency-updates).
+Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates. When `AUTOMERGE_ENABLED` is `true`, a safe Dependabot update is set to auto-merge after `ci-gate` passes. GitHub Actions, Docker and major updates are always merged by hand. Anything unsafe or failed stays open with the `needs-attention` label. See [Dependency updates](../../CONTRIBUTING.md#dependency-updates).
 
 ## Release and distribution
 
@@ -7161,6 +7161,10 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 What changed for me: the GitHub Action now runs in any project.
 
+- Inline style contrast uses the 3:1 large-text limit. Thanks @ciweilanqiu (#104, fixes #98).
+- Passing files outside the current folder now works.
+- Several patterns that slowed down badly on hostile input are fixed.
+
 - `mcp` answers each JSON-RPC line while stdin stays open. A bad line returns error -32700. The process exits 0 when stdin closes.
 - MCP tools now publish a description, input schema and read-only annotations. Paths stay inside `--root`. A missing folder or a path outside the root returns `isError: true`. `ping` is answered.
 - Comment text is blanked before the rules run, and inert `<template>` content in HTML files is not scanned. Line numbers stay the same. `rachnasutra-disable` comments still work.
@@ -7188,7 +7192,7 @@ What changed for me: the GitHub Action now runs in any project.
 - `npm run bench` re-measures accuracy on pinned W3C ACT cases, with a separate held-out set and an axe-core comparison. Every rule is listed as measured or not measured. Tables and charts are generated from `bench/results.json`, and CI fails when they drift or accuracy falls.
 - CI: `npm run check:delivery` enforces the delivery rules on Windows and Linux. macOS is shown as not tested. Dependency review now warns on pull requests.
 - Security: a full-history secret scan and a licence check run on pull requests, high severity zizmor findings fail, `npm audit` moved to a weekly report, and repository security settings are checked as code.
-- Dependabot: auto-merge now confirms that `main` requires `ci-gate`, checks each changed key, supports workflow and Docker updates, labels held updates `needs-attention` and obeys the `AUTOMERGE_ENABLED` switch.
+- Dependabot: auto-merge now confirms that `main` requires `ci-gate`, checks each changed key, leaves GitHub Actions and Docker updates for a person, labels held updates `needs-attention` and obeys the `AUTOMERGE_ENABLED` switch.
 - Safety net: missing checks on `main` are started, a red `main` opens one issue, a bad bot merge gets a revert pull request, and a monthly repo health issue lists what is waiting.
 - Release: a new version on `main` is tagged, released and published after `ci-gate` passes. `publish.yml` and the docs deploy both check `ci-gate` for the same commit, and the published package is verified.
 - CI: one `ci-gate` job now guards `main`. Browser, Docker, coverage, CodeQL and security checks run on every pull request. Node 20 left the CI matrix. Rulesets are stored in `.github/rulesets/`.

@@ -40,7 +40,7 @@ export function safeJoin(root: string, rel: string): string {
 
 function matchesExclude(rel: string, patterns: string[]): boolean {
   return patterns.some((p) => {
-    const clean = p.replace(/\\/g, '/').replace(/^(?:\.\/|\/)+/, '').replace(/\/+$/, '');
+    const clean = p.replace(/\\/g, '/').replace(/^(?:\.\/|\/)+/, '').replace(/(?<!\/)\/+$/, '');
     if (!clean.includes('*')) return rel === clean || rel.startsWith(`${clean}/`);
     const re = clean.split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[^/]*');
     return new RegExp(`^${re}(?:/|$)`).test(rel);

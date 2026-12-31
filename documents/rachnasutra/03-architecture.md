@@ -11,7 +11,7 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 |---|---|
 | Rules | 64 |
 | Modules in `src` | 51 |
-| Lines of TypeScript | 8,840 |
+| Lines of TypeScript | 8,875 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -53,7 +53,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | CLI | `src/import-config.ts` | 354 | Read local Pa11y, axe and Lighthouse JSON |
 | CLI | `src/index.ts` | 6 | Public Node API |
 | CLI | `src/migrate.ts` | 28 | Add the config schema pointer |
-| CLI | `src/scan-scope.ts` | 100 | Resolve a folder, files, stdin, or local git changed and staged paths |
+| CLI | `src/scan-scope.ts` | 109 | Resolve a folder, files, stdin, or local git changed and staged paths |
 | CLI | `src/setup.ts` | 143 | init and doctor helpers |
 | Engine | `src/aria-data.ts` | 93 | Dated WAI-ARIA 1.2 role and attribute lists |
 | Engine | `src/audit.ts` | 429 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
@@ -73,8 +73,8 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/redact.ts` | 68 | Mask secrets in excerpts and report text |
 | Engine | `src/rule-help.ts` | 86 | Plain-language help for every rule |
 | Engine | `src/rules-pack.ts` | 478 | Rules added after 0.17.0 |
-| Engine | `src/rules.ts` | 1122 | Core rules and the rule catalogue |
-| Engine | `src/syntax.ts` | 199 | Source conversions that keep line numbers, including blanked comments |
+| Engine | `src/rules.ts` | 1127 | Core rules and the rule catalogue |
+| Engine | `src/syntax.ts` | 220 | Source conversions that keep line numbers, including blanked comments |
 | Engine | `src/token-compare.ts` | 226 | Compare a design token file with a project |
 | Engine | `src/tokens.ts` | 41 | Inventory of literal design values |
 | Engine | `src/tw-color.ts` | 36 | Tailwind default palette |

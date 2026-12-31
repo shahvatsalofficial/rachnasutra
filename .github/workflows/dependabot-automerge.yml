@@ -34,20 +34,9 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
-      - name: GitHub App token
-        id: app
-        if: vars.AUTOMATION_APP_CLIENT_ID != '' && vars.AUTOMERGE_ENABLED == 'true'
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-        with:
-          client-id: ${{ vars.AUTOMATION_APP_CLIENT_ID }}
-          private-key: ${{ secrets.AUTOMATION_APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-          permission-workflows: write
       - name: Decide on auto-merge
         env:
           GH_TOKEN: ${{ github.token }}
-          APP_TOKEN: ${{ steps.app.outputs.token }}
           AUTOMERGE_ENABLED: ${{ vars.AUTOMERGE_ENABLED }}
           PR_NUMBER: ${{ inputs.pr }}
         run: node scripts/dependabot-automerge.mjs
