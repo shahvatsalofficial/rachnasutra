@@ -43,7 +43,7 @@ NOTE model-requirement: none for the CLI. Skills use the IDE model. No host has 
 
 # audit broken fixture (summary only)
 RachnaSutra static audit of <project>\fixtures\intentionally-broken-ui
-Scanned 2 file(s). 22 finding(s): 0 critical, 8 high, 8 medium, 5 low, 1 info.
+Scanned 2 file(s). 23 finding(s): 0 critical, 8 high, 8 medium, 5 low, 2 info.
   RS-0001 [high/confirmed] RS-A11Y-001 index.html:11 - Image has no alt attribute
   RS-0002 [high/confirmed] RS-A11Y-003 index.html:5 - Viewport meta disables or limits zoom
   RS-0003 [high/confirmed] RS-A11Y-004 index.html:13 - Button has no accessible name
@@ -66,6 +66,7 @@ Scanned 2 file(s). 22 finding(s): 0 critical, 8 high, 8 medium, 5 low, 1 info.
   RS-0020 [low/review-required] RS-PERF-001 index.html:11 - Image has no explicit width and height
   RS-0021 [low/confirmed] RS-VIS-001 styles.css:4 - Very small text (10px)
   RS-0022 [info/review-required] RS-TRUST-001 index.html:19 - Urgency or scarcity wording needs review
+  RS-0023 [info/review-required] RS-TRUST-001 index.html:19 - Urgency or scarcity wording needs review
 Not evaluated: browser runtime, visual review, screen-reader and keyboard testing, Core Web Vitals (lab and field).
 This is not a WCAG conformance statement.
 exit=0

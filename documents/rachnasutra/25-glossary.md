@@ -5,6 +5,9 @@ Each word in one plain sentence, with an example.
 | Word | Meaning | Example |
 |---|---|---|
 | Accessibility | Making a page usable by people with disabilities | A blind user can buy a ticket |
+| UI | User interface, the screens and controls a person uses | A button and a form are part of the UI |
+| UX | User experience, how easy and clear the product is to use | A confusing checkout is a UX problem |
+| README | The front page of a repository, written for people who just arrived | This project README starts with the install command |
 | WCAG | Web Content Accessibility Guidelines, the main web accessibility standard | This project uses version 2.2, level AA, as a reference |
 | Success criterion | One numbered rule inside WCAG | 1.4.3 Contrast (Minimum) |
 | ARIA | Extra HTML attributes that tell assistive tools what something is | `aria-label="Close"` on an icon button |
@@ -15,8 +18,6 @@ Each word in one plain sentence, with an example.
 | axe | A popular free accessibility checker that runs in a browser | Browser mode can run axe-core |
 | WAVE | Another free accessibility checker, made by WebAIM | You add it to your browser |
 | Lighthouse | A checker from Google built into Chrome | It reports on speed and accessibility |
-| Google Analytics | A Google service that counts visits to a website | The RachnaSutra docs site uses it only after you Accept |
-| Google Tag Manager | A Google tool that loads tags such as Analytics | The docs site uses container GTM-5B9T9DKQ only after you Accept |
 | ACR | Accessibility Conformance Report, a document saying how a product meets a standard | A buyer asks for one; RachnaSutra does not write it for you |
 | VPAT | The common blank form used to write an ACR | Vendors fill it in by hand |
 | Finding | One problem the tool reports | "Image has no alt attribute" at `index.html:11` |
@@ -36,6 +37,7 @@ Each word in one plain sentence, with an example.
 | Vestibular disorder | A balance problem that moving things on screen can make worse | Large sliding animations cause dizziness |
 | Core Web Vitals | Google's measures of loading speed, response and layout stability | Static mode does not measure them |
 | CLI | Command line interface, a tool you run by typing in a terminal | `npx rachnasutra audit .` |
+| MCP | Model Context Protocol, a way for an AI assistant to call local tools | The Claude plugin starts a local MCP server |
 | Node.js | The free program that runs the tool | `node --version` shows yours |
 | npm | The package manager that comes with Node.js | `npx` is part of it |
 | CI | Continuous integration, checks that run by themselves on each change | A GitHub Actions job |

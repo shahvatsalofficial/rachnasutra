@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 export interface I18nFinding {
   rule: string;
   line: number;
+  index: number;
   title: string;
 }
 
@@ -81,7 +82,7 @@ function collectPhysical(text: string, hits: Hit[]): void {
 
 function collectFixedWidth(text: string, hits: Hit[]): void {
   const nodes: number[] = [];
-  for (const match of text.matchAll(/>([^<]+)</g)) {
+  for (const match of text.matchAll(/>([^<>]+)</g)) {
     const raw = match[1] ?? '';
     if (raw.trim().length > LONG_TEXT) nodes.push(match.index + 1);
   }
@@ -154,7 +155,7 @@ export function checkI18n(text: string, file: string): I18nFinding[] {
   collectFixedWidth(text, hits);
   collectAlt(text, hits);
   hits.sort((a, b) => a.index - b.index || a.rule.localeCompare(b.rule));
-  return hits.map((hit) => ({ rule: hit.rule, line: lineAt(text, hit.index), title: hit.title }));
+  return hits.map((hit) => ({ rule: hit.rule, line: lineAt(text, hit.index), index: hit.index, title: hit.title }));
 }
 
 function localePath(name: string): string {

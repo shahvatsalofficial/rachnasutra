@@ -15,7 +15,7 @@
 | `design-system inspect` | token inventory; writes `tokens.md` and `tokens.html` to `./rachnasutra-reports` (`--out`, `--no-report`, `--json`) | yes, unless `--no-report` or `--json` |
 | `tokens --compare <file> [path]` | DTCG or Figma Variables file against colours, spacing and type in code. No network. Writes `tokens-compare.md` and `tokens-compare.html` with a swatch list and contrast pairs. Not a conformance claim | yes, unless `--no-report` or `--json` |
 | `workspaces [path]` | npm, pnpm, yarn and nx package roots from local files | no |
-| `mcp` | JSON-RPC tools on stdin: audit, explain, plan_fixes, verify, tokens. No socket. Live host smoke is not done | no |
+| `mcp` | JSON-RPC tools on stdin: audit, explain, plan_fixes, verify, tokens. `--root` keeps paths inside the workspace. No socket. Live host smoke is not done | no |
 | `docs` | print the bundled handbook path. No network. `--offline` rejects browser mode and `--url` | no |
 | `watch [path]` | re-audit files whose size or mtime changed. `--once` prints and exits. Without `--once` the report is served on 127.0.0.1 only. macOS is not in CI | no |
 | `agents [path]` | print a marked block for CLAUDE.md, AGENTS.md, Copilot instructions and a Cursor rule. `--apply` writes only that block. A live agent session is not run | only with `--apply` |

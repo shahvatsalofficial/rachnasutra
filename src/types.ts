@@ -16,6 +16,11 @@ export type Category =
 export interface Evidence {
   path: string;
   line?: number;
+  /** 1-based start column. */
+  column?: number;
+  endLine?: number;
+  /** 1-based exclusive end column, as SARIF defines it. */
+  endColumn?: number;
   /** Redacted excerpt; never contains secret values. */
   excerpt?: string;
   /** Redacted source lines around `line`, shown in the HTML report. */
@@ -33,6 +38,9 @@ export interface Finding {
   platform: 'web';
   file: string;
   line?: number;
+  column?: number;
+  endLine?: number;
+  endColumn?: number;
   evidence: Evidence[];
   criterion?: string;
   user_impact: string;
@@ -63,7 +71,7 @@ export interface Corpus {
   root: string;
   files: SourceFile[];
   assets: Asset[];
-  skipped: { ignoredDirs: number; tooLarge: number; binary: number; symlinks: number; overBudget: number; excluded: number; unreadable: number };
+  skipped: { ignoredDirs: number; tooLarge: number; binary: number; symlinks: number; overBudget: number; excluded: number; unreadable: number; gitignore: number };
   /** Relative paths of the folders that were not entered. */
   skippedDirs: string[];
   truncated: boolean;
@@ -101,6 +109,8 @@ export interface AuditConfig {
   /** Wall-clock limit for walking the project. */
   timeBudgetMs?: number;
   imageBudgetKb?: number;
+  /** Config preset names. `design-quality` turns on the opt-in design rules. */
+  extends?: string | string[];
 }
 
 export interface AuditResult {

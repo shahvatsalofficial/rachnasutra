@@ -1,0 +1,104 @@
+{
+  "gaps": [
+    {
+      "id": "static-only",
+      "missing": "Static analysis does not render pages, run scripts or measure Core Web Vitals.",
+      "why": "The default audit reads source text so it stays fast, offline and repeatable.",
+      "workaround": "Run `rachnasutra audit --mode browser` with Playwright installed.",
+      "planned": "no",
+      "source": "README.md",
+      "quote": "Static analysis reads source text. It does not render pages, run scripts, or measure Core Web Vitals.",
+      "issue": "https://github.com/shahvatsalofficial/rachnasutra/issues/94"
+    },
+    {
+      "id": "no-conformance",
+      "missing": "Findings are not a WCAG conformance statement.",
+      "why": "Automated checks cover only part of WCAG.",
+      "workaround": "Test with a keyboard and a screen reader, and use `rachnasutra acr` for a draft report.",
+      "planned": "no",
+      "source": "README.md",
+      "quote": "Automated findings are review aids, **not** a WCAG conformance statement. Manual testing with keyboard and screen readers is still required.",
+      "issue": "https://github.com/shahvatsalofficial/rachnasutra/issues/95"
+    },
+    {
+      "id": "no-score",
+      "missing": "There is no numeric quality score.",
+      "why": "Most categories are only partly covered, so a score would mislead.",
+      "workaround": "Read the coverage table in each report.",
+      "planned": "no",
+      "source": "README.md",
+      "quote": "No numeric quality score is produced, because most categories are only partly covered. Coverage is shown instead.",
+      "issue": "https://github.com/shahvatsalofficial/rachnasutra/issues/96"
+    },
+    {
+      "id": "partial-styling",
+      "missing": "CSS frameworks, CSS-in-JS and runtime-injected markup are only partly visible.",
+      "why": "Values built at runtime are not in the source text.",
+      "workaround": "Use browser mode on the running site.",
+      "planned": "yes",
+      "source": "README.md",
+      "quote": "CSS frameworks, CSS-in-JS and runtime-injected markup are only partly visible.",
+      "issue": "https://github.com/shahvatsalofficial/rachnasutra/issues/97"
+    },
+    {
+      "id": "literal-contrast",
+      "missing": "Contrast is measured only for literal colour pairs.",
+      "why": "The CSS cascade, gradients and images need a rendered page.",
+      "workaround": "Use browser mode, which runs axe-core contrast checks.",
+      "planned": "yes",
+      "source": "ROADMAP.md",
+      "quote": "Contrast is measured only for literal colour pairs.",
+      "issue": "https://github.com/shahvatsalofficial/rachnasutra/issues/98"
+    },
+    {
+      "id": "host-smoke",
+      "missing": "Host adapters have not been smoke tested in live AI hosts.",
+      "why": "Each host needs a manual or recorded live session.",
+      "workaround": "Follow the protocol in documents/rachnasutra/17-host-smoke-tests.md.",
+      "planned": "yes",
+      "source": "ROADMAP.md",
+      "quote": "Live smoke tests of each host adapter have not been run.",
+      "issue": "https://github.com/shahvatsalofficial/rachnasutra/issues/99"
+    },
+    {
+      "id": "framework-parsing",
+      "missing": "Angular, Solid and Qwik templates use the general scan.",
+      "why": "No dedicated rewrite exists for those frameworks yet.",
+      "workaround": "Check the rendered output with browser mode.",
+      "planned": "yes",
+      "source": "ROADMAP.md",
+      "quote": "Angular, Solid and Qwik templates are read with the general JSX or HTML scan.",
+      "issue": "https://github.com/shahvatsalofficial/rachnasutra/issues/100"
+    },
+    {
+      "id": "playwright-needed",
+      "missing": "Browser mode needs a separate Playwright install.",
+      "why": "The package keeps zero runtime dependencies.",
+      "workaround": "Install Playwright in the project before using browser mode.",
+      "planned": "no",
+      "source": "docs/status.md",
+      "quote": "Browser mode needs Playwright, which is not installed with the package.",
+      "issue": "https://github.com/shahvatsalofficial/rachnasutra/issues/101"
+    },
+    {
+      "id": "mcp-batch",
+      "missing": "Live MCP use inside an AI host has not been tested.",
+      "why": "The handler answers each line and the tools have schemas, but no recorded host session exists yet.",
+      "workaround": "Use the CLI commands directly from an agent.",
+      "planned": "yes",
+      "source": "docs/status.md",
+      "quote": "MCP tools publish a description, input schema and read-only annotations. Paths stay inside `--root`. `plan_fixes` and `tokens` use the CLI functions. `ping` is answered. Live host smoke is not done.",
+      "issue": "https://github.com/shahvatsalofficial/rachnasutra/issues/102"
+    },
+    {
+      "id": "macos",
+      "missing": "macOS is not tested in CI.",
+      "why": "CI runs on Windows and Linux.",
+      "workaround": "Use Windows or Linux, or the Docker image.",
+      "planned": "no",
+      "source": "docs/status.md",
+      "quote": "macOS is not tested in CI.",
+      "issue": "https://github.com/shahvatsalofficial/rachnasutra/issues/103"
+    }
+  ]
+}

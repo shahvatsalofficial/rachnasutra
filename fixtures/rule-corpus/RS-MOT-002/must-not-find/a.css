@@ -1,0 +1,2 @@
+.spin { animation-iteration-count: infinite; }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }

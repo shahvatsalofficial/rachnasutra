@@ -1,4 +1,4 @@
-// HTML report: themes, filters, code context and print, with no script.
+// HTML report: themes, filters, code context and print. Search and copy use one inline script.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, writeFile } from 'node:fs/promises';
@@ -14,7 +14,7 @@ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = (n) => mkdtemp(path.join(tmpdir(), `rachnasutra-${n}-`));
 const SECRET = 'Zq8vN3kLp0Xs7RtY';
 
-test('HTML report has four themes, working filter hooks, print rules and no script', async () => {
+test('HTML report has four themes, working filter hooks, print rules and one inline script', async () => {
   const res = await runAudit(path.join(REPO, 'fixtures', 'intentionally-broken-ui'));
   const html = renderHtml(res);
   for (const id of ['t-auto', 't-light', 't-dark', 't-mix']) assert.ok(html.includes(`id="${id}"`), id);
@@ -29,7 +29,8 @@ test('HTML report has four themes, working filter hooks, print rules and no scri
   assert.match(html, /tr\.f\.f\{display:table-row!important\}/);
   assert.equal((html.match(/<h1>/g) ?? []).length, 1);
   assert.equal((renderTokensHtml(res.tokens).match(/<h1>/g) ?? []).length, 1);
-  assert.ok(!html.includes('<script'));
+  assert.equal((html.match(/<script/g) ?? []).length, 1);
+  assert.ok(!/<script[^>]+src=/.test(html));
 });
 
 test('code context marks the finding line, escapes and redacts neighbours', async () => {

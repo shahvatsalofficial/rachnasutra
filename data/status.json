@@ -1,0 +1,9 @@
+{
+  "what": "Offline UI/UX audit and accessibility audit for front-end code",
+  "who": "Front-end developers, designers who read reports, and teams that want a CI gate",
+  "offline": "Yes. A static audit reads local files and makes no network call.",
+  "author": "Vatsal Shah",
+  "lastRelease": "0.20.0",
+  "lastReleaseDate": "2026-12-14",
+  "listingDescription": "Offline UI/UX and accessibility audit for front-end code. No API key."
+}

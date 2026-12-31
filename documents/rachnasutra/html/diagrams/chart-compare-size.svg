@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 282" width="1040" height="282" role="img" aria-labelledby="t d">
+<title id="t">Install size of each tool</title>
+<desc id="d">RachnaSutra 1.6 MB, axe-core 3.4 MB, Lighthouse 84.5 MB, Pa11y 33.2 MB</desc>
+<style>
+:root{--bg:#fbfaf7;--card:#ffffff;--fg:#1c1a17;--muted:#5b564f;--line:#bdb5a8;--brand:#8a3b12;--brand2:#f8e6da;--blue:#0b5cad;--blue2:#e4eefa;--green:#1d6b3f;--green2:#e2f3e9;--amber:#7a5200;--amber2:#fbf0d0;--red:#9a1f1f;--red2:#fbe4e4;--grid:#e7e2d8}
+@media (prefers-color-scheme:dark){:root{--bg:#12100e;--card:#1b1815;--fg:#f2eee7;--muted:#bdb5a8;--line:#575045;--brand:#f0a070;--brand2:#3a2417;--blue:#8fc0f0;--blue2:#14283d;--green:#8fd6a8;--green2:#16301f;--amber:#f0d070;--amber2:#33290d;--red:#ff9a9a;--red2:#3b1717;--grid:#2c2822}}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;fill:var(--fg)}
+.h{font-size:22px;font-weight:700}.t{font-size:15px;font-weight:700}.s{font-size:12.5px;fill:var(--muted)}.m{font-family:ui-monospace,Consolas,"Liberation Mono",monospace;font-size:12.5px}
+.n{font-size:12px;font-weight:700;fill:#fff}.ax{font-size:12px;fill:var(--muted)}.lbl{font-size:12px;font-weight:600;fill:var(--muted)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<rect width="1040" height="282" fill="var(--bg)"/>
+<text x="24" y="36" class="h" text-anchor="start">Install size in MB</text>
+<text x="24" y="58" class="s" text-anchor="start">Measured on version 0.21.0, 2026-12-30. Generated from bench/comparison.json.</text>
+<line x1="224" y1="90" x2="224" y2="238" stroke="var(--grid)" stroke-width="1" />
+<text x="224" y="256" class="ax" text-anchor="middle">0</text>
+<line x1="409.5333333333333" y1="90" x2="409.5333333333333" y2="238" stroke="var(--grid)" stroke-width="1" />
+<text x="409.5333333333333" y="256" class="ax" text-anchor="middle">23</text>
+<line x1="587" y1="90" x2="587" y2="238" stroke="var(--grid)" stroke-width="1" />
+<text x="587" y="256" class="ax" text-anchor="middle">45</text>
+<line x1="772.5333333333333" y1="90" x2="772.5333333333333" y2="238" stroke="var(--grid)" stroke-width="1" />
+<text x="772.5333333333333" y="256" class="ax" text-anchor="middle">68</text>
+<line x1="950" y1="90" x2="950" y2="238" stroke="var(--grid)" stroke-width="1" />
+<text x="950" y="256" class="ax" text-anchor="middle">90</text>
+<rect x="24" y="70" width="14" height="14" rx="3" fill="var(--brand)"/>
+<text x="44" y="82" class="ax" text-anchor="start">Megabytes</text>
+<text x="24" y="118" class="s" text-anchor="start">RachnaSutra 0.21.0</text>
+<rect x="224" y="100" width="12.906666666666666" height="13" rx="3" fill="var(--brand)"/>
+<text x="244.90666666666667" y="112" class="ax" text-anchor="start">2</text>
+<text x="24" y="156" class="s" text-anchor="start">axe-core 4.14.1</text>
+<rect x="224" y="138" width="27.426666666666666" height="13" rx="3" fill="var(--brand)"/>
+<text x="259.4266666666667" y="150" class="ax" text-anchor="start">3</text>
+<text x="24" y="194" class="s" text-anchor="start">Lighthouse 13.9.1</text>
+<rect x="224" y="176" width="681.6333333333333" height="13" rx="3" fill="var(--brand)"/>
+<text x="913.6333333333333" y="188" class="ax" text-anchor="start">85</text>
+<text x="24" y="232" class="s" text-anchor="start">Pa11y 10.0.0</text>
+<rect x="224" y="214" width="267.8133333333334" height="13" rx="3" fill="var(--brand)"/>
+<text x="499.8133333333334" y="226" class="ax" text-anchor="start">33</text>
+</svg>

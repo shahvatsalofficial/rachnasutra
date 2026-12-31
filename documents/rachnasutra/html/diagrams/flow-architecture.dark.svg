@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 492" width="360" height="492" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif">
+<title id="t">What runs offline and what leaves the machine</title>
+<desc id="d">The audit, reports and skills stay on your machine. Only installing the package and optional browser mode on a remote address use the network.</desc>
+<rect width="360" height="492" fill="#12100e"/>
+<text x="16" y="40" font-size="17" font-weight="700" fill="#f2eee7">What runs offline and what</text>
+<text x="16" y="60" font-size="17" font-weight="700" fill="#f2eee7">leaves the machine</text>
+<rect x="12" y="76" width="336" height="56" rx="10" fill="#1b1815" stroke="#f0a070" stroke-width="1.5"/>
+<text x="36" y="101" font-size="14" font-weight="700" text-anchor="middle" fill="#f0a070">1</text>
+<text x="58" y="101" font-size="14" fill="#f2eee7">Install the package from npm: uses</text>
+<text x="58" y="119" font-size="14" fill="#f2eee7">the network</text>
+<line x1="36" y1="132" x2="36" y2="146" stroke="#bdb5a8" stroke-width="2"/>
+<rect x="12" y="146" width="336" height="38" rx="10" fill="#1b1815" stroke="#f0a070" stroke-width="1.5"/>
+<text x="36" y="171" font-size="14" font-weight="700" text-anchor="middle" fill="#f0a070">2</text>
+<text x="58" y="171" font-size="14" fill="#f2eee7">rachnasutra audit: offline</text>
+<line x1="36" y1="184" x2="36" y2="198" stroke="#bdb5a8" stroke-width="2"/>
+<rect x="12" y="198" width="336" height="38" rx="10" fill="#1b1815" stroke="#f0a070" stroke-width="1.5"/>
+<text x="36" y="223" font-size="14" font-weight="700" text-anchor="middle" fill="#f0a070">3</text>
+<text x="58" y="223" font-size="14" fill="#f2eee7">Reports written to disk: offline</text>
+<line x1="36" y1="236" x2="36" y2="250" stroke="#bdb5a8" stroke-width="2"/>
+<rect x="12" y="250" width="336" height="72" rx="10" fill="#1b1815" stroke="#f0a070" stroke-width="1.5"/>
+<text x="36" y="275" font-size="14" font-weight="700" text-anchor="middle" fill="#f0a070">4</text>
+<text x="58" y="275" font-size="14" fill="#f2eee7">Agent skills in your project:</text>
+<text x="58" y="293" font-size="14" fill="#f2eee7">offline</text>
+<text x="58" y="309" font-size="12" fill="#bdb5a8">after step 2</text>
+<line x1="36" y1="322" x2="36" y2="336" stroke="#bdb5a8" stroke-width="2"/>
+<rect x="12" y="336" width="336" height="72" rx="10" fill="#1b1815" stroke="#f0a070" stroke-width="1.5"/>
+<text x="36" y="361" font-size="14" font-weight="700" text-anchor="middle" fill="#f0a070">5</text>
+<text x="58" y="361" font-size="14" fill="#f2eee7">Optional browser mode on local</text>
+<text x="58" y="379" font-size="14" fill="#f2eee7">files: 127.0.0.1</text>
+<text x="58" y="395" font-size="12" fill="#bdb5a8">after step 2</text>
+<line x1="36" y1="408" x2="36" y2="422" stroke="#bdb5a8" stroke-width="2"/>
+<rect x="12" y="422" width="336" height="56" rx="10" fill="#1b1815" stroke="#f0a070" stroke-width="1.5"/>
+<text x="36" y="447" font-size="14" font-weight="700" text-anchor="middle" fill="#f0a070">6</text>
+<text x="58" y="447" font-size="14" fill="#f2eee7">Browser mode with --url: opens the</text>
+<text x="58" y="465" font-size="14" fill="#f2eee7">address you give</text>
+</svg>

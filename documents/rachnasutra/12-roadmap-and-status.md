@@ -10,11 +10,11 @@
 | planned | No code yet |
 | not-available | The CLI states it is unavailable and exits with code 3 |
 
-## Capability status (0.20.0)
+## Capability status (0.21.0)
 
 | Area | Status | Notes |
 |---|---|---|
-| Static audit CLI, 53 rules | implemented | Tests and fixtures. Includes the 0.18.0 pack (marquee, blink, autofocus, new window, table headers, nested controls, image inputs, aria-hidden, dead links, select, fieldset, accesskey, extra h1, justify, point sizes, blocking scripts, data-URI images, fixed viewport width, infinite animation, file-name alt) |
+| Static audit CLI, 71 rules | implemented | Tests and fixtures. Includes the 0.18.0 pack (marquee, blink, autofocus, new window, table headers, nested controls, image inputs, aria-hidden, dead links, select, fieldset, accesskey, extra h1, justify, point sizes, blocking scripts, data-URI images, fixed viewport width, infinite animation, file-name alt) |
 | Measured colour contrast | implemented | Literal values only |
 | JSON, Markdown, HTML, SARIF reports | implemented | Escaping tested |
 | SARIF rule tags and help links | implemented | [Deployment and CI](11-deployment-and-ci.md) |
@@ -36,7 +36,7 @@
 | Container image | implemented | `Dockerfile`, static CLI, no browser. Built on GitHub Actions Ubuntu. Not built on the maintainer PC |
 | API or local-model provider modes | planned | Skills use the host model today |
 | Report viewer dashboard | partial | One HTML report per run, plus `history` counts |
-| Rule examples and per-rule tests | implemented | 53 rules, one failing and one passing case each |
+| Rule examples and per-rule tests | implemented | 71 rules, one failing and one passing case each |
 | `fix`, baseline gate, disable comments with reasons, privacy modes | implemented | see [User guide](05-user-guide.md) |
 | `acr` draft conformance table | implemented | Markdown and HTML. Not a conformance claim. See [Deployment and CI](11-deployment-and-ci.md) |
 | Error codes, `--quiet`, shell completion | implemented | [Errors, exit codes and output modes](22-errors-and-exit-codes.md) |
@@ -46,7 +46,7 @@
 | Planted benchmark corpus | implemented | Three pages. Live compare on 2026-12-14. Not the ACT score. See [Validation and benchmarks](16-validation-and-benchmarks.md) |
 | Dockerfile | implemented | Static CLI only |
 | Gujarati README | implemented | `README.gu.md` |
-| ACT, axe-core and real-world validation | implemented | see [Validation and benchmarks](16-validation-and-benchmarks.md) |
+| ACT, axe-core and real-world validation | implemented | `npm run bench` re-measures seen and held-out ACT cases; see [Validation and benchmarks](16-validation-and-benchmarks.md) |
 | Live host smoke tests | not done | protocol in [Host smoke tests](17-host-smoke-tests.md) |
 | Blind re-test on new repositories | planned | |
 
@@ -54,7 +54,7 @@
 
 ### Next: rule depth and confidence
 
-1. Maturity label and published precision and recall for every rule.
+1. Maturity label for every rule. Precision and recall are published for each rule with an ACT match.
 2. Explain pages for every rule.
 3. A programmatic Node API and a semver policy for output.
 
@@ -90,7 +90,7 @@ Semantic versioning. The report `schemaVersion` changes independently. Rule addi
 
 | Gap | Impact | Plan |
 |---|---|---|
-| Cross-platform results | Windows and Linux with Node 20, 22, 24 and 26 run in the blocking CI matrix. macOS is not run: GitHub cancels the job before a runner starts | Do not claim a macOS result |
+| Cross-platform results | Windows and Linux with Node 22, 24 and 26 run in the blocking CI matrix. macOS is not run: GitHub cancels the job before a runner starts | Do not claim a macOS result |
 | Spec folders (`packages/`, `workflows/`, `rules/`, `adapters/`) not created | None functionally; avoids empty modules | Split when browser module lands |
 | Social preview image must be uploaded in the GitHub UI | Link previews show the default image until then | `assets/social-preview.png` is ready to upload |
 | Host adapters unverified live | Install may need path tweaks for some hosts | Live smoke tests |

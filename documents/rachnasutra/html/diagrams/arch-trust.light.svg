@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 420" width="1040" height="420" role="img" aria-labelledby="t d">
+<title id="t">Trust boundaries</title>
+<desc id="d">Untrusted project files enter the CLI as data. Reports are escaped before viewers see them. Browser mode stays on 127.0.0.1. The release pipeline is separate and gated.</desc>
+<style>
+:root{--bg:#fbfaf7;--card:#ffffff;--fg:#1c1a17;--muted:#5b564f;--line:#bdb5a8;--brand:#8a3b12;--brand2:#f8e6da;--blue:#0b5cad;--blue2:#e4eefa;--green:#1d6b3f;--green2:#e2f3e9;--amber:#7a5200;--amber2:#fbf0d0;--red:#9a1f1f;--red2:#fbe4e4;--grid:#e7e2d8}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;fill:var(--fg)}
+.h{font-size:22px;font-weight:700}.t{font-size:15px;font-weight:700}.s{font-size:12.5px;fill:var(--muted)}.m{font-family:ui-monospace,Consolas,"Liberation Mono",monospace;font-size:12.5px}
+.n{font-size:12px;font-weight:700;fill:#fff}.ax{font-size:12px;fill:var(--muted)}.lbl{font-size:12px;font-weight:600;fill:var(--muted)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<rect width="1040" height="420" fill="var(--bg)"/>
+<text x="24" y="36" class="h" text-anchor="start">Trust boundaries</text>
+<text x="24" y="58" class="s" text-anchor="start">Each dashed line is a boundary with a control</text>
+<rect x="24" y="110" width="200" height="100" rx="12" fill="var(--red2)" stroke="var(--red)" stroke-width="1.6"/>
+<text x="124" y="146" class="t" text-anchor="middle">Project files</text>
+<text x="124" y="165" class="s" text-anchor="middle">text and names</text>
+<text x="124" y="184" class="s" text-anchor="middle">never executed</text>
+<line x1="254" y1="90" x2="254" y2="230" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M224 160 L284 160" fill="none" stroke="var(--muted)" stroke-width="1.8"  marker-end="url(#ah)"/>
+<rect x="284" y="110" width="200" height="100" rx="12" fill="var(--brand2)" stroke="var(--brand)" stroke-width="1.6"/>
+<text x="384" y="146" class="t" text-anchor="middle">CLI</text>
+<text x="384" y="165" class="s" text-anchor="middle">bounded reads</text>
+<text x="384" y="184" class="s" text-anchor="middle">contained writes</text>
+<line x1="514" y1="90" x2="514" y2="230" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M484 160 L544 160" fill="none" stroke="var(--muted)" stroke-width="1.8"  marker-end="url(#ah)"/>
+<rect x="544" y="110" width="200" height="100" rx="12" fill="var(--green2)" stroke="var(--green)" stroke-width="1.6"/>
+<text x="644" y="146" class="t" text-anchor="middle">Reports</text>
+<text x="644" y="165" class="s" text-anchor="middle">secrets masked</text>
+<text x="644" y="184" class="s" text-anchor="middle">HTML escaped</text>
+<line x1="774" y1="90" x2="774" y2="230" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M744 160 L804 160" fill="none" stroke="var(--muted)" stroke-width="1.8"  marker-end="url(#ah)"/>
+<rect x="804" y="110" width="200" height="100" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="1.6"/>
+<text x="904" y="146" class="t" text-anchor="middle">People and CI</text>
+<text x="904" y="165" class="s" text-anchor="middle">review findings</text>
+<text x="904" y="184" class="s" text-anchor="middle">gate on exit code</text>
+<rect x="24" y="270" width="480" height="100" rx="12" fill="var(--blue2)" stroke="var(--blue)" stroke-width="1.6"/>
+<text x="264" y="306" class="t" text-anchor="middle">Browser mode</text>
+<text x="264" y="325" class="s" text-anchor="middle">opt-in, serves files on 127.0.0.1</text>
+<text x="264" y="344" class="s" text-anchor="middle">Playwright is not a runtime dependency</text>
+<rect x="536" y="270" width="480" height="100" rx="12" fill="var(--amber2)" stroke="var(--amber)" stroke-width="1.6"/>
+<text x="776" y="306" class="t" text-anchor="middle">Release</text>
+<text x="776" y="325" class="s" text-anchor="middle">only from main after ci-gate</text>
+<text x="776" y="344" class="s" text-anchor="middle">npm trusted publishing</text>
+</svg>

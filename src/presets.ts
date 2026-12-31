@@ -13,6 +13,7 @@ export const PRESETS: Record<string, PresetConfig> = {
   'wcag22-aa': { failOn: 'high', rules: ['RS-A11Y-001', 'RS-A11Y-013'] },
   'mobile-first': { failOn: 'medium', rules: ['RS-RESP-001', 'RS-A11Y-003'] },
   strict: { failOn: 'low', rules: ['RS-A11Y-001', 'RS-RESP-001'] },
+  'design-quality': { failOn: 'high', rules: ['RS-DQ-004', 'RS-DQ-005', 'RS-DQ-006', 'RS-DQ-007', 'RS-DQ-008', 'RS-DQ-009', 'RS-DQ-010'] },
 };
 
 export interface UserConfig {
@@ -73,10 +74,10 @@ export function mapComponent(name: string, map: Record<string, string>): string 
 /** Resolve var(--name) and var(--name, fallback), including one level of nesting. */
 export function resolveVars(css: string): { name: string; value: string; resolved: string }[] {
   const defined = new Map<string, string>();
-  for (const m of css.matchAll(/(--[a-zA-Z0-9-]+)\s*:\s*([^;}{]+)/g)) defined.set(m[1], m[2].trim());
+  for (const m of css.matchAll(/(--[a-zA-Z0-9-]{1,100})\s*:\s*([^;}{]{1,400})/g)) defined.set(m[1], m[2].trim());
   const out: { name: string; value: string; resolved: string }[] = [];
   const resolve = (raw: string, depth = 0): string => {
-    const call = raw.match(/^var\(\s*(--[a-zA-Z0-9-]+)\s*(?:,\s*([^)]+))?\)\s*$/);
+    const call = raw.match(/^var\(\s*(--[a-zA-Z0-9-]{1,100})\s*(?:,\s*([^)]{1,400}))?\)\s*$/);
     if (!call || depth > 4) return raw.trim();
     const known = defined.get(call[1]);
     if (known) return resolve(known, depth + 1);

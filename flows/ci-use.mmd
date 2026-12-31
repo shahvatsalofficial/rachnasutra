@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: CI use and what blocks a merge
+  accDescr: The CI command blocks a merge on findings at or above the threshold or when the scan is incomplete.
+  A["Pull request runs rachnasutra ci"] --> B["Exit code 0: merge can proceed"]
+  A --> C["Exit code 1: findings at or above the threshold block the merge"]
+  A --> D["Exit code 5: an error or a partial scan blocks the merge"]
+  C --> E["Fix the findings or accept old ones with rachnasutra baseline"]
+  D --> F["Scope the path or raise the limits"]

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RachnaSutra AI audit report</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2264%22%20height%3D%2264%22%20role%3D%22img%22%20aria-labelledby%3D%22t%22%3E%3Ctitle%20id%3D%22t%22%3ERachnaSutra%20AI%3C%2Ftitle%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fv%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%2264%22%20y2%3D%2264%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238A3B12%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23C2571A%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url(%23fv)%22%2F%3E%3Cpath%20d%3D%22M21%2048V17h13.5a9%209%200%200%201%200%2018H21%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M34%2036c5%202%206%209%2011%2012%22%20fill%3D%22none%22%20stroke%3D%22%23F6C9A8%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E%0A">
 <style>
 :root{color-scheme:light;--bg:#fbfaf8;--fg:#1d1b19;--muted:#5b564f;--card:#fff;--line:#d9d4cc;--accent:#8a3b12;--hit:#fbeee4;--crit:#8f1d1d;--high:#a1400b;--med:#7a5a00;--low:#245c3a;--info:#33506b}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141210;--fg:#f2eee8;--muted:#b8b0a5;--card:#1d1a17;--line:#3a352f;--accent:#f0a070;--hit:#3a2a1f;--crit:#ff9a9a;--high:#ffb27a;--med:#f0d070;--low:#8fd6a8;--info:#9cc4e8}}
@@ -19,12 +20,17 @@ fieldset label:has(:checked){border-color:var(--accent)}input{accent-color:var(-
 .muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.7rem}.stat b{display:block;font-size:1.5rem}
 .tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+.tablewrap:focus-visible,button:focus-visible,summary:focus-visible,input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.search{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}input[type=search]{flex:1;min-width:12rem;padding:.4rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:var(--card);color:var(--fg)}
+button.copy{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:.4rem;padding:.15rem .5rem;cursor:pointer}
+details.filegroup,details.tablebox{margin:.8rem 0}details.card>summary{cursor:pointer}
 .f th{white-space:nowrap}.sev{font-weight:600}.sev-critical{color:var(--crit)}.sev-high{color:var(--high)}.sev-medium{color:var(--med)}.sev-low{color:var(--low)}.sev-info{color:var(--info)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:.8rem 0}.card h3{margin:.1rem 0 .4rem;font-size:1.05rem}
 .note{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem}
 .ctx{border:1px solid var(--line);border-radius:.4rem;padding:.3rem 0;white-space:normal}.ctx>span{display:flex;gap:.8rem;padding:0 .6rem;white-space:pre-wrap}.ctx i{font-style:normal;color:var(--muted);min-width:3ch;text-align:right}.ctx>.hit{background:var(--hit);font-weight:600}
+.brandline{display:flex;align-items:center;gap:.75rem}.brandline svg{width:2rem;height:2rem;display:block}.logo-mono{display:none}
 dt{font-weight:600;margin-top:.5rem}dd{margin:0}code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.88em;white-space:pre-wrap;overflow-wrap:anywhere}pre{margin:.2rem 0}
-a{color:var(--accent)}a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 body:has(#f-s-critical:not(:checked)) .f.s-critical{display:none}
 body:has(#f-s-high:not(:checked)) .f.s-high{display:none}
 body:has(#f-s-medium:not(:checked)) .f.s-medium{display:none}
@@ -33,39 +39,349 @@ body:has(#f-s-info:not(:checked)) .f.s-info{display:none}
 body:has(#f-st-confirmed:not(:checked)) .f.st-confirmed{display:none}
 body:has(#f-st-review-required:not(:checked)) .f.st-review-required{display:none}
 @media print{:root,:root .top{color-scheme:light!important;--bg:#fbfaf8!important;--fg:#1d1b19!important;--muted:#5b564f!important;--card:#fff!important;--line:#d9d4cc!important;--accent:#8a3b12!important;--hit:#fbeee4!important;--crit:#8f1d1d!important;--high:#a1400b!important;--med:#7a5a00!important;--low:#245c3a!important;--info:#33506b!important}
-fieldset,.filter-note{display:none}tr.f.f{display:table-row!important}article.f.f{display:block!important}
+.logo-color{display:none!important}.logo-mono{display:block!important}
+fieldset,.filter-note,.search,button.copy{display:none}tr.f.f{display:table-row!important}details.f.f,article.f.f{display:block!important}
+details>*{display:block!important}details.card>summary,details.filegroup>summary,details.tablebox>summary{display:list-item!important}
 body{font-size:11pt}main,.top>div{max-width:none}.card,tr,.ctx{break-inside:avoid}h2,h3{break-after:avoid}.ctx>.hit{print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <header class="top"><div>
-<h1>RachnaSutra AI audit report</h1>
+<div class="brandline"><span class="logo-color"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="logo-color-title"><title id="logo-color-title">RachnaSutra AI logo</title><defs><linearGradient id="mc" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A3B12"/><stop offset="1" stop-color="#C2571A"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#mc)"/><rect x="4.5" y="4.5" width="55" height="55" rx="11" fill="none" stroke="#F6C9A8" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="2.6 3.4" stroke-linecap="round"/><path d="M21 48V17h13.5a9 9 0 0 1 0 18H21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33.5 35.5C41 37 40 46 46.5 47.5S55 45 55 41" fill="none" stroke="#F6C9A8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="55" cy="37.2" r="2.7" fill="#F6C9A8"/></svg></span><span class="logo-mono"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="logo-mono-title"><title id="logo-mono-title">RachnaSutra AI logo (single colour, uses currentColor)</title><defs><mask id="logo-mono-mask"><rect width="64" height="64" fill="#fff"/><rect x="4.5" y="4.5" width="55" height="55" rx="11" fill="none" stroke="#000" stroke-opacity="1" stroke-width="1.2" stroke-dasharray="2.6 3.4" stroke-linecap="round"/><path d="M21 48V17h13.5a9 9 0 0 1 0 18H21" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33.5 35.5C41 37 40 46 46.5 47.5S55 45 55 41" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="55" cy="37.2" r="2.7" fill="#000"/></mask></defs><rect width="64" height="64" rx="15" fill="currentColor" mask="url(#logo-mono-mask)"/></svg></span><h1>RachnaSutra AI audit report</h1></div>
 <fieldset><legend>Theme</legend><label><input type="radio" name="theme" id="t-auto" checked> Auto</label><label><input type="radio" name="theme" id="t-light"> Light</label><label><input type="radio" name="theme" id="t-dark"> Dark</label><label><input type="radio" name="theme" id="t-mix"> Mix</label></fieldset>
 </div></header>
 <main>
-<p class="muted">Static mode &middot; read-only &middot; 2026-12-06T19:17:34.060Z &middot; rachnasutra 0.13.0</p>
-<h2>How to read this</h2>
-<ul>
-<li><strong>Confirmed</strong> means the tool saw this in the file. Fix it.</li>
-<li><strong>Review required</strong> means a person should check. It may be fine.</li>
-<li>Start with <strong>Fix these first</strong>. The table lists every finding.</li>
-<li>This is a static review. It is not a WCAG certificate and it has no quality score.</li>
-</ul>
+<p class="muted">Static mode &middot; read-only &middot; 2026-12-31T04:09:00.921Z &middot; rachnasutra 0.21.0</p>
 <h2>Summary</h2>
 <div class="grid" role="list">
 <div class="stat" role="listitem"><b>0</b>critical</div>
 <div class="stat" role="listitem"><b>8</b>high</div>
 <div class="stat" role="listitem"><b>8</b>medium</div>
 <div class="stat" role="listitem"><b>5</b>low</div>
-<div class="stat" role="listitem"><b>1</b>info</div>
+<div class="stat" role="listitem"><b>2</b>info</div>
 <div class="stat" role="listitem"><b>13</b>confirmed</div>
-<div class="stat" role="listitem"><b>9</b>review required</div>
+<div class="stat" role="listitem"><b>10</b>review required</div>
 </div>
-<p>22 finding(s) across 2 scanned file(s). This static review does not certify WCAG conformance and gives no quality score because large areas were not evaluated.</p>
+<p>23 finding(s) across 2 scanned file(s). This static review does not certify WCAG conformance and gives no quality score because large areas were not evaluated.</p>
+<p>It did not run a screen reader. It did not judge whether the words are good. It did not open a browser unless you asked for browser mode. This is not a conformance claim and it is not a score.</p>
 <h2>Fix these first</h2>
-<ol><li><strong>Image has no alt attribute</strong> at <code>index.html:11</code>. Add a meaningful alt, or alt=&quot;&quot; when the image is purely decorative.</li><li><strong>Viewport meta disables or limits zoom</strong> at <code>index.html:5</code>. Remove user-scalable=no and any maximum-scale below 2 from the viewport meta.</li><li><strong>Button has no accessible name</strong> at <code>index.html:13</code>. Add visible text or an aria-label describing the action.</li><li><strong>Click handler on non-interactive &lt;div&gt; without role or tabindex</strong> at <code>index.html:12</code>. Use a real &lt;button&gt; (or &lt;a href&gt;); if impossible, add role, tabindex=&quot;0&quot; and key handlers.</li><li><strong>Focus indicator removed (button:focus, a:focus)</strong> at <code>styles.css:2</code>. Keep the default outline or provide a clearly visible :focus-visible style with 3:1 contrast.</li></ol>
+<ol id="fix-first"><li><strong>Image has no alt attribute</strong> at <code>index.html:11:3</code>. Add a meaningful alt, or alt=&quot;&quot; when the image is purely decorative.</li><li><strong>Viewport meta disables or limits zoom</strong> at <code>index.html:5:3</code>. Remove user-scalable=no and any maximum-scale below 2 from the viewport meta.</li><li><strong>Button has no accessible name</strong> at <code>index.html:13:3</code>. Add visible text or an aria-label describing the action.</li><li><strong>Click handler on non-interactive &lt;div&gt; without role or tabindex</strong> at <code>index.html:12:3</code>. Use a real &lt;button&gt; (or &lt;a href&gt;); if impossible, add role, tabindex=&quot;0&quot; and key handlers.</li><li><strong>Focus indicator removed (button:focus, a:focus)</strong> at <code>styles.css:2:25</code>. Keep the default outline or provide a clearly visible :focus-visible style with 3:1 contrast.</li></ol>
+<h2>Findings</h2>
+<div class="search"><label for="q">Search findings</label><input id="q" type="search" autocomplete="off" placeholder="File, rule or text"></div>
+<noscript><p class="muted">Search and copy need script. Every finding is still listed below.</p></noscript>
+<fieldset><legend>Severity</legend><label><input type="checkbox" id="f-s-high" checked> high (8)</label><label><input type="checkbox" id="f-s-medium" checked> medium (8)</label><label><input type="checkbox" id="f-s-low" checked> low (5)</label><label><input type="checkbox" id="f-s-info" checked> info (2)</label></fieldset>
+<fieldset><legend>Status</legend><label><input type="checkbox" id="f-st-confirmed" checked> confirmed (13)</label><label><input type="checkbox" id="f-st-review-required" checked> review-required (10)</label></fieldset>
+<p class="muted filter-note">Filters hide findings in the table and details on this page. Counts and printouts include everything.</p>
+<details class="filegroup" open data-find="index.html">
+<summary>index.html (16)</summary>
+<details class="card f s-high st-confirmed" data-find="index.html RS-A11Y-001 Image has no alt attribute RS-aa4b8fdf index.html:11:3">
+<summary><span id="h-RS-aa4b8fdf">RS-aa4b8fdf &mdash; Image has no alt attribute</span> <code>index.html:11:3</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:11:3">Copy index.html:11:3</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>high / high / confirmed</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 1.1.1 Non-text Content</dd>
+<dt>Evidence</dt><dd><code>index.html:11:3</code> <code class="ctx" style="display:block"><span><i>9</i>  &lt;h1&gt;Acme Store&lt;/h1&gt;</span><span><i>10</i>  &lt;h3&gt;Featured&lt;/h3&gt;</span><span class="hit"><i>11</i>  &lt;img src=&quot;hero.jpg&quot;&gt;</span><span><i>12</i>  &lt;div class=&quot;card&quot; onclick=&quot;openCart()&quot;&gt;Open cart&lt;/div&gt;</span><span><i>13</i>  &lt;button class=&quot;icon-btn&quot;&gt;&lt;/button&gt;</span></code></dd>
+<dt>User impact</dt><dd>Screen-reader users hear the file name or nothing, and lose the information the image carries.</dd>
+<dt>Recommended fix</dt><dd>Add a meaningful alt, or alt=&quot;&quot; when the image is purely decorative.</dd>
+<dt>Verification</dt><dd>Re-run `rachnasutra accessibility`, then check the image with a screen reader.</dd>
+<dt>Limitations</dt><dd>Whether the alt text is meaningful needs human review.</dd>
+</dl></details>
+<details class="card f s-high st-confirmed" data-find="index.html RS-A11Y-003 Viewport meta disables or limits zoom RS-e0515f76 index.html:5:3">
+<summary><span id="h-RS-e0515f76">RS-e0515f76 &mdash; Viewport meta disables or limits zoom</span> <code>index.html:5:3</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:5:3">Copy index.html:5:3</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>high / high / confirmed</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 1.4.4 Resize Text</dd>
+<dt>Evidence</dt><dd><code>index.html:5:3</code> <code class="ctx" style="display:block"><span><i>3</i>&lt;head&gt;</span><span><i>4</i>  &lt;meta charset=&quot;utf-8&quot;&gt;</span><span class="hit"><i>5</i>  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, user-scalable=no&quot;&gt;</span><span><i>6</i>  &lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;</span><span><i>7</i>&lt;/head&gt;</span></code></dd>
+<dt>User impact</dt><dd>Low-vision users cannot pinch-zoom to read text.</dd>
+<dt>Recommended fix</dt><dd>Remove user-scalable=no and any maximum-scale below 2 from the viewport meta.</dd>
+<dt>Verification</dt><dd>Pinch-zoom the page on a real device or emulator.</dd>
+<dt>Limitations</dt><dd>None for the declared value.</dd>
+</dl></details>
+<details class="card f s-high st-confirmed" data-find="index.html RS-A11Y-004 Button has no accessible name RS-a2af78b0 index.html:13:3">
+<summary><span id="h-RS-a2af78b0">RS-a2af78b0 &mdash; Button has no accessible name</span> <code>index.html:13:3</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:13:3">Copy index.html:13:3</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>high / high / confirmed</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 4.1.2 Name, Role, Value</dd>
+<dt>Evidence</dt><dd><code>index.html:13:3</code> <code class="ctx" style="display:block"><span><i>11</i>  &lt;img src=&quot;hero.jpg&quot;&gt;</span><span><i>12</i>  &lt;div class=&quot;card&quot; onclick=&quot;openCart()&quot;&gt;Open cart&lt;/div&gt;</span><span class="hit"><i>13</i>  &lt;button class=&quot;icon-btn&quot;&gt;&lt;/button&gt;</span><span><i>14</i>  &lt;a href=&quot;/sale&quot;&gt;click here&lt;/a&gt;</span><span><i>15</i>  &lt;form&gt;</span></code></dd>
+<dt>User impact</dt><dd>Screen-reader users hear only &quot;button&quot; and cannot tell what it does.</dd>
+<dt>Recommended fix</dt><dd>Add visible text or an aria-label describing the action.</dd>
+<dt>Verification</dt><dd>Re-run the audit; check the accessible name in the browser accessibility tree.</dd>
+<dt>Limitations</dt><dd>Content injected at runtime would not be seen by static analysis.</dd>
+</dl></details>
+<details class="card f s-high st-review-required" data-find="index.html RS-A11Y-005 Form control has no programmatic label RS-a40e8775 index.html:16:5">
+<summary><span id="h-RS-a40e8775">RS-a40e8775 &mdash; Form control has no programmatic label</span> <code>index.html:16:5</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:16:5">Copy index.html:16:5</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>high / medium / review-required</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 1.3.1 Info and Relationships, 3.3.2 Labels or Instructions, 4.1.2</dd>
+<dt>Evidence</dt><dd><code>index.html:16:5</code> <code class="ctx" style="display:block"><span><i>14</i>  &lt;a href=&quot;/sale&quot;&gt;click here&lt;/a&gt;</span><span><i>15</i>  &lt;form&gt;</span><span class="hit"><i>16</i>    &lt;input type=&quot;email&quot; placeholder=&quot;Email&quot;&gt;</span><span><i>17</i>    &lt;input type=&quot;text&quot; tabindex=&quot;3&quot; aria-label=&quot;Name&quot;&gt;</span><span><i>18</i>  &lt;/form&gt;</span></code></dd>
+<dt>User impact</dt><dd>Screen-reader and voice-control users cannot identify the field; a placeholder alone disappears on input.</dd>
+<dt>Recommended fix</dt><dd>Associate a visible &lt;label for&gt; (or wrap the control), or add aria-label when no visible label is possible.</dd>
+<dt>Verification</dt><dd>Click the label to focus the field; check the accessible name in the accessibility tree.</dd>
+<dt>Limitations</dt><dd>Labels supplied by a component wrapper or at runtime are not visible to a static scan.</dd>
+</dl></details>
+<details class="card f s-high st-confirmed" data-find="index.html RS-A11Y-007 Click handler on non-interactive &lt;div&gt; without role or tabindex RS-557c2e61 index.html:12:3">
+<summary><span id="h-RS-557c2e61">RS-557c2e61 &mdash; Click handler on non-interactive &lt;div&gt; without role or tabindex</span> <code>index.html:12:3</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:12:3">Copy index.html:12:3</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>high / high / confirmed</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 2.1.1 Keyboard, 4.1.2 Name, Role, Value</dd>
+<dt>Evidence</dt><dd><code>index.html:12:3</code> <code class="ctx" style="display:block"><span><i>10</i>  &lt;h3&gt;Featured&lt;/h3&gt;</span><span><i>11</i>  &lt;img src=&quot;hero.jpg&quot;&gt;</span><span class="hit"><i>12</i>  &lt;div class=&quot;card&quot; onclick=&quot;openCart()&quot;&gt;Open cart&lt;/div&gt;</span><span><i>13</i>  &lt;button class=&quot;icon-btn&quot;&gt;&lt;/button&gt;</span><span><i>14</i>  &lt;a href=&quot;/sale&quot;&gt;click here&lt;/a&gt;</span></code></dd>
+<dt>User impact</dt><dd>Keyboard and assistive-technology users cannot reach or activate the control.</dd>
+<dt>Recommended fix</dt><dd>Use a real &lt;button&gt; (or &lt;a href&gt;); if impossible, add role, tabindex=&quot;0&quot; and key handlers.</dd>
+<dt>Verification</dt><dd>Operate the control with Tab, Enter and Space only.</dd>
+<dt>Limitations</dt><dd>Delegated key handlers elsewhere are not visible to a static scan.</dd>
+</dl></details>
+<details class="card f s-high st-confirmed" data-find="index.html RS-A11Y-013 Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff) RS-e89ec01d index.html:20:6">
+<summary><span id="h-RS-e89ec01d">RS-e89ec01d &mdash; Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff)</span> <code>index.html:20:6</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:20:6">Copy index.html:20:6</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>high / high / confirmed</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 1.4.3 Contrast (Minimum)</dd>
+<dt>Evidence</dt><dd><code>index.html:20:6</code> <code class="ctx" style="display:block"><span><i>18</i>  &lt;/form&gt;</span><span><i>19</i>  &lt;p class=&quot;urgent&quot;&gt;Hurry! Only 3 left in stock.&lt;/p&gt;</span><span class="hit"><i>20</i>  &lt;p style=&quot;color:#aaaaaa;background:#ffffff&quot;&gt;Light grey inline text&lt;/p&gt;</span><span><i>21</i>&lt;/body&gt;</span><span><i>22</i>&lt;/html&gt;</span></code></dd>
+<dt>User impact</dt><dd>Low-vision users and anyone in bright light may be unable to read this text.</dd>
+<dt>Recommended fix</dt><dd>Darken the text or lighten the background until the ratio is at least 4.5:1 (3:1 for large text).</dd>
+<dt>Verification</dt><dd>Re-run the audit; spot-check the rendered colour pair with a contrast tool.</dd>
+<dt>Limitations</dt><dd>Measured from literal inline declarations. Large-text exemption is not applied to inline styles.</dd>
+</dl></details>
+<details class="card f s-medium st-confirmed" data-find="index.html RS-A11Y-002 Document has no lang attribute RS-a7e19e39 index.html:2:1">
+<summary><span id="h-RS-a7e19e39">RS-a7e19e39 &mdash; Document has no lang attribute</span> <code>index.html:2:1</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:2:1">Copy index.html:2:1</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>medium / high / confirmed</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 3.1.1 Language of Page</dd>
+<dt>Evidence</dt><dd><code>index.html:2:1</code> <code class="ctx" style="display:block"><span><i>1</i>&lt;!doctype html&gt;</span><span class="hit"><i>2</i>&lt;html&gt;</span><span><i>3</i>&lt;head&gt;</span><span><i>4</i>  &lt;meta charset=&quot;utf-8&quot;&gt;</span></code></dd>
+<dt>User impact</dt><dd>Screen readers may pronounce content with the wrong language rules.</dd>
+<dt>Recommended fix</dt><dd>Add lang to the &lt;html&gt; element, for example &lt;html lang=&quot;en&quot;&gt;.</dd>
+<dt>Verification</dt><dd>Re-run the audit; confirm with a screen reader that pronunciation is correct.</dd>
+<dt>Limitations</dt><dd>None for the missing attribute; the right language code is a content decision.</dd>
+</dl></details>
+<details class="card f s-medium st-confirmed" data-find="index.html RS-A11Y-006 Positive tabindex overrides natural focus order RS-de39f77c index.html:17:24">
+<summary><span id="h-RS-de39f77c">RS-de39f77c &mdash; Positive tabindex overrides natural focus order</span> <code>index.html:17:24</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:17:24">Copy index.html:17:24</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>medium / high / confirmed</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 2.4.3 Focus Order</dd>
+<dt>Evidence</dt><dd><code>index.html:17:24</code> <code class="ctx" style="display:block"><span><i>15</i>  &lt;form&gt;</span><span><i>16</i>    &lt;input type=&quot;email&quot; placeholder=&quot;Email&quot;&gt;</span><span class="hit"><i>17</i>    &lt;input type=&quot;text&quot; tabindex=&quot;3&quot; aria-label=&quot;Name&quot;&gt;</span><span><i>18</i>  &lt;/form&gt;</span><span><i>19</i>  &lt;p class=&quot;urgent&quot;&gt;Hurry! Only 3 left in stock.&lt;/p&gt;</span></code></dd>
+<dt>User impact</dt><dd>Keyboard users tab through elements in a surprising order.</dd>
+<dt>Recommended fix</dt><dd>Use tabindex=&quot;0&quot; or &quot;-1&quot; only, and fix the DOM order instead.</dd>
+<dt>Verification</dt><dd>Tab through the page and confirm the order matches the visual order.</dd>
+<dt>Limitations</dt><dd>None for the declared value.</dd>
+</dl></details>
+<details class="card f s-medium st-confirmed" data-find="index.html RS-A11Y-008 Document has no title RS-6fc5c150 index.html:2:1">
+<summary><span id="h-RS-6fc5c150">RS-6fc5c150 &mdash; Document has no title</span> <code>index.html:2:1</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:2:1">Copy index.html:2:1</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>medium / high / confirmed</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 2.4.2 Page Titled</dd>
+<dt>Evidence</dt><dd><code>index.html:2:1</code> <code class="ctx" style="display:block"><span><i>1</i>&lt;!doctype html&gt;</span><span class="hit"><i>2</i>&lt;html&gt;</span><span><i>3</i>&lt;head&gt;</span><span><i>4</i>  &lt;meta charset=&quot;utf-8&quot;&gt;</span></code></dd>
+<dt>User impact</dt><dd>Users cannot tell tabs, history entries or search results apart.</dd>
+<dt>Recommended fix</dt><dd>Add a unique, descriptive &lt;title&gt; in &lt;head&gt;.</dd>
+<dt>Verification</dt><dd>Re-run the audit and check the browser tab.</dd>
+<dt>Limitations</dt><dd>A title may be set at runtime by a script.</dd>
+</dl></details>
+<details class="card f s-medium st-review-required" data-find="index.html RS-A11Y-019 email field has no autocomplete attribute RS-d5a33ed3 index.html:16:5">
+<summary><span id="h-RS-d5a33ed3">RS-d5a33ed3 &mdash; email field has no autocomplete attribute</span> <code>index.html:16:5</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:16:5">Copy index.html:16:5</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>medium / medium / review-required</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 1.3.5 Identify Input Purpose</dd>
+<dt>Evidence</dt><dd><code>index.html:16:5</code> <code class="ctx" style="display:block"><span><i>14</i>  &lt;a href=&quot;/sale&quot;&gt;click here&lt;/a&gt;</span><span><i>15</i>  &lt;form&gt;</span><span class="hit"><i>16</i>    &lt;input type=&quot;email&quot; placeholder=&quot;Email&quot;&gt;</span><span><i>17</i>    &lt;input type=&quot;text&quot; tabindex=&quot;3&quot; aria-label=&quot;Name&quot;&gt;</span><span><i>18</i>  &lt;/form&gt;</span></code></dd>
+<dt>User impact</dt><dd>Browsers and password managers cannot fill the field, and users retype personal data.</dd>
+<dt>Recommended fix</dt><dd>Add autocomplete=&quot;email&quot;.</dd>
+<dt>Verification</dt><dd>Re-run the audit, then use the browser autofill menu on the field.</dd>
+<dt>Limitations</dt><dd>Only type=email and type=tel are checked. Other personal fields need a human look.</dd>
+</dl></details>
+<details class="card f s-low st-review-required" data-find="index.html RS-A11Y-009 Heading level skips from h1 to h3 RS-99a3c7a7 index.html:10:3">
+<summary><span id="h-RS-99a3c7a7">RS-99a3c7a7 &mdash; Heading level skips from h1 to h3</span> <code>index.html:10:3</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:10:3">Copy index.html:10:3</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>low / medium / review-required</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 1.3.1 Info and Relationships</dd>
+<dt>Evidence</dt><dd><code>index.html:10:3</code> <code class="ctx" style="display:block"><span><i>8</i>&lt;body&gt;</span><span><i>9</i>  &lt;h1&gt;Acme Store&lt;/h1&gt;</span><span class="hit"><i>10</i>  &lt;h3&gt;Featured&lt;/h3&gt;</span><span><i>11</i>  &lt;img src=&quot;hero.jpg&quot;&gt;</span><span><i>12</i>  &lt;div class=&quot;card&quot; onclick=&quot;openCart()&quot;&gt;Open cart&lt;/div&gt;</span></code></dd>
+<dt>User impact</dt><dd>Heading navigation implies a broken outline; users may miss that sections are related.</dd>
+<dt>Recommended fix</dt><dd>Use sequential heading levels, and style headings with CSS rather than by level.</dd>
+<dt>Verification</dt><dd>Inspect the heading outline in the browser accessibility tree.</dd>
+<dt>Limitations</dt><dd>Heading order across included partials is not visible to a single-file scan.</dd>
+</dl></details>
+<details class="card f s-low st-review-required" data-find="index.html RS-A11Y-015 No main landmark RS-5fc1dc51 index.html:8:1">
+<summary><span id="h-RS-5fc1dc51">RS-5fc1dc51 &mdash; No main landmark</span> <code>index.html:8:1</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:8:1">Copy index.html:8:1</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>low / medium / review-required</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 1.3.1 Info and Relationships, 2.4.1 Bypass Blocks</dd>
+<dt>Evidence</dt><dd><code>index.html:8:1</code> <code class="ctx" style="display:block"><span><i>6</i>  &lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;</span><span><i>7</i>&lt;/head&gt;</span><span class="hit"><i>8</i>&lt;body&gt;</span><span><i>9</i>  &lt;h1&gt;Acme Store&lt;/h1&gt;</span><span><i>10</i>  &lt;h3&gt;Featured&lt;/h3&gt;</span></code></dd>
+<dt>User impact</dt><dd>Keyboard and screen-reader users cannot jump straight to the primary content.</dd>
+<dt>Recommended fix</dt><dd>Wrap the primary content in &lt;main&gt; and add a skip link if there is repeated navigation.</dd>
+<dt>Verification</dt><dd>Check landmarks with a screen-reader landmark list or the browser accessibility tree.</dd>
+<dt>Limitations</dt><dd>A shared layout file may provide &lt;main&gt; for this page.</dd>
+</dl></details>
+<details class="card f s-low st-confirmed" data-find="index.html RS-CONT-001 Vague link text &quot;click here&quot; RS-ab30e71b index.html:14:3">
+<summary><span id="h-RS-ab30e71b">RS-ab30e71b &mdash; Vague link text &quot;click here&quot;</span> <code>index.html:14:3</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:14:3">Copy index.html:14:3</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>low / high / confirmed</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 2.4.4 Link Purpose (In Context)</dd>
+<dt>Evidence</dt><dd><code>index.html:14:3</code> <code class="ctx" style="display:block"><span><i>12</i>  &lt;div class=&quot;card&quot; onclick=&quot;openCart()&quot;&gt;Open cart&lt;/div&gt;</span><span><i>13</i>  &lt;button class=&quot;icon-btn&quot;&gt;&lt;/button&gt;</span><span class="hit"><i>14</i>  &lt;a href=&quot;/sale&quot;&gt;click here&lt;/a&gt;</span><span><i>15</i>  &lt;form&gt;</span><span><i>16</i>    &lt;input type=&quot;email&quot; placeholder=&quot;Email&quot;&gt;</span></code></dd>
+<dt>User impact</dt><dd>Links listed out of context (screen-reader link lists) are indistinguishable.</dd>
+<dt>Recommended fix</dt><dd>Describe the destination in the link text, for example &quot;Read the pricing guide&quot;.</dd>
+<dt>Verification</dt><dd>Re-run the audit; review the page link list.</dd>
+<dt>Limitations</dt><dd>Surrounding context may make the purpose clear to sighted users.</dd>
+</dl></details>
+<details class="card f s-low st-review-required" data-find="index.html RS-PERF-001 Image has no explicit width and height RS-d1c68f89 index.html:11:3">
+<summary><span id="h-RS-d1c68f89">RS-d1c68f89 &mdash; Image has no explicit width and height</span> <code>index.html:11:3</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:11:3">Copy index.html:11:3</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>low / medium / review-required</dd>
+
+<dt>Evidence</dt><dd><code>index.html:11:3</code> <code class="ctx" style="display:block"><span><i>9</i>  &lt;h1&gt;Acme Store&lt;/h1&gt;</span><span><i>10</i>  &lt;h3&gt;Featured&lt;/h3&gt;</span><span class="hit"><i>11</i>  &lt;img src=&quot;hero.jpg&quot;&gt;</span><span><i>12</i>  &lt;div class=&quot;card&quot; onclick=&quot;openCart()&quot;&gt;Open cart&lt;/div&gt;</span><span><i>13</i>  &lt;button class=&quot;icon-btn&quot;&gt;&lt;/button&gt;</span></code></dd>
+<dt>User impact</dt><dd>Late-loading images can shift layout (Cumulative Layout Shift) while the page renders.</dd>
+<dt>Recommended fix</dt><dd>Set width and height attributes (or CSS aspect-ratio) so the browser reserves space.</dd>
+<dt>Verification</dt><dd>Measure CLS in a lab run (Lighthouse) before and after; compare field data if available.</dd>
+<dt>Limitations</dt><dd>CSS elsewhere may already reserve the space; not measured at runtime.</dd>
+</dl></details>
+<details class="card f s-info st-review-required" data-find="index.html RS-TRUST-001 Urgency or scarcity wording needs review RS-081a88c1 index.html:19:21">
+<summary><span id="h-RS-081a88c1">RS-081a88c1 &mdash; Urgency or scarcity wording needs review</span> <code>index.html:19:21</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:19:21">Copy index.html:19:21</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>info / low / review-required</dd>
+
+<dt>Evidence</dt><dd><code>index.html:19:21</code> <code class="ctx" style="display:block"><span><i>17</i>    &lt;input type=&quot;text&quot; tabindex=&quot;3&quot; aria-label=&quot;Name&quot;&gt;</span><span><i>18</i>  &lt;/form&gt;</span><span class="hit"><i>19</i>  &lt;p class=&quot;urgent&quot;&gt;Hurry! Only 3 left in stock.&lt;/p&gt;</span><span><i>20</i>  &lt;p style=&quot;color:#aaaaaa;background:#ffffff&quot;&gt;Light grey inline text&lt;/p&gt;</span><span><i>21</i>&lt;/body&gt;</span></code></dd>
+<dt>User impact</dt><dd>False scarcity or urgency is a dark pattern that manipulates users.</dd>
+<dt>Recommended fix</dt><dd>Confirm the claim is true and sourced from real data; otherwise remove it.</dd>
+<dt>Verification</dt><dd>Human review of the data source behind the claim.</dd>
+<dt>Limitations</dt><dd>Wording alone does not prove the claim is false.</dd>
+</dl></details>
+<details class="card f s-info st-review-required" data-find="index.html RS-TRUST-001 Urgency or scarcity wording needs review RS-081a88c1-2 index.html:19:28">
+<summary><span id="h-RS-081a88c1-2">RS-081a88c1-2 &mdash; Urgency or scarcity wording needs review</span> <code>index.html:19:28</code></summary>
+<p><button type="button" class="copy" data-copy="index.html:19:28">Copy index.html:19:28</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>info / low / review-required</dd>
+
+<dt>Evidence</dt><dd><code>index.html:19:28</code> <code class="ctx" style="display:block"><span><i>17</i>    &lt;input type=&quot;text&quot; tabindex=&quot;3&quot; aria-label=&quot;Name&quot;&gt;</span><span><i>18</i>  &lt;/form&gt;</span><span class="hit"><i>19</i>  &lt;p class=&quot;urgent&quot;&gt;Hurry! Only 3 left in stock.&lt;/p&gt;</span><span><i>20</i>  &lt;p style=&quot;color:#aaaaaa;background:#ffffff&quot;&gt;Light grey inline text&lt;/p&gt;</span><span><i>21</i>&lt;/body&gt;</span></code></dd>
+<dt>User impact</dt><dd>False scarcity or urgency is a dark pattern that manipulates users.</dd>
+<dt>Recommended fix</dt><dd>Confirm the claim is true and sourced from real data; otherwise remove it.</dd>
+<dt>Verification</dt><dd>Human review of the data source behind the claim.</dd>
+<dt>Limitations</dt><dd>Wording alone does not prove the claim is false.</dd>
+</dl></details>
+</details>
+<details class="filegroup" open data-find="styles.css">
+<summary>styles.css (7)</summary>
+<details class="card f s-high st-confirmed" data-find="styles.css RS-A11Y-010 Focus indicator removed (button:focus, a:focus) RS-90bf4b7f styles.css:2:25">
+<summary><span id="h-RS-90bf4b7f">RS-90bf4b7f &mdash; Focus indicator removed (button:focus, a:focus)</span> <code>styles.css:2:25</code></summary>
+<p><button type="button" class="copy" data-copy="styles.css:2:25">Copy styles.css:2:25</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>high / high / confirmed</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 2.4.7 Focus Visible</dd>
+<dt>Evidence</dt><dd><code>styles.css:2:25</code> <code class="ctx" style="display:block"><span><i>1</i>.hero { width: 1200px; background: #ffffff; color: #999999; }</span><span class="hit"><i>2</i>button:focus, a:focus { outline: none; }</span><span><i>3</i>.icon-btn { width: 16px; height: 16px; }</span><span><i>4</i>.note { font-size: 10px; }</span></code></dd>
+<dt>User impact</dt><dd>Keyboard users cannot see where focus is.</dd>
+<dt>Recommended fix</dt><dd>Keep the default outline or provide a clearly visible :focus-visible style with 3:1 contrast.</dd>
+<dt>Verification</dt><dd>Tab through the control and confirm a visible indicator.</dd>
+<dt>Limitations</dt><dd>A replacement style in another rule or file may exist.</dd>
+</dl></details>
+<details class="card f s-high st-confirmed" data-find="styles.css RS-A11Y-013 Text contrast 2.85:1 is below 4.5:1 (#999999 on #ffffff) RS-e578d80b styles.css:1:45">
+<summary><span id="h-RS-e578d80b">RS-e578d80b &mdash; Text contrast 2.85:1 is below 4.5:1 (#999999 on #ffffff)</span> <code>styles.css:1:45</code></summary>
+<p><button type="button" class="copy" data-copy="styles.css:1:45">Copy styles.css:1:45</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>high / high / confirmed</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 1.4.3 Contrast (Minimum)</dd>
+<dt>Evidence</dt><dd><code>styles.css:1:45</code> <code class="ctx" style="display:block"><span class="hit"><i>1</i>.hero { width: 1200px; background: #ffffff; color: #999999; }</span><span><i>2</i>button:focus, a:focus { outline: none; }</span><span><i>3</i>.icon-btn { width: 16px; height: 16px; }</span></code></dd>
+<dt>User impact</dt><dd>Low-vision users and anyone in bright light may be unable to read this text.</dd>
+<dt>Recommended fix</dt><dd>Darken the text or lighten the background until the ratio is at least 4.5:1.</dd>
+<dt>Verification</dt><dd>Re-run the audit; spot-check the rendered colour pair with a contrast tool.</dd>
+<dt>Limitations</dt><dd>Measured from the declarations in one rule, with custom properties that have a single value on :root. Cascade, opacity, gradients and images are not resolved.</dd>
+</dl></details>
+<details class="card f s-medium st-review-required" data-find="styles.css RS-A11Y-014 Interactive target smaller than 24x24 CSS px (.icon-btn) RS-76d149b6 styles.css:3:13">
+<summary><span id="h-RS-76d149b6">RS-76d149b6 &mdash; Interactive target smaller than 24x24 CSS px (.icon-btn)</span> <code>styles.css:3:13</code></summary>
+<p><button type="button" class="copy" data-copy="styles.css:3:13">Copy styles.css:3:13</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>medium / low / review-required</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 2.5.8 Target Size (Minimum)</dd>
+<dt>Evidence</dt><dd><code>styles.css:3:13</code> <code class="ctx" style="display:block"><span><i>1</i>.hero { width: 1200px; background: #ffffff; color: #999999; }</span><span><i>2</i>button:focus, a:focus { outline: none; }</span><span class="hit"><i>3</i>.icon-btn { width: 16px; height: 16px; }</span><span><i>4</i>.note { font-size: 10px; }</span><span><i>5</i>.card:hover { background: #eee; }</span></code></dd>
+<dt>User impact</dt><dd>Users with tremor or on touch screens may mis-tap.</dd>
+<dt>Recommended fix</dt><dd>Make the target at least 24x24 CSS px (44x44 recommended for touch) or add spacing.</dd>
+<dt>Verification</dt><dd>Measure the rendered bounding box in a browser at the target viewport.</dd>
+<dt>Limitations</dt><dd>Padding may enlarge the real target; selector-name match is heuristic.</dd>
+</dl></details>
+<details class="card f s-medium st-confirmed" data-find="styles.css RS-MOT-001 Animations or transitions exist but no prefers-reduced-motion handling RS-cd757553 styles.css:6:8">
+<summary><span id="h-RS-cd757553">RS-cd757553 &mdash; Animations or transitions exist but no prefers-reduced-motion handling</span> <code>styles.css:6:8</code></summary>
+<p><button type="button" class="copy" data-copy="styles.css:6:8">Copy styles.css:6:8</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>medium / high / confirmed</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 2.3.3 Animation from Interactions (AAA, best practice)</dd>
+<dt>Evidence</dt><dd><code>styles.css:6:8</code> <code class="ctx" style="display:block"><span><i>4</i>.note { font-size: 10px; }</span><span><i>5</i>.card:hover { background: #eee; }</span><span class="hit"><i>6</i>.fade { transition: opacity 0.4s; animation: spin 2s infinite; }</span><span><i>7</i> </span></code></dd>
+<dt>User impact</dt><dd>Users with vestibular disorders may be made unwell by motion they asked the OS to reduce.</dd>
+<dt>Recommended fix</dt><dd>Wrap non-essential motion in @media (prefers-reduced-motion: no-preference) or disable it under reduce.</dd>
+<dt>Verification</dt><dd>Enable &quot;reduce motion&quot; in the OS and confirm motion stops.</dd>
+<dt>Limitations</dt><dd>Motion may be handled in JavaScript; only CSS was scanned.</dd>
+</dl></details>
+<details class="card f s-medium st-review-required" data-find="styles.css RS-RESP-002 Fixed width 1200px can overflow narrow viewports RS-3c2677a9 styles.css:1:8">
+<summary><span id="h-RS-3c2677a9">RS-3c2677a9 &mdash; Fixed width 1200px can overflow narrow viewports</span> <code>styles.css:1:8</code></summary>
+<p><button type="button" class="copy" data-copy="styles.css:1:8">Copy styles.css:1:8</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>medium / medium / review-required</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 1.4.10 Reflow</dd>
+<dt>Evidence</dt><dd><code>styles.css:1:8</code> <code class="ctx" style="display:block"><span class="hit"><i>1</i>.hero { width: 1200px; background: #ffffff; color: #999999; }</span><span><i>2</i>button:focus, a:focus { outline: none; }</span><span><i>3</i>.icon-btn { width: 16px; height: 16px; }</span></code></dd>
+<dt>User impact</dt><dd>On a 320px-wide screen this forces horizontal scrolling.</dd>
+<dt>Recommended fix</dt><dd>Use max-width with width: 100%, or relative units, and let content reflow.</dd>
+<dt>Verification</dt><dd>Render at 320x568 and confirm no horizontal scroll.</dd>
+<dt>Limitations</dt><dd>A parent container or media query may constrain the element; not rendered.</dd>
+</dl></details>
+<details class="card f s-medium st-review-required" data-find="styles.css RS-RESP-003 No responsive CSS found (media/container queries, clamp, grid auto-fit, flex-wrap) RS-9c3dab4b styles.css:1:1">
+<summary><span id="h-RS-9c3dab4b">RS-9c3dab4b &mdash; No responsive CSS found (media/container queries, clamp, grid auto-fit, flex-wrap)</span> <code>styles.css:1:1</code></summary>
+<p><button type="button" class="copy" data-copy="styles.css:1:1">Copy styles.css:1:1</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>medium / medium / review-required</dd>
+
+<dt>Evidence</dt><dd><code>styles.css:1:1</code> <code class="ctx" style="display:block"><span class="hit"><i>1</i>.hero { width: 1200px; background: #ffffff; color: #999999; }</span><span><i>2</i>button:focus, a:focus { outline: none; }</span><span><i>3</i>.icon-btn { width: 16px; height: 16px; }</span></code></dd>
+<dt>User impact</dt><dd>Layouts may not adapt to phones, tablets or large displays.</dd>
+<dt>Recommended fix</dt><dd>Adopt a mobile-first approach with media or container queries and fluid sizing.</dd>
+<dt>Verification</dt><dd>Render at 320, 390, 768, 1024 and 1440 widths and review each screenshot.</dd>
+<dt>Limitations</dt><dd>CSS frameworks (Tailwind, Bootstrap) supply responsive rules not visible in source CSS.</dd>
+</dl></details>
+<details class="card f s-low st-confirmed" data-find="styles.css RS-VIS-001 Very small text (10px) RS-545e07e3 styles.css:4:9">
+<summary><span id="h-RS-545e07e3">RS-545e07e3 &mdash; Very small text (10px)</span> <code>styles.css:4:9</code></summary>
+<p><button type="button" class="copy" data-copy="styles.css:4:9">Copy styles.css:4:9</button></p>
+<dl>
+<dt>Severity / confidence / status</dt><dd>low / high / confirmed</dd>
+<dt>Criterion</dt><dd>WCAG 2.2: 1.4.4 Resize Text (readability)</dd>
+<dt>Evidence</dt><dd><code>styles.css:4:9</code> <code class="ctx" style="display:block"><span><i>2</i>button:focus, a:focus { outline: none; }</span><span><i>3</i>.icon-btn { width: 16px; height: 16px; }</span><span class="hit"><i>4</i>.note { font-size: 10px; }</span><span><i>5</i>.card:hover { background: #eee; }</span><span><i>6</i>.fade { transition: opacity 0.4s; animation: spin 2s infinite; }</span></code></dd>
+<dt>User impact</dt><dd>Small text is hard to read, especially on mobile and for low-vision users.</dd>
+<dt>Recommended fix</dt><dd>Use at least 12px for supplementary text and 16px for body text; prefer rem units.</dd>
+<dt>Verification</dt><dd>View on a real phone at normal distance.</dd>
+<dt>Limitations</dt><dd>Context (legal footers, labels) may justify small text; this is a readability signal.</dd>
+</dl></details>
+</details>
+<details class="tablebox"><summary>All findings table</summary>
+<div class="tablewrap" tabindex="0"><table><caption class="muted">All findings, most severe first</caption><thead><tr><th scope="col">ID</th><th scope="col">Severity</th><th scope="col">Rule</th><th scope="col">Title</th><th scope="col">Location</th><th scope="col">Status</th></tr></thead><tbody>
+<tr id="RS-aa4b8fdf" class="f s-high st-confirmed" data-find="index.html RS-A11Y-001 Image has no alt attribute RS-aa4b8fdf index.html:11:3"><th scope="row"><a href="#h-RS-aa4b8fdf">RS-aa4b8fdf</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-001</td><td>Image has no alt attribute</td><td><code>index.html:11:3</code></td><td>confirmed</td></tr>
+<tr id="RS-e0515f76" class="f s-high st-confirmed" data-find="index.html RS-A11Y-003 Viewport meta disables or limits zoom RS-e0515f76 index.html:5:3"><th scope="row"><a href="#h-RS-e0515f76">RS-e0515f76</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-003</td><td>Viewport meta disables or limits zoom</td><td><code>index.html:5:3</code></td><td>confirmed</td></tr>
+<tr id="RS-a2af78b0" class="f s-high st-confirmed" data-find="index.html RS-A11Y-004 Button has no accessible name RS-a2af78b0 index.html:13:3"><th scope="row"><a href="#h-RS-a2af78b0">RS-a2af78b0</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-004</td><td>Button has no accessible name</td><td><code>index.html:13:3</code></td><td>confirmed</td></tr>
+<tr id="RS-a40e8775" class="f s-high st-review-required" data-find="index.html RS-A11Y-005 Form control has no programmatic label RS-a40e8775 index.html:16:5"><th scope="row"><a href="#h-RS-a40e8775">RS-a40e8775</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-005</td><td>Form control has no programmatic label</td><td><code>index.html:16:5</code></td><td>review-required</td></tr>
+<tr id="RS-557c2e61" class="f s-high st-confirmed" data-find="index.html RS-A11Y-007 Click handler on non-interactive &lt;div&gt; without role or tabindex RS-557c2e61 index.html:12:3"><th scope="row"><a href="#h-RS-557c2e61">RS-557c2e61</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-007</td><td>Click handler on non-interactive &lt;div&gt; without role or tabindex</td><td><code>index.html:12:3</code></td><td>confirmed</td></tr>
+<tr id="RS-90bf4b7f" class="f s-high st-confirmed" data-find="styles.css RS-A11Y-010 Focus indicator removed (button:focus, a:focus) RS-90bf4b7f styles.css:2:25"><th scope="row"><a href="#h-RS-90bf4b7f">RS-90bf4b7f</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-010</td><td>Focus indicator removed (button:focus, a:focus)</td><td><code>styles.css:2:25</code></td><td>confirmed</td></tr>
+<tr id="RS-e89ec01d" class="f s-high st-confirmed" data-find="index.html RS-A11Y-013 Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff) RS-e89ec01d index.html:20:6"><th scope="row"><a href="#h-RS-e89ec01d">RS-e89ec01d</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-013</td><td>Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff)</td><td><code>index.html:20:6</code></td><td>confirmed</td></tr>
+<tr id="RS-e578d80b" class="f s-high st-confirmed" data-find="styles.css RS-A11Y-013 Text contrast 2.85:1 is below 4.5:1 (#999999 on #ffffff) RS-e578d80b styles.css:1:45"><th scope="row"><a href="#h-RS-e578d80b">RS-e578d80b</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-013</td><td>Text contrast 2.85:1 is below 4.5:1 (#999999 on #ffffff)</td><td><code>styles.css:1:45</code></td><td>confirmed</td></tr>
+<tr id="RS-a7e19e39" class="f s-medium st-confirmed" data-find="index.html RS-A11Y-002 Document has no lang attribute RS-a7e19e39 index.html:2:1"><th scope="row"><a href="#h-RS-a7e19e39">RS-a7e19e39</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-A11Y-002</td><td>Document has no lang attribute</td><td><code>index.html:2:1</code></td><td>confirmed</td></tr>
+<tr id="RS-de39f77c" class="f s-medium st-confirmed" data-find="index.html RS-A11Y-006 Positive tabindex overrides natural focus order RS-de39f77c index.html:17:24"><th scope="row"><a href="#h-RS-de39f77c">RS-de39f77c</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-A11Y-006</td><td>Positive tabindex overrides natural focus order</td><td><code>index.html:17:24</code></td><td>confirmed</td></tr>
+<tr id="RS-6fc5c150" class="f s-medium st-confirmed" data-find="index.html RS-A11Y-008 Document has no title RS-6fc5c150 index.html:2:1"><th scope="row"><a href="#h-RS-6fc5c150">RS-6fc5c150</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-A11Y-008</td><td>Document has no title</td><td><code>index.html:2:1</code></td><td>confirmed</td></tr>
+<tr id="RS-76d149b6" class="f s-medium st-review-required" data-find="styles.css RS-A11Y-014 Interactive target smaller than 24x24 CSS px (.icon-btn) RS-76d149b6 styles.css:3:13"><th scope="row"><a href="#h-RS-76d149b6">RS-76d149b6</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-A11Y-014</td><td>Interactive target smaller than 24x24 CSS px (.icon-btn)</td><td><code>styles.css:3:13</code></td><td>review-required</td></tr>
+<tr id="RS-d5a33ed3" class="f s-medium st-review-required" data-find="index.html RS-A11Y-019 email field has no autocomplete attribute RS-d5a33ed3 index.html:16:5"><th scope="row"><a href="#h-RS-d5a33ed3">RS-d5a33ed3</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-A11Y-019</td><td>email field has no autocomplete attribute</td><td><code>index.html:16:5</code></td><td>review-required</td></tr>
+<tr id="RS-cd757553" class="f s-medium st-confirmed" data-find="styles.css RS-MOT-001 Animations or transitions exist but no prefers-reduced-motion handling RS-cd757553 styles.css:6:8"><th scope="row"><a href="#h-RS-cd757553">RS-cd757553</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-MOT-001</td><td>Animations or transitions exist but no prefers-reduced-motion handling</td><td><code>styles.css:6:8</code></td><td>confirmed</td></tr>
+<tr id="RS-3c2677a9" class="f s-medium st-review-required" data-find="styles.css RS-RESP-002 Fixed width 1200px can overflow narrow viewports RS-3c2677a9 styles.css:1:8"><th scope="row"><a href="#h-RS-3c2677a9">RS-3c2677a9</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-RESP-002</td><td>Fixed width 1200px can overflow narrow viewports</td><td><code>styles.css:1:8</code></td><td>review-required</td></tr>
+<tr id="RS-9c3dab4b" class="f s-medium st-review-required" data-find="styles.css RS-RESP-003 No responsive CSS found (media/container queries, clamp, grid auto-fit, flex-wrap) RS-9c3dab4b styles.css:1:1"><th scope="row"><a href="#h-RS-9c3dab4b">RS-9c3dab4b</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-RESP-003</td><td>No responsive CSS found (media/container queries, clamp, grid auto-fit, flex-wrap)</td><td><code>styles.css:1:1</code></td><td>review-required</td></tr>
+<tr id="RS-99a3c7a7" class="f s-low st-review-required" data-find="index.html RS-A11Y-009 Heading level skips from h1 to h3 RS-99a3c7a7 index.html:10:3"><th scope="row"><a href="#h-RS-99a3c7a7">RS-99a3c7a7</a></th><td><span class="sev sev-low">low</span></td><td>RS-A11Y-009</td><td>Heading level skips from h1 to h3</td><td><code>index.html:10:3</code></td><td>review-required</td></tr>
+<tr id="RS-5fc1dc51" class="f s-low st-review-required" data-find="index.html RS-A11Y-015 No main landmark RS-5fc1dc51 index.html:8:1"><th scope="row"><a href="#h-RS-5fc1dc51">RS-5fc1dc51</a></th><td><span class="sev sev-low">low</span></td><td>RS-A11Y-015</td><td>No main landmark</td><td><code>index.html:8:1</code></td><td>review-required</td></tr>
+<tr id="RS-ab30e71b" class="f s-low st-confirmed" data-find="index.html RS-CONT-001 Vague link text &quot;click here&quot; RS-ab30e71b index.html:14:3"><th scope="row"><a href="#h-RS-ab30e71b">RS-ab30e71b</a></th><td><span class="sev sev-low">low</span></td><td>RS-CONT-001</td><td>Vague link text &quot;click here&quot;</td><td><code>index.html:14:3</code></td><td>confirmed</td></tr>
+<tr id="RS-d1c68f89" class="f s-low st-review-required" data-find="index.html RS-PERF-001 Image has no explicit width and height RS-d1c68f89 index.html:11:3"><th scope="row"><a href="#h-RS-d1c68f89">RS-d1c68f89</a></th><td><span class="sev sev-low">low</span></td><td>RS-PERF-001</td><td>Image has no explicit width and height</td><td><code>index.html:11:3</code></td><td>review-required</td></tr>
+<tr id="RS-545e07e3" class="f s-low st-confirmed" data-find="styles.css RS-VIS-001 Very small text (10px) RS-545e07e3 styles.css:4:9"><th scope="row"><a href="#h-RS-545e07e3">RS-545e07e3</a></th><td><span class="sev sev-low">low</span></td><td>RS-VIS-001</td><td>Very small text (10px)</td><td><code>styles.css:4:9</code></td><td>confirmed</td></tr>
+<tr id="RS-081a88c1" class="f s-info st-review-required" data-find="index.html RS-TRUST-001 Urgency or scarcity wording needs review RS-081a88c1 index.html:19:21"><th scope="row"><a href="#h-RS-081a88c1">RS-081a88c1</a></th><td><span class="sev sev-info">info</span></td><td>RS-TRUST-001</td><td>Urgency or scarcity wording needs review</td><td><code>index.html:19:21</code></td><td>review-required</td></tr>
+<tr id="RS-081a88c1-2" class="f s-info st-review-required" data-find="index.html RS-TRUST-001 Urgency or scarcity wording needs review RS-081a88c1-2 index.html:19:28"><th scope="row"><a href="#h-RS-081a88c1-2">RS-081a88c1-2</a></th><td><span class="sev sev-info">info</span></td><td>RS-TRUST-001</td><td>Urgency or scarcity wording needs review</td><td><code>index.html:19:28</code></td><td>review-required</td></tr>
+</tbody></table></div></details>
 <h2>Coverage</h2>
-<div class="tablewrap"><table><caption class="muted">What was and was not evaluated</caption><thead><tr><th scope="col">Area</th><th scope="col">State</th><th scope="col">Detail</th></tr></thead><tbody>
+<div class="tablewrap" tabindex="0"><table><caption class="muted">What was and was not evaluated</caption><thead><tr><th scope="col">Area</th><th scope="col">State</th><th scope="col">Detail</th></tr></thead><tbody>
 <tr><th scope="row">accessibility (static)</th><td>partial</td><td>Source patterns and measured literal colour contrast only. Keyboard, screen-reader and axe runtime checks were not run.</td></tr>
 <tr><th scope="row">responsive (static)</th><td>partial</td><td>Viewport meta, fixed widths and responsive CSS presence. No viewport was rendered.</td></tr>
 <tr><th scope="row">design system</th><td>partial</td><td>Token inventory from literal CSS values; no Figma, Storybook or component API inspection.</td></tr>
@@ -77,281 +393,22 @@ body{font-size:11pt}main,.top>div{max-width:none}.card,tr,.ctx{break-inside:avoi
 <tr><th scope="row">screen-reader and keyboard testing</th><td>not-run</td><td>Manual testing required.</td></tr>
 <tr><th scope="row">Core Web Vitals (lab and field)</th><td>not-run</td><td>No measurement taken.</td></tr>
 </tbody></table></div>
-<h2>Findings</h2>
-<fieldset><legend>Severity</legend><label><input type="checkbox" id="f-s-high" checked> high (8)</label><label><input type="checkbox" id="f-s-medium" checked> medium (8)</label><label><input type="checkbox" id="f-s-low" checked> low (5)</label><label><input type="checkbox" id="f-s-info" checked> info (1)</label></fieldset>
-<fieldset><legend>Status</legend><label><input type="checkbox" id="f-st-confirmed" checked> confirmed (13)</label><label><input type="checkbox" id="f-st-review-required" checked> review-required (9)</label></fieldset>
-<p class="muted filter-note">Filters hide findings in the table and details on this page. Counts and printouts include everything.</p>
-<div class="tablewrap"><table><caption class="muted">All findings, most severe first</caption><thead><tr><th scope="col">ID</th><th scope="col">Severity</th><th scope="col">Rule</th><th scope="col">Title</th><th scope="col">Location</th><th scope="col">Status</th></tr></thead><tbody>
-<tr id="RS-aa4b8fdf" class="f s-high st-confirmed"><th scope="row"><a href="#h-RS-aa4b8fdf">RS-aa4b8fdf</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-001</td><td>Image has no alt attribute</td><td><code>index.html:11</code></td><td>confirmed</td></tr>
-<tr id="RS-e0515f76" class="f s-high st-confirmed"><th scope="row"><a href="#h-RS-e0515f76">RS-e0515f76</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-003</td><td>Viewport meta disables or limits zoom</td><td><code>index.html:5</code></td><td>confirmed</td></tr>
-<tr id="RS-a2af78b0" class="f s-high st-confirmed"><th scope="row"><a href="#h-RS-a2af78b0">RS-a2af78b0</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-004</td><td>Button has no accessible name</td><td><code>index.html:13</code></td><td>confirmed</td></tr>
-<tr id="RS-a40e8775" class="f s-high st-review-required"><th scope="row"><a href="#h-RS-a40e8775">RS-a40e8775</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-005</td><td>Form control has no programmatic label</td><td><code>index.html:16</code></td><td>review-required</td></tr>
-<tr id="RS-557c2e61" class="f s-high st-confirmed"><th scope="row"><a href="#h-RS-557c2e61">RS-557c2e61</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-007</td><td>Click handler on non-interactive &lt;div&gt; without role or tabindex</td><td><code>index.html:12</code></td><td>confirmed</td></tr>
-<tr id="RS-90bf4b7f" class="f s-high st-confirmed"><th scope="row"><a href="#h-RS-90bf4b7f">RS-90bf4b7f</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-010</td><td>Focus indicator removed (button:focus, a:focus)</td><td><code>styles.css:2</code></td><td>confirmed</td></tr>
-<tr id="RS-e89ec01d" class="f s-high st-confirmed"><th scope="row"><a href="#h-RS-e89ec01d">RS-e89ec01d</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-013</td><td>Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff)</td><td><code>index.html:20</code></td><td>confirmed</td></tr>
-<tr id="RS-e578d80b" class="f s-high st-confirmed"><th scope="row"><a href="#h-RS-e578d80b">RS-e578d80b</a></th><td><span class="sev sev-high">high</span></td><td>RS-A11Y-013</td><td>Text contrast 2.85:1 is below 4.5:1 (#999999 on #ffffff)</td><td><code>styles.css:1</code></td><td>confirmed</td></tr>
-<tr id="RS-a7e19e39" class="f s-medium st-confirmed"><th scope="row"><a href="#h-RS-a7e19e39">RS-a7e19e39</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-A11Y-002</td><td>Document has no lang attribute</td><td><code>index.html:2</code></td><td>confirmed</td></tr>
-<tr id="RS-de39f77c" class="f s-medium st-confirmed"><th scope="row"><a href="#h-RS-de39f77c">RS-de39f77c</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-A11Y-006</td><td>Positive tabindex overrides natural focus order</td><td><code>index.html:17</code></td><td>confirmed</td></tr>
-<tr id="RS-6fc5c150" class="f s-medium st-confirmed"><th scope="row"><a href="#h-RS-6fc5c150">RS-6fc5c150</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-A11Y-008</td><td>Document has no title</td><td><code>index.html:2</code></td><td>confirmed</td></tr>
-<tr id="RS-76d149b6" class="f s-medium st-review-required"><th scope="row"><a href="#h-RS-76d149b6">RS-76d149b6</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-A11Y-014</td><td>Interactive target smaller than 24x24 CSS px (.icon-btn)</td><td><code>styles.css:3</code></td><td>review-required</td></tr>
-<tr id="RS-d5a33ed3" class="f s-medium st-review-required"><th scope="row"><a href="#h-RS-d5a33ed3">RS-d5a33ed3</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-A11Y-019</td><td>email field has no autocomplete attribute</td><td><code>index.html:16</code></td><td>review-required</td></tr>
-<tr id="RS-cd757553" class="f s-medium st-confirmed"><th scope="row"><a href="#h-RS-cd757553">RS-cd757553</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-MOT-001</td><td>Animations or transitions exist but no prefers-reduced-motion handling</td><td><code>styles.css:6</code></td><td>confirmed</td></tr>
-<tr id="RS-3c2677a9" class="f s-medium st-review-required"><th scope="row"><a href="#h-RS-3c2677a9">RS-3c2677a9</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-RESP-002</td><td>Fixed width 1200px can overflow narrow viewports</td><td><code>styles.css:1</code></td><td>review-required</td></tr>
-<tr id="RS-9c3dab4b" class="f s-medium st-review-required"><th scope="row"><a href="#h-RS-9c3dab4b">RS-9c3dab4b</a></th><td><span class="sev sev-medium">medium</span></td><td>RS-RESP-003</td><td>No responsive CSS found (media/container queries, clamp, grid auto-fit, flex-wrap)</td><td><code>styles.css:1</code></td><td>review-required</td></tr>
-<tr id="RS-99a3c7a7" class="f s-low st-review-required"><th scope="row"><a href="#h-RS-99a3c7a7">RS-99a3c7a7</a></th><td><span class="sev sev-low">low</span></td><td>RS-A11Y-009</td><td>Heading level skips from h1 to h3</td><td><code>index.html:10</code></td><td>review-required</td></tr>
-<tr id="RS-5fc1dc51" class="f s-low st-review-required"><th scope="row"><a href="#h-RS-5fc1dc51">RS-5fc1dc51</a></th><td><span class="sev sev-low">low</span></td><td>RS-A11Y-015</td><td>No main landmark</td><td><code>index.html:8</code></td><td>review-required</td></tr>
-<tr id="RS-ab30e71b" class="f s-low st-confirmed"><th scope="row"><a href="#h-RS-ab30e71b">RS-ab30e71b</a></th><td><span class="sev sev-low">low</span></td><td>RS-CONT-001</td><td>Vague link text &quot;click here&quot;</td><td><code>index.html:14</code></td><td>confirmed</td></tr>
-<tr id="RS-d1c68f89" class="f s-low st-review-required"><th scope="row"><a href="#h-RS-d1c68f89">RS-d1c68f89</a></th><td><span class="sev sev-low">low</span></td><td>RS-PERF-001</td><td>Image has no explicit width and height</td><td><code>index.html:11</code></td><td>review-required</td></tr>
-<tr id="RS-545e07e3" class="f s-low st-confirmed"><th scope="row"><a href="#h-RS-545e07e3">RS-545e07e3</a></th><td><span class="sev sev-low">low</span></td><td>RS-VIS-001</td><td>Very small text (10px)</td><td><code>styles.css:4</code></td><td>confirmed</td></tr>
-<tr id="RS-081a88c1" class="f s-info st-review-required"><th scope="row"><a href="#h-RS-081a88c1">RS-081a88c1</a></th><td><span class="sev sev-info">info</span></td><td>RS-TRUST-001</td><td>Urgency or scarcity wording needs review</td><td><code>index.html:19</code></td><td>review-required</td></tr>
-</tbody></table></div>
-<h2>Details</h2>
-<article class="card f s-high st-confirmed" aria-labelledby="h-RS-aa4b8fdf">
-<h3 id="h-RS-aa4b8fdf">RS-aa4b8fdf &mdash; Image has no alt attribute</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>high / high / confirmed</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 1.1.1 Non-text Content</dd>
-<dt>Evidence</dt><dd><code>index.html:11</code> <code class="ctx" style="display:block"><span><i>9</i>  &lt;h1&gt;Acme Store&lt;/h1&gt;</span><span><i>10</i>  &lt;h3&gt;Featured&lt;/h3&gt;</span><span class="hit"><i>11</i>  &lt;img src=&quot;hero.jpg&quot;&gt;</span><span><i>12</i>  &lt;div class=&quot;card&quot; onclick=&quot;openCart()&quot;&gt;Open cart&lt;/div&gt;</span><span><i>13</i>  &lt;button class=&quot;icon-btn&quot;&gt;&lt;/button&gt;</span></code></dd>
-<dt>User impact</dt><dd>Screen-reader users hear the file name or nothing, and lose the information the image carries.</dd>
-<dt>Recommended fix</dt><dd>Add a meaningful alt, or alt=&quot;&quot; when the image is purely decorative.</dd>
-<dt>Verification</dt><dd>Re-run `rachnasutra accessibility`, then check the image with a screen reader.</dd>
-<dt>Limitations</dt><dd>Whether the alt text is meaningful needs human review.</dd>
-</dl></article>
-<article class="card f s-high st-confirmed" aria-labelledby="h-RS-e0515f76">
-<h3 id="h-RS-e0515f76">RS-e0515f76 &mdash; Viewport meta disables or limits zoom</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>high / high / confirmed</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 1.4.4 Resize Text</dd>
-<dt>Evidence</dt><dd><code>index.html:5</code> <code class="ctx" style="display:block"><span><i>3</i>&lt;head&gt;</span><span><i>4</i>  &lt;meta charset=&quot;utf-8&quot;&gt;</span><span class="hit"><i>5</i>  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, user-scalable=no&quot;&gt;</span><span><i>6</i>  &lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;</span><span><i>7</i>&lt;/head&gt;</span></code></dd>
-<dt>User impact</dt><dd>Low-vision users cannot pinch-zoom to read text.</dd>
-<dt>Recommended fix</dt><dd>Remove user-scalable=no and any maximum-scale below 2 from the viewport meta.</dd>
-<dt>Verification</dt><dd>Pinch-zoom the page on a real device or emulator.</dd>
-<dt>Limitations</dt><dd>None for the declared value.</dd>
-</dl></article>
-<article class="card f s-high st-confirmed" aria-labelledby="h-RS-a2af78b0">
-<h3 id="h-RS-a2af78b0">RS-a2af78b0 &mdash; Button has no accessible name</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>high / high / confirmed</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 4.1.2 Name, Role, Value</dd>
-<dt>Evidence</dt><dd><code>index.html:13</code> <code class="ctx" style="display:block"><span><i>11</i>  &lt;img src=&quot;hero.jpg&quot;&gt;</span><span><i>12</i>  &lt;div class=&quot;card&quot; onclick=&quot;openCart()&quot;&gt;Open cart&lt;/div&gt;</span><span class="hit"><i>13</i>  &lt;button class=&quot;icon-btn&quot;&gt;&lt;/button&gt;</span><span><i>14</i>  &lt;a href=&quot;/sale&quot;&gt;click here&lt;/a&gt;</span><span><i>15</i>  &lt;form&gt;</span></code></dd>
-<dt>User impact</dt><dd>Screen-reader users hear only &quot;button&quot; and cannot tell what it does.</dd>
-<dt>Recommended fix</dt><dd>Add visible text or an aria-label describing the action.</dd>
-<dt>Verification</dt><dd>Re-run the audit; check the accessible name in the browser accessibility tree.</dd>
-<dt>Limitations</dt><dd>Content injected at runtime would not be seen by static analysis.</dd>
-</dl></article>
-<article class="card f s-high st-review-required" aria-labelledby="h-RS-a40e8775">
-<h3 id="h-RS-a40e8775">RS-a40e8775 &mdash; Form control has no programmatic label</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>high / medium / review-required</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 1.3.1 Info and Relationships, 3.3.2 Labels or Instructions, 4.1.2</dd>
-<dt>Evidence</dt><dd><code>index.html:16</code> <code class="ctx" style="display:block"><span><i>14</i>  &lt;a href=&quot;/sale&quot;&gt;click here&lt;/a&gt;</span><span><i>15</i>  &lt;form&gt;</span><span class="hit"><i>16</i>    &lt;input type=&quot;email&quot; placeholder=&quot;Email&quot;&gt;</span><span><i>17</i>    &lt;input type=&quot;text&quot; tabindex=&quot;3&quot; aria-label=&quot;Name&quot;&gt;</span><span><i>18</i>  &lt;/form&gt;</span></code></dd>
-<dt>User impact</dt><dd>Screen-reader and voice-control users cannot identify the field; a placeholder alone disappears on input.</dd>
-<dt>Recommended fix</dt><dd>Associate a visible &lt;label for&gt; (or wrap the control), or add aria-label when no visible label is possible.</dd>
-<dt>Verification</dt><dd>Click the label to focus the field; check the accessible name in the accessibility tree.</dd>
-<dt>Limitations</dt><dd>Labels supplied by a component wrapper or at runtime are not visible to a static scan.</dd>
-</dl></article>
-<article class="card f s-high st-confirmed" aria-labelledby="h-RS-557c2e61">
-<h3 id="h-RS-557c2e61">RS-557c2e61 &mdash; Click handler on non-interactive &lt;div&gt; without role or tabindex</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>high / high / confirmed</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 2.1.1 Keyboard, 4.1.2 Name, Role, Value</dd>
-<dt>Evidence</dt><dd><code>index.html:12</code> <code class="ctx" style="display:block"><span><i>10</i>  &lt;h3&gt;Featured&lt;/h3&gt;</span><span><i>11</i>  &lt;img src=&quot;hero.jpg&quot;&gt;</span><span class="hit"><i>12</i>  &lt;div class=&quot;card&quot; onclick=&quot;openCart()&quot;&gt;Open cart&lt;/div&gt;</span><span><i>13</i>  &lt;button class=&quot;icon-btn&quot;&gt;&lt;/button&gt;</span><span><i>14</i>  &lt;a href=&quot;/sale&quot;&gt;click here&lt;/a&gt;</span></code></dd>
-<dt>User impact</dt><dd>Keyboard and assistive-technology users cannot reach or activate the control.</dd>
-<dt>Recommended fix</dt><dd>Use a real &lt;button&gt; (or &lt;a href&gt;); if impossible, add role, tabindex=&quot;0&quot; and key handlers.</dd>
-<dt>Verification</dt><dd>Operate the control with Tab, Enter and Space only.</dd>
-<dt>Limitations</dt><dd>Delegated key handlers elsewhere are not visible to a static scan.</dd>
-</dl></article>
-<article class="card f s-high st-confirmed" aria-labelledby="h-RS-90bf4b7f">
-<h3 id="h-RS-90bf4b7f">RS-90bf4b7f &mdash; Focus indicator removed (button:focus, a:focus)</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>high / high / confirmed</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 2.4.7 Focus Visible</dd>
-<dt>Evidence</dt><dd><code>styles.css:2</code> <code class="ctx" style="display:block"><span><i>1</i>.hero { width: 1200px; background: #ffffff; color: #999999; }</span><span class="hit"><i>2</i>button:focus, a:focus { outline: none; }</span><span><i>3</i>.icon-btn { width: 16px; height: 16px; }</span><span><i>4</i>.note { font-size: 10px; }</span></code></dd>
-<dt>User impact</dt><dd>Keyboard users cannot see where focus is.</dd>
-<dt>Recommended fix</dt><dd>Keep the default outline or provide a clearly visible :focus-visible style with 3:1 contrast.</dd>
-<dt>Verification</dt><dd>Tab through the control and confirm a visible indicator.</dd>
-<dt>Limitations</dt><dd>A replacement style in another rule or file may exist.</dd>
-</dl></article>
-<article class="card f s-high st-confirmed" aria-labelledby="h-RS-e89ec01d">
-<h3 id="h-RS-e89ec01d">RS-e89ec01d &mdash; Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff)</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>high / high / confirmed</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 1.4.3 Contrast (Minimum)</dd>
-<dt>Evidence</dt><dd><code>index.html:20</code> <code class="ctx" style="display:block"><span><i>18</i>  &lt;/form&gt;</span><span><i>19</i>  &lt;p class=&quot;urgent&quot;&gt;Hurry! Only 3 left in stock.&lt;/p&gt;</span><span class="hit"><i>20</i>  &lt;p style=&quot;color:#aaaaaa;background:#ffffff&quot;&gt;Light grey inline text&lt;/p&gt;</span><span><i>21</i>&lt;/body&gt;</span><span><i>22</i>&lt;/html&gt;</span></code></dd>
-<dt>User impact</dt><dd>Low-vision users and anyone in bright light may be unable to read this text.</dd>
-<dt>Recommended fix</dt><dd>Darken the text or lighten the background until the ratio is at least 4.5:1 (3:1 for large text).</dd>
-<dt>Verification</dt><dd>Re-run the audit; spot-check the rendered colour pair with a contrast tool.</dd>
-<dt>Limitations</dt><dd>Measured from literal inline declarations. Large-text exemption is not applied to inline styles.</dd>
-</dl></article>
-<article class="card f s-high st-confirmed" aria-labelledby="h-RS-e578d80b">
-<h3 id="h-RS-e578d80b">RS-e578d80b &mdash; Text contrast 2.85:1 is below 4.5:1 (#999999 on #ffffff)</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>high / high / confirmed</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 1.4.3 Contrast (Minimum)</dd>
-<dt>Evidence</dt><dd><code>styles.css:1</code> <code class="ctx" style="display:block"><span class="hit"><i>1</i>.hero { width: 1200px; background: #ffffff; color: #999999; }</span><span><i>2</i>button:focus, a:focus { outline: none; }</span><span><i>3</i>.icon-btn { width: 16px; height: 16px; }</span></code></dd>
-<dt>User impact</dt><dd>Low-vision users and anyone in bright light may be unable to read this text.</dd>
-<dt>Recommended fix</dt><dd>Darken the text or lighten the background until the ratio is at least 4.5:1.</dd>
-<dt>Verification</dt><dd>Re-run the audit; spot-check the rendered colour pair with a contrast tool.</dd>
-<dt>Limitations</dt><dd>Measured from the declarations in one rule, with custom properties that have a single value on :root. Cascade, opacity, gradients and images are not resolved.</dd>
-</dl></article>
-<article class="card f s-medium st-confirmed" aria-labelledby="h-RS-a7e19e39">
-<h3 id="h-RS-a7e19e39">RS-a7e19e39 &mdash; Document has no lang attribute</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>medium / high / confirmed</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 3.1.1 Language of Page</dd>
-<dt>Evidence</dt><dd><code>index.html:2</code> <code class="ctx" style="display:block"><span><i>1</i>&lt;!doctype html&gt;</span><span class="hit"><i>2</i>&lt;html&gt;</span><span><i>3</i>&lt;head&gt;</span><span><i>4</i>  &lt;meta charset=&quot;utf-8&quot;&gt;</span></code></dd>
-<dt>User impact</dt><dd>Screen readers may pronounce content with the wrong language rules.</dd>
-<dt>Recommended fix</dt><dd>Add lang to the &lt;html&gt; element, for example &lt;html lang=&quot;en&quot;&gt;.</dd>
-<dt>Verification</dt><dd>Re-run the audit; confirm with a screen reader that pronunciation is correct.</dd>
-<dt>Limitations</dt><dd>None for the missing attribute; the right language code is a content decision.</dd>
-</dl></article>
-<article class="card f s-medium st-confirmed" aria-labelledby="h-RS-de39f77c">
-<h3 id="h-RS-de39f77c">RS-de39f77c &mdash; Positive tabindex overrides natural focus order</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>medium / high / confirmed</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 2.4.3 Focus Order</dd>
-<dt>Evidence</dt><dd><code>index.html:17</code> <code class="ctx" style="display:block"><span><i>15</i>  &lt;form&gt;</span><span><i>16</i>    &lt;input type=&quot;email&quot; placeholder=&quot;Email&quot;&gt;</span><span class="hit"><i>17</i>    &lt;input type=&quot;text&quot; tabindex=&quot;3&quot; aria-label=&quot;Name&quot;&gt;</span><span><i>18</i>  &lt;/form&gt;</span><span><i>19</i>  &lt;p class=&quot;urgent&quot;&gt;Hurry! Only 3 left in stock.&lt;/p&gt;</span></code></dd>
-<dt>User impact</dt><dd>Keyboard users tab through elements in a surprising order.</dd>
-<dt>Recommended fix</dt><dd>Use tabindex=&quot;0&quot; or &quot;-1&quot; only, and fix the DOM order instead.</dd>
-<dt>Verification</dt><dd>Tab through the page and confirm the order matches the visual order.</dd>
-<dt>Limitations</dt><dd>None for the declared value.</dd>
-</dl></article>
-<article class="card f s-medium st-confirmed" aria-labelledby="h-RS-6fc5c150">
-<h3 id="h-RS-6fc5c150">RS-6fc5c150 &mdash; Document has no title</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>medium / high / confirmed</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 2.4.2 Page Titled</dd>
-<dt>Evidence</dt><dd><code>index.html:2</code> <code class="ctx" style="display:block"><span><i>1</i>&lt;!doctype html&gt;</span><span class="hit"><i>2</i>&lt;html&gt;</span><span><i>3</i>&lt;head&gt;</span><span><i>4</i>  &lt;meta charset=&quot;utf-8&quot;&gt;</span></code></dd>
-<dt>User impact</dt><dd>Users cannot tell tabs, history entries or search results apart.</dd>
-<dt>Recommended fix</dt><dd>Add a unique, descriptive &lt;title&gt; in &lt;head&gt;.</dd>
-<dt>Verification</dt><dd>Re-run the audit and check the browser tab.</dd>
-<dt>Limitations</dt><dd>A title may be set at runtime by a script.</dd>
-</dl></article>
-<article class="card f s-medium st-review-required" aria-labelledby="h-RS-76d149b6">
-<h3 id="h-RS-76d149b6">RS-76d149b6 &mdash; Interactive target smaller than 24x24 CSS px (.icon-btn)</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>medium / low / review-required</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 2.5.8 Target Size (Minimum)</dd>
-<dt>Evidence</dt><dd><code>styles.css:3</code> <code class="ctx" style="display:block"><span><i>1</i>.hero { width: 1200px; background: #ffffff; color: #999999; }</span><span><i>2</i>button:focus, a:focus { outline: none; }</span><span class="hit"><i>3</i>.icon-btn { width: 16px; height: 16px; }</span><span><i>4</i>.note { font-size: 10px; }</span><span><i>5</i>.card:hover { background: #eee; }</span></code></dd>
-<dt>User impact</dt><dd>Users with tremor or on touch screens may mis-tap.</dd>
-<dt>Recommended fix</dt><dd>Make the target at least 24x24 CSS px (44x44 recommended for touch) or add spacing.</dd>
-<dt>Verification</dt><dd>Measure the rendered bounding box in a browser at the target viewport.</dd>
-<dt>Limitations</dt><dd>Padding may enlarge the real target; selector-name match is heuristic.</dd>
-</dl></article>
-<article class="card f s-medium st-review-required" aria-labelledby="h-RS-d5a33ed3">
-<h3 id="h-RS-d5a33ed3">RS-d5a33ed3 &mdash; email field has no autocomplete attribute</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>medium / medium / review-required</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 1.3.5 Identify Input Purpose</dd>
-<dt>Evidence</dt><dd><code>index.html:16</code> <code class="ctx" style="display:block"><span><i>14</i>  &lt;a href=&quot;/sale&quot;&gt;click here&lt;/a&gt;</span><span><i>15</i>  &lt;form&gt;</span><span class="hit"><i>16</i>    &lt;input type=&quot;email&quot; placeholder=&quot;Email&quot;&gt;</span><span><i>17</i>    &lt;input type=&quot;text&quot; tabindex=&quot;3&quot; aria-label=&quot;Name&quot;&gt;</span><span><i>18</i>  &lt;/form&gt;</span></code></dd>
-<dt>User impact</dt><dd>Browsers and password managers cannot fill the field, and users retype personal data.</dd>
-<dt>Recommended fix</dt><dd>Add autocomplete=&quot;email&quot;.</dd>
-<dt>Verification</dt><dd>Re-run the audit, then use the browser autofill menu on the field.</dd>
-<dt>Limitations</dt><dd>Only type=email and type=tel are checked. Other personal fields need a human look.</dd>
-</dl></article>
-<article class="card f s-medium st-confirmed" aria-labelledby="h-RS-cd757553">
-<h3 id="h-RS-cd757553">RS-cd757553 &mdash; Animations or transitions exist but no prefers-reduced-motion handling</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>medium / high / confirmed</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 2.3.3 Animation from Interactions (AAA, best practice)</dd>
-<dt>Evidence</dt><dd><code>styles.css:6</code> <code class="ctx" style="display:block"><span><i>4</i>.note { font-size: 10px; }</span><span><i>5</i>.card:hover { background: #eee; }</span><span class="hit"><i>6</i>.fade { transition: opacity 0.4s; animation: spin 2s infinite; }</span><span><i>7</i> </span></code></dd>
-<dt>User impact</dt><dd>Users with vestibular disorders may be made unwell by motion they asked the OS to reduce.</dd>
-<dt>Recommended fix</dt><dd>Wrap non-essential motion in @media (prefers-reduced-motion: no-preference) or disable it under reduce.</dd>
-<dt>Verification</dt><dd>Enable &quot;reduce motion&quot; in the OS and confirm motion stops.</dd>
-<dt>Limitations</dt><dd>Motion may be handled in JavaScript; only CSS was scanned.</dd>
-</dl></article>
-<article class="card f s-medium st-review-required" aria-labelledby="h-RS-3c2677a9">
-<h3 id="h-RS-3c2677a9">RS-3c2677a9 &mdash; Fixed width 1200px can overflow narrow viewports</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>medium / medium / review-required</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 1.4.10 Reflow</dd>
-<dt>Evidence</dt><dd><code>styles.css:1</code> <code class="ctx" style="display:block"><span class="hit"><i>1</i>.hero { width: 1200px; background: #ffffff; color: #999999; }</span><span><i>2</i>button:focus, a:focus { outline: none; }</span><span><i>3</i>.icon-btn { width: 16px; height: 16px; }</span></code></dd>
-<dt>User impact</dt><dd>On a 320px-wide screen this forces horizontal scrolling.</dd>
-<dt>Recommended fix</dt><dd>Use max-width with width: 100%, or relative units, and let content reflow.</dd>
-<dt>Verification</dt><dd>Render at 320x568 and confirm no horizontal scroll.</dd>
-<dt>Limitations</dt><dd>A parent container or media query may constrain the element; not rendered.</dd>
-</dl></article>
-<article class="card f s-medium st-review-required" aria-labelledby="h-RS-9c3dab4b">
-<h3 id="h-RS-9c3dab4b">RS-9c3dab4b &mdash; No responsive CSS found (media/container queries, clamp, grid auto-fit, flex-wrap)</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>medium / medium / review-required</dd>
+<h2>What this audit did NOT check</h2>
+<p>It did not run a screen reader. It did not judge whether the words are good. It did not open a browser unless you asked for browser mode. Skipped files and timed-out files are listed when that happened. This is not a conformance claim and it is not a score.</p>
+<details><summary>How to read this</summary>
 
-<dt>Evidence</dt><dd><code>styles.css:1</code> <code class="ctx" style="display:block"><span class="hit"><i>1</i>.hero { width: 1200px; background: #ffffff; color: #999999; }</span><span><i>2</i>button:focus, a:focus { outline: none; }</span><span><i>3</i>.icon-btn { width: 16px; height: 16px; }</span></code></dd>
-<dt>User impact</dt><dd>Layouts may not adapt to phones, tablets or large displays.</dd>
-<dt>Recommended fix</dt><dd>Adopt a mobile-first approach with media or container queries and fluid sizing.</dd>
-<dt>Verification</dt><dd>Render at 320, 390, 768, 1024 and 1440 widths and review each screenshot.</dd>
-<dt>Limitations</dt><dd>CSS frameworks (Tailwind, Bootstrap) supply responsive rules not visible in source CSS.</dd>
-</dl></article>
-<article class="card f s-low st-review-required" aria-labelledby="h-RS-99a3c7a7">
-<h3 id="h-RS-99a3c7a7">RS-99a3c7a7 &mdash; Heading level skips from h1 to h3</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>low / medium / review-required</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 1.3.1 Info and Relationships</dd>
-<dt>Evidence</dt><dd><code>index.html:10</code> <code class="ctx" style="display:block"><span><i>8</i>&lt;body&gt;</span><span><i>9</i>  &lt;h1&gt;Acme Store&lt;/h1&gt;</span><span class="hit"><i>10</i>  &lt;h3&gt;Featured&lt;/h3&gt;</span><span><i>11</i>  &lt;img src=&quot;hero.jpg&quot;&gt;</span><span><i>12</i>  &lt;div class=&quot;card&quot; onclick=&quot;openCart()&quot;&gt;Open cart&lt;/div&gt;</span></code></dd>
-<dt>User impact</dt><dd>Heading navigation implies a broken outline; users may miss that sections are related.</dd>
-<dt>Recommended fix</dt><dd>Use sequential heading levels, and style headings with CSS rather than by level.</dd>
-<dt>Verification</dt><dd>Inspect the heading outline in the browser accessibility tree.</dd>
-<dt>Limitations</dt><dd>Heading order across included partials is not visible to a single-file scan.</dd>
-</dl></article>
-<article class="card f s-low st-review-required" aria-labelledby="h-RS-5fc1dc51">
-<h3 id="h-RS-5fc1dc51">RS-5fc1dc51 &mdash; No main landmark</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>low / medium / review-required</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 1.3.1 Info and Relationships, 2.4.1 Bypass Blocks</dd>
-<dt>Evidence</dt><dd><code>index.html:8</code> <code class="ctx" style="display:block"><span><i>6</i>  &lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;</span><span><i>7</i>&lt;/head&gt;</span><span class="hit"><i>8</i>&lt;body&gt;</span><span><i>9</i>  &lt;h1&gt;Acme Store&lt;/h1&gt;</span><span><i>10</i>  &lt;h3&gt;Featured&lt;/h3&gt;</span></code></dd>
-<dt>User impact</dt><dd>Keyboard and screen-reader users cannot jump straight to the primary content.</dd>
-<dt>Recommended fix</dt><dd>Wrap the primary content in &lt;main&gt; and add a skip link if there is repeated navigation.</dd>
-<dt>Verification</dt><dd>Check landmarks with a screen-reader landmark list or the browser accessibility tree.</dd>
-<dt>Limitations</dt><dd>A shared layout file may provide &lt;main&gt; for this page.</dd>
-</dl></article>
-<article class="card f s-low st-confirmed" aria-labelledby="h-RS-ab30e71b">
-<h3 id="h-RS-ab30e71b">RS-ab30e71b &mdash; Vague link text &quot;click here&quot;</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>low / high / confirmed</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 2.4.4 Link Purpose (In Context)</dd>
-<dt>Evidence</dt><dd><code>index.html:14</code> <code class="ctx" style="display:block"><span><i>12</i>  &lt;div class=&quot;card&quot; onclick=&quot;openCart()&quot;&gt;Open cart&lt;/div&gt;</span><span><i>13</i>  &lt;button class=&quot;icon-btn&quot;&gt;&lt;/button&gt;</span><span class="hit"><i>14</i>  &lt;a href=&quot;/sale&quot;&gt;click here&lt;/a&gt;</span><span><i>15</i>  &lt;form&gt;</span><span><i>16</i>    &lt;input type=&quot;email&quot; placeholder=&quot;Email&quot;&gt;</span></code></dd>
-<dt>User impact</dt><dd>Links listed out of context (screen-reader link lists) are indistinguishable.</dd>
-<dt>Recommended fix</dt><dd>Describe the destination in the link text, for example &quot;Read the pricing guide&quot;.</dd>
-<dt>Verification</dt><dd>Re-run the audit; review the page link list.</dd>
-<dt>Limitations</dt><dd>Surrounding context may make the purpose clear to sighted users.</dd>
-</dl></article>
-<article class="card f s-low st-review-required" aria-labelledby="h-RS-d1c68f89">
-<h3 id="h-RS-d1c68f89">RS-d1c68f89 &mdash; Image has no explicit width and height</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>low / medium / review-required</dd>
-
-<dt>Evidence</dt><dd><code>index.html:11</code> <code class="ctx" style="display:block"><span><i>9</i>  &lt;h1&gt;Acme Store&lt;/h1&gt;</span><span><i>10</i>  &lt;h3&gt;Featured&lt;/h3&gt;</span><span class="hit"><i>11</i>  &lt;img src=&quot;hero.jpg&quot;&gt;</span><span><i>12</i>  &lt;div class=&quot;card&quot; onclick=&quot;openCart()&quot;&gt;Open cart&lt;/div&gt;</span><span><i>13</i>  &lt;button class=&quot;icon-btn&quot;&gt;&lt;/button&gt;</span></code></dd>
-<dt>User impact</dt><dd>Late-loading images can shift layout (Cumulative Layout Shift) while the page renders.</dd>
-<dt>Recommended fix</dt><dd>Set width and height attributes (or CSS aspect-ratio) so the browser reserves space.</dd>
-<dt>Verification</dt><dd>Measure CLS in a lab run (Lighthouse) before and after; compare field data if available.</dd>
-<dt>Limitations</dt><dd>CSS elsewhere may already reserve the space; not measured at runtime.</dd>
-</dl></article>
-<article class="card f s-low st-confirmed" aria-labelledby="h-RS-545e07e3">
-<h3 id="h-RS-545e07e3">RS-545e07e3 &mdash; Very small text (10px)</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>low / high / confirmed</dd>
-<dt>Criterion</dt><dd>WCAG 2.2: 1.4.4 Resize Text (readability)</dd>
-<dt>Evidence</dt><dd><code>styles.css:4</code> <code class="ctx" style="display:block"><span><i>2</i>button:focus, a:focus { outline: none; }</span><span><i>3</i>.icon-btn { width: 16px; height: 16px; }</span><span class="hit"><i>4</i>.note { font-size: 10px; }</span><span><i>5</i>.card:hover { background: #eee; }</span><span><i>6</i>.fade { transition: opacity 0.4s; animation: spin 2s infinite; }</span></code></dd>
-<dt>User impact</dt><dd>Small text is hard to read, especially on mobile and for low-vision users.</dd>
-<dt>Recommended fix</dt><dd>Use at least 12px for supplementary text and 16px for body text; prefer rem units.</dd>
-<dt>Verification</dt><dd>View on a real phone at normal distance.</dd>
-<dt>Limitations</dt><dd>Context (legal footers, labels) may justify small text; this is a readability signal.</dd>
-</dl></article>
-<article class="card f s-info st-review-required" aria-labelledby="h-RS-081a88c1">
-<h3 id="h-RS-081a88c1">RS-081a88c1 &mdash; Urgency or scarcity wording needs review</h3>
-<dl>
-<dt>Severity / confidence / status</dt><dd>info / low / review-required</dd>
-
-<dt>Evidence</dt><dd><code>index.html:19</code> <code class="ctx" style="display:block"><span><i>17</i>    &lt;input type=&quot;text&quot; tabindex=&quot;3&quot; aria-label=&quot;Name&quot;&gt;</span><span><i>18</i>  &lt;/form&gt;</span><span class="hit"><i>19</i>  &lt;p class=&quot;urgent&quot;&gt;Hurry! Only 3 left in stock.&lt;/p&gt;</span><span><i>20</i>  &lt;p style=&quot;color:#aaaaaa;background:#ffffff&quot;&gt;Light grey inline text&lt;/p&gt;</span><span><i>21</i>&lt;/body&gt;</span></code></dd>
-<dt>User impact</dt><dd>False scarcity or urgency is a dark pattern that manipulates users.</dd>
-<dt>Recommended fix</dt><dd>Confirm the claim is true and sourced from real data; otherwise remove it.</dd>
-<dt>Verification</dt><dd>Human review of the data source behind the claim.</dd>
-<dt>Limitations</dt><dd>Wording alone does not prove the claim is false.</dd>
-</dl></article>
+<ul>
+<li><strong>Confirmed</strong> means the tool saw this in the file. Fix it.</li>
+<li><strong>Review required</strong> means a person should check. It may be fine.</li>
+<li>Start with <strong>Fix these first</strong>. The table lists every finding.</li>
+<li>This is a static review. It is not a WCAG certificate and it has no quality score.</li>
+</ul>
+</details>
 <h2>Limitations</h2>
 <ul><li>Static analysis reads source text only. Nothing was rendered, executed or sent over a network.</li><li>Findings are review aids. Automated checks cannot establish WCAG conformance; manual testing is required.</li><li>CSS frameworks, CSS-in-JS and runtime-injected markup are only partly visible.</li><li>No numeric quality score is given because category coverage is partial.</li></ul>
 <footer><h2>About this report</h2>
-<ul><li>Tool: rachnasutra 0.13.0. Rule set: 33 rules (44a4867b). Date: 2026-12-06T19:17:34.060Z.</li><li>Not checked: browser runtime, visual review, screen-reader and keyboard testing, Core Web Vitals (lab and field).</li><li>Checked only in part: accessibility (static), responsive (static), design system, content, performance (static), motion.</li><li>Automated checks cover only a part of WCAG. Manual review is needed.</li></ul></footer>
+<ul><li>Tool: rachnasutra 0.21.0. Rule set: 64 rules (deb6ed0a). Date: 2026-12-31T04:09:00.921Z.</li><li>Not checked: browser runtime, visual review, screen-reader and keyboard testing, Core Web Vitals (lab and field).</li><li>Checked only in part: accessibility (static), responsive (static), design system, content, performance (static), motion.</li><li>Automated checks cover only a part of WCAG. Manual review is needed.</li></ul></footer>
 </main>
+<script>(function(){var q=document.getElementById("q");function apply(){var s=(q&&q.value||"").toLowerCase();document.querySelectorAll("[data-find]").forEach(function(el){var hay=(el.getAttribute("data-find")||"").toLowerCase();el.hidden=Boolean(s)&&hay.indexOf(s)<0;});}if(q)q.addEventListener("input",apply);document.querySelectorAll("[data-copy]").forEach(function(btn){btn.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();var t=btn.getAttribute("data-copy")||"";if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t);else{var i=document.createElement("textarea");i.value=t;document.body.appendChild(i);i.select();document.execCommand("copy");i.remove();}});});})();</script>
 </body>
 </html>

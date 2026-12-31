@@ -51,14 +51,17 @@ test('no jargon words, and every short form used is in the glossary', () => {
   for (const term of ['WCAG', 'ARIA', 'Contrast ratio', 'Landmark', 'Focus order', 'axe', 'Screen reader', 'ACR']) assert.match(glossary, new RegExp(`\\b${term}\\b`), term);
 });
 
-test('the README, the docs page and faq.json all come from the one FAQ source', () => {
+test('the README, the docs page and faq.json all come from the one FAQ source', async () => {
+  const { questions } = await import('../scripts/aeo.mjs');
+  const aeo = questions().map((q) => ({ question: q.question, answer: `${q.answer} ${q.detail} More: [${q.source}](${q.source.replace('.html', '.md')}).` }));
   const readme = read('README.md');
-  assert.equal(withFaq(readme, faq), readme, 'run npm run docs');
+  assert.equal(withFaq(readme, aeo), readme, 'run npm run docs');
   const page = read(...DOCS, 'html', '14-faq-and-glossary.html');
   // Match id in any attribute order (<details id=…> or <details class=… id=…>).
   assert.equal([...page.matchAll(/<details\b[^>]*\bid="/g)].length, faq.length);
   const data = JSON.parse(read(...DOCS, 'html', 'faq.json'));
-  assert.deepEqual(data.map((d) => d.question), faq.map((f) => f.question));
+  assert.deepEqual(data.map((d) => d.question), aeo.map((f) => f.question));
+  assert.ok(data.length >= 15 && data.length <= 30);
   for (const d of data) for (const [, href] of d.answer.matchAll(/\]\(([^)]+)\)/g)) assert.match(href, /^https:\/\//, d.question);
 });
 

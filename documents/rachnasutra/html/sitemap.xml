@@ -12,6 +12,7 @@
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/02-functional-specification.html</loc></url>
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/03-architecture.html</loc></url>
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/07-skills-and-agents.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/21-ai-agent-safety.html</loc></url>
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/04-technical-reference.html</loc></url>
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html</loc></url>
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/15-rule-examples.html</loc></url>
@@ -22,16 +23,41 @@
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/09-legal-and-compliance.html</loc></url>
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/10-testing-and-evidence.html</loc></url>
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/16-validation-and-benchmarks.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/30-comparison.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/31-verify-this-package.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/32-browser-checks.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/33-gaps-and-flows.html</loc></url>
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/17-host-smoke-tests.html</loc></url>
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html</loc></url>
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/27-ci-recipes.html</loc></url>
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/26-support-matrix.html</loc></url>
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/28-community.html</loc></url>
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/29-brand.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/34-changelog.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/35-launch-and-growth.html</loc></url>
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/12-roadmap-and-status.html</loc></url>
   <url><loc>https://shahvatsalofficial.github.io/rachnasutra/13-maintainer-handbook.html</loc></url>
-  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/21-ai-agent-safety.html</loc></url>
-  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/30-comparison.html</loc></url>
-  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/31-verify-this-package.html</loc></url>
-  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/32-browser-checks.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-what-is-rachnasutra.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-is-it-free.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-does-it-work-offline.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-does-it-send-my-code.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-different-from-rivals.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-how-do-i-install.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-what-does-it-not-do.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-who-is-it-for.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-what-do-i-get.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-does-it-check-wcag.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-how-accurate.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-does-it-work-in-ci.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-ai-editor.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-what-files.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-how-to-read-a-result.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-false-positive.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-windows-and-linux.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-report-a-bug.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-where-are-benchmarks.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-docs-tracking.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-vscode-extension.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-pre-commit.html</loc></url>
+  <url><loc>https://shahvatsalofficial.github.io/rachnasutra/q-design-quality.html</loc></url>
 </urlset>

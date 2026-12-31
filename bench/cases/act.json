@@ -1,0 +1,1638 @@
+{
+  "source": "https://act-rules.github.io/testcases.json",
+  "license": "CC BY 4.0",
+  "attribution": "ACT Rules Community Group, https://act-rules.github.io/",
+  "cases": [
+    {
+      "id": "0f773d7c780fa768eaba86aff6392d3e8dd7f239",
+      "act": "23a2a8",
+      "title": "Inapplicable Example 5",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <div style=\"visibility: hidden\">\n\t<img src=\"/test-assets/shared/w3c-logo.png\" />\n</div>"
+    },
+    {
+      "id": "0ff974acaa04b13774d731e66b0ac93335325e38",
+      "act": "23a2a8",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <div role=\"img\" style=\"width:72px; height:48px; background-image: url(/test-assets/shared/w3c-logo.png)\"></div>"
+    },
+    {
+      "id": "1a5b1327fd34c16cff7c5a1e5ad54425a49c1fb8",
+      "act": "23a2a8",
+      "title": "Inapplicable Example 4",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <div style=\"display: none\">\n\t<img src=\"/test-assets/shared/w3c-logo.png\" />\n</div>"
+    },
+    {
+      "id": "3a62cd2f89ce3ba11c288c38ae5ae10c168ff15b",
+      "act": "23a2a8",
+      "title": "Passed Example 8",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <div style=\"margin-left:-9999px;\">\n\t<img alt=\"\" src=\"/test-assets/shared/background.png\" />\n</div>"
+    },
+    {
+      "id": "3d88001b930f22492878469bdcf7589f3aa3094d",
+      "act": "23a2a8",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <img alt=\"W3C logo\" src=\"/test-assets/shared/w3c-logo.png\" />"
+    },
+    {
+      "id": "58427934e6646e0c93e1bf97a1634df1d75f7e9c",
+      "act": "23a2a8",
+      "title": "Failed Example 4",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <img src=\"/test-assets/shared/w3c-logo.png\" alt=\" \" />"
+    },
+    {
+      "id": "58f2fc4ecaee890180b53ec4e4afa24834ebd8a2",
+      "act": "23a2a8",
+      "title": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <img src=\"/test-assets/shared/w3c-logo.png\" aria-hidden=\"true\" />"
+    },
+    {
+      "id": "601fd846212e9d6ad950112168fdf047049002d9",
+      "act": "23a2a8",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <div\n\trole=\"img\"\n\taria-label=\"W3C logo\"\n\tstyle=\"width:72px; height:48px; background-image: url(/test-assets/shared/w3c-logo.png)\"\n></div>"
+    },
+    {
+      "id": "7bf5216283e689e97550c18f5bcab90a8e65cf2d",
+      "act": "23a2a8",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <img src=\"/test-assets/shared/w3c-logo.png\" />"
+    },
+    {
+      "id": "8c00e249b0d8cbbb17b01a5e7d9d482a1214207b",
+      "act": "23a2a8",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <div style=\"display: none\" id=\"img-label\">W3C logo</div>\n<div\n\trole=\"img\"\n\taria-labelledby=\"img-label\"\n\tstyle=\"width:72px; height:48px; background-image: url(/test-assets/shared/w3c-logo.png)\"\n></div>"
+    },
+    {
+      "id": "a2afba5afe05069ed1b017dc95f41be560d82796",
+      "act": "23a2a8",
+      "title": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <div\n\trole=\"img\"\n\taria-hidden=\"true\"\n\tstyle=\"width:72px; height:48px; background-image: url(/test-assets/shared/w3c-logo.png)\"\n></div>"
+    },
+    {
+      "id": "b4d009c69c53db00b6e096513ac9150f6e9b6e61",
+      "act": "23a2a8",
+      "title": "Failed Example 5",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <img role=\"none\" tabindex=\"0\" src=\"/test-assets/shared/w3c-logo.png\" />"
+    },
+    {
+      "id": "d08f71c9a0b65d318a9d442f5fb0e8b21c7cd2e5",
+      "act": "23a2a8",
+      "title": "Failed Example 3",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <div style=\"margin-left:-9999px;\"><img src=\"/test-assets/shared/w3c-logo.png\" /></div>"
+    },
+    {
+      "id": "d0f14d0af325e5884f505681ae2de654a3fb2ae6",
+      "act": "23a2a8",
+      "title": "Passed Example 7",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <img role=\"none\" src=\"/test-assets/shared/background.png\" />"
+    },
+    {
+      "id": "d9fbc7c66b6d5bf00173952211353dd3ebfa21d1",
+      "act": "23a2a8",
+      "title": "Passed Example 5",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <img alt=\"\" src=\"/test-assets/shared/background.png\" />"
+    },
+    {
+      "id": "dca0fbd9962861f98bb8c61a6f379dcee50f436f",
+      "act": "23a2a8",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\">\n\t<circle cx=\"50\" cy=\"50\" r=\"40\" stroke=\"green\" stroke-width=\"4\" fill=\"yellow\" />\n</svg>"
+    },
+    {
+      "id": "dd1237d1676032dd2e89531f7c0c5c76abeb19aa",
+      "act": "23a2a8",
+      "title": "Passed Example 6",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <img role=\"presentation\" style=\"width:72px; height:48px; background-image: url(/test-assets/shared/background.png)\" />"
+    },
+    {
+      "id": "f64a0c37568ff76357b62b98e733638245445409",
+      "act": "23a2a8",
+      "title": "Passed Example 4",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <img title=\"W3C logo\" src=\"/test-assets/shared/w3c-logo.png\" />"
+    },
+    {
+      "id": "1533146d80e1436c93eb9aae92e509027b329113",
+      "act": "2779a5",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html>\n\t<title>This page gives a title to an iframe</title>\n\t<iframe src=\"/test-assets/sc2-4-2-title-page-without-title.html\"></iframe>\n</html>"
+    },
+    {
+      "id": "2d775d11ea501f97cf182fa8091373ebaddc7b9a",
+      "act": "2779a5",
+      "title": "Passed Example 4",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html>\n\t<body>\n\t\t<title>Title of the page.</title>\n\t</body>\n</html>"
+    },
+    {
+      "id": "39be33320e28784dabe83c32689346ce51b552e5",
+      "act": "2779a5",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<svg xmlns=\"http://www.w3.org/2000/svg\">\n  <title>This is an SVG</title>\n</svg>"
+    },
+    {
+      "id": "3e323dce62702058007bf2e045076f03a6c62c21",
+      "act": "2779a5",
+      "title": "Failed Example 5",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html>\n\t<title> </title>\n</html>"
+    },
+    {
+      "id": "40e536cc7e242b50eba02f75b08a322cbcacfd4d",
+      "act": "2779a5",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html>\n\t<title></title>\n</html>"
+    },
+    {
+      "id": "55c70bff5756ba6287b4f3096baf6ffcc22cac23",
+      "act": "2779a5",
+      "title": "Failed Example 4",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title></title>\n\t</head>\n\t<body>\n\t\t<title>Title of the page.</title>\n\t</body>\n</html>"
+    },
+    {
+      "id": "608ba7121512d21500aac49678407bb9f2f42c05",
+      "act": "2779a5",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html>\n\t<h1>this page has no title</h1>\n</html>"
+    },
+    {
+      "id": "6fdbb34a1afc74db4c8f9423e3b04361de5c2eb1",
+      "act": "2779a5",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html>\n\t<title>This page has a title</title>\n</html>"
+    },
+    {
+      "id": "ae8bead0eb2ba7b474b56f3253549974eefa469b",
+      "act": "2779a5",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>Title of the page.</title>\n\t</head>\n\t<body>\n\t\t<title>Title of the page.</title>\n\t</body>\n</html>"
+    },
+    {
+      "id": "c57827350f8a82aa11cebdce3ac5e7f8a536bc0f",
+      "act": "2779a5",
+      "title": "Failed Example 3",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html>\n\t<iframe src=\"/test-assets/sc2-4-2-title-page-with-title.html\"></iframe>\n</html>"
+    },
+    {
+      "id": "efb8841af81101bafdce67d4b7cf1893f300073b",
+      "act": "2779a5",
+      "title": "Passed Example 5",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>Title of the page.</title>\n\t</head>\n\t<body>\n\t\t<title></title>\n\t</body>\n</html>"
+    },
+    {
+      "id": "0f5326024cf93cc21bc950e7c9c9639be89a66a7",
+      "act": "3ea0c8",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <div id=\"my-div1\">This is my first element</div>\n<div id=\"my-div2\">This is my second element</div>\n<svg id=\"my-div3\">This is my third element</svg>"
+    },
+    {
+      "id": "205b890bb3484334349effd8a88b1681f2b0ecdc",
+      "act": "3ea0c8",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <div id=\"label\">Name</div>\n<div id=\"label\">City</div>\n\n<input aria-labelledby=\"label\" type=\"text\" name=\"city\" />"
+    },
+    {
+      "id": "415be88a584bd2672659faf8dce7276c57584048",
+      "act": "3ea0c8",
+      "title": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <div xml:id=\"my-div\">This is my first element</div>"
+    },
+    {
+      "id": "4184b8d1e232b1ce8c0c262dde2b4d2e9fd3d0c5",
+      "act": "3ea0c8",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <div>This is my first element</div>"
+    },
+    {
+      "id": "717472889322dc9243ad16a9e0b537116280c3ba",
+      "act": "3ea0c8",
+      "title": "Failed Example 3",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <span id=\"label\" style=\"display: none;\">Name</span>\n<span id=\"label\">City</span>\n\n<input aria-labelledby=\"label\" type=\"text\" name=\"city\" />"
+    },
+    {
+      "id": "a07feb1cb84ed1e2337ce4e2141371392cb7857f",
+      "act": "3ea0c8",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <div id=\"label\">Name</div>\n<svg id=\"label\">\n\t<text x=\"0\" y=\"15\">City</text>\n</svg>\n\n<input aria-labelledby=\"label\" type=\"text\" name=\"city\" />"
+    },
+    {
+      "id": "ba16145298c2ba046d37949d5950f7b7ade09633",
+      "act": "3ea0c8",
+      "title": "Passed Example 4",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <div id=\"my-elt\"></div>\n<iframe title=\"Empty frame\" srcdoc=\"<span id='my-elt'></span>\"></iframe>"
+    },
+    {
+      "id": "c14899be89e4086b94e241ddd989e73e5c3a222e",
+      "act": "3ea0c8",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <div id=\"my-elt\"></div>\n<div id=\"host\"></div>\n<script>\n\tvar host = document.getElementById('host')\n\tvar shadow = host.attachShadow({ mode: 'open' })\n\tshadow.innerHTML = '<b id=\"my-elt\"></b>'\n</script>"
+    },
+    {
+      "id": "c4a04f0e727601ca5defcfa316e36b3e50326024",
+      "act": "3ea0c8",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <div id=\"my-div\">This is my first element</div>"
+    },
+    {
+      "id": "e276b0ca08851f6ce0ea0ab1280d9fbe26119868",
+      "act": "3ea0c8",
+      "title": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <span id=\"\">Hello</span> <span id=\"\">world!</span>"
+    },
+    {
+      "id": "0b219e427b84db4c85edc337a456f482a0b0cf0d",
+      "act": "59796f",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <input type=\"image\" src=\"/test-assets/shared/search-icon.svg\" aria-label=\"Search\" />"
+    },
+    {
+      "id": "0c1bc54a75b855978ab9dc36995aa7b4aa989093",
+      "act": "59796f",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <input type=\"image\" name=\"search\" src=\"/test-assets/shared/search-icon.svg\" />"
+    },
+    {
+      "id": "3b874b8bb79623367359108cfbfb5ed9484838ce",
+      "act": "59796f",
+      "title": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <button><img src=\"/test-assets/shared/search-icon.svg\" alt=\"Search\" /></button>"
+    },
+    {
+      "id": "4a28f28d32d2a13a41b1d23eea24ee406f3952d8",
+      "act": "59796f",
+      "title": "Passed Example 4",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <input type=\"image\" src=\"/test-assets/shared/search-icon.svg\" aria-labelledby=\"id1\" />\n<div id=\"id1\">Search</div>"
+    },
+    {
+      "id": "70340723cc57ffa99ada29332025eecac5f56848",
+      "act": "59796f",
+      "title": "Inapplicable Example 4",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <img src=\"/test-assets/shared/w3c-logo.png\" alt=\"W3C logo\" />"
+    },
+    {
+      "id": "7fcd19a5b5ab7cb081df0e33cd5fda2c0bee4915",
+      "act": "59796f",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <input type=\"image\" src=\"/test-assets/shared/search-icon.svg\" title=\"Search\" />"
+    },
+    {
+      "id": "8c8112b6818dea48235bc4ef7b23b47f58a77be1",
+      "act": "59796f",
+      "title": "Inapplicable Example 5",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <input type=\"image\" src=\"/test-assets/shared/search-icon.svg\" style=\"display: none;\" />"
+    },
+    {
+      "id": "bd1c895bd29e87165b7e3bb21d7a3412975893c3",
+      "act": "59796f",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <input type=\"image\" src=\"/test-assets/shared/search-icon.svg\" alt=\"Search\" />"
+    },
+    {
+      "id": "e270162cd127ee4276c4b66f272879aab3d9573c",
+      "act": "59796f",
+      "title": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <input type=\"button\" value=\"My button\" />"
+    },
+    {
+      "id": "e5ca3711c3a3ce76e765dbc52b2d0ce370df2042",
+      "act": "59796f",
+      "title": "Failed Example 3",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <input type=\"image\" src=\"/test-assets/shared/search-icon.svg\" aria-labelledby=\"non-existing\" />"
+    },
+    {
+      "id": "f11d77fb406c27bc8889222f421cdd5e190de735",
+      "act": "59796f",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <button>My button</button>"
+    },
+    {
+      "id": "f77e42583860e422fd19a03fc3a3d49749c11074",
+      "act": "59796f",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <input type=\"image\" src=\"/test-assets/shared/search-icon.svg\" alt=\"\" />"
+    },
+    {
+      "id": "37070c2165bf6380c3f79aea7865a8589ab24de6",
+      "act": "80f0bf",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <audio src=\"/test-assets/moon-audio/moon-speech.mp3\" autoplay></audio>"
+    },
+    {
+      "id": "63df2c2d14957cfa0957844313864dd15273c8a3",
+      "act": "80f0bf",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <video autoplay>\n\t<source src=\"/test-assets/rabbit-video/video.mp4\" type=\"video/mp4\" />\n\t<source src=\"/test-assets/rabbit-video/video.webm\" type=\"video/webm\" />\n</video>"
+    },
+    {
+      "id": "6a0fc31d6bea6ceced58d1ef97713935e4fd2717",
+      "act": "80f0bf",
+      "title": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <video autoplay>\n\t<source src=\"/test-assets/rabbit-video/silent.mp4\" type=\"video/mp4\" />\n\t<source src=\"/test-assets/rabbit-video/silent.webm\" type=\"video/webm\" />\n</video>"
+    },
+    {
+      "id": "766a470116dc76c4f56cb2fcf26ba75e9f0a4505",
+      "act": "80f0bf",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <video autoplay muted>\n\t<source src=\"/test-assets/rabbit-video/video.mp4\" type=\"video/mp4\" />\n\t<source src=\"/test-assets/rabbit-video/video.webm\" type=\"video/webm\" />\n</video>"
+    },
+    {
+      "id": "85c01775d802057e6f43c2248b8a5eb916c50c74",
+      "act": "80f0bf",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <head>\n\t<style>\n\t\tbutton {\n\t\t\tcolor: #000;\n\t\t}\n\t\tbutton:hover {\n\t\t\tcursor: pointer;\n\t\t\tcursor: pointer;\n\t\t\tbackground-color: grey;\n\t\t\tcolor: white;\n\t\t}\n\t</style>\n</head>\n<body>\n\t<div id=\"video-container\">\n\t\t<!-- Video -->\n\t\t<video id=\"video\" autoplay>\n\t\t\t<source src=\"/test-assets/rabbit-video/video.mp4\" type=\"video/mp4\" />\n\t\t\t<source src=\"/test-assets/rabbit-video/video.webm\" type=\"video/webm\" />\n\t\t</video>\n\t\t<!-- Video Controls -->\n\t\t<div id=\"video-controls\">\n\t\t\t<button type=\"button\" id=\"play-pause\" class=\"play\">Play</button>\n\t\t\t<button type=\"button\" id=\"mute\">Mute</button>\n\t\t</div>\n\t</div>\n\t<script src=\"/test-assets/80f0bf/no-autoplay.js\"></script>\n</body>"
+    },
+    {
+      "id": "a8c2fcf03cc5d141a531aac6e4d4662d624df475",
+      "act": "80f0bf",
+      "title": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <audio src=\"/test-assets/moon-audio/moon-speech.mp3\" controls></audio>"
+    },
+    {
+      "id": "baf99ce14eac43fcd9240adea389200100287691",
+      "act": "80f0bf",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <audio src=\"/test-assets/moon-audio/moon-speech.mp3\" autoplay controls></audio>"
+    },
+    {
+      "id": "cc5c2900c8d128d3ca25d8443f1f3e0a0e5f58e6",
+      "act": "80f0bf",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <video autoplay>\n\t<source src=\"/test-assets/rabbit-video/video.mp4#t=8,10\" type=\"video/mp4\" />\n\t<source src=\"/test-assets/rabbit-video/video.webm#t=8,10\" type=\"video/webm\" />\n</video>"
+    },
+    {
+      "id": "0e280108dbf0bd9a9f7790c0b1ad55d67de653ff",
+      "act": "97a4e1",
+      "title": "Passed Example 4",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <span role=\"button\" aria-label=\"My button\"></span>"
+    },
+    {
+      "id": "2cdab52387d512235f9436b643790d557af98994",
+      "act": "97a4e1",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <button type=\"button\" value=\"read more\"></button>"
+    },
+    {
+      "id": "3251186b0dde2577c5bd3c8760ff60416051d6a4",
+      "act": "97a4e1",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <input type=\"image\" value=\"download\" alt=\"Download\" />"
+    },
+    {
+      "id": "3b85f76d3bb6a9266944e3d90c8ffe0fda73df02",
+      "act": "97a4e1",
+      "title": "Passed Example 6",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html>\n\t<style>\n\t\t.notInPage {\n\t\t\tposition: absolute;\n\t\t\tleft: -9999px;\n\t\t\ttop: -9999px;\n\t\t}\n\t</style>\n\t<body>\n\t\t<button class=\"notInPage\">Save</button>\n\t</body>\n</html>"
+    },
+    {
+      "id": "45f7495ab9a98fdba22655c1c5c3f61adce0a3b7",
+      "act": "97a4e1",
+      "title": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <button style=\"display: none;\"></button>"
+    },
+    {
+      "id": "55660f4bda3d09bcb71301ab8c592d5108a3a03e",
+      "act": "97a4e1",
+      "title": "Passed Example 5",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <button disabled>Delete</button>"
+    },
+    {
+      "id": "577ffff2ede7faace8ac10e77e14e3bbb442fbd5",
+      "act": "97a4e1",
+      "title": "Inapplicable Example 4",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <div>Press Here</div>"
+    },
+    {
+      "id": "6f944bcb8ab65f381d1c080f639de43242efb7f5",
+      "act": "97a4e1",
+      "title": "Inapplicable Example 5",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <button role=\"none\" disabled></button>"
+    },
+    {
+      "id": "769ced9081ad29edae23727078f6fde475906222",
+      "act": "97a4e1",
+      "title": "Failed Example 4",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html>\n\t<style>\n\t\t.notInPage {\n\t\t\tposition: absolute;\n\t\t\tleft: -9999px;\n\t\t\ttop: -9999px;\n\t\t}\n\t</style>\n\t<body>\n\t\t<button class=\"notInPage\" value=\"delete\"></button>\n\t</body>\n</html>"
+    },
+    {
+      "id": "770a924ca441324dd186a5a58d705af40393504a",
+      "act": "97a4e1",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <input type=\"submit\" value=\"Submit\" />"
+    },
+    {
+      "id": "95935dc40a7a9d307aa385102365364fc866845f",
+      "act": "97a4e1",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <button>My button</button>"
+    },
+    {
+      "id": "99ac6ead86e4807f2e84d715619295a7b4600187",
+      "act": "97a4e1",
+      "title": "Failed Example 3",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <span role=\"button\"></span>"
+    },
+    {
+      "id": "a332f002fb7a207cc9739fe4fb9538adfc0d6ede",
+      "act": "97a4e1",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <button aria-label=\"My button\"></button>"
+    },
+    {
+      "id": "abfff53dac0f85dab8d6f30a1f4d89d25efa0219",
+      "act": "97a4e1",
+      "title": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <button role=\"link\">take me somewhere</button>"
+    },
+    {
+      "id": "b88ccd4e62da6d3999cadbb5ee82cbc45d74aea9",
+      "act": "97a4e1",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <button></button>"
+    },
+    {
+      "id": "dd67d60b965d8304888ade8e4619de6b08e705ca",
+      "act": "97a4e1",
+      "title": "Failed Example 5",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <button role=\"none\"></button>"
+    },
+    {
+      "id": "e324dcb57f827bee2cba21d3569f7c26ce95c092",
+      "act": "97a4e1",
+      "title": "Passed Example 7",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <input type=\"reset\" />"
+    },
+    {
+      "id": "0b212e48dbb2517256ee6f8235ad550ac8d5ba64",
+      "act": "afw4f7",
+      "title": "Passed Example 7",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <p style=\"color: #000; background: #666;\">\n\t----=====++++++++___________***********%%%%%%%%%%%±±±±@@@@@@@@\n</p>"
+    },
+    {
+      "id": "11ec274fc1fdac1792436368e7ad1b25bfa50370",
+      "act": "afw4f7",
+      "title": "Failed Example 3",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <p\n\tstyle=\"color: #555; height:50px; padding-top:20px; background: black no-repeat -20px -20px url('/test-assets/contrast/black-hole.jpeg');\"\n>\n\tBlack hole sun\n</p>"
+    },
+    {
+      "id": "1934f556cad7387ea81f1d59ab137ce3034abb23",
+      "act": "afw4f7",
+      "title": "Passed Example 9",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <p style=\"color: #CCC; background: #fff;\" id=\"p\"></p>\n<script>\n\tconst shadowRoot = document.getElementById('p').attachShadow({ mode: 'open' })\n\tshadowRoot.innerHTML = '<span style=\"color: #333;\">Some text in English</span>'\n</script>"
+    },
+    {
+      "id": "197c12643bd300777222da7115d0339d131903f2",
+      "act": "afw4f7",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <p style=\"color: #333; background: #FFF;\">\n\tSome text in a human language\n</p>"
+    },
+    {
+      "id": "25998b8737470e28b6a3de8bb775f1d7acc81008",
+      "act": "afw4f7",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <p style=\"color: #AAA; background: white;\">\n\tSome text in English\n</p>"
+    },
+    {
+      "id": "28a2fa1fbe147515d4abd03996e6d481616282da",
+      "act": "afw4f7",
+      "title": "Inapplicable Example 8",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <label style=\"color:#888; background: white;\">\n\tMy name\n\t<input type=\"text\" disabled />\n</label>"
+    },
+    {
+      "id": "3501cb7303834d272bc333b973995e9a9ae0f0e8",
+      "act": "afw4f7",
+      "title": "Passed Example 5",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <p style=\"color: #000; font-size:18pt; background: #666;\">\n\tSome text in a human language\n</p>"
+    },
+    {
+      "id": "54ecd88ef15080bb65a4ab322fda9f3316527fe3",
+      "act": "afw4f7",
+      "title": "Inapplicable Example 11",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <div role=\"group\" aria-disabled=\"true\" style=\"color:#888; background: white;\">\n\t<label>\n\t\tMy name\n\t\t<input />\n\t</label>\n</div>"
+    },
+    {
+      "id": "6f8fa71c663ca8e52324a3dddbd4a2d60140dba1",
+      "act": "afw4f7",
+      "title": "Failed Example 6",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <p style=\"color: #aaa; background: #fff;\" id=\"p\"></p>\n<script>\n\tconst shadowRoot = document.getElementById('p').attachShadow({ mode: 'open' })\n\tshadowRoot.textContent = 'Some text in English'\n</script>"
+    },
+    {
+      "id": "71886cad36622fb466cf3177a341ade74322f0fe",
+      "act": "afw4f7",
+      "title": "Failed Example 5",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <div style=\"background: #FFF\">\n\t<p style=\"color: #000; opacity: .3\">\n\t\tSome text in English\n\t</p>\n</div>"
+    },
+    {
+      "id": "732a994857350f2e945ddd88e8767819a29e720f",
+      "act": "afw4f7",
+      "title": "Failed Example 4",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <p style=\"color: rgba(0,0,0,.3); background: #FFF\">\n\tSome text in English\n</p>"
+    },
+    {
+      "id": "76cfbf9680b3ecc83029d8eefc6e037bd5075fab",
+      "act": "afw4f7",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <p style=\"color: #AAA; background: linear-gradient(to right, #FFF, #00F); width: 300px\">\n\tSome text in English\n</p>"
+    },
+    {
+      "id": "772b21825f272c3983e4c8e55757209e41200a08",
+      "act": "afw4f7",
+      "title": "Inapplicable Example 10",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <fieldset disabled style=\"color:#888; background: white;\">\n\t<label>\n\t\tMy name\n\t\t<input />\n\t</label>\n</fieldset>"
+    },
+    {
+      "id": "778de4bebc6fc6e3086f5acec2749b697146bead",
+      "act": "afw4f7",
+      "title": "Inapplicable Example 7",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <div role=\"button\">My button!</div>"
+    },
+    {
+      "id": "8edb54199f19f6b983aafe6dfd04a4710f23c3ea",
+      "act": "afw4f7",
+      "title": "Failed Example 8",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <p style=\"color: #333; background: #FFF;\">\n\tHelvetica is a widely used sans-serif typeface developed in 1957 by Max Miedinger and Eduard Hoffmann.\n</p>\n<p style=\"font-family: helvetica; background: #EEE; color: #777;\">\n\tThe quick brown fox jumps over the lazy dog.\n</p>"
+    },
+    {
+      "id": "9573b85ae25b158899fcba32685475efe8e97a96",
+      "act": "afw4f7",
+      "title": "Inapplicable Example 9",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <label id=\"my_pets_name\" style=\"color:#888; background: white;\">\n\tMy pet's name\n</label>\n<div\n\trole=\"textbox\"\n\taria-labelledby=\"my_pets_name\"\n\taria-disabled=\"true\"\n\tstyle=\"height:20px; width:100px; border:1px solid black;\"\n>\n\ttest\n</div>"
+    },
+    {
+      "id": "abd1c7e94b8e3cafce76bfccaa15fcd5d9c3bc70",
+      "act": "afw4f7",
+      "title": "Inapplicable Example 4",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <svg>\n\t<text x=\"0\" y=\"15\">I love SVG!</text>\n</svg>"
+    },
+    {
+      "id": "ae9c5ac945546b60ea8bb7bba64680da26dfe7e4",
+      "act": "afw4f7",
+      "title": "Inapplicable Example 6",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <button>My button!</button>"
+    },
+    {
+      "id": "b09119e2816b6b59ed986cf7659cbfb0834ae42a",
+      "act": "afw4f7",
+      "title": "Passed Example 4",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <p style=\"color: #000; background: #737373; text-shadow: white 0 0 3px\">\n\tSome text in a human language\n</p>"
+    },
+    {
+      "id": "b4cc947734c2d828a5e7c493ee58970c3b48f4d0",
+      "act": "afw4f7",
+      "title": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <p style=\"color: white; background: white;\" aria-hidden=\"true\">Hidden text - U U D D L R L R B A S</p>"
+    },
+    {
+      "id": "b84e9e1a57fce9aeba150ee3b3f9284c6a86620b",
+      "act": "afw4f7",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <p\n\tstyle=\"color: #CCC; height:50px; padding-top:15px; background: #000 no-repeat -20px -20px url('/test-assets/contrast/black-hole.jpeg');\"\n>\n\tBlack hole sun\n</p>"
+    },
+    {
+      "id": "c8eeb76fd7164dcaf7289ace90352bd5d2611c44",
+      "act": "afw4f7",
+      "title": "Inapplicable Example 5",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <p>\n\t<img scr=\"/test-assets/contrast/example.png\" alt=\"example\" />\n</p>"
+    },
+    {
+      "id": "cc241e39eb8d5bfa5052139f5d702d0c0ec6c2b8",
+      "act": "afw4f7",
+      "title": "Passed Example 6",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <p style=\"color: #000; font-size:14pt; font-weight:700; background: #666;\">\n\tSome text in English\n</p>"
+    },
+    {
+      "id": "d23607da24667a20e95fe4384d7f335a8ec30987",
+      "act": "afw4f7",
+      "title": "Passed Example 8",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <p>Some text in a human language</p>"
+    },
+    {
+      "id": "d7d54e8d50c76c96d2fcaa14fe1fc4b9d0e09186",
+      "act": "afw4f7",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <p style=\"display: none\">Some invisible text in English</p>"
+    },
+    {
+      "id": "d8f7599e8226f12a4414539f655bf6b36fa15f10",
+      "act": "afw4f7",
+      "title": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <p style=\"position:absolute; top: -999em\">Some invisible text in English</p>"
+    },
+    {
+      "id": "e1094dcd0697b11e6228556c7c4da9703786e3d2",
+      "act": "afw4f7",
+      "title": "Failed Example 7",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <style>\n\t#backgroundSplit {\n\t\tcolor: rgba(90, 90, 90, 0.8);\n\t\tbackground-position: top 0 left 0;\n\t\tbackground-image: linear-gradient(90deg, transparent, transparent 3.3em, black 3.3em, black 6em);\n\t\tpadding: 0 1em;\n\t}\n</style>\n<span id=\"backgroundSplit\">\n\tHello world\n</span>"
+    },
+    {
+      "id": "e9a5aad9a2416a190840e583fbf3d52e247843aa",
+      "act": "afw4f7",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <p style=\"color: #333; background: linear-gradient(to right, #FFF, #00F); width: 500px;\">\n\tSome text in a human language\n</p>"
+    },
+    {
+      "id": "1221f291a8a94b85a514f743647f3d7f818bef5b",
+      "act": "aizyf1",
+      "title": "Failed Example 3",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <svg xmlns=\"http://www.w3.org/2000/svg\" x=\"0\" y=\"0\">\n\t<a href=\"#main\">\n\t\t<text x=\"20\" y=\"20\">\n\t\t\tGo\n\t\t</text>\n\t</a>\n</svg>\n\n<main>\n\t<p id=\"main\">This is the main content.</p>\n</main>"
+    },
+    {
+      "id": "16d451321559dc35b8c33f0d21b2c7f49175914e",
+      "act": "aizyf1",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <a href=\"#desc\">See the description of this product.</a>\n\n<p id=\"desc\">This product consists of several web pages.</p>"
+    },
+    {
+      "id": "1c577f9a1335ead326261aefaa8064f8cc6d240e",
+      "act": "aizyf1",
+      "title": "Failed Example 4",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <p>See the description of <a href=\"#desc\">this product</a>.</p>\n\n<p id=\"desc\">This product consists of several web pages.</p>"
+    },
+    {
+      "id": "2df7ac1cabd94f6343a0256724d0fd00bcd044c0",
+      "act": "aizyf1",
+      "title": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\" style=\"display: none;\"\n\t><img src=\"/test-assets/5effbb/cart.svg\" alt=\"Checkout\" />Checkout</a\n>"
+    },
+    {
+      "id": "3e58cd4827d3f80b974af2bdd34f22a137db6c86",
+      "act": "aizyf1",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <span role=\"link\" tabindex=\"0\" onclick=\"document.location+='#desc'\">See description of the product.</span>\n\n<p id=\"desc\">This product consists of several web pages.</p>"
+    },
+    {
+      "id": "4301e64721f3b157fc0859e4887989d476068d86",
+      "act": "aizyf1",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <div role=\"link\" tabindex=\"0\" onclick=\"document.location+='#main'\">More</div>\n\n<main>\n\t<p id=\"main\">This is the main content.</p>\n</main>"
+    },
+    {
+      "id": "48cbc84f4c020393cfb56fd53337827278b2d528",
+      "act": "aizyf1",
+      "title": "Failed Example 5",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <ul>\n\t<li>\n\t\tUlysses\n\t\t<ul>\n\t\t\t<li><a href=\"https://www.gutenberg.org/files/4300/4300-h/4300-h.htm\"> HTML </a></li>\n\t\t\t<li>\n\t\t\t\t<a href=\"https://www.gutenberg.org/ebooks/4300.epub.images?session_id=04cd710372888de8d8d322215cdfe8ce5b0f8d73\">\n\t\t\t\t\tEPUB\n\t\t\t\t</a>\n\t\t\t</li>\n\t\t\t<li><a href=\"https://www.gutenberg.org/files/4300/4300-0.txt\"> Plain text </a></li>\n\t\t</ul>\n\t</li>\n</ul>"
+    },
+    {
+      "id": "515a82f230ab2c1c1d56b60adf92697c80bc25e5",
+      "act": "aizyf1",
+      "title": "Passed Example 4",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <p id=\"instructions\">Go to the main content.</p>\n<svg xmlns=\"http://www.w3.org/2000/svg\" x=\"0\" y=\"0\">\n\t<a href=\"#main\" aria-labelledby=\"instructions\">\n\t\t<path\n\t\t\tstyle=\"fill:#1E201D;\"\n\t\t\td=\"M21.205,5.007c-0.429-0.444-1.143-0.444-1.587,0c-0.429,0.429-0.429,1.143,0,1.571l8.047,8.047H1.111\n\t\t\tC0.492,14.626,0,15.118,0,15.737c0,0.619,0.492,1.127,1.111,1.127h26.554l-8.047,8.032c-0.429,0.444-0.429,1.159,0,1.587\n\t\t\tc0.444,0.444,1.159,0.444,1.587,0l9.952-9.952c0.444-0.429,0.444-1.143,0-1.571L21.205,5.007z\"\n\t\t/>\n\t</a>\n</svg>\n\n<main>\n\t<p id=\"main\">This is the main content.</p>\n</main>"
+    },
+    {
+      "id": "7155e250f35ee0a290bcf273b5a3ad8a366065ec",
+      "act": "aizyf1",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <a href=\"#desc\">More</a>\n\n<p id=\"desc\">This product consists of several web pages.</p>"
+    },
+    {
+      "id": "7c8116ea8bab9cdffdd76a25ed148ca7f788aa05",
+      "act": "aizyf1",
+      "title": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <a>placeholder</a>"
+    },
+    {
+      "id": "b77c97dc01d0cd1fcaaaeb2459f805e8e791cafb",
+      "act": "aizyf1",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <a href=\"#main\"><img src=\"/test-assets/5effbb/main.png\" alt=\"Go to the main content\"/></a>\n\n<main>\n\t<p id=\"main\">This is the main content.</p>\n</main>"
+    },
+    {
+      "id": "f66a678ae24a2d953c699dad6777817ab8230263",
+      "act": "aizyf1",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\" role=\"button\">Web Accessibility Initiative (WAI)</a>"
+    },
+    {
+      "id": "264074a97f3844f1c90b88997a5cacf38f5ba6c2",
+      "act": "b40fd1",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<div id=\"chapters-navigation\">\n\t\t\t<ol>\n\t\t\t\t<li><a>Chapter 1</a></li>\n\t\t\t\t<li><a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Chapter 2</a></li>\n\t\t\t</ol>\n\t\t</div>\n\n\t\t<p>\n\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span of\n\t\t\ttime.\n\t\t</p>\n\t</body>\n</html>"
+    },
+    {
+      "id": "3d998f21a9619333a475d5a7449873a76e547292",
+      "act": "b40fd1",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<nav id=\"chapters-navigation\">\n\t\t\t<ol>\n\t\t\t\t<li><a>Chapter 1</a></li>\n\t\t\t\t<li><a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Chapter 2</a></li>\n\t\t\t</ol>\n\t\t</nav>\n\n\t\t<p>\n\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span of\n\t\t\ttime.\n\t\t</p>\n\t</body>\n</html>"
+    },
+    {
+      "id": "4138f613540c7e271afb72330cdaacc525c8a72b",
+      "act": "b40fd1",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<nav id=\"chapters-navigation\">\n\t\t\t<ol>\n\t\t\t\t<li><a>Chapter 1</a></li>\n\t\t\t\t<li><a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Chapter 2</a></li>\n\t\t\t</ol>\n\t\t</nav>\n\n\t\t<div role=\"main\">\n\t\t\t<p>\n\t\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span\n\t\t\t\tof time.\n\t\t\t</p>\n\t\t</div>\n\t</body>\n</html>"
+    },
+    {
+      "id": "520c87adbcf264e58c8ff61b3a69dc6d3c207773",
+      "act": "b40fd1",
+      "title": "Passed Example 4",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<p>\n\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span of\n\t\t\ttime.\n\t\t</p>\n\t</body>\n</html>"
+    },
+    {
+      "id": "576946fac86c33615d473f3cbaa89b1be409a277",
+      "act": "b40fd1",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<svg xmlns=\"http://www.w3.org/2000/svg\">\n  <title>This is an SVG</title>\n</svg>"
+    },
+    {
+      "id": "923ded1559deb2016c3419b218dba00539c605b8",
+      "act": "b40fd1",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<nav id=\"chapters-navigation\">\n\t\t\t<ol>\n\t\t\t\t<li><a>Chapter 1</a></li>\n\t\t\t\t<li><a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Chapter 2</a></li>\n\t\t\t</ol>\n\t\t</nav>\n\n\t\t<main>\n\t\t\t<p>\n\t\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span\n\t\t\t\tof time.\n\t\t\t</p>\n\t\t</main>\n\t</body>\n</html>"
+    },
+    {
+      "id": "ab7815bf66997d62f0ae2e2d291efc92697325c9",
+      "act": "b40fd1",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>Comparing translations of the Romance of the Three Kingdoms, Chapter one</title>\n\t</head>\n\t<body>\n\t\t<nav id=\"chapters-navigation\">\n\t\t\t<ol>\n\t\t\t\t<li><a>Chapter 1</a></li>\n\t\t\t\t<li><a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Chapter 2</a></li>\n\t\t\t</ol>\n\t\t</nav>\n\n\t\t<main aria-label=\"Translation by Charles Henry Brewitt-Taylor (1925)\" aria-hidden=\"true\">\n\t\t\t<p>\n\t\t\t\tThe world under heaven, after a long period of division, tends to unite; after a long period of union, tends to\n\t\t\t\tdivide.\n\t\t\t</p>\n\t\t</main>\n\n\t\t<main aria-label=\"Translation by Moss Roberts (1976)\">\n\t\t\t<p>The empire, long divided, must unite; long united, must divide. Thus it has ever been.</p>\n\t\t</main>\n\n\t\t<main aria-label=\"Translation by Yu Sumei (2014)\" aria-hidden=\"true\">\n\t\t\t<p>\n\t\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span\n\t\t\t\tof time.\n\t\t\t</p>\n\t\t</main>\n\t</body>\n</html>"
+    },
+    {
+      "id": "b889767b4d1f2fe358acea887c9ad39c6974cd2f",
+      "act": "b40fd1",
+      "title": "Failed Example 3",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<nav id=\"chapters-navigation\">\n\t\t\t<ol>\n\t\t\t\t<li><a>Chapter 1</a></li>\n\t\t\t\t<li><a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Chapter 2</a></li>\n\t\t\t</ol>\n\t\t</nav>\n\n\t\t<main aria-hidden=\"true\">\n\t\t\t<p>\n\t\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span\n\t\t\t\tof time.\n\t\t\t</p>\n\t\t</main>\n\t</body>\n</html>"
+    },
+    {
+      "id": "11d699d2a733bf2306a766ec31c4caa06522e16d",
+      "act": "b4f0c3",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>Simple page showing random text</title>\n\t\t<meta name=\"viewport\" content=\"maximum-scale=2.0\" />\n\t</head>\n\t<body>\n\t\t<p>\n\t\t\tLorem ipsum\n\t\t</p>\n\t</body>\n</html>"
+    },
+    {
+      "id": "31f334557a025bf43ca166fc34a28fdcfcae5aab",
+      "act": "b4f0c3",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>Simple page showing random text</title>\n\t\t<meta name=\"viewport\" content=\"user-scalable=no\" />\n\t</head>\n\t<body>\n\t\t<p>\n\t\t\tLorem ipsum\n\t\t</p>\n\t</body>\n</html>"
+    },
+    {
+      "id": "42bfbd40933a0aa7954e841ec0b239de643e8d2a",
+      "act": "b4f0c3",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>Simple page showing random text</title>\n\t\t<meta name=\"viewport\" content=\"maximum-scale=-1\" />\n\t</head>\n\t<body>\n\t\t<p>\n\t\t\tLorem ipsum\n\t\t</p>\n\t</body>\n</html>"
+    },
+    {
+      "id": "52463746d10d2bf67ea6f0e579a2f76bde9346ca",
+      "act": "b4f0c3",
+      "title": "Failed Example 3",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>Simple page showing random text</title>\n\t\t<meta name=\"viewport\" content=\"maximum-scale=1.0\" />\n\t</head>\n\t<body>\n\t\t<p>\n\t\t\tLorem ipsum\n\t\t</p>\n\t</body>\n</html>"
+    },
+    {
+      "id": "83fc038ee6995b0318fc97bc2750d9604b544c82",
+      "act": "b4f0c3",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>Simple page showing random text</title>\n\t\t<meta name=\"viewport\" content=\"user-scalable=yes\" />\n\t</head>\n\t<body>\n\t\t<p>\n\t\t\tLorem ipsum\n\t\t</p>\n\t</body>\n</html>"
+    },
+    {
+      "id": "94bfda6abb6966e3681e234b88daf04c095ff3be",
+      "act": "b4f0c3",
+      "title": "Failed Example 4",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>Simple page showing random text</title>\n\t\t<meta name=\"viewport\" content=\"maximum-scale=yes\" />\n\t</head>\n\t<body>\n\t\t<p>\n\t\t\tLorem ipsum\n\t\t</p>\n\t</body>\n</html>"
+    },
+    {
+      "id": "a3e4172be1332a16e9856b83dc82a4db1c749394",
+      "act": "b4f0c3",
+      "title": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>Simple page showing random text</title>\n\t\t<meta name=\"viewport\" />\n\t</head>\n\t<body>\n\t\t<p>\n\t\t\tLorem ipsum\n\t\t</p>\n\t</body>\n</html>"
+    },
+    {
+      "id": "a6168c69ccbd4aa12f7411633e8bd74420a01d43",
+      "act": "b4f0c3",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>Lorem ipsum</title>\n\t\t<meta charset=\"UTF-8\" />\n\t</head>\n\t<body>\n\t\t<p>\n\t\t\tLorem ipsum\n\t\t</p>\n\t</body>\n</html>"
+    },
+    {
+      "id": "c5f798530233fd0eebd7cf6b5261b84dba732204",
+      "act": "b4f0c3",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>Simple page showing random text</title>\n\t\t<meta name=\"viewport\" content=\"user-scalable=yes, initial-scale=0.8, maximum-scale=1.5\" />\n\t</head>\n\t<body>\n\t\t<p>\n\t\t\tLorem ipsum\n\t\t</p>\n\t</body>\n</html>"
+    },
+    {
+      "id": "dc6c5a33d7f24964195701ffb835f1978fedc446",
+      "act": "b4f0c3",
+      "title": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>Simple page showing random text</title>\n\t\t<meta name=\"viewport\" content=\"width=device-width\" />\n\t</head>\n\t<body>\n\t\t<p>\n\t\t\tLorem ipsum\n\t\t</p>\n\t</body>\n</html>"
+    },
+    {
+      "id": "e4de67808dbc7c2dd303d83ad99ed303141305fc",
+      "act": "b4f0c3",
+      "title": "Inapplicable Example 4",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <html>\n\t<head>\n\t\t<title>Simple page showing random text</title>\n\t\t<meta name=\"viewport\" content=\"\" />\n\t</head>\n\t<body>\n\t\t<p>\n\t\t\tLorem ipsum\n\t\t</p>\n\t</body>\n</html>"
+    },
+    {
+      "id": "190e6aec2df43e234c468b187d427c32d5d942c1",
+      "act": "b5c3f8",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>"
+    },
+    {
+      "id": "1b7bd1aaf28209779a14e227ed6b04602f3988b4",
+      "act": "b5c3f8",
+      "title": "Failed Example 3",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html lang=\" \"></html>"
+    },
+    {
+      "id": "2f3f2c774ba3e0ac44c37bdb43a34c85bf73e484",
+      "act": "b5c3f8",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html></html>"
+    },
+    {
+      "id": "474d1225bab283228455fbee4f7df67f1ec21ace",
+      "act": "b5c3f8",
+      "title": "Failed Example 4",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html xml:lang=\"en\"></html>"
+    },
+    {
+      "id": "580a61d57084cdbbe6b27c3dc35d4cc51d078c41",
+      "act": "b5c3f8",
+      "title": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "html": "<math></math>"
+    },
+    {
+      "id": "71b6d84f72e6a65150e8bf82a6b3f8ad090dea39",
+      "act": "b5c3f8",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html lang=\"\"></html>"
+    },
+    {
+      "id": "9e6fd0d4112ad490218f17263e36ec33f8adb8db",
+      "act": "b5c3f8",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html lang=\"en\"></html>"
+    },
+    {
+      "id": "014295a8bd7213fdbd69bc1c8ee44c48268370ec",
+      "act": "c487ae",
+      "title": "Passed Example 8",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\"><img src=\"/test-assets/shared/w3c-logo.png\" aria-labelledby=\"id1\"/></a>\n<div id=\"id1\">Web Accessibility Initiative (WAI)</div>"
+    },
+    {
+      "id": "03653844ceb8f6cd95af81672123ea98323ce5c8",
+      "act": "c487ae",
+      "title": "Passed Example 5",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\" title=\"Web Accessibility Initiative\"\n\t><img src=\"/test-assets/shared/w3c-logo.png\" alt=\"\"\n/></a>"
+    },
+    {
+      "id": "0d7a7862c5b414c272f1713c341d821f5249a15d",
+      "act": "c487ae",
+      "title": "Passed Example 4",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\"\n\t><img src=\"/test-assets/shared/w3c-logo.png\" aria-label=\"Web Accessibility Initiative\"\n/></a>"
+    },
+    {
+      "id": "113298e42bd5a240371affac3747a470c617610b",
+      "act": "c487ae",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <a href=\"http://www.w3.org/WAI\"></a>"
+    },
+    {
+      "id": "1752fb0c94ce17c6557a7e498c6e9a87c6a943ea",
+      "act": "c487ae",
+      "title": "Passed Example 10",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <img src=\"/test-assets/c487ae/planets.jpg\" width=\"145\" height=\"126\" alt=\"Planets\" usemap=\"#planetmap\" />\n\n<map name=\"planetmap\">\n\t<area shape=\"rect\" coords=\"0,0,30,100\" href=\"sun.htm\" alt=\"Sun\" />\n</map>"
+    },
+    {
+      "id": "2917b821f0e317de992cad191ed67aeedb9f34c9",
+      "act": "c487ae",
+      "title": "Passed Example 7",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\"\n\t><img src=\"/test-assets/shared/w3c-logo.png\" alt=\"\" />Web Accessibility Initiative (WAI)</a\n>"
+    },
+    {
+      "id": "29ffa0e6146d74fec095b5217c7cd3c77fca7cd3",
+      "act": "c487ae",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\" role=\"button\">\n\tWeb Accessibility Initiative (WAI)\n</a>"
+    },
+    {
+      "id": "2bdb0351ae2e82f05cfa15198ca0a353974f6278",
+      "act": "c487ae",
+      "title": "Failed Example 7",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\"><img src=\"/test-assets/shared/w3c-logo.png\" aria-labelledby=\"id1\"/></a>"
+    },
+    {
+      "id": "2c58ea9a68f5bf34cabb07059af1a533be96c720",
+      "act": "c487ae",
+      "title": "Passed Example 9",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html>\n\t<style>\n\t\t.offScreenLink {\n\t\t\tposition: absolute;\n\t\t\tleft: -9999px;\n\t\t\ttop: -9999px;\n\t\t}\n\t</style>\n\t<body>\n\t\t<a class=\"offScreenLink\" href=\"https://www.w3.org/WAI\">Web Accessibility Initiative (WAI)</a>\n\t</body>\n</html>"
+    },
+    {
+      "id": "34c82462f976ebaaa5f68fc0f3f519832614e182",
+      "act": "c487ae",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\"> Web Accessibility Initiative (WAI) </a>"
+    },
+    {
+      "id": "3f2f50564e6ef948e2268d37673d907fa26bbfd1",
+      "act": "c487ae",
+      "title": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\" style=\"visibility: hidden;\">Some text</a>"
+    },
+    {
+      "id": "43516ed6280651bc0bb5c4fe83ba5312bca2b58b",
+      "act": "c487ae",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\"><img src=\"/test-assets/shared/w3c-logo.png\" alt=\"\"/></a>"
+    },
+    {
+      "id": "5116f124fc0436a5aed081a2a58362b9eb408575",
+      "act": "c487ae",
+      "title": "Inapplicable Example 5",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <area shape=\"rect\" coords=\"0,0,82,126\" />"
+    },
+    {
+      "id": "51db96f8a86e965c58617540df61b15b8ba2aee3",
+      "act": "c487ae",
+      "title": "Failed Example 5",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\"><img src=\"/test-assets/shared/w3c-logo.png\" title=\"\"/></a>"
+    },
+    {
+      "id": "55c9081c7a24fe6a4f2119a2478edfa367d4d50d",
+      "act": "c487ae",
+      "title": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\" style=\"display: none;\"><img src=\"/test-assets/shared/w3c-logo.png\"/></a>"
+    },
+    {
+      "id": "679a7f5c037a7080108928ea74e3792cc9818490",
+      "act": "c487ae",
+      "title": "Failed Example 3",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <a href=\"http://www.w3.org/WAI\"><img src=\"/test-assets/shared/w3c-logo.png\" role=\"presentation\"/></a>"
+    },
+    {
+      "id": "7453d6a6491ddfe546eabb9f9cf1f01a96b9a805",
+      "act": "c487ae",
+      "title": "Failed Example 9",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <img src=\"/test-assets/c487ae/planets.jpg\" width=\"145\" height=\"126\" alt=\"Planets\" usemap=\"#planetmap\" />\n\n<map name=\"planetmap\">\n\t<area shape=\"rect\" coords=\"0,0,82,126\" href=\"sun.htm\" />\n</map>"
+    },
+    {
+      "id": "8130b961773da8671837e6a633ca879d1edd28d0",
+      "act": "c487ae",
+      "title": "Failed Example 10",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\" role=\"none\"> </a>"
+    },
+    {
+      "id": "8b39de5e01179f2ca0b55e8aae65a18766530003",
+      "act": "c487ae",
+      "title": "Failed Example 11",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> See [<a href=\"https://act-rules.github.io/\" role=\"doc-biblioref\"\n\t><img src=\"https://github.com/act-rules/act-rules.github.io/blob/develop/test-assets/shared/act-logo.png\" alt=\"\"/></a\n>]"
+    },
+    {
+      "id": "9f56c77f4e790b52f176c5e2e582112af17ce658",
+      "act": "c487ae",
+      "title": "Passed Example 11",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> See [<a href=\"https://act-rules.github.io/\" role=\"doc-biblioref\">ACT rules</a>]"
+    },
+    {
+      "id": "a139aa4402ef782bf321751276333b10aafd8e26",
+      "act": "c487ae",
+      "title": "Failed Example 8",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\" style=\"left: -9999px; position: absolute;\">\n\t<img src=\"/test-assets/shared/w3c-logo.png\" />\n</a>"
+    },
+    {
+      "id": "a14f9d3d1d69e75cb990c1cb8951f2d70730e450",
+      "act": "c487ae",
+      "title": "Passed Example 6",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\"><img src=\"/test-assets/shared/w3c-logo.png\" title=\"Web Accessibility Initiative\"/></a>"
+    },
+    {
+      "id": "abce4c2053a6182bae072108d2a879caecc9c25f",
+      "act": "c487ae",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <div role=\"link\" onclick=\"openLink(event)\" onkeyup=\"openLink(event)\" tabindex=\"0\">\n\tWeb Accessibility Initiative (WAI)\n</div>\n<script>\n\tfunction openLink(event) {\n\t\tif (event.type === 'click' || ['Enter', ' '].includes(event.key)) {\n\t\t\twindow.location.href = 'https://www.w3.org/WAI/'\n\t\t}\n\t}\n</script>"
+    },
+    {
+      "id": "ba1314efa0c467d0c23fa9234cbb65222121500a",
+      "act": "c487ae",
+      "title": "Inapplicable Example 4",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <a aria-hidden=\"true\" href=\"https://www.w3.org/WAI\">\n\tWeb Accessibility Initiative (WAI)\n</a>"
+    },
+    {
+      "id": "c94621492b6195e264171aa7132198c46cfdf12b",
+      "act": "c487ae",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <button role=\"link\" onclick=\"window.location.href='https://www.w3.org/WAI/'\">Click me for WAI!</button>"
+    },
+    {
+      "id": "d2e2cc0d8464668b150ed39373c350e5c35f59d2",
+      "act": "c487ae",
+      "title": "Failed Example 4",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <a href=\"http://www.w3.org/WAI\"><img src=\"/test-assets/shared/w3c-logo.png\" role=\"none\"/></a>"
+    },
+    {
+      "id": "e1c9b4f7702d04de31ba52d5af5c63dd6863804a",
+      "act": "c487ae",
+      "title": "Failed Example 6",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <a href=\"https://www.w3.org/WAI\"><img src=\"/test-assets/shared/w3c-logo.png\" aria-labelledby=\"id1\"/></a>\n<div id=\"id1\"></div>"
+    },
+    {
+      "id": "ea39aebd180dea8f516b21f6f1978c9266f94bba",
+      "act": "c487ae",
+      "title": "Inapplicable Example 6",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <a />"
+    },
+    {
+      "id": "00d0ca6f65fac3fda16eefab537af52f2f3ad1bb",
+      "act": "cae760",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <iframe title=\"Grocery List\" src=\"/test-assets/SC4-1-2-frame-doc.html\"> </iframe>"
+    },
+    {
+      "id": "09b97d8cfc40060db30a433ba483cfea18ca2832",
+      "act": "cae760",
+      "title": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <iframe style=\"display:none;\" src=\"/test-assets/SC4-1-2-frame-doc.html\"></iframe>"
+    },
+    {
+      "id": "2813dd16dbc09fc3c554133cb3bc5ff2e27cd1bf",
+      "act": "cae760",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <iframe aria-label=\"Grocery list\" src=\"/test-assets/SC4-1-2-frame-doc.html\"> </iframe>"
+    },
+    {
+      "id": "38cee2a5fee5b3d670e0d63d78dda5abaea50e0a",
+      "act": "cae760",
+      "title": "Failed Example 4",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <iframe title=\" \" src=\"/test-assets/SC4-1-2-frame-doc.html\" role=\"none\"> </iframe>"
+    },
+    {
+      "id": "394132219ba385a90dda40efe822ab8db0cc9483",
+      "act": "cae760",
+      "title": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <iframe tabindex=\"-1\" src=\"/test-assets/SC4-1-2-frame-doc.html\"> </iframe>"
+    },
+    {
+      "id": "5a15849f8c4be14525f19699608c7de01e95c3ff",
+      "act": "cae760",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <iframe name=\"Grocery List\" src=\"/test-assets/SC4-1-2-frame-doc.html\"> </iframe>"
+    },
+    {
+      "id": "9d6c71a7f9d0e01551fd56c559dd665755881a08",
+      "act": "cae760",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <div id=\"frame-title-helper\">Grocery List</div>\n<iframe aria-labelledby=\"frame-title-helper\" src=\"/test-assets/SC4-1-2-frame-doc.html\"> </iframe>"
+    },
+    {
+      "id": "a84d20cfef3a8a7f840d499427dcd764988af01d",
+      "act": "cae760",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <iframe src=\"/test-assets/SC4-1-2-frame-doc.html\"> </iframe>"
+    },
+    {
+      "id": "b52cbe5f0131e309dcad4c4dd4116cbebd6a74b3",
+      "act": "cae760",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <button>take me somewhere</button>"
+    },
+    {
+      "id": "b5daca9f2e3baa8dd9426a4945a2f860cf892d91",
+      "act": "cae760",
+      "title": "Failed Example 3",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <iframe title=\"\" src=\"/test-assets/SC4-1-2-frame-doc.html\"> </iframe>"
+    },
+    {
+      "id": "026ffbf28c6b07d062f6e2b1839199c84f633575",
+      "act": "e086e5",
+      "title": "Passed Example 5",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <input placeholder=\"Your search query\" /> <button type=\"submit\">search</button>"
+    },
+    {
+      "id": "09b08d811784ac228154dd08863441b11222a597",
+      "act": "e086e5",
+      "title": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <select role=\"none\" disabled>\n\t<option value=\"volvo\">Volvo</option>\n\t<option value=\"saab\">Saab</option>\n\t<option value=\"opel\">Opel</option>\n</select>"
+    },
+    {
+      "id": "1547b7ef694cffb1d6c097c593fedcc5c4a9a18a",
+      "act": "e086e5",
+      "title": "Failed Example 5",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <label>\n\tfirst name\n\t<div role=\"textbox\"></div>\n</label>"
+    },
+    {
+      "id": "2531f5fa4a4c2f8f357de91cc8a54e244fd1e3d1",
+      "act": "e086e5",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <div>last name</div>\n<input />"
+    },
+    {
+      "id": "2c3a5a5c4e47396e58151dc6fe2f9f44f33d03a6",
+      "act": "e086e5",
+      "title": "Passed Example 4",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <div id=\"country\">Country</div>\n<textarea aria-labelledby=\"country\"></textarea>"
+    },
+    {
+      "id": "349a744f30b0601acbf12f43a7b8443c0018d903",
+      "act": "e086e5",
+      "title": "Passed Example 6",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <div>Country</div>\n<div aria-label=\"country\" role=\"combobox\" aria-disabled=\"true\">England</div>"
+    },
+    {
+      "id": "3b4e297ca20e30ab0d1bbf68edd6218a3263ca5d",
+      "act": "e086e5",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <label>\n\tfirst name\n\t<input />\n</label>"
+    },
+    {
+      "id": "41595c4b33d1b0f57d8acddf80fcdb3f45e50259",
+      "act": "e086e5",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <input disabled />"
+    },
+    {
+      "id": "5797606738d1d693408ce8fb6b72569b6e1d8f4c",
+      "act": "e086e5",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <label for=\"country\">Country</label>\n<select id=\"country\">\n\t<option>England</option>\n\t<option>Scotland</option>\n\t<option>Wales</option>\n\t<option>Northern Ireland</option>\n</select>"
+    },
+    {
+      "id": "5891d23a51ac07d7b85d2b469f970637d45a6382",
+      "act": "e086e5",
+      "title": "Failed Example 6",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <label for=\"firstname\">first name</label>\n<div role=\"textbox\" id=\"firstname\"></div>"
+    },
+    {
+      "id": "8380e12e7ec9301447fc5ff381c069e7affc6c1d",
+      "act": "e086e5",
+      "title": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <input disabled aria-hidden=\"true\" aria-label=\"firstname\" />"
+    },
+    {
+      "id": "84e492b81cec73eb4b9996290cc34fb01a911d0c",
+      "act": "e086e5",
+      "title": "Failed Example 3",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <input aria-label=\" \" />"
+    },
+    {
+      "id": "a9ff16fec8b977eb20b51b2150574b06bb81a177",
+      "act": "e086e5",
+      "title": "Failed Example 7",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <div role=\"textbox\">first name</div>"
+    },
+    {
+      "id": "ac208d5116efc2a0fb06d2a414cd8a600a5b3723",
+      "act": "e086e5",
+      "title": "Failed Example 4",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <div id=\"country\"></div>\n<select aria-labelledby=\"country\">\n\t<option>England</option>\n</select>"
+    },
+    {
+      "id": "b33d341ade65ba30970c4fa4fe30ce8d1dd70867",
+      "act": "e086e5",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <input aria-label=\"firstname\" style=\"display:none;\" />"
+    },
+    {
+      "id": "e71ccce6c5750132902bdaeccd223da5619cf2a0",
+      "act": "e086e5",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <div>last name</div>\n<input aria-label=\"last name\" disabled />"
+    },
+    {
+      "id": "e860f8badc29cd5db9b60050f73c395a0a8de519",
+      "act": "e086e5",
+      "title": "Passed Example 7",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <div role=\"checkbox\">I agree to the terms and conditions.</div>"
+    },
+    {
+      "id": "02156af5ed0fd0b6ffb49e8ff87649cd199ad9bc",
+      "act": "ffd0e9",
+      "title": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <h1 aria-hidden=\"true\"></h1>"
+    },
+    {
+      "id": "041d65851b805be727ad2b0cda9044fc9c886687",
+      "act": "ffd0e9",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <h1 aria-label=\"\"><span aria-hidden=\"true\">ACT rules</span></h1>"
+    },
+    {
+      "id": "0af782abf9e6314ec4bd46d60b140e6f94b818b2",
+      "act": "ffd0e9",
+      "title": "Failed Example 8",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <h1 aria-label=\"\" role=\"none\"><span aria-hidden=\"true\">ACT rules</span></h1>"
+    },
+    {
+      "id": "2048573913cb270073de6d289db46d01458fff67",
+      "act": "ffd0e9",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <div role=\"heading\" aria-level=\"1\">ACT rules</div>"
+    },
+    {
+      "id": "390ada12306aa86ba4da3131617f1b0a98111b7f",
+      "act": "ffd0e9",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <div></div>"
+    },
+    {
+      "id": "3adf9351567b2e293705311c1c3236b59b2b7867",
+      "act": "ffd0e9",
+      "title": "Failed Example 4",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <h1><img src=\"/test-assets/shared/act-logo.png\" alt=\"ACT rules\" role=\"presentation\" /></h1>"
+    },
+    {
+      "id": "40cdb61e90c0625bbdb387c69146aae445c09260",
+      "act": "ffd0e9",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <h1>ACT rules</h1>"
+    },
+    {
+      "id": "4ef34f13e11aebb02d5eded74c5484fc0fbe4586",
+      "act": "ffd0e9",
+      "title": "Failed Example 5",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <h1><br /></h1>"
+    },
+    {
+      "id": "51e0ba2509cf9e4fc62adfde39f04c8089302c33",
+      "act": "ffd0e9",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <span id=\"h-name\" hidden>ACT rules</span>\n<h1 aria-labelledby=\"h-name\">Learn about ACT rules</h1>"
+    },
+    {
+      "id": "6b7942054af60bfa6ee5265f750e53979367a90c",
+      "act": "ffd0e9",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <h1><img src=\"/test-assets/shared/act-logo.png\" alt=\"\" /></h1>"
+    },
+    {
+      "id": "844509125cecc49eac42403d1fbbc84f49a74ca2",
+      "act": "ffd0e9",
+      "title": "Failed Example 6",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <span>Hello</span>\n<h1></h1>\n<span>World!</span>"
+    },
+    {
+      "id": "bf179de06bda7f9b3e3adcbd6ad0eb413d8bcd51",
+      "act": "ffd0e9",
+      "title": "Failed Example 3",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <span id=\"h-name\" hidden></span>\n<h1 aria-labelledby=\"h-name\"><span aria-hidden=\"true\">ACT rules</span></h1>"
+    },
+    {
+      "id": "cf2817803717c986d3c8dc9873acd47b26c1d038",
+      "act": "ffd0e9",
+      "title": "Passed Example 5",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <h1 style=\"position: absolute; top: -9999px\">ACT rules</h1>"
+    },
+    {
+      "id": "d4004056b15b76b89f0b26f6060bd17a881bcfa0",
+      "act": "ffd0e9",
+      "title": "Passed Example 4",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <h1><img src=\"/test-assets/shared/act-logo.png\" alt=\"ACT rules\" /></h1>"
+    },
+    {
+      "id": "ea1570a1439bc115da156585e18a4fadb4b04d01",
+      "act": "ffd0e9",
+      "title": "Failed Example 7",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <div role=\"heading\" aria-level=\"1\" style=\"border-style: solid\"></div>"
+    },
+    {
+      "id": "0a492595c81007ffe1ff2ca2a4a57fc24fe10635",
+      "act": "oj04fd",
+      "title": "Inapplicable Example 4",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <a href=\"https://act-rules.github.io/\">ACT rules</a> <a tabindex=\"-1\" href=\"https://www.w3.org/TR/WCAG21/\">WCAG</a>"
+    },
+    {
+      "id": "1a1e6674b96c4cbdedc55801679fe0c06c248fac",
+      "act": "oj04fd",
+      "title": "Inapplicable Example 2",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <a href=\"https://act-rules.github.io/\">ACT rules</a>"
+    },
+    {
+      "id": "1b7a2ed4290e55f4130c1dc715c4123dff398871",
+      "act": "oj04fd",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <a href=\"https://act-rules.github.io/\">ACT rules</a> <button>Dummy button</button>"
+    },
+    {
+      "id": "76a1528006c193ee0fab9ea6ad41bde8c424189f",
+      "act": "oj04fd",
+      "title": "Passed Example 4",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <link rel=\"stylesheet\" href=\"/test-assets/focus-visible-oj04fd/styles.css\" />\n<script src=\"/test-assets/focus-visible-oj04fd/script.js\"></script>\n\n<span id=\"indicator-act\" class=\"indicator solid\"></span>\n<a\n\tid=\"act\"\n\tclass=\"no-focus-default\"\n\tonfocus=\"toggleActivation('indicator-act'); toggleActivation('indicator-wcag')\"\n\tonblur=\"toggleActivation('indicator-act'); toggleActivation('indicator-wcag')\"\n\thref=\"https://act-rules.github.io/\"\n\t>ACT rules</a\n>\n<span id=\"indicator-wcag\" class=\"indicator solid\"></span>\n<a\n\tid=\"wcag\"\n\tclass=\"no-focus-default\"\n\tonfocus=\"toggleActivation('indicator-wcag'); toggleActivation('indicator-w3c')\"\n\tonblur=\"toggleActivation('indicator-wcag'); toggleActivation('indicator-w3c')\"\n\thref=\"https://www.w3.org/TR/WCAG21/\"\n\t>WCAG</a\n>\n<span id=\"indicator-w3c\" class=\"indicator solid\"></span>\n<a\n\tid=\"w3c\"\n\tclass=\"no-focus-default\"\n\tonfocus=\"toggleActivation('indicator-w3c'); toggleActivation('indicator-final')\"\n\tonblur=\"toggleActivation('indicator-w3c'); toggleActivation('indicator-final')\"\n\thref=\"https://www.w3.org/\"\n\t>WCAG</a\n>\n<span id=\"indicator-final\" class=\"indicator solid\"></span>"
+    },
+    {
+      "id": "8784917764b66a645bc38a751805a2aac2201e21",
+      "act": "oj04fd",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <link rel=\"stylesheet\" href=\"/test-assets/focus-visible-oj04fd/styles.css\" />\n<script src=\"/test-assets/focus-visible-oj04fd/script.js\"></script>\n\n<span id=\"indicator\" class=\"border\">\n\t<a\n\t\tid=\"act\"\n\t\tclass=\"no-focus-default\"\n\t\tonfocus=\"toggleActivation('indicator')\"\n\t\tonblur=\"toggleActivation('indicator')\"\n\t\thref=\"https://act-rules.github.io/\"\n\t\t>ACT rules</a\n\t>\n</span>\n<button>Dummy button</button>"
+    },
+    {
+      "id": "a4cd21db636880a4f6f074307bf8307a07edf51e",
+      "act": "oj04fd",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <link rel=\"stylesheet\" href=\"/test-assets/focus-visible-oj04fd/styles.css\" />\n\n<a class=\"no-focus-default\" href=\"https://act-rules.github.io/\">ACT rules</a>\n<button class=\"no-focus-default\">Dummy button</button>"
+    },
+    {
+      "id": "af1ec85ed52818990bc95f50677336f575d05ce1",
+      "act": "oj04fd",
+      "title": "Inapplicable Example 3",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <a tabindex=\"-1\" href=\"https://act-rules.github.io/\">ACT rules</a>\n<a tabindex=\"-1\" href=\"https://www.w3.org/TR/WCAG21/\">WCAG</a>"
+    },
+    {
+      "id": "b3fe5c5105b3553e06cbe80a2c95eef5914a2b0d",
+      "act": "oj04fd",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<!DOCTYPE html> <span>ACT rules</span>"
+    },
+    {
+      "id": "e64f0e222ab0002455b45f08a887c3226a7b4d71",
+      "act": "oj04fd",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <span tabindex=\"0\">Act rules</span> <button>Dummy button</button>"
+    },
+    {
+      "id": "1da3a98e05717667e48c93680f6fad96f5f42284",
+      "act": "ye5d6e",
+      "title": "Failed Example 1",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html lang=\"en\">\n\t<head>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Read Chapter 2</a>\n\n\t\t<aside id=\"about-book\">\n\t\t\t<p>The Romance of the Three Kingdoms is a 14th century historical novel.</p>\n\t\t</aside>\n\n\t\t<div id=\"main\">\n\t\t\t<p>\n\t\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span\n\t\t\t\tof time.\n\t\t\t</p>\n\t\t</div>\n\t</body>\n</html>"
+    },
+    {
+      "id": "48a080ede0a4d5ce7023a91e251850c232db68c5",
+      "act": "ye5d6e",
+      "title": "Passed Example 6",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html lang=\"en\">\n\t<head>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<a href=\"#main\" aria-label=\"Skip to main content\">📖</a>\n\n\t\t<aside id=\"about-book\">\n\t\t\t<p>The Romance of the Three Kingdoms is a 14th century historical novel.</p>\n\t\t</aside>\n\n\t\t<div id=\"main\">\n\t\t\t<p>\n\t\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span\n\t\t\t\tof time.\n\t\t\t</p>\n\t\t\t<a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Read Chapter 2</a>\n\t\t</div>\n\t</body>\n</html>"
+    },
+    {
+      "id": "5992ca49bbaffa4303c725ab90b9facb1c667eb1",
+      "act": "ye5d6e",
+      "title": "Passed Example 1",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html lang=\"en\">\n\t<head>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<a href=\"#main\">Skip to main content</a>\n\t\t<a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Read Chapter 2</a>\n\n\t\t<aside id=\"about-book\">\n\t\t\t<p>The Romance of the Three Kingdoms is a 14th century historical novel.</p>\n\t\t</aside>\n\n\t\t<div id=\"main\">\n\t\t\t<p>\n\t\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span\n\t\t\t\tof time.\n\t\t\t</p>\n\t\t</div>\n\t</body>\n</html>"
+    },
+    {
+      "id": "5f65afbaca39bfffad6cacdc4ed864757f6ca296",
+      "act": "ye5d6e",
+      "title": "Failed Example 3",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html lang=\"en\">\n\t<head>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<a href=\"#before-main\">Skip to main content</a>\n\t\t<a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Read Chapter 2</a>\n\n\t\t<aside id=\"about-book\">\n\t\t\t<p id=\"before-main\">The Romance of the Three Kingdoms is a 14th century historical novel.</p>\n\t\t</aside>\n\n\t\t<div id=\"main\">\n\t\t\t<p>\n\t\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span\n\t\t\t\tof time.\n\t\t\t</p>\n\t\t</div>\n\t</body>\n</html>"
+    },
+    {
+      "id": "618ad37654f4800f7e32f00490ced2ac629d84ef",
+      "act": "ye5d6e",
+      "title": "Passed Example 5",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html lang=\"en\">\n\t<head>\n\t\t<script src=\"/test-assets/bypass-blocks-cf77f2/click-on-enter.js\"></script>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body onload=\"ClickOnEnter('skip-link')\">\n\t\t<div role=\"link\" onclick=\"location.assign('#main');\" tabindex=\"0\" id=\"skip-link\">Skip to main content</div>\n\n\t\t<aside id=\"about-book\">\n\t\t\t<p>The Romance of the Three Kingdoms is a 14th century historical novel.</p>\n\t\t</aside>\n\n\t\t<div id=\"main\">\n\t\t\t<p>\n\t\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span\n\t\t\t\tof time.\n\t\t\t</p>\n\t\t\t<a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Read Chapter 2</a>\n\t\t</div>\n\t</body>\n</html>"
+    },
+    {
+      "id": "77410c3d221754053f172ac1cbfd6c10b1579dd8",
+      "act": "ye5d6e",
+      "title": "Passed Example 3",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html lang=\"en\">\n\t<head>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<aside id=\"bio-translator\">\n\t\t\t<a href=\"#about-book\">Skip to information about the book</a>\n\t\t\t<p>Yu Sumei is a professor of English at East China Normal University.</p>\n\t\t</aside>\n\t\t<aside id=\"about-book\">\n\t\t\t<a href=\"#main\">Skip to main content</a>\n\t\t\t<p>The Romance of the Three Kingdoms is a 14th century historical novel.</p>\n\t\t</aside>\n\n\t\t<div id=\"main\">\n\t\t\t<p>\n\t\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span\n\t\t\t\tof time.\n\t\t\t</p>\n\t\t\t<a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Read Chapter 2</a>\n\t\t</div>\n\t</body>\n</html>"
+    },
+    {
+      "id": "7c583b3646f8a9b2f559cc4c36c75519cf12df1f",
+      "act": "ye5d6e",
+      "title": "Passed Example 4",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html lang=\"en\">\n\t<head>\n\t\t<link rel=\"stylesheet\" href=\"/test-assets/bypass-blocks-cf77f2/styles.css\" />\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<nav class=\"visible-on-focus\">\n\t\t\t<a href=\"#main\">Skip to main content</a>\n\t\t</nav>\n\n\t\t<aside id=\"about-book\">\n\t\t\t<p>The Romance of the Three Kingdoms is a 14th century historical novel.</p>\n\t\t</aside>\n\n\t\t<div id=\"main\">\n\t\t\t<p>\n\t\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span\n\t\t\t\tof time.\n\t\t\t</p>\n\t\t\t<a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Read Chapter 2</a>\n\t\t</div>\n\t</body>\n</html>"
+    },
+    {
+      "id": "86c25bdad0581d460dbbfd7e3eb6c2adf931e40f",
+      "act": "ye5d6e",
+      "title": "Passed Example 2",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html lang=\"en\">\n\t<head>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<nav id=\"local-navigation\">\n\t\t\t<a href=\"#bio-translator\">Skip to translator's biography</a>\n\t\t\t<a href=\"#about-book\">Skip to information about the book</a>\n\t\t\t<a href=\"#main\">Skip to main content</a>\n\t\t</nav>\n\n\t\t<aside id=\"bio-translator\">\n\t\t\t<p>Yu Sumei is a professor of English at East China Normal University.</p>\n\t\t</aside>\n\t\t<aside id=\"about-book\">\n\t\t\t<p>The Romance of the Three Kingdoms is a 14th century historical novel.</p>\n\t\t</aside>\n\n\t\t<div id=\"main\">\n\t\t\t<p>\n\t\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span\n\t\t\t\tof time.\n\t\t\t</p>\n\t\t\t<a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Read Chapter 2</a>\n\t\t</div>\n\t</body>\n</html>"
+    },
+    {
+      "id": "9151a8da1b9e23f587b8a9eb6fdb71b7fba798a4",
+      "act": "ye5d6e",
+      "title": "Failed Example 2",
+      "expected": "failed",
+      "html": "<!DOCTYPE html> <html lang=\"en\">\n\t<head>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<a href=\"#invalid-id\">Skip to main content</a>\n\t\t<a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Read Chapter 2</a>\n\n\t\t<aside id=\"about-book\">\n\t\t\t<p>The Romance of the Three Kingdoms is a 14th century historical novel.</p>\n\t\t</aside>\n\n\t\t<div id=\"main\">\n\t\t\t<p>\n\t\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span\n\t\t\t\tof time.\n\t\t\t</p>\n\t\t</div>\n\t</body>\n</html>"
+    },
+    {
+      "id": "b73f6c782e63adbc54e2bf47dc67ea62188c8172",
+      "act": "ye5d6e",
+      "title": "Passed Example 8",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html lang=\"en\">\n\t<head>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<a href=\"#just-before-main\">Skip to main content</a>\n\n\t\t<aside id=\"about-book\">\n\t\t\t<p>The Romance of the Three Kingdoms is a 14th century historical novel.</p>\n\t\t</aside>\n\n\t\t<div id=\"main\">\n\t\t\t<hr />\n\t\t\t<span id=\"just-before-main\"></span>\n\t\t\t<p>\n\t\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span\n\t\t\t\tof time.\n\t\t\t</p>\n\t\t\t<a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Read Chapter 2</a>\n\t\t</div>\n\t</body>\n</html>"
+    },
+    {
+      "id": "db0aede0e26992e19068775811f9cf14eb47617c",
+      "act": "ye5d6e",
+      "title": "Passed Example 7",
+      "expected": "passed",
+      "html": "<!DOCTYPE html> <html lang=\"en\">\n\t<head>\n\t\t<title>The Three Kingdoms, Chapter 1</title>\n\t</head>\n\t<body>\n\t\t<a href=\"#just-before-main\">Skip to main content</a>\n\n\t\t<aside id=\"about-book\">\n\t\t\t<p>The Romance of the Three Kingdoms is a 14th century historical novel.</p>\n\t\t\t<span id=\"just-before-main\"></span>\n\t\t</aside>\n\n\t\t<div id=\"main\">\n\t\t\t<p>\n\t\t\t\tUnity succeeds division and division follows unity. One is bound to be replaced by the other after a long span\n\t\t\t\tof time.\n\t\t\t</p>\n\t\t\t<a href=\"/test-assets/bypass-blocks-cf77f2/chapter2.html\">Read Chapter 2</a>\n\t\t</div>\n\t</body>\n</html>"
+    },
+    {
+      "id": "ffa1d2eef43242e335f68220bd1ab737989922b4",
+      "act": "ye5d6e",
+      "title": "Inapplicable Example 1",
+      "expected": "inapplicable",
+      "html": "<svg xmlns=\"http://www.w3.org/2000/svg\">\n  <title>This is an SVG</title>\n</svg>"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vatsal Shah
+name: Growth
+
+on:
+  schedule:
+    - cron: '19 8 * * 4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - name: Write public growth counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/growth-refresh.mjs
+      - run: npm run docs
+      - name: Open a pull request if the counts changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REFRESH_NAME: growth
+          REFRESH_TITLE: "docs: refresh public growth counts"
+          REFRESH_BODY: "Weekly public stars, forks, clones and npm downloads. No tracking."
+        run: node scripts/refresh-pr.mjs

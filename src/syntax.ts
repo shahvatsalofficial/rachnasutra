@@ -1,13 +1,110 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Vatsal Shah
+
 /** Small source conversions that keep line numbers, so findings still point at the real line. */
 
 const blank = (s: string): string => s.replace(/[^\r\n]/g, ' ');
 
-const STRINGS_AND_COMMENTS = /'(?:\\.|[^'\\\r\n])*'|"(?:\\.|[^"\\\r\n])*"|`(?:\\.|[^`\\])*`|\/\/[^\r\n]*|\/\*[\s\S]*?(?:\*\/|$(?![\s\S]))/g;
+const MARKUP_COMMENT_EXT = new Set(['.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte', '.astro', '.ejs', '.hbs', '.handlebars', '.njk', '.liquid', '.twig', '.erb', '.cshtml', '.razor', '.php', '.mdx']);
+const STYLE_COMMENT_EXT = new Set(['.css', '.scss', '.sass', '.styl', '.less', '.pcss', '.postcss']);
+const JS_COMMENT_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.mdx', '.astro']);
+const SLASH_LINE_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.mdx', '.astro', '.scss', '.sass', '.styl', '.less']);
+
+const keepBreaks = (text: string, from: number, to: number, out: string[]): void => {
+  for (let i = from; i < to; i++) out[i] = text[i] === '\n' || text[i] === '\r' ? text[i] : ' ';
+};
+
+/**
+ * Blank comment text in place. Length and line breaks stay the same, so later findings keep the real line.
+ * Strings are skipped, so `"http://x"` and `"/*"` do not hide the code after them.
+ */
+export function blankComments(text: string, ext: string): string {
+  const markup = MARKUP_COMMENT_EXT.has(ext);
+  const style = STYLE_COMMENT_EXT.has(ext);
+  const js = JS_COMMENT_EXT.has(ext);
+  const slashLine = SLASH_LINE_EXT.has(ext);
+  if (!markup && !style && !js) return text;
+  const out = text.split('');
+  const n = text.length;
+  let i = 0;
+  while (i < n) {
+    const c = text[i];
+    const next = text[i + 1];
+    if (c === '"' || c === "'" || ((js || markup) && c === '`')) {
+      const q = c;
+      i++;
+      while (i < n) {
+        if (text[i] === '\\') { i += 2; continue; }
+        if (text[i] === q) { i++; break; }
+        if (q !== '`' && (text[i] === '\n' || text[i] === '\r')) break;
+        i++;
+      }
+      continue;
+    }
+    if (markup && text.startsWith('<!--', i)) {
+      const end = text.indexOf('-->', i + 4);
+      const stop = end < 0 ? n : end + 3;
+      keepBreaks(text, i, stop, out);
+      i = stop;
+      continue;
+    }
+    if ((markup || js) && c === '{' && next === '/' && text[i + 2] === '*') {
+      const end = text.indexOf('*/', i + 3);
+      let stop = end < 0 ? n : end + 2;
+      if (end >= 0 && text[stop] === '}') stop++;
+      keepBreaks(text, i, stop, out);
+      i = stop;
+      continue;
+    }
+    if ((style || js || markup) && c === '/' && next === '*') {
+      const end = text.indexOf('*/', i + 2);
+      const stop = end < 0 ? n : end + 2;
+      keepBreaks(text, i, stop, out);
+      i = stop;
+      continue;
+    }
+    if (slashLine && c === '/' && next === '/') {
+      let stop = i + 2;
+      while (stop < n && text[stop] !== '\n' && text[stop] !== '\r') stop++;
+      keepBreaks(text, i, stop, out);
+      i = stop;
+      continue;
+    }
+    i++;
+  }
+  return out.join('');
+}
+
+/** Native HTML `<template>` content is inert until cloned. Vue and Angular templates are not blanked here. */
+export function blankInertTemplates(text: string): string {
+  const out = text.split('');
+  const open = /<template\b[^>]*>/gi;
+  let m: RegExpExecArray | null;
+  while ((m = open.exec(text))) {
+    const innerStart = m.index + m[0].length;
+    let depth = 1;
+    const tag = /<\/?template\b[^>]*>/gi;
+    tag.lastIndex = innerStart;
+    let close: RegExpExecArray | null;
+    let innerEnd = text.length;
+    while ((close = tag.exec(text))) {
+      if (close[0][1] === '/') depth--;
+      else depth++;
+      if (depth === 0) { innerEnd = close.index; break; }
+    }
+    keepBreaks(text, innerStart, innerEnd, out);
+    open.lastIndex = innerEnd;
+  }
+  return out.join('');
+}
+
+const STRINGS_AND_COMMENTS = /'(?:\\.|[^'\\\r\n])*'?|"(?:\\.|[^"\\\r\n])*"?|`(?:\\.|[^`\\])*`?|\/\/[^\r\n]*|\/\*[\s\S]*?(?:\*\/|$(?![\s\S]))/g;
 
 /** Plain .js files count as markup only when they clearly contain JSX. HTML inside strings does not count. */
 export function looksLikeJsx(source: string): boolean {
-  const text = source.replace(STRINGS_AND_COMMENTS, '""');
-  return /(?:\breturn|=>|[(=?:&|])\s*\(?\s*<(?:>|[A-Za-z][\w.:-]*[\s/>])/.test(text) && /<\/[A-Za-z][\w.:-]*>|<\/>|\/>/.test(text);
+  // Closing quotes are optional so one unclosed quote is scanned once; such a match is kept as it was.
+  const text = source.replace(STRINGS_AND_COMMENTS, (m) => (/^["'`]/.test(m) && (m.length < 2 || m[m.length - 1] !== m[0]) ? m : '""'));
+  return /(?:\breturn|=>|[(=?:&|])\s*(?:\(\s*)?<(?:>|[A-Za-z][\w.:-]*[\s/>])/.test(text) && /<\/[A-Za-z][\w.:-]*>|<\/>|\/>/.test(text);
 }
 
 /** Code samples in MDX are examples, not the page. */
@@ -18,7 +115,7 @@ export const stripMdxCode = (text: string): string => text.replace(/^[ \t]*(```|
  * shortcut: selectors continued over several lines and mixin calls are read loosely; use the compiled CSS if that matters.
  */
 export function indentedToCss(text: string): string {
-  const lines = text.split(/\r?\n/).map((l) => l.replace(/\/\/.*$/, '').trimEnd());
+  const lines = text.split(/\r?\n/).map((l) => l.split('//')[0].trimEnd());
   const indent = (l: string): number => l.length - l.trimStart().length;
   const open: number[] = [];
   const out = lines.map(() => '');
@@ -39,7 +136,7 @@ export function indentedToCss(text: string): string {
       out[i] = `${lines[i]}{`;
       open.push(depth);
     } else {
-      const decl = /^(\s*)([\w-]+)(?:\s*:\s*|\s+)(.+?);?$/.exec(lines[i]);
+      const decl = /^(\s*)([\w-]+)(?:\s*:\s*|\s+)(\S.*?);?$/.exec(lines[i]);
       out[i] = decl ? `${decl[1]}${decl[2]}: ${decl[3]};` : lines[i];
     }
     last = i;
@@ -88,8 +185,37 @@ export function jsonErrorOffset(text: string): number {
   return i;
 }
 
+let lineCacheText = '';
+let lineCacheStarts: number[] = [0];
+
+/** Newline offsets for one text. Cached so a file with many hits stays linear. */
+function lineStarts(text: string): number[] {
+  if (text === lineCacheText) return lineCacheStarts;
+  const starts = [0];
+  for (let i = 0; i < text.length; i++) if (text.charCodeAt(i) === 10) starts.push(i + 1);
+  lineCacheText = text;
+  lineCacheStarts = starts;
+  return starts;
+}
+
 /** 1-based line and column of an offset. */
 export function lineColumn(text: string, offset: number): { line: number; column: number } {
-  const before = text.slice(0, offset).split('\n');
-  return { line: before.length, column: before[before.length - 1].length + 1 };
+  const starts = lineStarts(text);
+  const at = Math.max(0, Math.min(offset, text.length));
+  let lo = 0;
+  let hi = starts.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (starts[mid] <= at) lo = mid;
+    else hi = mid - 1;
+  }
+  return { line: lo + 1, column: at - starts[lo] + 1 };
+}
+
+/** Start and exclusive end of a hit. A tag runs through its closing `>`. */
+export function spanAt(text: string, index: number, length?: number): { line: number; column: number; endLine: number; endColumn: number } {
+  const start = lineColumn(text, Math.max(0, index));
+  const len = length ?? (text[index] === '<' ? Math.max(1, (text.indexOf('>', index) < 0 ? index + 1 : text.indexOf('>', index) + 1) - index) : 1);
+  const end = lineColumn(text, Math.min(text.length, Math.max(0, index) + len));
+  return { line: start.line, column: start.column, endLine: end.line, endColumn: end.column };
 }

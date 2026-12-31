@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 300" width="1040" height="300" role="img" aria-labelledby="t d">
+<title id="t">Release pipeline</title>
+<desc id="d">A pull request passes ci-gate, merges to main, passes ci-gate again, and is published to npm and the docs site.</desc>
+<style>
+:root{--bg:#12100e;--card:#1b1815;--fg:#f2eee7;--muted:#bdb5a8;--line:#575045;--brand:#f0a070;--brand2:#3a2417;--blue:#8fc0f0;--blue2:#14283d;--green:#8fd6a8;--green2:#16301f;--amber:#f0d070;--amber2:#33290d;--red:#ff9a9a;--red2:#3b1717;--grid:#2c2822}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;fill:var(--fg)}
+.h{font-size:22px;font-weight:700}.t{font-size:15px;font-weight:700}.s{font-size:12.5px;fill:var(--muted)}.m{font-family:ui-monospace,Consolas,"Liberation Mono",monospace;font-size:12.5px}
+.n{font-size:12px;font-weight:700;fill:#fff}.ax{font-size:12px;fill:var(--muted)}.lbl{font-size:12px;font-weight:600;fill:var(--muted)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<rect width="1040" height="300" fill="var(--bg)"/>
+<text x="24" y="36" class="h" text-anchor="start">Release pipeline</text>
+<text x="24" y="58" class="s" text-anchor="start">Nothing is published or deployed unless ci-gate passed for that commit</text>
+<rect x="24" y="110" width="176" height="100" rx="12" fill="var(--brand2)" stroke="var(--brand)" stroke-width="1.6"/>
+<text x="112" y="155.5" class="t" text-anchor="middle">Pull request</text>
+<text x="112" y="174.5" class="s" text-anchor="middle">ci-gate</text>
+<path d="M200 160 L228 160" fill="none" stroke="var(--muted)" stroke-width="1.8"  marker-end="url(#ah)"/>
+<rect x="228" y="110" width="176" height="100" rx="12" fill="var(--brand2)" stroke="var(--brand)" stroke-width="1.6"/>
+<text x="316" y="155.5" class="t" text-anchor="middle">main</text>
+<text x="316" y="174.5" class="s" text-anchor="middle">ci-gate again</text>
+<path d="M404 160 L432 160" fill="none" stroke="var(--muted)" stroke-width="1.8"  marker-end="url(#ah)"/>
+<rect x="432" y="110" width="176" height="100" rx="12" fill="var(--brand2)" stroke="var(--brand)" stroke-width="1.6"/>
+<text x="520" y="155.5" class="t" text-anchor="middle">Release check</text>
+<text x="520" y="174.5" class="s" text-anchor="middle">version, changelog</text>
+<path d="M608 160 L636 160" fill="none" stroke="var(--muted)" stroke-width="1.8"  marker-end="url(#ah)"/>
+<rect x="636" y="110" width="176" height="100" rx="12" fill="var(--green2)" stroke="var(--green)" stroke-width="1.6"/>
+<text x="724" y="155.5" class="t" text-anchor="middle">npm publish</text>
+<text x="724" y="174.5" class="s" text-anchor="middle">trusted publishing</text>
+<path d="M812 160 L840 160" fill="none" stroke="var(--muted)" stroke-width="1.8"  marker-end="url(#ah)"/>
+<rect x="840" y="110" width="176" height="100" rx="12" fill="var(--brand2)" stroke="var(--brand)" stroke-width="1.6"/>
+<text x="928" y="155.5" class="t" text-anchor="middle">Docs site</text>
+<text x="928" y="174.5" class="s" text-anchor="middle">GitHub Pages</text>
+</svg>

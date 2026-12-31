@@ -1,0 +1,10 @@
+How RachnaSutra works
+
+Run an audit, read the report, fix the findings and verify the result.
+
+1. Run rachnasutra audit on your project
+2. Read source files as text
+3. Apply the rules and collect evidence
+4. Write Markdown, HTML and JSON reports
+5. Fix the findings you accept
+6. Run rachnasutra verify --report to confirm

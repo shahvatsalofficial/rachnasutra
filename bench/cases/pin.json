@@ -1,0 +1,7 @@
+{
+  "file": "bench/cases/act.json",
+  "sha256": "1677357c85f7a3c61b0fda0f49a81deb93c3cc2dc3e1ba79b6020fc878c5b62c",
+  "cases": 233,
+  "sourceCommit": "9741a95ebe8921d568d1b69af73c1a2ed02532ef",
+  "fetched": "2026-12-30"
+}

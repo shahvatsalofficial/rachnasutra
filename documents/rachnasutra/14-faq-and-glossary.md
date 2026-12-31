@@ -4,9 +4,65 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### What does the GitHub page say this tool is?
+
+The About line says it is an offline UI/UX audit and accessibility audit. The README starts with the same answer, then shows a sample report and the one-line command. More: [README](../../README.md).
+
+### Where is the docs site listed for search?
+
+Each docs page has its own title, description and share card. The sitemap lists every real page. Search tools can read the same facts from the page. More: [overview](00-overview.md).
+
+### How do I find my way around the docs site?
+
+Every page has the same menu at the top. On a phone, tap Site menu first. You can also search, or pick the Auto, Light, Dark or Mix theme. More: [overview](00-overview.md).
+
+### What does the tool not do yet?
+
+We keep a list of known gaps. Each one says why it is missing and what you can do now. More: [known gaps](33-gaps-and-flows.md#known-gaps).
+
+### How is the tool built?
+
+One engine reads your files and writes reports. The browser mode, the GitHub Action and the agent skills all use that same engine. More: [architecture](03-architecture.md).
+
+### How does it compare with other tools?
+
+We run it next to axe-core, Lighthouse and Pa11y on the same test pages and publish the scores. RachnaSutra reads your source files and needs no running page. More: [comparison](30-comparison.md).
+
+### How accurate are the checks?
+
+We test the rules on public W3C test pages and publish the score. Some pages were kept aside, so the score on them is a fair test. We also show how axe-core does on the same pages. More: [benchmarks](16-validation-and-benchmarks.md#current-benchmark).
+
+### Does it work on a Mac?
+
+It should, but macOS is not tested. Every change is tested on Windows and Linux only. More: [support matrix](26-support-matrix.md).
+
+### How is the project checked for security problems?
+
+Each change is scanned for code flaws, leaked secrets, unsafe build files and licences that are not allowed. A weekly scan looks for known flaws in the tools we use. More: [security checks](08-security-and-privacy.md#security-checks).
+
+### Do dependency updates merge by themselves?
+
+Only safe ones. A small update that passes every check can merge on its own. A risky or failed update stays open with a label and a note that says why. More: [dependency updates](../../CONTRIBUTING.md#dependency-updates).
+
+### What happens if the main branch breaks?
+
+One issue is opened and nothing is released. If a bot made the change, a pull request undoes it once the checks pass. The issue closes when the branch is green again. More: [safety net](11-deployment-and-ci.md#safety-net).
+
+### How does a new version reach npm?
+
+When the version number goes up on the main branch, the build runs every check. If all pass, a workflow makes the release and sends it to npm. A last step installs it and checks that it works. More: [how a release happens](11-deployment-and-ci.md#how-a-release-happens).
+
+### What must pass before a change is merged?
+
+Every check in the build must pass. One last step, called `ci-gate`, looks at all of them. If any check failed or stopped, the change cannot be merged. More: [how this repo protects itself](11-deployment-and-ci.md#how-this-repo-protects-itself).
+
+### Is there a GitHub Action?
+
+Yes. Add one step to a workflow in your own project. It installs a fixed release, checks your code and writes a report file. More: [GitHub Action](11-deployment-and-ci.md#github-action).
+
 ### Does the docs site track me?
 
-Only if you allow analytics. The docs site can count which pages people open. The command-line tool never tracks you. You can say no, or change later under Cookie settings. More: [privacy](../../PRIVACY.md).
+No. The docs site has no tracking and loads nothing from other sites. Your theme choice stays in your own browser. GitHub Pages, which hosts the site, keeps its own logs. More: [privacy](../../PRIVACY.md).
 
 ### What do other checkers catch on the sample pages?
 
@@ -26,7 +82,7 @@ No. `npx rachnasutra watch . --once` checks files that changed and prints how ma
 
 ### What is RachnaSutra AI?
 
-A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](18-quick-tour.md).
+A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line, the column and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](18-quick-tour.md).
 
 ### Can it write a conformance report?
 
@@ -78,7 +134,7 @@ No, not for the command line tool. The skills are different: they run inside an 
 
 ### Does it send my code anywhere?
 
-The command line tool does not send your code and does not track you. The docs site can count visits only if you allow analytics. Browser mode loads the page you point it at, like any browser. If you use the skills, your AI provider sees what the assistant reads. More: [privacy](../../PRIVACY.md).
+The command line tool does not send your code and does not track you. The docs site does not track you either. Browser mode loads the page you point it at, like any browser. If you use the skills, your AI provider sees what the assistant reads. More: [privacy](../../PRIVACY.md).
 
 ### Does it work without internet?
 
@@ -90,7 +146,7 @@ A check never changes your source files. It only writes report files. The `fix` 
 
 ### What does it check?
 
-It has 53 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](06-audit-rules-reference.md).
+It has 71 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](06-audit-rules-reference.md).
 
 ### What does it not check?
 
@@ -102,7 +158,7 @@ No tool can promise that. WCAG is the main web accessibility standard. RachnaSut
 
 ### How do I read a result?
 
-Each line shows an ID, how serious it is, how sure the tool is, the rule, the file and line, and a short title. In the HTML report, start with "Fix these first". More: [user guide](05-user-guide.md).
+Each line shows an ID, how serious it is, how sure the tool is, the rule, the file, line and column, and a short title. In the HTML report, start with "Fix these first". More: [user guide](05-user-guide.md).
 
 ### What do "confirmed" and "review-required" mean?
 
@@ -131,6 +187,22 @@ It is a warning about code that is actually fine. You can silence one with a com
 ### How do I report a bug?
 
 Open an issue on the [GitHub issues page](https://github.com/shahvatsalofficial/rachnasutra/issues). Say what you ran, what you saw and your Node.js version. Add a tiny code sample. Never paste passwords, keys or private code. More: [troubleshooting](24-troubleshooting.md).
+
+### How do I install the Claude Code plugin?
+
+Add the marketplace with `claude plugin marketplace add shahvatsalofficial/rachnasutra`, then run `claude plugin install rachnasutra@rachnasutra`. That loads the 13 skills and the local MCP server. Build the checkout first with `npm run build` when you install from source. More: [skills](07-skills-and-agents.md).
+
+### Does it work in Visual Studio Code?
+
+Yes. The editor extension runs the same static engine as the command line, including Vue, Svelte and Astro files. It underlines findings, offers a safe fix when one exists, and links the rule page. CI builds a package. The Marketplace listing is not done. More: [CI setup](11-deployment-and-ci.md).
+
+### How do I turn on the design-quality rules?
+
+Add `"extends": "design-quality"` to the config, or pass `--preset design-quality`. Those seven rules stay off by default. Each finding is low and needs a review. They fail a gate only if you raise the fail level to low. More: [rules](06-audit-rules-reference.md).
+
+### Can I run it with pre-commit?
+
+Yes. Add the four-line recipe from the README to `.pre-commit-config.yaml`. The hook runs on the same file types the command line reads and passes those names to the CLI. A high finding fails the commit. The scan stays offline. More: [CI setup](11-deployment-and-ci.md).
 
 ### How do I use it in CI?
 

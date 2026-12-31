@@ -1,0 +1,18 @@
+{
+  "sha": "dddddddddddddddddddddddddddddddddddddddd",
+  "gate": null,
+  "ciRunning": false,
+  "pagesDeployed": false,
+  "pagesRunning": false,
+  "openIssue": false,
+  "revertExists": false,
+  "appToken": true,
+  "commit": {
+    "author": {
+      "login": "dependabot[bot]",
+      "type": "Bot"
+    },
+    "mergedBy": "Bot",
+    "isRevert": false
+  }
+}

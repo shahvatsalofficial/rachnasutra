@@ -59,7 +59,7 @@ const DARK = 'color-scheme:dark;--bg:#141210;--fg:#f2eee8;--muted:#b8b0a5;--card
 const STATUSES = ['confirmed', 'review-required'];
 const THEMES = [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark'], ['mix', 'Mix']];
 
-// Themes and filters are CSS only (:has), so reports stay script-free. The choice is not remembered after a reload.
+// Themes and filters are CSS only (:has). Search and copy use one inline script. The choice is not remembered after a reload.
 const PAGE_CSS = `:root{${LIGHT}}
 @media (prefers-color-scheme:dark){:root{${DARK}}}
 :root:has(#t-light:checked),:root:has(#t-mix:checked){${LIGHT}}
@@ -74,20 +74,25 @@ fieldset label:has(:checked){border-color:var(--accent)}input{accent-color:var(-
 .muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.7rem}.stat b{display:block;font-size:1.5rem}
 .tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+.tablewrap:focus-visible,button:focus-visible,summary:focus-visible,input[type=search]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.search{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}input[type=search]{flex:1;min-width:12rem;padding:.4rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:var(--card);color:var(--fg)}
+button.copy{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:.4rem;padding:.15rem .5rem;cursor:pointer}
+details.filegroup,details.tablebox{margin:.8rem 0}details.card>summary{cursor:pointer}
 .f th{white-space:nowrap}.sev{font-weight:600}.sev-critical{color:var(--crit)}.sev-high{color:var(--high)}.sev-medium{color:var(--med)}.sev-low{color:var(--low)}.sev-info{color:var(--info)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:.8rem 0}.card h3{margin:.1rem 0 .4rem;font-size:1.05rem}
 .note{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1rem}
 .ctx{border:1px solid var(--line);border-radius:.4rem;padding:.3rem 0;white-space:normal}.ctx>span{display:flex;gap:.8rem;padding:0 .6rem;white-space:pre-wrap}.ctx i{font-style:normal;color:var(--muted);min-width:3ch;text-align:right}.ctx>.hit{background:var(--hit);font-weight:600}
 .brandline{display:flex;align-items:center;gap:.75rem}.brandline svg{width:2rem;height:2rem;display:block}.logo-mono{display:none}
 dt{font-weight:600;margin-top:.5rem}dd{margin:0}code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.88em;white-space:pre-wrap;overflow-wrap:anywhere}pre{margin:.2rem 0}
-a{color:var(--accent)}a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 ${[...SEVERITY_ORDER.map((s) => `s-${s}`), ...STATUSES.map((s) => `st-${s}`)].map((c) => `body:has(#f-${c}:not(:checked)) .f.${c}{display:none}`).join('\n')}
 @media print{:root,:root .top{${LIGHT.replace(/;|$/g, '!important$&')}}
 .logo-color{display:none!important}.logo-mono{display:block!important}
-fieldset,.filter-note{display:none}tr.f.f{display:table-row!important}article.f.f{display:block!important}
+fieldset,.filter-note,.search,button.copy{display:none}tr.f.f{display:table-row!important}details.f.f,article.f.f{display:block!important}
+details>*{display:block!important}details.card>summary,details.filegroup>summary,details.tablebox>summary{display:list-item!important}
 body{font-size:11pt}main,.top>div{max-width:none}.card,tr,.ctx{break-inside:avoid}h2,h3{break-after:avoid}.ctx>.hit{print-color-adjust:exact}}`;
 
-function page(title: string, body: string): string {
+function page(title: string, body: string, script = ''): string {
   const themes = THEMES.map(([id, label]) => `<label><input type="radio" name="theme" id="t-${id}"${id === 'auto' ? ' checked' : ''}> ${label}</label>`).join('');
   return `<!doctype html>
 <html lang="en">
@@ -108,10 +113,14 @@ ${PAGE_CSS}
 <main>
 ${body}
 </main>
+${script ? `<script>${script}</script>` : ''}
 </body>
 </html>
 `;
 }
+
+/** Inline only. Search and copy stay on this file. No network. */
+const REPORT_JS = `(function(){var q=document.getElementById("q");function apply(){var s=(q&&q.value||"").toLowerCase();document.querySelectorAll("[data-find]").forEach(function(el){var hay=(el.getAttribute("data-find")||"").toLowerCase();el.hidden=Boolean(s)&&hay.indexOf(s)<0;});}if(q)q.addEventListener("input",apply);document.querySelectorAll("[data-copy]").forEach(function(btn){btn.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();var t=btn.getAttribute("data-copy")||"";if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t);else{var i=document.createElement("textarea");i.value=t;document.body.appendChild(i);i.select();document.execCommand("copy");i.remove();}});});})();`;
 
 function contextBlock(e: Finding['evidence'][number]): string {
   if (!e.context) return e.excerpt ? ` <pre>${escHtml(e.excerpt)}</pre>` : '';
@@ -146,7 +155,7 @@ const HOW_TO_READ_HTML = `<h2>How to read this</h2>
 <li>This is a static review. It is not a WCAG certificate and it has no quality score.</li>
 </ul>`;
 
-const loc = (f: Finding): string => `${f.file}${f.line ? `:${f.line}` : ''}`;
+const loc = (f: Finding): string => `${f.file}${f.line ? `:${f.line}${f.column ? `:${f.column}` : ''}` : ''}`;
 const effortLabel = (sev: string): string => (sev === 'low' || sev === 'info' ? 'S (under an hour)' : 'S-M (up to a few hours)');
 
 export function summarize(r: AuditResult): { bySeverity: Record<string, number>; byCategory: Record<string, number>; confirmed: number; reviewRequired: number } {
@@ -189,7 +198,7 @@ export function renderMarkdown(r: AuditResult): string {
   lines.push('## Fix these first', '');
   const first = topFixes(r);
   if (!first.length) lines.push('No confirmed findings. Review the items marked review-required, and complete the manual tests listed under Limitations.', '');
-  first.forEach((f, i) => lines.push(`${i + 1}. **${mdText(f.title)}** at \`${escMd(f.file)}${f.line ? `:${f.line}` : ''}\`. ${mdText(f.recommended_fix)}`));
+  first.forEach((f, i) => lines.push(`${i + 1}. **${mdText(f.title)}** at \`${escMd(loc(f))}\`. ${mdText(f.recommended_fix)}`));
   if (first.length) lines.push('');
   lines.push('## Coverage', '', '| Area | State | Detail |', '|---|---|---|');
   for (const c of r.coverage) lines.push(`| ${mdText(c.category)} | ${c.state} | ${mdText(c.detail)} |`);
@@ -199,7 +208,7 @@ export function renderMarkdown(r: AuditResult): string {
     lines.push(`### ${f.id} - ${mdText(f.title)}`, '');
     lines.push(`- Rule: ${f.rule} | Category: ${f.category} | Severity: **${f.severity}** | Confidence: ${f.confidence} | Status: ${f.status}`);
     if (f.criterion) lines.push(`- Criterion: ${mdText(f.criterion)}`);
-    lines.push(`- Location: \`${escMd(f.file)}${f.line ? `:${f.line}` : ''}\``);
+    lines.push(`- Location: \`${escMd(loc(f))}\``);
     for (const e of f.evidence) if (e.excerpt) lines.push(`- Evidence: \`${escMd(e.excerpt)}\``);
     lines.push(`- User impact: ${mdText(f.user_impact)}`);
     lines.push(`- Fix: ${mdText(f.recommended_fix)}`);
@@ -213,29 +222,39 @@ export function renderMarkdown(r: AuditResult): string {
   return redact(lines.join('\n'));
 }
 
-export function renderHtml(r: AuditResult): string {
-  const s = summarize(r);
-  const rows = r.findings
-    .map((f) => `<tr id="${escHtml(f.id)}" class="f s-${f.severity} st-${f.status}"><th scope="row"><a href="#h-${escHtml(f.id)}">${escHtml(f.id)}</a></th><td><span class="sev sev-${f.severity}">${f.severity}</span></td><td>${escHtml(f.rule)}</td><td>${escHtml(f.title)}</td><td><code>${escHtml(loc(f))}</code></td><td>${f.status}</td></tr>`)
-    .join('\n');
-  const details = r.findings
-    .map((f) => `<article class="card f s-${f.severity} st-${f.status}" aria-labelledby="h-${escHtml(f.id)}">
-<h3 id="h-${escHtml(f.id)}">${escHtml(f.id)} &mdash; ${escHtml(f.title)}</h3>
+const findHay = (f: Finding): string => `${f.file} ${f.rule} ${f.title} ${f.id} ${loc(f)}`;
+
+function findingCard(f: Finding): string {
+  return `<details class="card f s-${f.severity} st-${f.status}" data-find="${escHtml(findHay(f))}">
+<summary><span id="h-${escHtml(f.id)}">${escHtml(f.id)} &mdash; ${escHtml(f.title)}</span> <code>${escHtml(loc(f))}</code></summary>
+<p><button type="button" class="copy" data-copy="${escHtml(loc(f))}">Copy ${escHtml(loc(f))}</button></p>
 <dl>
 <dt>Severity / confidence / status</dt><dd>${f.severity} / ${f.confidence} / ${f.status}</dd>
 ${f.criterion ? `<dt>Criterion</dt><dd>${escHtml(f.criterion)}</dd>` : ''}
-<dt>Evidence</dt><dd>${f.evidence.map((e) => `<code>${escHtml(e.path)}${e.line ? `:${e.line}` : ''}</code>${contextBlock(e)}`).join('')}</dd>
+<dt>Evidence</dt><dd>${f.evidence.map((e) => `<code>${escHtml(e.path)}${e.line ? `:${e.line}${e.column ? `:${e.column}` : ''}` : ''}</code>${contextBlock(e)}`).join('')}</dd>
 <dt>User impact</dt><dd>${escHtml(f.user_impact)}</dd>
 <dt>Recommended fix</dt><dd>${escHtml(f.recommended_fix)}</dd>
 <dt>Verification</dt><dd>${escHtml(f.verification)}</dd>
 <dt>Limitations</dt><dd>${escHtml(f.limitations)}</dd>
-</dl></article>`)
+</dl></details>`;
+}
+
+function groupedFindings(findings: Finding[]): string {
+  const byFile = new Map<string, Finding[]>();
+  for (const f of findings) byFile.set(f.file, [...(byFile.get(f.file) ?? []), f]);
+  return [...byFile].map(([file, list]) => `<details class="filegroup" open data-find="${escHtml(file)}">
+<summary>${escHtml(file)} (${list.length})</summary>
+${list.map(findingCard).join('\n')}
+</details>`).join('\n');
+}
+
+export function renderHtml(r: AuditResult): string {
+  const s = summarize(r);
+  const rows = r.findings
+    .map((f) => `<tr id="${escHtml(f.id)}" class="f s-${f.severity} st-${f.status}" data-find="${escHtml(findHay(f))}"><th scope="row"><a href="#h-${escHtml(f.id)}">${escHtml(f.id)}</a></th><td><span class="sev sev-${f.severity}">${f.severity}</span></td><td>${escHtml(f.rule)}</td><td>${escHtml(f.title)}</td><td><code>${escHtml(loc(f))}</code></td><td>${f.status}</td></tr>`)
     .join('\n');
   const cov = r.coverage.map((c) => `<tr><th scope="row">${escHtml(c.category)}</th><td>${c.state}</td><td>${escHtml(c.detail)}</td></tr>`).join('\n');
   return redact(page('RachnaSutra AI audit report', `<p class="muted">Static mode &middot; read-only &middot; ${escHtml(r.generatedAt)} &middot; ${escHtml(r.tool.name)} ${escHtml(r.tool.version)}</p>
-${HOW_TO_READ_HTML}
-<h2>What this audit did NOT check</h2>
-<p>It did not run a screen reader. It did not judge whether the words are good. It did not open a browser unless you asked for browser mode. Skipped files and timed-out files are listed when that happened. This is not a conformance claim and it is not a score.</p>
 <h2>Summary</h2>
 <div class="grid" role="list">
 ${SEVERITY_ORDER.map((k) => `<div class="stat" role="listitem"><b>${s.bySeverity[k]}</b>${k}</div>`).join('\n')}
@@ -243,23 +262,31 @@ ${SEVERITY_ORDER.map((k) => `<div class="stat" role="listitem"><b>${s.bySeverity
 <div class="stat" role="listitem"><b>${s.reviewRequired}</b>review required</div>
 </div>
 <p>${r.findings.length} finding(s) across ${r.filesScanned} scanned file(s). This static review does not certify WCAG conformance and gives no quality score because large areas were not evaluated.</p>
+<p>It did not run a screen reader. It did not judge whether the words are good. It did not open a browser unless you asked for browser mode. This is not a conformance claim and it is not a score.</p>
 <h2>Fix these first</h2>
-${topFixes(r).length ? `<ol>${topFixes(r).map((f) => `<li><strong>${escHtml(f.title)}</strong> at <code>${escHtml(f.file)}${f.line ? `:${f.line}` : ''}</code>. ${escHtml(f.recommended_fix)}</li>`).join('')}</ol>` : '<p>No confirmed findings. Review the items marked review-required and complete the manual tests listed under Limitations.</p>'}
+${topFixes(r).length ? `<ol id="fix-first">${topFixes(r).map((f) => `<li><strong>${escHtml(f.title)}</strong> at <code>${escHtml(loc(f))}</code>. ${escHtml(f.recommended_fix)}</li>`).join('')}</ol>` : '<p>No confirmed findings. Review the items marked review-required and complete the manual tests listed under Limitations.</p>'}
+<h2>Findings</h2>
+${r.findings.length ? `<div class="search"><label for="q">Search findings</label><input id="q" type="search" autocomplete="off" placeholder="File, rule or text"></div>
+<noscript><p class="muted">Search and copy need script. Every finding is still listed below.</p></noscript>
+${filterBar(r.findings)}
+${groupedFindings(r.findings)}
+<details class="tablebox"><summary>All findings table</summary>
+<div class="tablewrap" tabindex="0"><table><caption class="muted">All findings, most severe first</caption><thead><tr><th scope="col">ID</th><th scope="col">Severity</th><th scope="col">Rule</th><th scope="col">Title</th><th scope="col">Location</th><th scope="col">Status</th></tr></thead><tbody>
+${rows}
+</tbody></table></div></details>` : '<p>No findings from the static rules. This does not mean the UI is accessible or well designed.</p>'}
 <h2>Coverage</h2>
-<div class="tablewrap"><table><caption class="muted">What was and was not evaluated</caption><thead><tr><th scope="col">Area</th><th scope="col">State</th><th scope="col">Detail</th></tr></thead><tbody>
+<div class="tablewrap" tabindex="0"><table><caption class="muted">What was and was not evaluated</caption><thead><tr><th scope="col">Area</th><th scope="col">State</th><th scope="col">Detail</th></tr></thead><tbody>
 ${cov}
 </tbody></table></div>
-<h2>Findings</h2>
-${r.findings.length ? `${filterBar(r.findings)}
-<div class="tablewrap"><table><caption class="muted">All findings, most severe first</caption><thead><tr><th scope="col">ID</th><th scope="col">Severity</th><th scope="col">Rule</th><th scope="col">Title</th><th scope="col">Location</th><th scope="col">Status</th></tr></thead><tbody>
-${rows}
-</tbody></table></div>
-<h2>Details</h2>
-${details}` : '<p>No findings from the static rules. This does not mean the UI is accessible or well designed.</p>'}
+<h2>What this audit did NOT check</h2>
+<p>It did not run a screen reader. It did not judge whether the words are good. It did not open a browser unless you asked for browser mode. Skipped files and timed-out files are listed when that happened. This is not a conformance claim and it is not a score.</p>
+<details><summary>How to read this</summary>
+${HOW_TO_READ_HTML.replace('<h2>How to read this</h2>', '')}
+</details>
 <h2>Limitations</h2>
 <ul>${r.limitations.map((l) => `<li>${escHtml(l)}</li>`).join('')}</ul>
 <footer><h2>About this report</h2>
-<ul>${aboutReport(r).map((l) => `<li>${escHtml(l)}</li>`).join('')}</ul></footer>`));
+<ul>${aboutReport(r).map((l) => `<li>${escHtml(l)}</li>`).join('')}</ul></footer>`, REPORT_JS));
 }
 
 export interface VerifyView {
@@ -458,7 +485,7 @@ export function renderSarif(r: AuditResult): unknown {
         message: { text: `${f.title}. Fix: ${f.recommended_fix}` },
         partialFingerprints: { rachnasutra: f.fingerprint },
         ...(f.baselineState ? { baselineState: f.baselineState } : {}),
-        locations: [{ physicalLocation: { artifactLocation: { uri: fileUri(f.file) }, region: { startLine: f.line ?? 1 } } }],
+        locations: [{ physicalLocation: { artifactLocation: { uri: fileUri(f.file) }, region: { startLine: f.line ?? 1, ...(f.column ? { startColumn: f.column } : {}), ...(f.endLine ? { endLine: f.endLine } : {}), ...(f.endColumn ? { endColumn: f.endColumn } : {}) } } }],
         properties: { confidence: f.confidence, status: f.status, id: f.id },
       })),
     }],

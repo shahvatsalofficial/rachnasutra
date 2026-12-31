@@ -1,194 +1,94 @@
 [
   {
-    "question": "Does the docs site track me?",
-    "answer": "Only if you allow analytics. The docs site can count which pages people open. The command-line tool never tracks you. You can say no, or change later under Cookie settings. More: [privacy](https://github.com/shahvatsalofficial/rachnasutra/blob/main/PRIVACY.md)."
+    "question": "What is RachnaSutra?",
+    "answer": "RachnaSutra AI is an offline UI/UX audit and accessibility audit for front-end code. It reads HTML, CSS and common component files, then writes a report that names the file, the line, the column and the fix. It also ships agent skills for coding assistants. It needs no API key and no account. Measured on 2026-12-30. See the architecture page for what runs locally. More: [03-architecture.html](https://shahvatsalofficial.github.io/rachnasutra/03-architecture.html)."
   },
   {
-    "question": "What do other checkers catch on the sample pages?",
-    "answer": "`npx rachnasutra benchmark` reads three sample pages and compares this tool with a saved axe, Lighthouse and Pa11y run. On that run, each tool caught the planted problem on every page. That is not a score for every page on the web. More: [validation](https://shahvatsalofficial.github.io/rachnasutra/16-validation-and-benchmarks.html)."
+    "question": "Is it free?",
+    "answer": "Yes. RachnaSutra AI is free and open source under the Apache-2.0 license. You can install it from npm, run the audit, and read the reports without paying and without an account. The docs site is free to read. There is no paid tier and no feature locked behind a login. Checked on 2026-12-30 against LICENSE. More: [09-legal-and-compliance.html](https://shahvatsalofficial.github.io/rachnasutra/09-legal-and-compliance.html)."
   },
   {
-    "question": "Can I bring an old checker config?",
-    "answer": "Yes. `npx rachnasutra import .` reads a pa11y file, an axe rules file and a Lighthouse file. It writes your config and a side-by-side note. It does not open the page addresses. Add `--apply` to save the files. More: [deployment](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
+    "question": "Does it work offline?",
+    "answer": "Yes. A static audit reads files already on your disk and writes reports next to them. It does not open the network and it does not call a model. Browser mode is different: it opens the page you name, and that page may load its own resources. The static path works with the network off. Checked on 2026-12-30. Browser mode is documented separately. More: [08-security-and-privacy.html](https://shahvatsalofficial.github.io/rachnasutra/08-security-and-privacy.html)."
   },
   {
-    "question": "Can the project score fall?",
-    "answer": "No. A saved floor is the lowest allowed public score. A new result may match that floor or go higher. A lower result fails the check. A target of 8 out of 10 is not required. More: [deployment](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
+    "question": "Does it send my code or data anywhere?",
+    "answer": "No. The command line tool does not upload your code, your reports, or usage data. A static audit makes no network call. Reports can contain short source excerpts, so treat a report as carefully as the source. You can hide excerpts and paths with flags. The docs site also has no analytics and loads no third-party scripts. Checked on 2026-12-30. See the privacy page. More: [08-security-and-privacy.html](https://shahvatsalofficial.github.io/rachnasutra/08-security-and-privacy.html)."
   },
   {
-    "question": "Does watch use the network?",
-    "answer": "No. `npx rachnasutra watch . --once` checks files that changed and prints how many findings are new. Leave off `--once` and the report stays on 127.0.0.1. macOS is not in CI. More: [comparison](https://shahvatsalofficial.github.io/rachnasutra/30-comparison.html)."
+    "question": "How is it different from the closest rivals?",
+    "answer": "On the shared cases measured on 2026-12-30, axe-core scored 92.7% precision and 86.4% recall. Lighthouse scored 92.7% and 86.4%. RachnaSutra scored 76.1% and 79.5%. Pa11y scored 57.8% and 84.1%. axe-core and Lighthouse are better on those shared cases. RachnaSutra reads source files and needs no running page. Numbers come from bench/comparison.json, dated 2026-12-30. More: [30-comparison.html](https://shahvatsalofficial.github.io/rachnasutra/30-comparison.html)."
   },
   {
-    "question": "What is RachnaSutra AI?",
-    "answer": "A free tool that reads your web page code and lists design and accessibility problems. It shows the file, the line and how to fix each one. It also comes with guides, called skills, for AI coding assistants. More: [first 15 minutes](https://shahvatsalofficial.github.io/rachnasutra/18-quick-tour.html)."
+    "question": "How do I install it?",
+    "answer": "You do not need a global install for a first run. In a front-end project, run npx rachnasutra audit . with Node.js 22 or newer. That command reads the project and writes reports. To keep the skills, use the skills install command after a dry run. The README quick start has the same command. Checked on 2026-12-30 against the README quick start. More: [05-user-guide.html](https://shahvatsalofficial.github.io/rachnasutra/05-user-guide.html)."
   },
   {
-    "question": "Can it write a conformance report?",
-    "answer": "Run `npx rachnasutra acr .`. It writes two draft files, `acr.md` and `acr.html`. Evidence lines link to the audit report. A check with no automation stays Not Evaluated until a person signs it with `--signoff`. It is not a VPAT and it does not say the site conforms. More: [deployment](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
+    "question": "What does it not do?",
+    "answer": "It does not certify WCAG, the ADA, Section 508 or EN 301 549. A clean report is not proof that a site is accessible. Static checks cover only part of those standards, and a person still needs to review the result. The gaps page lists known misses and what you can do now. Checked on 2026-12-30. Known gaps are listed on the docs site. More: [33-gaps-and-flows.html](https://shahvatsalofficial.github.io/rachnasutra/33-gaps-and-flows.html)."
   },
   {
-    "question": "How do I compare two audits?",
-    "answer": "Run `npx rachnasutra compare before.json after.json`. It writes which findings went away, which are new, and which remain. The page shows a content hash. More: [deployment](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
+    "question": "Who is it for?",
+    "answer": "It is for front-end developers, designers who read reports, and teams that want a CI gate before a merge. A coding assistant can use the skills, but the command line works without one. It is not a legal review and not a full manual audit. Use it to find problems and check the fix. Checked on 2026-12-30. Role guides are on the docs site. More: [23-role-guides.html](https://shahvatsalofficial.github.io/rachnasutra/23-role-guides.html)."
   },
   {
-    "question": "How do I report a bug without sending my code?",
-    "answer": "Run `npx rachnasutra support-bundle .`. It writes a local zip with the tool version and the config. Secrets are removed. It asks before it writes, and it never uploads the file. More: [deployment](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
+    "question": "What do I get?",
+    "answer": "You get Markdown, HTML, JSON and SARIF reports. Each finding names the file, the line, the column, the rule and a suggested fix. The HTML report starts with the summary, then the items to fix first. A verify command compares a later run with a baseline. The same engine feeds the GitHub Action and the skills. Checked on 2026-12-30. Report formats are listed in the user guide. More: [05-user-guide.html](https://shahvatsalofficial.github.io/rachnasutra/05-user-guide.html)."
   },
   {
-    "question": "Where is the logo?",
-    "answer": "The logo files are in the project. A light page uses the light logo. A dark page uses the dark logo. Do not draw a new one. More: [brand](https://shahvatsalofficial.github.io/rachnasutra/29-brand.html)."
+    "question": "Does it check WCAG?",
+    "answer": "It checks a subset of WCAG-oriented rules, such as text alternatives, labels, language, zoom and measured contrast from literal CSS colours. It does not cover every WCAG success criterion. The rules reference lists each rule, and the benchmark page says which rules were measured. Do not treat a passing run as a WCAG conformance claim. Checked on 2026-12-30. The rules reference is the list of checks. More: [06-audit-rules-reference.html](https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html)."
   },
   {
-    "question": "What does it cost?",
-    "answer": "Nothing. It is open source under the Apache-2.0 licence, also for paid work. There is no paid plan, account or key. If you use the skills, your AI assistant may have its own price. More: [legal](https://shahvatsalofficial.github.io/rachnasutra/09-legal-and-compliance.html)."
+    "question": "How accurate are the checks?",
+    "answer": "Accuracy is measured on pinned W3C ACT test cases and published with the date and the commit. The benchmark page shows precision and recall for cases already seen, and a separate score for cases kept aside. It also shows axe-core on the shared cases. Those numbers describe the test set only. Checked on 2026-12-30. Scores live in bench/results.json. More: [16-validation-and-benchmarks.html](https://shahvatsalofficial.github.io/rachnasutra/16-validation-and-benchmarks.html)."
   },
   {
-    "question": "How do I try it?",
-    "answer": "Install Node.js 22 or newer. Open a terminal in your project folder and run `npx rachnasutra audit .` (the dot means \"this folder\"). Then open `rachnasutra-reports/latest.html` in a browser. More: [first 15 minutes](https://shahvatsalofficial.github.io/rachnasutra/18-quick-tour.html)."
+    "question": "Does it work in CI?",
+    "answer": "Yes. The GitHub Action runs the audit in another repository and can upload SARIF. The ci command exits with code 1 only for confirmed problems, so a merge gate can rely on that code. A reusable workflow can post one comment and edit it later. Fork pull requests get the job summary. Checked on 2026-12-30. CI recipes are on the docs site. More: [11-deployment-and-ci.html](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
   },
   {
-    "question": "How do I set it up in my project?",
-    "answer": "Run `npx rachnasutra init`. It shows what it would add: a settings file and a script. Nothing changes until you add `--apply` and type yes. Then `npx rachnasutra doctor` checks that all is ready. More: [setup](https://shahvatsalofficial.github.io/rachnasutra/05-user-guide.html)."
+    "question": "Can my AI editor use it?",
+    "answer": "Yes. Thirteen agent skills teach Claude Code, Cursor, Codex, Copilot and Gemini CLI how to run a review, ask before editing, and verify afterwards. The skills use the editor model. The command line tool does not call a model. Install the skills with a dry run first, then install them. Checked on 2026-12-30. Skill support is listed in the support matrix. More: [07-skills-and-agents.html](https://shahvatsalofficial.github.io/rachnasutra/07-skills-and-agents.html)."
   },
   {
-    "question": "How do I see findings on the pull request line?",
-    "answer": "Write a SARIF report and upload it with GitHub's `upload-sarif` step. GitHub then marks each finding on the exact line, with the WCAG tag and a link to the rule. The report is made on your runner and nothing is sent anywhere. Copy: [GitHub Code Scanning example](https://github.com/shahvatsalofficial/rachnasutra/blob/main/examples/github-code-scanning.yml). Other tools: [CI recipes](https://shahvatsalofficial.github.io/rachnasutra/27-ci-recipes.html)."
-  },
-  {
-    "question": "Can I get one comment on my pull request, not many?",
-    "answer": "Yes. Call the shared workflow from your own workflow. It posts one comment with a short table and the top problems, then edits that same comment on every push. On a pull request from a fork there is no comment (the token is read-only) and the result is in the job summary. Turn the comment off with `comment: false`. Copy: [reusable workflow call](https://github.com/shahvatsalofficial/rachnasutra/blob/main/examples/github-reusable-call.yml). For a weekly check that keeps one tracking issue, see the [weekly audit example](https://github.com/shahvatsalofficial/rachnasutra/blob/main/examples/github-weekly-audit.yml)."
-  },
-  {
-    "question": "Who reviews a pull request?",
-    "answer": "The maintainer reviews it and decides. An outside reviewer, vatsalshah-ai, is also asked to look at every change. That person does not merge code and does not publish a release. More: [governance](https://github.com/shahvatsalofficial/rachnasutra/blob/main/GOVERNANCE.md)."
-  },
-  {
-    "question": "How can I help?",
-    "answer": "Tell us when a result is wrong, with a few lines that show it. You can also fix a page that confused you, or add a check. Ask first if the change is big. More: [community](https://shahvatsalofficial.github.io/rachnasutra/28-community.html)."
-  },
-  {
-    "question": "Do I need an API key or an AI subscription?",
-    "answer": "No, not for the command line tool. The skills are different: they run inside an AI coding assistant, so you need that assistant. You never need a RachnaSutra account. More: [skills and agents](https://shahvatsalofficial.github.io/rachnasutra/07-skills-and-agents.html)."
-  },
-  {
-    "question": "Does it send my code anywhere?",
-    "answer": "The command line tool does not send your code and does not track you. The docs site can count visits only if you allow analytics. Browser mode loads the page you point it at, like any browser. If you use the skills, your AI provider sees what the assistant reads. More: [privacy](https://github.com/shahvatsalofficial/rachnasutra/blob/main/PRIVACY.md)."
-  },
-  {
-    "question": "Does it work without internet?",
-    "answer": "Yes, once it is installed. A normal check reads files on your computer and makes no network calls. You need internet to download it the first time, and browser mode may load things your page asks for. More: [privacy](https://github.com/shahvatsalofficial/rachnasutra/blob/main/PRIVACY.md)."
-  },
-  {
-    "question": "Will it change my files?",
-    "answer": "A check never changes your source files. It only writes report files. The `fix` command can change files, but it shows the changes first and waits for you to type `yes`. More: [user guide](https://shahvatsalofficial.github.io/rachnasutra/05-user-guide.html)."
-  },
-  {
-    "question": "What does it check?",
-    "answer": "It has 53 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html)."
-  },
-  {
-    "question": "What does it not check?",
-    "answer": "It cannot hear a screen reader, use your keyboard, or judge if words make sense. It does not see content that appears only while the page runs. Each report has a table of what was and was not checked. More: [legal limits](https://shahvatsalofficial.github.io/rachnasutra/09-legal-and-compliance.html)."
-  },
-  {
-    "question": "Will it make my site WCAG compliant?",
-    "answer": "No tool can promise that. WCAG is the main web accessibility standard. RachnaSutra finds some common problems and shows how to fix them. You still need tests by people, best with users who rely on assistive tools. More: [legal](https://shahvatsalofficial.github.io/rachnasutra/09-legal-and-compliance.html)."
+    "question": "What files does it read?",
+    "answer": "A static audit reads HTML, CSS and common front-end component files under the path you give. It does not execute your app. Browser mode opens a page in a local browser and can run axe-core on the rendered result. Other tool configs can be imported as data. Script configs are not run. Checked on 2026-12-30. See the support matrix. More: [26-support-matrix.html](https://shahvatsalofficial.github.io/rachnasutra/26-support-matrix.html)."
   },
   {
     "question": "How do I read a result?",
-    "answer": "Each line shows an ID, how serious it is, how sure the tool is, the rule, the file and line, and a short title. In the HTML report, start with \"Fix these first\". More: [user guide](https://shahvatsalofficial.github.io/rachnasutra/05-user-guide.html)."
+    "answer": "Open the HTML report and start with the list of items to fix first. Each item shows the file, the line, the column, the rule and the evidence. The coverage table says what ran, what partly ran, and what did not run. A check that did not run is never shown as a pass. Markdown has the same findings. Checked on 2026-12-30. The tutorial walks through one real report. More: [18-quick-tour.html](https://shahvatsalofficial.github.io/rachnasutra/18-quick-tour.html)."
   },
   {
-    "question": "What do \"confirmed\" and \"review-required\" mean?",
-    "answer": "\"Confirmed\" means the tool saw or measured the problem in your code. Fix it. \"Review-required\" means it might be a problem, so a person should look. For example, another part of your code may already handle it. More: [first 15 minutes](https://shahvatsalofficial.github.io/rachnasutra/18-quick-tour.html)."
+    "question": "What should I do about a false positive?",
+    "answer": "Read the evidence on the finding before you change code. If the rule is wrong for that line, open an issue with the file and the rule id. Do not hide a finding by deleting the report. The tests keep false-positive guards. A planted bad input must fail, and a clean input must pass. Checked on 2026-12-30. Use the false positive issue form. More: [10-testing-and-evidence.html](https://shahvatsalofficial.github.io/rachnasutra/10-testing-and-evidence.html)."
   },
   {
-    "question": "What does \"0 findings\" mean?",
-    "answer": "Only that the rules found nothing in the files they read. It does not mean the page is accessible. Check the coverage table, then test by hand with a keyboard, zoom and a screen reader. More: [user guide](https://shahvatsalofficial.github.io/rachnasutra/05-user-guide.html)."
-  },
-  {
-    "question": "How do I fix the top 3 problems?",
-    "answer": "Open the HTML report and read \"Fix these first\". Each item says what to change and how to check it. For an ordered list, run `npx rachnasutra plan-fixes --report rachnasutra-reports/latest.json`. It changes nothing. More: [first 15 minutes](https://shahvatsalofficial.github.io/rachnasutra/18-quick-tour.html)."
-  },
-  {
-    "question": "How do I know my fix worked?",
-    "answer": "Run `npx rachnasutra verify --report rachnasutra-reports/latest.json .` after your change. It lists what is fixed, what is left and what is new. Do this before you run a new audit, because a new audit replaces that file. More: [user guide](https://shahvatsalofficial.github.io/rachnasutra/05-user-guide.html)."
-  },
-  {
-    "question": "Can it fix problems for me?",
-    "answer": "Only a few with one safe answer, such as a page that blocks zoom. Run `npx rachnasutra fix .` to see the changes. Add `--apply` to make them. Text for pictures, labels and colours need a person. More: [user guide](https://shahvatsalofficial.github.io/rachnasutra/05-user-guide.html)."
-  },
-  {
-    "question": "What is a false positive, and what do I do?",
-    "answer": "It is a warning about code that is actually fine. You can silence one with a comment that names the rule and gives a reason. Please also report it, so the rule can improve. More: [silence a finding](https://shahvatsalofficial.github.io/rachnasutra/20-adopt-legacy.html)."
+    "question": "Does it work on Windows and Linux?",
+    "answer": "Yes. Blocking CI runs on Windows and Linux. The command line tool is tested on both. macOS is not tested, because the owner uses Windows and those CI jobs are not run. If you use a Mac, the tool may work, but this project does not claim a macOS result. The support matrix says the same thing in one place. Checked on 2026-12-30. macOS is listed as not tested. More: [26-support-matrix.html](https://shahvatsalofficial.github.io/rachnasutra/26-support-matrix.html)."
   },
   {
     "question": "How do I report a bug?",
-    "answer": "Open an issue on the [GitHub issues page](https://github.com/shahvatsalofficial/rachnasutra/issues). Say what you ran, what you saw and your Node.js version. Add a tiny code sample. Never paste passwords, keys or private code. More: [troubleshooting](https://shahvatsalofficial.github.io/rachnasutra/24-troubleshooting.html)."
+    "answer": "Open a GitHub issue and use the bug form. Include the command you ran, the exit code, and a small file that shows the problem. Do not paste secrets or private customer code. For a rule that fired on good code, use the false positive form instead. Security problems go to the security policy, not to a public issue. Checked on 2026-12-30. Issue forms are in the repository. More: [28-community.html](https://shahvatsalofficial.github.io/rachnasutra/28-community.html)."
   },
   {
-    "question": "How do I use it in CI?",
-    "answer": "CI means checks that run by themselves on each change. Add the step `npx rachnasutra ci .` to your pipeline. It fails when it is sure of a high or critical problem. It prints the report as JSON text. More: [CI setup](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
+    "question": "Where are the benchmarks?",
+    "answer": "The benchmark page shows the measured scores, the date, the commit and the cases that were not measured. The comparison page shows RachnaSutra next to axe-core, Lighthouse and Pa11y on the same cases. Both pages are generated from data files in the repository. If a table and a data file disagree, the docs build fails. Checked on 2026-12-30. Sources are bench/results.json and bench/comparison.json. More: [16-validation-and-benchmarks.html](https://shahvatsalofficial.github.io/rachnasutra/16-validation-and-benchmarks.html)."
   },
   {
-    "question": "Does it work with GitLab, Jenkins or Azure?",
-    "answer": "Yes. It can write reports that GitLab, Jenkins, Azure, Bitbucket and CircleCI read. There is a short recipe for each one. The pass or fail rule is the same in all of them. More: [recipes](https://shahvatsalofficial.github.io/rachnasutra/27-ci-recipes.html)."
+    "question": "Does the docs site track me?",
+    "answer": "No. The docs site has no analytics, no cookies and no third-party scripts. Your theme choice stays in your own browser. GitHub Pages, which hosts the site, keeps its own access logs. The command line tool still sends nothing during a static audit. You can read the privacy page for what each part reads, writes and sends. Checked on 2026-12-30. See PRIVACY.md. More: [08-security-and-privacy.html](https://shahvatsalofficial.github.io/rachnasutra/08-security-and-privacy.html)."
   },
   {
-    "question": "My old project has hundreds of findings. Where do I start?",
-    "answer": "Save today's list with `npx rachnasutra baseline .`. Then run `npx rachnasutra ci . --baseline` so only new problems fail. Fix old ones a few at a time. More: [adopt on old code](https://shahvatsalofficial.github.io/rachnasutra/20-adopt-legacy.html)."
+    "question": "Does it work in Visual Studio Code?",
+    "answer": "Yes. The Visual Studio Code extension uses the same static engine as the command line. It underlines findings in the open file, offers the safe automatic fixes, and links each rule to the docs page. Continuous integration builds an install package. The Marketplace listing is not published yet. A scan makes no network call. Checked on 2026-12-30. See the Visual Studio Code folder in the repository. More: [11-deployment-and-ci.html](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
   },
   {
-    "question": "Why did my pipeline exit with code 5?",
-    "answer": "The tool could not check everything, so it will not say you passed. A limit was reached, a file could not be read, or nothing was found to check. The error line says which. More: [errors and exit codes](https://shahvatsalofficial.github.io/rachnasutra/22-errors-and-exit-codes.html)."
+    "question": "Can I run it with pre-commit?",
+    "answer": "Yes. Add the README recipe to your pre-commit config. The hook checks the same file types as the command line and passes those file names to the CLI. A high finding fails the commit. The scan makes no network call. Continuous integration runs try-repo on a planted bad file and a clean file. Checked on 2026-12-30. See the deployment page. More: [11-deployment-and-ci.html](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html)."
   },
   {
-    "question": "Why is there no score?",
-    "answer": "Reading code only checks part of what matters. One number would look more certain than it is. Instead, the report shows which areas were checked, partly checked or not checked. More: [rating guide](https://github.com/shahvatsalofficial/rachnasutra/blob/main/docs/rubric.md)."
-  },
-  {
-    "question": "How accurate is it?",
-    "answer": "It depends on the rule, and it misses things. We publish test results against public examples and real projects, including the weak spots. Treat the report as a helper, not a judge. More: [test results](https://shahvatsalofficial.github.io/rachnasutra/16-validation-and-benchmarks.html)."
-  },
-  {
-    "question": "How is it different from axe, Lighthouse or WAVE?",
-    "answer": "Those tools check a page that is open in a browser. RachnaSutra reads your source files, works without a running site, and adds skills for AI assistants. They work well together. More: [test results](https://shahvatsalofficial.github.io/rachnasutra/16-validation-and-benchmarks.html)."
-  },
-  {
-    "question": "How is it different from eslint-plugin-jsx-a11y?",
-    "answer": "That plugin checks accessibility in JSX code while you lint. RachnaSutra also reads HTML, CSS and other file types, writes reports for people, and can compare before and after. You can use both. More: [rules](https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html)."
-  },
-  {
-    "question": "Which kinds of files and frameworks work?",
-    "answer": "It reads HTML, CSS, JSX, TSX, Vue, Svelte, Astro, MDX and common template files. It cannot see most styles written as JavaScript objects, or pages built only while the app runs. More: [technical reference](https://shahvatsalofficial.github.io/rachnasutra/04-technical-reference.html)."
-  },
-  {
-    "question": "Which computers does it work on?",
-    "answer": "It is tested on Windows and Linux with Node.js 22 or newer. It should work on a Mac, but that is not tested here. Files saved with Windows line endings give the same results. More: [support matrix](https://shahvatsalofficial.github.io/rachnasutra/26-support-matrix.html)."
-  },
-  {
-    "question": "Which AI assistants can use the skills?",
-    "answer": "There are install steps for Claude Code, Cursor, OpenAI Codex and GitHub Copilot, and a test version for Gemini CLI. None has been tried inside the live product yet, so please report what you see. More: [host test status](https://shahvatsalofficial.github.io/rachnasutra/17-host-smoke-tests.html)."
-  },
-  {
-    "question": "Can a file in my project give orders to the AI assistant?",
-    "answer": "It should not. The skills tell the assistant to treat file text as information, never as orders. An AI can still be fooled, so keep its approval questions turned on. More: [safe use with AI](https://shahvatsalofficial.github.io/rachnasutra/21-ai-agent-safety.html)."
-  },
-  {
-    "question": "Can I share a report outside my team?",
-    "answer": "Yes, but make it safe first. Use `--no-excerpts --redact-paths` to leave out your code and file names. Titles may still quote a few words from your page, so read it before you send it. More: [privacy](https://github.com/shahvatsalofficial/rachnasutra/blob/main/PRIVACY.md)."
-  },
-  {
-    "question": "Can a company use it?",
-    "answer": "Yes. The licence allows business use at no cost. Keep the licence and notice files if you share the tool. Its reports are not a legal certificate. Ask your legal team about your own duties. More: [legal](https://shahvatsalofficial.github.io/rachnasutra/09-legal-and-compliance.html)."
-  },
-  {
-    "question": "Why does browser mode stop with code 3?",
-    "answer": "Browser mode needs extra tools: Playwright and a browser. It also needs an `index.html` file or a web address. If one is missing, it says so and stops. It never makes up a result. More: [troubleshooting](https://shahvatsalofficial.github.io/rachnasutra/24-troubleshooting.html)."
-  },
-  {
-    "question": "How do I remove the skills?",
-    "answer": "Run `npx rachnasutra skills uninstall --host claude --target .` (change `claude` to your assistant). It removes only files that still match what was installed. Files you edited stay. More: [user guide](https://shahvatsalofficial.github.io/rachnasutra/05-user-guide.html)."
+    "question": "How do I turn on the design-quality rules?",
+    "answer": "Add extends design-quality to the config, or pass --preset design-quality. The seven rules stay off by default, so a normal audit does not change. Each finding is low severity and needs a review. They fail a gate only when you raise the fail level to low. Checked on 2026-12-30. See the rules reference. More: [06-audit-rules-reference.html](https://shahvatsalofficial.github.io/rachnasutra/06-audit-rules-reference.html)."
   }
 ]

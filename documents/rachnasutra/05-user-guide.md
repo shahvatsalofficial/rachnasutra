@@ -40,7 +40,7 @@ npx rachnasutra doctor          # checks this computer and the project
 ## Understand the console summary
 
 ```text
-Scanned 2 file(s). 22 finding(s): 0 critical, 8 high, 8 medium, 5 low, 1 info.
+Scanned 2 file(s). 23 finding(s): 0 critical, 8 high, 8 medium, 5 low, 2 info.
   RS-aa4b8fdf [high/confirmed] RS-A11Y-001 index.html:11 - Image has no alt attribute
 ```
 
@@ -52,7 +52,7 @@ Each line shows the ID, `[severity/status]`, rule, location and title. The last 
 rachnasutra audit .
 ```
 
-By default this writes **Markdown, HTML and JSON** reports to `./rachnasutra-reports/` (`latest.md`, `latest.html`, `latest.json`) and prints the path to open. Open `latest.html` in a browser for the easiest read; it starts with a "Fix these first" list. The folder is git-ignored because reports contain code excerpts. Pre-generated examples are in `samples/`.
+By default this writes **Markdown, HTML and JSON** reports to `./rachnasutra-reports/` (`latest.md`, `latest.html`, `latest.json`) and prints the path to open. Open `latest.html` in a browser for the easiest read; it starts with the summary, then a "Fix these first" list. The folder is git-ignored because reports contain code excerpts. Pre-generated examples are in `samples/`.
 
 | Want | Use |
 |---|---|
@@ -70,10 +70,12 @@ By default this writes **Markdown, HTML and JSON** reports to `./rachnasutra-rep
 
 In the HTML report:
 
-- **Theme:** Auto follows your system. Mix uses a dark header over a light page. The choice resets when the page reloads, because reports contain no script.
+- **Order:** summary, then Fix these first, then findings. Coverage and the not-checked note come after.
+- **Theme:** Auto follows your system. Mix uses a dark header over a light page. The choice resets when the page reloads.
+- **Search and copy:** type a file, rule or word to hide other findings. Copy writes `path:line`. Without script, every finding is still listed.
 - **Filters:** untick a severity or status to hide those findings. Counts and printouts still include everything. Filters need a browser that supports CSS `:has`; older browsers show every finding.
 - **Code context:** each finding shows up to two lines before and after, with the finding line highlighted. Secrets are redacted. `--no-excerpts` removes it. A file containing a private key block gets no context.
-- **Print:** prints in the light theme with all findings.
+- **Print:** prints in the light theme with all findings and with details open.
 
 ### Reading a finding
 
@@ -81,7 +83,7 @@ In the HTML report:
 |---|---|
 | Severity | Fix order: critical and high first |
 | Status | `confirmed` can be acted on; `review-required` needs a quick human check |
-| Evidence | The exact line and excerpt |
+| Evidence | The exact line, column and excerpt |
 | Criterion | The WCAG success criterion to cite in tickets |
 | Fix | A specific change to make |
 | Verification | How to prove it is fixed |
@@ -129,8 +131,11 @@ rachnasutra config validate .
 | `exclude` | Paths or prefixes to skip |
 | `disableRules` | Rule IDs to turn off |
 | `failOn` | Default threshold for `audit` and `ci` when `--fail-on` is not passed |
+| `extends` | Preset name or list. `design-quality` turns on seven opt-in design rules |
 | `maxFiles` | File cap |
 | `imageBudgetKb` | Size above which an image is flagged |
+
+Pass `--preset design-quality` to turn those rules on for one run. They stay off by default.
 
 ## Install the skills in your AI IDE
 

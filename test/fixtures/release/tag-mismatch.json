@@ -1,0 +1,14 @@
+{
+  "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "onMain": true,
+  "gate": {
+    "name": "ci-gate",
+    "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "ref": "refs/tags/v0.22.0",
+  "version": "0.21.0",
+  "changelog": "# Changelog\n\n## 0.21.0\n\n- A change.\n\n## 0.20.0\n\n- Older.\n",
+  "published": false
+}

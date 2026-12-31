@@ -1,9 +1,10 @@
 {
   "name": "rachnasutra-vscode",
   "displayName": "RachnaSutra",
-  "description": "Local accessibility diagnostics for five RachnaSutra rules. The Marketplace listing is not done.",
-  "version": "0.1.0",
+  "description": "Local UI and accessibility diagnostics from the same RachnaSutra engine as the CLI. The Marketplace listing is not done.",
+  "version": "0.21.0",
   "private": true,
+  "publisher": "shahvatsalofficial",
   "license": "Apache-2.0",
   "engines": {
     "vscode": "^1.85.0"
@@ -13,15 +14,19 @@
   ],
   "main": "extension.js",
   "activationEvents": [
-    "onLanguage:html",
-    "onLanguage:css",
-    "onLanguage:javascript",
-    "onLanguage:javascriptreact",
-    "onLanguage:typescript",
-    "onLanguage:typescriptreact"
+    "onStartupFinished"
   ],
   "contributes": {
-    "languages": [],
-    "commands": []
+    "languages": [
+      { "id": "vue", "extensions": [".vue"] },
+      { "id": "svelte", "extensions": [".svelte"] },
+      { "id": "astro", "extensions": [".astro"] }
+    ],
+    "commands": [
+      {
+        "command": "rachnasutra.openRule",
+        "title": "RachnaSutra: Open rule page"
+      }
+    ]
   }
 }

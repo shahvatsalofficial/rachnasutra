@@ -1,20 +1,49 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Vatsal Shah
 name: RachnaSutra
-description: Run the local RachnaSutra CI gate and write rachnasutra-reports/latest.sarif. The scan stays on the runner.
+description: Audit a project's UI and accessibility with a pinned RachnaSutra release and write a SARIF report. The scan stays on the runner.
+author: Vatsal Shah
+branding:
+  icon: check-circle
+  color: blue
 
 inputs:
   fail-on:
     description: Fail the job at this level. confirmed-critical, or a severity (info, low, medium, high, critical).
     required: false
     default: confirmed-critical
+  path:
+    description: Folder to scan, relative to the workspace. It must stay inside the workspace.
+    required: false
+    default: .
+  version:
+    description: Exact rachnasutra version to install from npm.
+    required: false
+    default: 0.21.0
+
+outputs:
+  sarif-path:
+    description: Path of the SARIF report, relative to the workspace.
+    value: ${{ steps.audit.outputs.sarif-path }}
+  exit-code:
+    description: Exit code of the audit. 0 passed, 1 findings, 2 usage, 3 not available, 4 verification failed, 5 error.
+    value: ${{ steps.audit.outputs.exit-code }}
 
 runs:
   using: composite
   steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 22
+        package-manager-cache: false
     - name: Audit
+      id: audit
       working-directory: ${{ github.workspace }}
       shell: bash
       env:
+        RS_ACTION_PATH: ${{ github.action_path }}
         RS_FAIL_ON: ${{ inputs.fail-on }}
-      run: node dist/cli.js ci --fail-on "$RS_FAIL_ON" --format sarif --out rachnasutra-reports
+        RS_PATH: ${{ inputs.path }}
+        RS_VERSION: ${{ inputs.version }}
+      run: node "$RS_ACTION_PATH/run.mjs"

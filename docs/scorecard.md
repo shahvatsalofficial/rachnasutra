@@ -1,6 +1,6 @@
 # OpenSSF Scorecard
 
-[OpenSSF Scorecard](https://scorecard.dev/) grades the project's own supply-chain habits. The [workflow](../.github/workflows/scorecard.yml) runs on every pull request, on every push to `main`, and weekly. It uploads SARIF to code scanning. It publishes the result for the README badge only when the event is not a pull request.
+[OpenSSF Scorecard](https://scorecard.dev/) grades the project's own supply-chain habits. The [workflow](../.github/workflows/scorecard.yml) runs on every push to `main`, weekly and on demand. It uploads SARIF to code scanning. It publishes the result for the README badge.
 
 Live result: [scorecard.dev viewer](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/rachnasutra). The README badge reads that live result. This page records the floor.
 

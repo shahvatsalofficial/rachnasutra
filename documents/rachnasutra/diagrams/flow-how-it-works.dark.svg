@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" width="360" height="440" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif">
+<title id="t">How RachnaSutra works</title>
+<desc id="d">Run an audit, read the report, fix the findings and verify the result.</desc>
+<rect width="360" height="440" fill="#12100e"/>
+<text x="16" y="40" font-size="17" font-weight="700" fill="#f2eee7">How RachnaSutra works</text>
+<rect x="12" y="56" width="336" height="56" rx="10" fill="#1b1815" stroke="#f0a070" stroke-width="1.5"/>
+<text x="36" y="81" font-size="14" font-weight="700" text-anchor="middle" fill="#f0a070">1</text>
+<text x="58" y="81" font-size="14" fill="#f2eee7">Run rachnasutra audit on your</text>
+<text x="58" y="99" font-size="14" fill="#f2eee7">project</text>
+<line x1="36" y1="112" x2="36" y2="126" stroke="#bdb5a8" stroke-width="2"/>
+<rect x="12" y="126" width="336" height="38" rx="10" fill="#1b1815" stroke="#f0a070" stroke-width="1.5"/>
+<text x="36" y="151" font-size="14" font-weight="700" text-anchor="middle" fill="#f0a070">2</text>
+<text x="58" y="151" font-size="14" fill="#f2eee7">Read source files as text</text>
+<line x1="36" y1="164" x2="36" y2="178" stroke="#bdb5a8" stroke-width="2"/>
+<rect x="12" y="178" width="336" height="56" rx="10" fill="#1b1815" stroke="#f0a070" stroke-width="1.5"/>
+<text x="36" y="203" font-size="14" font-weight="700" text-anchor="middle" fill="#f0a070">3</text>
+<text x="58" y="203" font-size="14" fill="#f2eee7">Apply the rules and collect</text>
+<text x="58" y="221" font-size="14" fill="#f2eee7">evidence</text>
+<line x1="36" y1="234" x2="36" y2="248" stroke="#bdb5a8" stroke-width="2"/>
+<rect x="12" y="248" width="336" height="56" rx="10" fill="#1b1815" stroke="#f0a070" stroke-width="1.5"/>
+<text x="36" y="273" font-size="14" font-weight="700" text-anchor="middle" fill="#f0a070">4</text>
+<text x="58" y="273" font-size="14" fill="#f2eee7">Write Markdown, HTML and JSON</text>
+<text x="58" y="291" font-size="14" fill="#f2eee7">reports</text>
+<line x1="36" y1="304" x2="36" y2="318" stroke="#bdb5a8" stroke-width="2"/>
+<rect x="12" y="318" width="336" height="38" rx="10" fill="#1b1815" stroke="#f0a070" stroke-width="1.5"/>
+<text x="36" y="343" font-size="14" font-weight="700" text-anchor="middle" fill="#f0a070">5</text>
+<text x="58" y="343" font-size="14" fill="#f2eee7">Fix the findings you accept</text>
+<line x1="36" y1="356" x2="36" y2="370" stroke="#bdb5a8" stroke-width="2"/>
+<rect x="12" y="370" width="336" height="56" rx="10" fill="#1b1815" stroke="#f0a070" stroke-width="1.5"/>
+<text x="36" y="395" font-size="14" font-weight="700" text-anchor="middle" fill="#f0a070">6</text>
+<text x="58" y="395" font-size="14" fill="#f2eee7">Run rachnasutra verify --report to</text>
+<text x="58" y="413" font-size="14" fill="#f2eee7">confirm</text>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "listings": [
+    {
+      "id": "mcp-registry",
+      "name": "MCP Registry",
+      "file": "server.json",
+      "description": "Offline UI/UX and accessibility audit for front-end code. No API key.",
+      "status": "NOT_RUN"
+    }
+  ]
+}

@@ -1,32 +1,42 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vatsal Shah
 name: Dependabot auto-merge
 
+# Started by after-gate in ci.yml. Runs only code from main and reads the
+# pull request files as data through the API.
+
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   automerge:
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    if: github.repository == 'shahvatsalofficial/rachnasutra' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
+      checks: read
+      issues: write
       pull-requests: write
     steps:
-      # Check out the base commit so the gate script is the one already on main.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          ref: ${{ github.event.pull_request.base.sha }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - name: Auto-merge a patch or minor Dependabot pull request
+          package-manager-cache: false
+      - name: Decide on auto-merge
         env:
           GH_TOKEN: ${{ github.token }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          AUTOMERGE_ENABLED: ${{ vars.AUTOMERGE_ENABLED }}
+          PR_NUMBER: ${{ inputs.pr }}
         run: node scripts/dependabot-automerge.mjs

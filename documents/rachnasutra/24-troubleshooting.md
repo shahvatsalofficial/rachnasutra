@@ -15,7 +15,7 @@ Find what you see, then do the fix. Every error line starts with a code such as 
 | What you see | Why | Fix |
 |---|---|---|
 | `Scanned 0 file(s)` | No supported files in that path, or all are excluded | Check the path and `exclude` in the config file |
-| `truncated` is true | A limit was reached | Check a smaller folder, or raise `maxFiles` |
+| `truncated` is true | A limit was reached, or the scan was a file, stdin, changed or staged run | Scan the folder, raise `maxFiles`, or pass `--allow-partial` on a gate |
 | `Not listed: N finding(s)` | A report lists 15 findings per rule and file | Fix some and run again, or use a baseline, which lists all |
 | Many "no label" findings in a component library | A wrapper adds the labels | Treat them as review-required, or silence with a reason |
 | A warning you think is wrong | A false positive | [Silence it with a reason](20-adopt-legacy.md) and [report it](https://github.com/shahvatsalofficial/rachnasutra/issues) |

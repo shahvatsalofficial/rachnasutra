@@ -8,6 +8,8 @@
 | Cloned source | `npm install && npm run build && node dist/cli.js ...` | Only to install dev dependencies | None |
 | CI | `rachnasutra ci .` in a pipeline | Only to fetch the package | None |
 | IDE-assisted | Skills installed into the project | Per the IDE | The IDE's own model |
+| VS Code | `editors/vscode` and the CI `.vsix` | None at scan time | None |
+| pre-commit | `.pre-commit-hooks.yaml`, hook id `rachnasutra` | None at scan time | None |
 | Server or container | Same CLI, JSON output, exit codes | None at run time | None |
 
 For GitLab, Azure Pipelines, Jenkins, Bitbucket, CircleCI and reviewdog, see [CI recipes](27-ci-recipes.md).
@@ -40,6 +42,51 @@ jobs:
 ```
 
 The first step fails the job (exit 1) when a confirmed high or critical finding exists. Do not give audit jobs for forked pull requests access to secrets.
+
+## GitHub Action
+
+The Action in `action/` works in any project. It installs a pinned `rachnasutra` release into a temporary folder on the runner, scans your code and writes `rachnasutra-reports/latest.sarif`.
+
+<!-- gen:action-example -->
+```yaml
+name: UI audit
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  rachnasutra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: RachnaSutra
+        id: rachnasutra
+        uses: shahvatsalofficial/rachnasutra/action@v0.21.0
+        with:
+          fail-on: confirmed-critical
+          path: .
+          version: 0.21.0
+      - name: Upload findings
+        if: always() && steps.rachnasutra.outputs.sarif-path && github.event.pull_request.head.repo.fork != true
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: ${{ steps.rachnasutra.outputs.sarif-path }}
+          category: rachnasutra
+```
+<!-- /gen:action-example -->
+
+| Input | Default | Meaning |
+|---|---|---|
+| `fail-on` | `confirmed-critical` | Gate level, or a severity |
+| `path` | `.` | Folder to scan, inside the workspace |
+| `version` | the release of this Action | Exact `rachnasutra` version |
+
+Outputs: `sarif-path` and `exit-code`. The step fails when the exit code is not 0, and later steps can still read both outputs with `if: always()`. CI proves this on Windows and Linux with `npm run check:action`, which runs the example in a temporary project outside this repository.
 
 ## One shared workflow, one pull request comment
 
@@ -104,7 +151,7 @@ The tool is single-threaded and uses memory proportional to the largest files it
 
 ## Container
 
-`Dockerfile` uses `node:22-bookworm-slim`, runs `npm ci --ignore-scripts` and `npm run build`, and starts `node dist/cli.js`. Mount the project read-only and pass the audit command. The image has no browser. `.github/workflows/docker.yml` builds it on Ubuntu and runs `version`. This PC has no Docker, so the image was not built here. Example: `docker build -t rachnasutra .` then `docker run --rm -v "$PWD:/work:ro" -w /work rachnasutra audit /work`.
+`Dockerfile` uses `node:22-bookworm-slim`, runs `npm ci --ignore-scripts` and `npm run build`, and starts `node dist/cli.js`. Mount the project read-only and pass the audit command. The image has no browser. The `docker` job in `.github/workflows/ci.yml` builds it on Ubuntu and runs `version`. This PC has no Docker, so the image was not built here. Example: `docker build -t rachnasutra .` then `docker run --rm -v "$PWD:/work:ro" -w /work rachnasutra audit /work`.
 
 ## Conformance draft
 
@@ -134,20 +181,31 @@ A pa11y file with `"standard": "WCAG2AA"`, `"ignore": ["color-contrast"]` and `"
 
 ## Documentation site
 
-The HTML documentation is live at <https://shahvatsalofficial.github.io/rachnasutra/>. `.github/workflows/pages.yml` uploads `documents/rachnasutra/html/` with GitHub Pages. A push to `main` that changes the docs deploys it. `workflow_dispatch` can deploy the current `main` without a docs edit.
+The HTML documentation is live at <https://shahvatsalofficial.github.io/rachnasutra/>. `.github/workflows/pages.yml` uploads `documents/rachnasutra/html/` with GitHub Pages. It deploys after `ci-gate` passes on `main`. A manual run deploys the current `main` only when that commit passed `ci-gate`.
+
+## How this repo protects itself
+
+Every pull request runs one set of checks in `.github/workflows/ci.yml`: tests on Windows and Linux with Node 22, 24 and 26, coverage, actionlint, dependency review, zizmor, CodeQL, browser checks, docs landmark axe, the Docker build and the Action consumer test. One job, `ci-gate`, needs all of them and fails if any failed, was cancelled or was skipped without a reason.
+
+The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull request is required, `ci-gate` must pass, history stays linear, and force pushes and deletion are blocked. `v*` tags cannot be moved or deleted. `node scripts/check-repo-settings.mjs` compares the live settings with these files, and a weekly report shows any drift.
+
+## Safety net
+
+`.github/workflows/safety-net.yml` runs every three hours and after each `ci-gate` on `main`. It starts checks for a `main` commit that has none, opens one `main-red` issue when `ci-gate` fails and closes it when `main` is green. Only a bot merge is reverted, through a pull request that must pass `ci-gate`. A monthly repo health issue lists waiting updates and failed scheduled runs. The manual path is in [CONTRIBUTING](../../CONTRIBUTING.md#manual-path).
 
 ## Checks on this repository
 
 | Workflow | Runs on | What fails it |
 |---|---|---|
-| `ci.yml` | pull request, `main` | typecheck, tests, verify, stale HTML docs, broken package. Required to merge |
-| `codeql.yml` | pull request, `main`, weekly | the analysis cannot run. Findings go to the Security tab |
-| `security.yml` | pull request, `main`, weekly | a new dependency or a locked one with a known moderate or worse vulnerability, or a bad registry signature. zizmor findings go to the Security tab |
-| `quality.yml` | pull request, `main` | an actionlint error, or test coverage under 90% lines, 80% branches or 85% functions |
-| `scorecard.yml` | pull request, `main`, weekly | the analysis cannot run. On `main` and weekly, the overall score or any check below `docs/scorecard-floor.json` also fails. A pull-request probe is not the floor, because it omits checks. The test job rejects a commit that lowers the floor file. A score of 8 or higher is not required |
-| `browser.yml`, `docker.yml` | `main`, manual | browser mode or the image build breaks |
+| `ci.yml` | pull request, `main`, manual | any job under `ci-gate`: tests, coverage under 90% lines, 80% branches or 85% functions, actionlint, dependency review, zizmor, secret scan, licences, CodeQL, browser checks, docs landmark axe, Docker, Action consumer |
+| `codeql.yml` | weekly, manual | the analysis cannot run. Findings go to the Security tab |
+| `security.yml` | weekly, manual | never. A vulnerable dependency or a bad signature opens one issue |
+| `scorecard.yml` | `main`, weekly | the analysis cannot run, or the overall score or any check is below `docs/scorecard-floor.json`. The test job rejects a commit that lowers the floor file. A score of 8 or higher is not required |
+| `browser.yml` | weekly, manual | full browser mode, Lighthouse included, breaks |
+| `repo-settings.yml` | weekly, manual | never. It reports drift in the job summary |
+| `bench.yml` | weekly, manual | the benchmark cannot run. New numbers open a pull request |
 
-Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates. A patch or minor npm Dependabot pull request is set to auto-merge after the required checks pass. A GitHub Actions pin change stays open, because the workflow token cannot merge a change to a workflow file. A major bump, a `0.x` minor bump, or a change outside the lockfile and `package.json` also stays open.
+Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates. When `AUTOMERGE_ENABLED` is `true`, a safe Dependabot update is set to auto-merge after `ci-gate` passes. GitHub Actions, Docker and major updates are always merged by hand. Anything unsafe or failed stays open with the `needs-attention` label. See [Dependency updates](../../CONTRIBUTING.md#dependency-updates).
 
 ## Release and distribution
 
@@ -160,15 +218,16 @@ npm install --save-dev rachnasutra
 
 The package name is `rachnasutra`. It is public. The npm account that publishes it is `shahvatsal`. GitHub install still works: `npx github:shahvatsalofficial/rachnasutra audit .`.
 
-Maintainer publish, from a clean `main` after CI is green:
+## How a release happens
 
-1. Bump `version` in `package.json` and `toolVersion()` in `src/audit.ts`. Add a `CHANGELOG.md` section. Commit and push. Wait until the Linux and Windows CI run is green.
-2. Publish with GitHub Actions, not from a laptop. `.github/workflows/publish.yml` runs on **Actions → Publish → Run workflow**, and also when a tag `vX.Y.Z` is pushed. The tag must equal `package.json` `version`. The job refuses to publish a version that is already on npm. `prepublishOnly` still runs `npm test` and `npm run verify`.
-3. One-time setup on npm, as `shahvatsal`. Open the `rachnasutra` package on npmjs.com, then **Settings → Trusted Publisher → GitHub Actions**. Set the repository owner to `shahvatsalofficial`, the repository to `rachnasutra`, and the workflow filename to `publish.yml`. Leave the environment name empty. Save. Do not create an `NPM_TOKEN` secret. The Action uses GitHub's short-lived OIDC token.
-4. After that save, run the workflow, or push the tag: `git tag -a vX.Y.Z -m "vX.Y.Z"` then `git push origin vX.Y.Z`.
-5. `npm view rachnasutra version` must print the version you just published.
+A release starts when a change that raises the version in `package.json` is merged to `main`. Once `ci-gate` passes for that commit, the release workflow creates the `vX.Y.Z` tag and the GitHub release from `CHANGELOG.md`, then starts `publish.yml`.
 
-A local `npm publish --access public` still works if `npm whoami` prints `shahvatsal`. npm will ask for a one-time password in that terminal. Do not paste the password or a token into chat.
+Before anything is published, `scripts/release-decision.mjs` checks that the commit is on `main`, that `ci-gate` passed for that exact commit, that the tag matches the version, that `CHANGELOG.md` has the version and that npm does not have it yet. If any answer is missing, it stops. After publishing, a clean install runs `rachnasutra verify` and opens an issue if that fails. The docs site is deployed only for a commit that passed `ci-gate`.
+
+- Manual path: run **Actions → Publish → Run workflow** on `main`, or push a `vX.Y.Z` tag. Both follow the same checks.
+- Trusted publishing: on npmjs.com the `rachnasutra` package trusts `shahvatsalofficial/rachnasutra` and the workflow file `publish.yml`, with no environment. There is no npm token.
+- `prepublishOnly` still runs `npm test` and `npm run verify`.
+- Check the result with `npm view rachnasutra version`.
 
 Unpublish is only available for 72 hours, and only if nothing else depends on the version. The publish workflow does not unpublish. Prefer a new patch version over an unpublish. Removing `0.0.0-stage` still needs `npm unpublish rachnasutra@0.0.0-stage` from a terminal, and npm will ask for the one-time password.
 

@@ -1,0 +1,10 @@
+{
+  "scenarios": [
+    { "id": "first-audit", "who": "Front-end developer", "problem": "Wants to find UI and accessibility problems before review.", "command": "rachnasutra audit fixtures/intentionally-broken-ui --no-report", "expected": "A list of findings with file and line.", "exitCode": 0, "match": "RS-A11Y-001" },
+    { "id": "ci-gate", "who": "Platform engineer", "problem": "Wants a pull request to stop on serious findings.", "command": "rachnasutra ci fixtures/intentionally-broken-ui --no-report --fail-on high", "expected": "Exit code 1 blocks the merge.", "exitCode": 1, "match": "finding" },
+    { "id": "accessibility-pass", "who": "Accessibility reviewer", "problem": "Wants only the accessibility findings.", "command": "rachnasutra accessibility fixtures/intentionally-broken-ui --no-report", "expected": "Accessibility findings only.", "exitCode": 0, "match": "RS-A11Y-002" },
+    { "id": "code-scanning", "who": "Security or quality lead", "problem": "Wants findings in GitHub code scanning.", "command": "rachnasutra export fixtures/intentionally-broken-ui --format sarif", "expected": "A SARIF 2.1.0 report.", "exitCode": 0, "match": "sarif-2.1.0" },
+    { "id": "understand-rule", "who": "New team member", "problem": "Wants to know what a rule means.", "command": "rachnasutra explain RS-A11Y-001", "expected": "An explanation of the rule.", "exitCode": 0, "match": "Image has no alt attribute" },
+    { "id": "agent-skills", "who": "Developer using an AI coding tool", "problem": "Wants to see which agent skills are available.", "command": "rachnasutra skills list", "expected": "The list of bundled skills.", "exitCode": 0, "match": "rachnasutra-access" }
+  ]
+}

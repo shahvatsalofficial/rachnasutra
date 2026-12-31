@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: What runs offline and what leaves the machine
+  accDescr: The audit, reports and skills stay on your machine. Only installing the package and optional browser mode on a remote address use the network.
+  A["Install the package from npm: uses the network"] --> B["rachnasutra audit: offline"]
+  B --> C["Reports written to disk: offline"]
+  B --> D["Agent skills in your project: offline"]
+  B --> E["Optional browser mode on local files: 127.0.0.1"]
+  E --> F["Browser mode with --url: opens the address you give"]

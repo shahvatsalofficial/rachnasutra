@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560" role="img" aria-labelledby="t d">
+<title id="t">RachnaSutra AI architecture</title>
+<desc id="d">Source files flow into the CLI engine with 71 rules. Reports come out in 11 formats. Browser mode, the MCP server, the GitHub Action and 13 Agent Skills use the same engine.</desc>
+<style>
+:root{--bg:#fbfaf7;--card:#ffffff;--fg:#1c1a17;--muted:#5b564f;--line:#bdb5a8;--brand:#8a3b12;--brand2:#f8e6da;--blue:#0b5cad;--blue2:#e4eefa;--green:#1d6b3f;--green2:#e2f3e9;--amber:#7a5200;--amber2:#fbf0d0;--red:#9a1f1f;--red2:#fbe4e4;--grid:#e7e2d8}
+@media (prefers-color-scheme:dark){:root{--bg:#12100e;--card:#1b1815;--fg:#f2eee7;--muted:#bdb5a8;--line:#575045;--brand:#f0a070;--brand2:#3a2417;--blue:#8fc0f0;--blue2:#14283d;--green:#8fd6a8;--green2:#16301f;--amber:#f0d070;--amber2:#33290d;--red:#ff9a9a;--red2:#3b1717;--grid:#2c2822}}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;fill:var(--fg)}
+.h{font-size:22px;font-weight:700}.t{font-size:15px;font-weight:700}.s{font-size:12.5px;fill:var(--muted)}.m{font-family:ui-monospace,Consolas,"Liberation Mono",monospace;font-size:12.5px}
+.n{font-size:12px;font-weight:700;fill:#fff}.ax{font-size:12px;fill:var(--muted)}.lbl{font-size:12px;font-weight:600;fill:var(--muted)}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<rect width="1040" height="560" fill="var(--bg)"/>
+<text x="24" y="36" class="h" text-anchor="start">RachnaSutra AI architecture</text>
+<text x="24" y="58" class="s" text-anchor="start">52 modules, 9,152 lines of TypeScript, no runtime dependencies</text>
+<rect x="24" y="110" width="190" height="100" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="1.6"/>
+<text x="119" y="146" class="t" text-anchor="middle">Project source</text>
+<text x="119" y="165" class="s" text-anchor="middle">25 file types</text>
+<text x="119" y="184" class="s" text-anchor="middle">read as text</text>
+<rect x="274" y="90" width="420" height="140" rx="12" fill="var(--brand2)" stroke="var(--brand)" stroke-width="1.6"/>
+<text x="484" y="136.5" class="t" text-anchor="middle">CLI engine</text>
+<text x="484" y="155.5" class="s" text-anchor="middle">fsutil walk, config and limits</text>
+<text x="484" y="174.5" class="s" text-anchor="middle">71 rules and contrast maths</text>
+<text x="484" y="193.5" class="s" text-anchor="middle">audit: sort, dedupe, fingerprint</text>
+<rect x="754" y="110" width="262" height="100" rx="12" fill="var(--green2)" stroke="var(--green)" stroke-width="1.6"/>
+<text x="885" y="146" class="t" text-anchor="middle">Reports</text>
+<text x="885" y="165" class="s" text-anchor="middle">11 formats</text>
+<text x="885" y="184" class="s" text-anchor="middle">JSON, Markdown, HTML, SARIF</text>
+<path d="M214 160 L274 160" fill="none" stroke="var(--muted)" stroke-width="1.8"  marker-end="url(#ah)"/>
+<path d="M694 160 L754 160" fill="none" stroke="var(--muted)" stroke-width="1.8"  marker-end="url(#ah)"/>
+<rect x="24" y="330" width="230" height="100" rx="12" fill="var(--blue2)" stroke="var(--blue)" stroke-width="1.6"/>
+<text x="139" y="366" class="t" text-anchor="middle">Browser mode</text>
+<text x="139" y="385" class="s" text-anchor="middle">optional Playwright</text>
+<text x="139" y="404" class="s" text-anchor="middle">127.0.0.1 only</text>
+<path d="M139 330 L139 280 L484 280 L484 230" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<rect x="278" y="330" width="230" height="100" rx="12" fill="var(--blue2)" stroke="var(--blue)" stroke-width="1.6"/>
+<text x="393" y="366" class="t" text-anchor="middle">MCP server</text>
+<text x="393" y="385" class="s" text-anchor="middle">5 tools</text>
+<text x="393" y="404" class="s" text-anchor="middle">JSON-RPC on stdin</text>
+<path d="M393 330 L393 280 L484 280 L484 230" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<rect x="532" y="330" width="230" height="100" rx="12" fill="var(--blue2)" stroke="var(--blue)" stroke-width="1.6"/>
+<text x="647" y="366" class="t" text-anchor="middle">GitHub Action</text>
+<text x="647" y="385" class="s" text-anchor="middle">pinned release</text>
+<text x="647" y="404" class="s" text-anchor="middle">SARIF output</text>
+<path d="M647 330 L647 280 L484 280 L484 230" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<rect x="786" y="330" width="230" height="100" rx="12" fill="var(--amber2)" stroke="var(--amber)" stroke-width="1.6"/>
+<text x="901" y="366" class="t" text-anchor="middle">Agent Skills</text>
+<text x="901" y="385" class="s" text-anchor="middle">13 skills</text>
+<text x="901" y="404" class="s" text-anchor="middle">installed per host</text>
+<path d="M901 330 L901 280 L484 280 L484 230" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<text x="24" y="480" class="s" text-anchor="start">Solid arrows: data flow. Dashed arrows: entry points that call the same engine.</text>
+<text x="24" y="504" class="s" text-anchor="start">Counts are generated from the source code.</text>
+</svg>

@@ -15,7 +15,7 @@ export function inspectTokens(docs: Doc[]): TokenInventory {
   let varUses = 0;
 
   const scan = (text: string): void => {
-    cssVariables += (text.match(/(?<![\w-])--[a-zA-Z0-9-]+\s*:/g) ?? []).length;
+    cssVariables += (text.match(/(?<![\w-])--[a-zA-Z0-9-]{1,100}\s*:/g) ?? []).length;
     varUses += (text.match(/var\(--/g) ?? []).length;
     for (const m of text.matchAll(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g)) colors.set(m[0].toLowerCase(), (colors.get(m[0].toLowerCase()) ?? 0) + 1);
     for (const m of text.matchAll(/font-size\s*:\s*([\d.]+(?:px|rem|em))/g)) sizes.set(m[1], (sizes.get(m[1]) ?? 0) + 1);

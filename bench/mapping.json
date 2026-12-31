@@ -1,0 +1,23 @@
+{
+  "seen": [
+    { "act": "23a2a8", "name": "Image has non-empty accessible name", "ours": "RS-A11Y-001", "axe": ["image-alt"], "pa11y": ["1_1_1.H37", "1_1_1.H67", "1_1_1.F65"] },
+    { "act": "b5c3f8", "name": "HTML page has lang attribute", "ours": "RS-A11Y-002", "axe": ["html-has-lang"], "pa11y": ["3_1_1.H57"] },
+    { "act": "2779a5", "name": "HTML page has non-empty title", "ours": "RS-A11Y-008", "axe": ["document-title"], "pa11y": ["2_4_2.H25"] },
+    { "act": "b4f0c3", "name": "Meta viewport allows for zoom", "ours": "RS-A11Y-003", "axe": ["meta-viewport"], "pa11y": [] },
+    { "act": "97a4e1", "name": "Button has non-empty accessible name", "ours": "RS-A11Y-004", "title": "Button", "axe": ["button-name"], "pa11y": ["4_1_2.H91.Button", "4_1_2.H91.Span.Name"] },
+    { "act": "c487ae", "name": "Link has non-empty accessible name", "ours": "RS-A11Y-004", "title": "Link", "axe": ["link-name"], "pa11y": ["4_1_2.H91.A.", "1_1_1.H30.2", "1_1_1.H24"] },
+    { "act": "e086e5", "name": "Form field has non-empty accessible name", "ours": "RS-A11Y-005", "axe": ["label", "select-name"], "pa11y": ["4_1_2.H91.Input", "4_1_2.H91.Select", "4_1_2.H91.Textarea", "1_3_1.F68"] },
+    { "act": "80f0bf", "name": "Audio or video avoids automatically playing audio", "ours": "RS-A11Y-012", "axe": [], "pa11y": [] },
+    { "act": "afw4f7", "name": "Text has minimum contrast", "ours": "RS-A11Y-013", "axe": [], "pa11y": [] },
+    { "act": "oj04fd", "name": "Element in sequential focus order has visible focus", "ours": "RS-A11Y-010", "axe": [], "pa11y": [] }
+  ],
+  "heldOut": [
+    { "act": "3ea0c8", "name": "Id attribute value is unique", "ours": "RS-A11Y-016", "axe": [], "pa11y": [] },
+    { "act": "cae760", "name": "Iframe element has non-empty accessible name", "ours": "RS-A11Y-017", "axe": ["frame-title"], "pa11y": ["2_4_1.H64.1"] },
+    { "act": "ffd0e9", "name": "Heading has non-empty accessible name", "ours": "RS-A11Y-020", "axe": ["empty-heading"], "pa11y": [] },
+    { "act": "59796f", "name": "Image button has non-empty accessible name", "ours": "RS-A11Y-029", "axe": ["input-image-alt"], "pa11y": ["1_1_1.H36", "4_1_2.H91.InputImage"] },
+    { "act": "b40fd1", "name": "Document has a landmark with non-repeated content", "ours": "RS-A11Y-015", "axe": [], "pa11y": [] },
+    { "act": "ye5d6e", "name": "Document has an instrument to move focus to non-repeated content", "ours": "RS-A11Y-018", "axe": [], "pa11y": [] },
+    { "act": "aizyf1", "name": "Link is descriptive", "ours": "RS-CONT-001", "axe": [], "pa11y": [] }
+  ]
+}

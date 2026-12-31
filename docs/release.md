@@ -26,17 +26,17 @@ Branch `release/X.Y.Z` from `main`. Choose the number by [Semantic Versioning](h
 
 ## Publish
 
-1. The pull request has every required check green. The required checks are the eight `test` jobs in `ci.yml`.
-2. Squash-merge with `gh pr merge N --squash --match-head-commit <sha>`. Never enable auto-merge.
-3. Update local `main`, then tag the merge commit: `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git push origin vX.Y.Z`. The tag must equal `package.json` `version`; the publish workflow refuses a mismatch and refuses a version that is already on npm.
-4. Watch the `Publish` run until it ends. If it fails, nothing was published. Fix the cause with a new pull request; do not move the tag after a published version.
-5. `gh release create vX.Y.Z --verify-tag --title vX.Y.Z --notes-file <notes>` with the changelog section.
+1. The pull request has every required check green. The required check is `ci-gate` in `ci.yml`.
+2. Squash-merge with `gh pr merge N --squash --match-head-commit <sha>`.
+3. When `ci-gate` passes on `main`, `.github/workflows/release.yml` creates the tag and the GitHub release and starts `publish.yml`. `scripts/release-decision.mjs` must agree before anything is published.
+4. Watch the `Publish` run until it ends. The `verify-published` job installs the new version and runs `rachnasutra verify`.
+5. Manual path: `gh workflow run publish.yml --ref main`. It follows the same checks. Do not move a tag after a published version.
 
 ## After the release
 
 1. `npm view rachnasutra version` shows X.Y.Z. In a clean folder `npx rachnasutra@X.Y.Z --version` prints X.Y.Z, and `npm audit signatures` passes.
 2. The Pages workflow ran, and the live site shows the new version.
-3. The main branch runs (CI, CodeQL, Security, Quality, Scorecard, Docs site) all passed.
+3. The main branch runs (CI, Scorecard, Docs site) all passed.
 4. Record the release where your team tracks work. Link the pull requests and the release.
 
 ## One batch, one version
@@ -49,7 +49,7 @@ Do not add an OpenSSF Gold badge. Do not write Scorecard 10. The only Scorecard 
 
 Brand files come from the owner's Google Drive folder `Work / Open-Source / RachnaSutra AI / v2 - creative logo`. Do not redraw the logo. Do not commit a stand-in SVG as the brand. The README and the Pages site use those Drive files for the light lockup, the dark lockup, the mark, the favicon and the social card.
 
-`main` is already protected: the eight `test` checks are required, force-push is off, and deleting the branch is off. Leave `enforce_admins` off so the owner is not locked out. Do not turn on required approving reviews while that would block the owner. `vatsalshah-ai` reviews; they do not merge or release.
+`main` is protected by `.github/rulesets/main.json`: `ci-gate` is required, force-push is off, and deleting the branch is off. The owner can bypass only through a pull request. Apply it with `npm run ruleset:apply -- --apply` after `ci-gate` has run on `main`. Do not turn on required approving reviews while that would block the owner. `vatsalshah-ai` reviews; they do not merge or release.
 
 ## If something went wrong
 

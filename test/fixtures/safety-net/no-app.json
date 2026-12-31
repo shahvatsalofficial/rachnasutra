@@ -1,0 +1,23 @@
+{
+  "sha": "dddddddddddddddddddddddddddddddddddddddd",
+  "gate": {
+    "name": "ci-gate",
+    "head_sha": "dddddddddddddddddddddddddddddddddddddddd",
+    "status": "completed",
+    "conclusion": "failure"
+  },
+  "ciRunning": false,
+  "pagesDeployed": false,
+  "pagesRunning": false,
+  "openIssue": false,
+  "revertExists": false,
+  "appToken": false,
+  "commit": {
+    "author": {
+      "login": "dependabot[bot]",
+      "type": "Bot"
+    },
+    "mergedBy": "Bot",
+    "isRevert": false
+  }
+}

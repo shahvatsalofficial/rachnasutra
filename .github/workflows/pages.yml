@@ -1,16 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vatsal Shah
 name: Docs site
+run-name: Docs site ${{ inputs.sha || github.sha }}
+
+# Deploys the docs site only for a commit on main whose ci-gate passed.
+# after-gate in ci.yml starts this workflow.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "documents/rachnasutra/**"
-      - "scripts/build-docs.mjs"
-      - "scripts/docs-style.css"
-      - "scripts/docs-script.js"
-      - "assets/**"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit on main that passed ci-gate. Empty means the current commit.
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -21,20 +23,39 @@ concurrency:
 
 jobs:
   upload:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
+      checks: read
+    outputs:
+      current: ${{ steps.gate.outputs.current }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: ci-gate passed for this commit
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ inputs.sha || github.sha }}
+        run: node scripts/release-decision.mjs --gate-only
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.sha || github.sha }}
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: documents/rachnasutra/html
   deploy:
     needs: upload
+    if: needs.upload.outputs.current == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -46,3 +67,21 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+  indexnow:
+    needs: [upload, deploy]
+    if: needs.upload.outputs.current == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: IndexNow ping, report only
+        continue-on-error: true
+        run: node scripts/indexnow.mjs

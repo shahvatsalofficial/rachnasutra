@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: How RachnaSutra works
+  accDescr: Run an audit, read the report, fix the findings and verify the result.
+  A["Run rachnasutra audit on your project"] --> B["Read source files as text"]
+  B --> C["Apply the rules and collect evidence"]
+  C --> D["Write Markdown, HTML and JSON reports"]
+  D --> E["Fix the findings you accept"]
+  E --> F["Run rachnasutra verify --report to confirm"]

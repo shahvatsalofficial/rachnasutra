@@ -1,0 +1,760 @@
+{
+  "RS-A11Y-001/must-find": [
+    {
+      "rule": "RS-A11Y-001",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-002/must-find": [
+    {
+      "rule": "RS-A11Y-002",
+      "file": "index.html",
+      "line": 2
+    }
+  ],
+  "RS-A11Y-003/must-find": [
+    {
+      "rule": "RS-A11Y-003",
+      "file": "index.html",
+      "line": 5
+    }
+  ],
+  "RS-A11Y-004/must-find": [
+    {
+      "rule": "RS-A11Y-004",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-004/must-find--link": [
+    {
+      "rule": "RS-A11Y-004",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-005/must-find": [
+    {
+      "rule": "RS-A11Y-005",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-006/must-find": [
+    {
+      "rule": "RS-A11Y-006",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-007/must-find": [
+    {
+      "rule": "RS-A11Y-007",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-008/must-find": [
+    {
+      "rule": "RS-A11Y-008",
+      "file": "index.html",
+      "line": 2
+    }
+  ],
+  "RS-A11Y-009/must-find": [
+    {
+      "rule": "RS-A11Y-009",
+      "file": "index.html",
+      "line": 11
+    }
+  ],
+  "RS-A11Y-010/must-find": [
+    {
+      "rule": "RS-A11Y-010",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-011/must-find": [
+    {
+      "rule": "RS-A11Y-011",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-012/must-find": [
+    {
+      "rule": "RS-A11Y-012",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-013/must-find": [
+    {
+      "rule": "RS-A11Y-013",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-014/must-find": [
+    {
+      "rule": "RS-A11Y-014",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-015/must-find": [
+    {
+      "rule": "RS-A11Y-015",
+      "file": "index.html",
+      "line": 4
+    }
+  ],
+  "RS-A11Y-001/must-find--role-img-with-no-name": [
+    {
+      "rule": "RS-A11Y-001",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-013/must-find--tailwind-arbitrary-hex-pair": [
+    {
+      "rule": "RS-A11Y-013",
+      "file": "Card.tsx",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-013/must-find--jsx-style-object": [
+    {
+      "rule": "RS-A11Y-013",
+      "file": "Card.tsx",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-013/must-find--tailwind-named-colours": [
+    {
+      "rule": "RS-A11Y-013",
+      "file": "Card.tsx",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-013/must-find--tailwind-dark-pair": [
+    {
+      "rule": "RS-A11Y-013",
+      "file": "index.html",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-013/must-find--scss-variable-pair": [
+    {
+      "rule": "RS-A11Y-013",
+      "file": "a.scss",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-013/must-find--css-module-file": [
+    {
+      "rule": "RS-A11Y-013",
+      "file": "button.module.css",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-013/must-find--styled-components-template": [
+    {
+      "rule": "RS-A11Y-013",
+      "file": "Button.tsx",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-016/must-find": [
+    {
+      "rule": "RS-A11Y-016",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-017/must-find": [
+    {
+      "rule": "RS-A11Y-017",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-018/must-find": [
+    {
+      "rule": "RS-A11Y-018",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-019/must-find": [
+    {
+      "rule": "RS-A11Y-019",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-020/must-find": [
+    {
+      "rule": "RS-A11Y-020",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-021/must-find": [
+    {
+      "rule": "RS-A11Y-021",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-022/must-find": [
+    {
+      "rule": "RS-A11Y-022",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-RESP-001/must-find": [
+    {
+      "rule": "RS-RESP-001",
+      "file": "index.html",
+      "line": 3
+    }
+  ],
+  "RS-RESP-002/must-find": [
+    {
+      "rule": "RS-RESP-002",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-RESP-003/must-find": [
+    {
+      "rule": "RS-RESP-003",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-VIS-001/must-find": [
+    {
+      "rule": "RS-VIS-001",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-PERF-001/must-find": [
+    {
+      "rule": "RS-PERF-001",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-PERF-002/must-find": [
+    {
+      "rule": "RS-PERF-002",
+      "file": "big.png"
+    }
+  ],
+  "RS-MOT-001/must-find": [
+    {
+      "rule": "RS-MOT-001",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-TOK-001/must-find": [
+    {
+      "rule": "RS-TOK-001",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-CONT-001/must-find": [
+    {
+      "rule": "RS-CONT-001",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-CONT-002/must-find": [
+    {
+      "rule": "RS-CONT-002",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-TRUST-001/must-find": [
+    {
+      "rule": "RS-TRUST-001",
+      "file": "index.html",
+      "line": 10
+    },
+    {
+      "rule": "RS-TRUST-001",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-002/must-find--empty-lang-value": [
+    {
+      "rule": "RS-A11Y-002",
+      "file": "index.html",
+      "line": 2
+    }
+  ],
+  "RS-A11Y-008/must-find--document-without-a-head-element": [
+    {
+      "rule": "RS-A11Y-008",
+      "file": "index.html",
+      "line": 2
+    }
+  ],
+  "RS-A11Y-004/must-find--link-whose-only-content-is-an-empty-alt-image": [
+    {
+      "rule": "RS-A11Y-004",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-I18N-001/must-find": [
+    {
+      "rule": "RS-I18N-001",
+      "file": "index.html",
+      "line": 2
+    }
+  ],
+  "RS-I18N-002/must-find": [
+    {
+      "rule": "RS-I18N-002",
+      "file": "page.html",
+      "line": 1
+    }
+  ],
+  "RS-I18N-003/must-find": [
+    {
+      "rule": "RS-I18N-003",
+      "file": "card.html",
+      "line": 1
+    }
+  ],
+  "RS-I18N-004/must-find": [
+    {
+      "rule": "RS-I18N-004",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-023/must-find": [
+    {
+      "rule": "RS-A11Y-023",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-024/must-find": [
+    {
+      "rule": "RS-A11Y-024",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-025/must-find": [
+    {
+      "rule": "RS-A11Y-025",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-026/must-find": [
+    {
+      "rule": "RS-A11Y-026",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-027/must-find": [
+    {
+      "rule": "RS-A11Y-027",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-028/must-find": [
+    {
+      "rule": "RS-A11Y-028",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-029/must-find": [
+    {
+      "rule": "RS-A11Y-029",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-030/must-find": [
+    {
+      "rule": "RS-A11Y-030",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-031/must-find": [
+    {
+      "rule": "RS-A11Y-031",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-032/must-find": [
+    {
+      "rule": "RS-A11Y-032",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-033/must-find": [
+    {
+      "rule": "RS-A11Y-033",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-034/must-find": [
+    {
+      "rule": "RS-A11Y-034",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-035/must-find": [
+    {
+      "rule": "RS-A11Y-035",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-036/must-find": [
+    {
+      "rule": "RS-A11Y-036",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-036/must-find--invalid-aria-checked-value": [
+    {
+      "rule": "RS-A11Y-036",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-037/must-find": [
+    {
+      "rule": "RS-A11Y-037",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-038/must-find": [
+    {
+      "rule": "RS-A11Y-038",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-039/must-find": [
+    {
+      "rule": "RS-A11Y-039",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-040/must-find": [
+    {
+      "rule": "RS-A11Y-040",
+      "file": "index.html",
+      "line": 7
+    }
+  ],
+  "RS-A11Y-041/must-find": [
+    {
+      "rule": "RS-A11Y-041",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-DQ-001/must-find": [
+    {
+      "rule": "RS-DQ-001",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-DQ-002/must-find": [
+    {
+      "rule": "RS-DQ-002",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-DQ-003/must-find": [
+    {
+      "rule": "RS-DQ-003",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-DQ-004/must-find": [
+    {
+      "rule": "RS-DQ-004",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-DQ-005/must-find": [
+    {
+      "rule": "RS-DQ-005",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-DQ-006/must-find": [
+    {
+      "rule": "RS-DQ-006",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-DQ-007/must-find": [
+    {
+      "rule": "RS-DQ-007",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-DQ-008/must-find": [
+    {
+      "rule": "RS-DQ-008",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-DQ-009/must-find": [
+    {
+      "rule": "RS-DQ-009",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-DQ-010/must-find": [
+    {
+      "rule": "RS-DQ-010",
+      "file": "a.css",
+      "line": 2
+    }
+  ],
+  "RS-PERF-003/must-find": [
+    {
+      "rule": "RS-PERF-003",
+      "file": "index.html",
+      "line": 7
+    }
+  ],
+  "RS-PERF-004/must-find": [
+    {
+      "rule": "RS-PERF-004",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-RESP-004/must-find": [
+    {
+      "rule": "RS-RESP-004",
+      "file": "index.html",
+      "line": 5
+    }
+  ],
+  "RS-MOT-002/must-find": [
+    {
+      "rule": "RS-MOT-002",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-CONT-003/must-find": [
+    {
+      "rule": "RS-CONT-003",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-001/must-not-find": [],
+  "RS-A11Y-002/must-not-find": [],
+  "RS-A11Y-003/must-not-find": [],
+  "RS-A11Y-004/must-not-find": [],
+  "RS-A11Y-004/must-not-find--link": [],
+  "RS-A11Y-005/must-not-find": [],
+  "RS-A11Y-006/must-not-find": [],
+  "RS-A11Y-007/must-not-find": [],
+  "RS-A11Y-008/must-not-find": [],
+  "RS-A11Y-009/must-not-find": [],
+  "RS-A11Y-010/must-not-find": [],
+  "RS-A11Y-011/must-not-find": [],
+  "RS-A11Y-012/must-not-find": [],
+  "RS-A11Y-013/must-not-find": [],
+  "RS-A11Y-014/must-not-find": [],
+  "RS-A11Y-015/must-not-find": [],
+  "RS-A11Y-001/must-not-find--role-img-with-no-name": [],
+  "RS-A11Y-013/must-not-find--tailwind-arbitrary-hex-pair": [],
+  "RS-A11Y-013/must-not-find--jsx-style-object": [],
+  "RS-A11Y-013/must-not-find--tailwind-named-colours": [],
+  "RS-A11Y-013/must-not-find--tailwind-dark-pair": [],
+  "RS-A11Y-013/must-not-find--scss-variable-pair": [],
+  "RS-A11Y-013/must-not-find--css-module-file": [],
+  "RS-A11Y-013/must-not-find--styled-components-template": [],
+  "RS-A11Y-016/must-not-find": [],
+  "RS-A11Y-017/must-not-find": [],
+  "RS-A11Y-018/must-not-find": [],
+  "RS-A11Y-019/must-not-find": [],
+  "RS-A11Y-020/must-not-find": [],
+  "RS-A11Y-021/must-not-find": [],
+  "RS-A11Y-022/must-not-find": [],
+  "RS-RESP-001/must-not-find": [],
+  "RS-RESP-002/must-not-find": [],
+  "RS-RESP-003/must-not-find": [],
+  "RS-VIS-001/must-not-find": [],
+  "RS-PERF-001/must-not-find": [],
+  "RS-PERF-002/must-not-find": [],
+  "RS-MOT-001/must-not-find": [],
+  "RS-TOK-001/must-not-find": [],
+  "RS-CONT-001/must-not-find": [],
+  "RS-CONT-002/must-not-find": [],
+  "RS-TRUST-001/must-not-find": [],
+  "RS-A11Y-002/must-not-find--empty-lang-value": [],
+  "RS-A11Y-008/must-not-find--document-without-a-head-element": [],
+  "RS-A11Y-004/must-not-find--link-whose-only-content-is-an-empty-alt-image": [],
+  "RS-I18N-001/must-not-find": [],
+  "RS-I18N-002/must-not-find": [],
+  "RS-I18N-003/must-not-find": [],
+  "RS-I18N-004/must-not-find": [],
+  "RS-A11Y-023/must-not-find": [],
+  "RS-A11Y-024/must-not-find": [],
+  "RS-A11Y-025/must-not-find": [],
+  "RS-A11Y-026/must-not-find": [],
+  "RS-A11Y-027/must-not-find": [],
+  "RS-A11Y-028/must-not-find": [],
+  "RS-A11Y-029/must-not-find": [],
+  "RS-A11Y-030/must-not-find": [],
+  "RS-A11Y-031/must-not-find": [],
+  "RS-A11Y-032/must-not-find": [],
+  "RS-A11Y-033/must-not-find": [],
+  "RS-A11Y-034/must-not-find": [],
+  "RS-A11Y-035/must-not-find": [],
+  "RS-A11Y-036/must-not-find": [],
+  "RS-A11Y-036/must-not-find--invalid-aria-checked-value": [],
+  "RS-A11Y-037/must-not-find": [],
+  "RS-A11Y-038/must-not-find": [],
+  "RS-A11Y-039/must-not-find": [],
+  "RS-A11Y-040/must-not-find": [],
+  "RS-A11Y-041/must-not-find": [],
+  "RS-DQ-001/must-not-find": [],
+  "RS-DQ-002/must-not-find": [],
+  "RS-DQ-003/must-not-find": [],
+  "RS-DQ-004/must-not-find": [],
+  "RS-DQ-005/must-not-find": [],
+  "RS-DQ-006/must-not-find": [],
+  "RS-DQ-007/must-not-find": [],
+  "RS-DQ-008/must-not-find": [],
+  "RS-DQ-009/must-not-find": [],
+  "RS-DQ-010/must-not-find": [],
+  "RS-PERF-003/must-not-find": [],
+  "RS-PERF-004/must-not-find": [],
+  "RS-RESP-004/must-not-find": [],
+  "RS-MOT-002/must-not-find": [],
+  "RS-CONT-003/must-not-find": [],
+  "RS-A11Y-001/must-not-find--html-comment": [],
+  "RS-A11Y-001/must-find--html-comment-live": [
+    {
+      "rule": "RS-A11Y-001",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-001/must-not-find--inert-template": [],
+  "RS-A11Y-001/must-find--vue-template-img": [
+    {
+      "rule": "RS-A11Y-001",
+      "file": "Card.vue",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-001/must-not-find--vue-comment": [],
+  "RS-A11Y-001/must-not-find--hidden-ancestor": [],
+  "RS-A11Y-007/must-find--vue-click": [
+    {
+      "rule": "RS-A11Y-007",
+      "file": "Card.vue",
+      "line": 2
+    },
+    {
+      "rule": "RS-A11Y-007",
+      "file": "Card.vue",
+      "line": 3
+    }
+  ],
+  "RS-A11Y-007/must-not-find--vue-click-ok": [],
+  "RS-A11Y-007/must-find--angular-click": [
+    {
+      "rule": "RS-A11Y-007",
+      "file": "app.component.html",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-007/must-not-find--angular-click-ok": [],
+  "RS-A11Y-010/must-not-find--focus-visible-replacement": [],
+  "RS-A11Y-010/must-find--focus-visible-none": [
+    {
+      "rule": "RS-A11Y-010",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-013/must-find--vue-style-contrast": [
+    {
+      "rule": "RS-A11Y-013",
+      "file": "Card.vue",
+      "line": 2
+    }
+  ],
+  "RS-A11Y-013/must-find--scss-variable": [
+    {
+      "rule": "RS-A11Y-013",
+      "file": "a.scss",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-013/must-find--print-contrast": [
+    {
+      "rule": "RS-A11Y-013",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-035/must-find--invalid-role": [
+    {
+      "rule": "RS-A11Y-035",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-A11Y-038/must-find--orphan-label": [
+    {
+      "rule": "RS-A11Y-038",
+      "file": "index.html",
+      "line": 10
+    }
+  ]
+}

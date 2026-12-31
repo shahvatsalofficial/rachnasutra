@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: Results and exit codes
+  accDescr: Each exit code and the next step to take.
+  A["Read the exit code"] --> B["Exit code 0: no blocking findings"]
+  A --> C["Exit code 1: open the report and fix findings"]
+  A --> D["Exit code 2: correct the command"]
+  A --> E["Exit code 3: install the missing tool"]
+  A --> F["Exit code 4: read the verify output"]
+  A --> G["Exit code 5: rerun with --verbose"]

@@ -52,7 +52,7 @@ export function renderCheckstyle(r: AuditResult): string {
     '<checkstyle version="8.0">',
     ...[...byFile].flatMap(([file, list]) => [
       `  <file name="${xml(file)}">`,
-      ...list.map((f) => `    <error line="${f.line ?? 1}" severity="${level[f.severity]}" message="${xml(message(f))}" source="rachnasutra.${f.rule}"/>`),
+      ...list.map((f) => `    <error line="${f.line ?? 1}"${f.column ? ` column="${f.column}"` : ''} severity="${level[f.severity]}" message="${xml(message(f))}" source="rachnasutra.${f.rule}"/>`),
       '  </file>',
     ]),
     '</checkstyle>',
@@ -79,7 +79,7 @@ export function renderRdjson(r: AuditResult): string {
     source: { name: 'rachnasutra', url: REPO },
     diagnostics: r.findings.map((f) => ({
       message: message(f),
-      location: { path: f.file, range: { start: { line: f.line ?? 1 } } },
+      location: { path: f.file, range: { start: { line: f.line ?? 1, ...(f.column ? { column: f.column } : {}) }, ...(f.endLine || f.endColumn ? { end: { line: f.endLine ?? f.line ?? 1, ...(f.endColumn ? { column: f.endColumn } : {}) } } : {}) } },
       severity: level[f.severity],
       code: { value: f.rule },
     })),

@@ -83,7 +83,7 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 
 ### RS-A11Y-013 Text contrast below minimum (measured)
 
-- **Trigger:** a rule block, or an inline style, with literal text and background colours whose ratio is below 4.5:1 (3:1 for large text). CSS Color 4 notations in sRGB are read, see-through text is blended with the background, and `var()` is followed when the name has one value on `:root`. Disabled controls are exempt.
+- **Trigger:** a rule block, or an inline style, with literal text and background colours whose ratio is below 4.5:1 (3:1 for large text). CSS Color 4 notations in sRGB are read, see-through text is blended with the background, and `var()` is followed when the name has one value on `:root`. Tailwind `dark:` pairs are a second theme. Simple SCSS and Less variables in the same file are resolved. The title names the theme that failed. Disabled controls are exempt.
 - **Why:** low-vision users cannot read the text (1.4.3).
 - **Fix:** darken text or lighten background to reach the threshold.
 - **Skipped when** the same rule has `text-shadow`, `opacity`, a gradient, `filter`, `mix-blend-mode` or a background image, because the real contrast then differs from the declared pair.
@@ -321,6 +321,55 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 - **Fix:** remove `accesskey`, or provide a way to turn it off.
 - **Cannot see:** which letters the person's screen reader already uses.
 
+### RS-A11Y-035 Invalid ARIA role
+
+- **Trigger:** a `role` value that is not in the dated WAI-ARIA 1.2 list in `data/aria.json`.
+- **Why:** assistive technology cannot tell what the control is (4.1.2).
+- **Fix:** use a valid role, or a native HTML element.
+- **Cannot see:** a role supplied only at runtime. Template values such as `role={name}` are skipped.
+
+### RS-A11Y-036 Invalid ARIA attribute or value
+
+- **Trigger:** an `aria-*` name that is not in the dated list, or a value the attribute does not allow.
+- **Why:** assistive technology ignores a misspelled attribute or an illegal value (4.1.2).
+- **Fix:** use a WAI-ARIA attribute and a value from the spec.
+- **Cannot see:** a value supplied only at runtime. `aria-checked={x}` is skipped.
+
+### RS-A11Y-037 Focusable content inside aria-hidden
+
+- **Trigger:** a focusable element, or a focusable child, inside `aria-hidden="true"`.
+- **Why:** keyboard users can land on a control that a screen reader skips (4.1.2, 2.4.3).
+- **Fix:** remove `aria-hidden`, or take the control out of the tab order.
+- **Cannot see:** focus set only by script. Nested custom elements are not expanded.
+
+### RS-A11Y-038 Label points at a missing id
+
+- **Trigger:** a `label` whose `for` or `htmlFor` does not match an id in the same file.
+- **Why:** the label is not tied to a control (1.3.1, 3.3.2).
+- **Fix:** point the label at the control id, or wrap the control.
+- **Cannot see:** an id that lives in another file. A fragment without `html` is review-required. Template values are skipped.
+
+### RS-A11Y-039 Video has no captions track
+
+- **Trigger:** a `video` with no `<track kind="captions">`.
+- **Why:** people who cannot hear the audio miss the speech (1.2.2).
+- **Fix:** add a captions track, or mark a silent decorative video `muted`.
+- **Cannot see:** captions supplied only at runtime. A muted video is treated as decorative.
+
+### RS-A11Y-040 Page refreshes or redirects on a timer
+
+- **Trigger:** `<meta http-equiv="refresh">`.
+- **Why:** the page can change before the person finishes reading (2.2.1).
+- **Fix:** remove the refresh. Let the person choose when to leave.
+- **Cannot see:** a refresh started only by script.
+
+### RS-A11Y-041 List contains a child that is not a list item
+
+- **Trigger:** a `ul` or `ol` whose direct child is not `li`, `script` or `template`.
+- **Why:** a screen reader may not announce the list (1.3.1).
+- **Fix:** put every direct child in an `li`.
+- **Cannot see:** items inserted only by script. A template expression inside the list is review-required.
+
 ### RS-DQ-001 More than one h1
 
 - **Trigger:** two or more `h1` elements in one file.
@@ -341,6 +390,57 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 - **Why:** point sizes may not follow the person's text-size setting (1.4.4).
 - **Fix:** use `rem` or `px` on screen.
 - **Cannot see:** the difference between a screen rule and a print rule. Both are flagged.
+
+The next seven rules run only with the `design-quality` preset. Each finding is low and review-required.
+
+### RS-DQ-004 Transition animates every property
+
+- **Trigger:** `transition: all` or `transition-property: all`.
+- **Why:** every property moves, including layout, which can hide a state change.
+- **Fix:** name the properties that should move, such as opacity or transform.
+- **Cannot see:** a transition set only by script.
+
+### RS-DQ-005 Bounce or overshoot easing on UI motion
+
+- **Trigger:** a `cubic-bezier` whose y control point is below 0 or above 1.
+- **Why:** bounce motion can feel noisy and can bother people sensitive to movement.
+- **Fix:** keep the curve control points between 0 and 1.
+- **Cannot see:** a spring set only in script.
+
+### RS-DQ-006 Gradient clipped to text
+
+- **Trigger:** `background-clip: text` together with a gradient in the same file.
+- **Why:** gradient text often fails contrast on part of each letter.
+- **Fix:** use a solid text colour that meets contrast.
+- **Cannot see:** the rendered contrast of each letter.
+
+### RS-DQ-007 Card nested inside another card
+
+- **Trigger:** an element with class `card` inside another element with class `card`.
+- **Why:** nested cards add extra boxes and make the page look stacked.
+- **Fix:** keep one card surface. Use spacing or a heading for the inner group.
+- **Cannot see:** a card class named only at runtime.
+
+### RS-DQ-008 Letter spacing is very wide
+
+- **Trigger:** `letter-spacing` of `0.2em` or more, or `4px` or more.
+- **Why:** very wide tracking makes words harder to read.
+- **Fix:** keep letter spacing near the default.
+- **Cannot see:** tracking from a utility class in another file.
+
+### RS-DQ-009 Too many font families
+
+- **Trigger:** more than three named `font-family` values in one file. Generic families are ignored.
+- **Why:** many typefaces make the page look assembled from unrelated parts.
+- **Fix:** keep two or three families.
+- **Cannot see:** fonts loaded only by a webfont link.
+
+### RS-DQ-010 Hard-coded colour beside a design token
+
+- **Trigger:** the file defines a custom property and also sets a literal colour on a colour property.
+- **Why:** a literal colour next to tokens drifts when the theme changes.
+- **Fix:** replace the literal colour with the matching custom property.
+- **Cannot see:** a colour that only exists in an image.
 
 ### RS-PERF-003 Parser-blocking script in the head
 

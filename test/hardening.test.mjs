@@ -38,7 +38,9 @@ test('flags: --key=value works; unknown flags, missing and bad values exit 2', (
 
 test('gate: a missing path, a file, an empty folder and a partial scan do not pass', async () => {
   assert.equal(cli('ci', path.join(SCRATCH, 'nope')).status, 2);
-  assert.equal(cli('ci', path.join(BROKEN, 'index.html')).status, 2);
+  const one = cli('ci', path.join(BROKEN, 'index.html'));
+  assert.notEqual(one.status, 2, one.stderr);
+  assert.equal(cli('ci', path.join(BROKEN, 'index.html'), '--allow-partial').status === 2, false);
   assert.equal(cli('config', 'validate', path.join(SCRATCH, 'nope')).status, 2);
   const empty = await tmp('empty');
   assert.equal(cli('ci', empty).status, 5);

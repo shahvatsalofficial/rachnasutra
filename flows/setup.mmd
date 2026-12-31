@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: Setup and what to do when a step fails
+  accDescr: Check the setup, fix usage errors, install skills and run a first audit.
+  A["Run rachnasutra doctor"] --> B["Exit code 0: continue"]
+  A --> C["Exit code 2: read the message and fix the flag or config"]
+  B --> D["Run rachnasutra init to see a proposed setup"]
+  D --> E["Run rachnasutra skills install --dry-run"]
+  E --> F["Run rachnasutra audit for the first report"]
+  F --> G["Exit code 3 in browser mode: install Playwright"]

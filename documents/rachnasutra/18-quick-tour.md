@@ -31,7 +31,7 @@ Wrote:
   rachnasutra-reports/latest.md
   rachnasutra-reports/latest.html
   rachnasutra-reports/latest.json
-Scanned 2 file(s). 22 finding(s): 0 critical, 8 high, 8 medium, 5 low, 1 info.
+Scanned 2 file(s). 23 finding(s): 0 critical, 8 high, 8 medium, 5 low, 2 info.
   RS-aa4b8fdf [high/confirmed] RS-A11Y-001 index.html:11 - Image has no alt attribute
   RS-e0515f76 [high/confirmed] RS-A11Y-003 index.html:5 - Viewport meta disables or limits zoom
   RS-a2af78b0 [high/confirmed] RS-A11Y-004 index.html:13 - Button has no accessible name
@@ -43,11 +43,11 @@ This is not a WCAG conformance statement.
 
 > **Note:** Your source files are never changed. The only files written are the reports in `rachnasutra-reports/`, which is git-ignored. Use `--no-report` if you want the summary only.
 
-Read each finding line like this: `RS-aa4b8fdf` is the stable ID, `[high/confirmed]` is severity and status, `RS-A11Y-001` is the rule, `index.html:11` is the exact file and line.
+Read each finding line like this: `RS-aa4b8fdf` is the stable ID, `[high/confirmed]` is severity and status, `RS-A11Y-001` is the rule, `index.html:11` is the exact file and line. Markdown and HTML also show the column.
 
 ## Step 2. Open the HTML report
 
-Open `rachnasutra-reports/latest.html` in any browser. It is one self-contained file: no scripts, no network, works offline, has Auto, Light, Dark and Mix themes and severity filters, and is itself built to be accessible.
+Open `rachnasutra-reports/latest.html` in any browser. It is one self-contained file: no network, works offline, has Auto, Light, Dark and Mix themes and severity filters, and is itself built to be accessible. Search and copy use one inline script. Without script every finding is still listed.
 
 ![The HTML report: how to read it, summary tiles, and the Fix these first list with file and line](images/report-desktop.png "The top of a real report. Start with Fix these first.")
 
@@ -55,7 +55,7 @@ Open `rachnasutra-reports/latest.html` in any browser. It is one self-contained 
 
 The report is built in a fixed order, so once you have read one you can read them all:
 
-![Anatomy of the report: how to read this, summary tiles, fix these first, coverage, findings table, detail cards, limitations](diagrams/report-anatomy.svg "Seven parts, top to bottom. Part 4, Coverage, is the one most tools leave out.")
+![Anatomy of the report: summary tiles, fix these first, grouped findings, coverage, what was not checked, how to read, limitations](diagrams/report-anatomy.svg "Seven parts, top to bottom. Coverage is the one most tools leave out.")
 
 ### Why some findings say "confirmed" and some "review required"
 

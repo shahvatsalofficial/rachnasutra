@@ -41,7 +41,7 @@ The home page still had three links whose accessible name disappeared at a narro
 | Angular | Partial | `*ngIf` stays on the element. The element is still scanned |
 | Solid and Qwik | Partial | Scanned as JSX |
 
-The fixture check for Vue is one missing `alt` found and one bound `alt` left silent. That is one case, not a production corpus. No new ACT precision or recall was measured for these templates. The published ACT numbers stay the 0.2.0 table: precision 71%, recall 65% on the mapped rules. axe-core was ahead on that set (92% and 83%).
+The fixture check for Vue is one missing `alt` found and one bound `alt` left silent. That is one case, not a production corpus. No new ACT precision or recall was measured for these templates. The current ACT numbers are on [Validation and benchmarks](16-validation-and-benchmarks.md).
 
 ## The twenty new rules
 

@@ -1,4 +1,4 @@
-<section class="hero-band">
+<section class="hero-band" data-bleed>
 <div class="wrap hero">
 <div>
 <span class="eyebrow">Open source · Apache-2.0 · v{{version}}</span>
@@ -25,6 +25,10 @@
 <div class="stat"><b>4</b><span>report formats: HTML, Markdown, JSON, SARIF</span></div>
 <div class="stat"><b>0</b><span>API keys, accounts or telemetry</span></div>
 </div>
+
+<!-- gen:facts -->
+<dl class="facts"><div><dt>What</dt><dd>Offline UI/UX audit and accessibility audit for front-end code</dd></div><div><dt>Who</dt><dd>Front-end developers, designers who read reports, and teams that want a CI gate</dd></div><div><dt>Licence</dt><dd>Apache-2.0</dd></div><div><dt>Version</dt><dd>0.21.0</dd></div><div><dt>Offline</dt><dd>Yes. A static audit reads local files and makes no network call.</dd></div><div><dt>Last release</dt><dd>0.20.0 on 2026-12-14</dd></div></dl>
+<!-- /gen:facts -->
 
 <div class="section" id="why">
 <h2>Why people use it</h2>
@@ -64,8 +68,22 @@
 <div class="wrap">
 <div class="section" id="honest">
 <h2>Honest about its limits</h2>
-<p class="sub">Static analysis finds a portion of accessibility problems. It does not certify WCAG, ADA or any other conformance, and a clean report is not proof of an accessible site. On the W3C ACT test cases the rules reach 71% precision and 65% recall, and axe-core, which analyses a real browser DOM, is more accurate. We publish those numbers and the weaknesses behind them.</p>
-<figure class="shot"><a href="diagrams/chart-vs-axe.svg" class="zoom" aria-label="Enlarge: RachnaSutra and axe-core precision and recall"><img class="t-light" src="diagrams/chart-vs-axe.light.svg" alt="Bar chart comparing RachnaSutra and axe-core precision and recall on seven ACT rules" loading="lazy"><img class="t-dark" src="diagrams/chart-vs-axe.dark.svg" alt="Bar chart comparing RachnaSutra and axe-core precision and recall on seven ACT rules" loading="lazy"></a><figcaption>Real benchmark data, weaknesses included. <a href="16-validation-and-benchmarks.html">Read the full validation</a>.</figcaption><span class="hint">Tap to enlarge</span></figure>
+<p class="sub">Static analysis finds a portion of accessibility problems. It does not certify WCAG, ADA or any other conformance, and a clean report is not proof of an accessible site. We publish our benchmark numbers and the weaknesses behind them.</p>
+<!-- gen:bench -->
+<p class="sub">Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e9faa3c9. On the seen W3C ACT test cases the rules reach 73% precision and 73% recall. On held-out cases they reach 67% and 55%. axe-core reaches 94% / 89% on the shared cases, against 80% / 73% for RachnaSutra.</p>
+<!-- /gen:bench -->
+<figure class="shot"><a href="diagrams/chart-vs-axe.svg" class="zoom" aria-label="Enlarge: RachnaSutra and axe-core precision and recall"><img class="t-light" src="diagrams/chart-vs-axe.light.svg" alt="Bar chart comparing RachnaSutra and axe-core precision and recall on shared ACT rules" loading="lazy"><img class="t-dark" src="diagrams/chart-vs-axe.dark.svg" alt="Bar chart comparing RachnaSutra and axe-core precision and recall on shared ACT rules" loading="lazy"></a><figcaption>Real benchmark data, weaknesses included. <a href="16-validation-and-benchmarks.html">Read the full validation</a>.</figcaption><span class="hint">Tap to enlarge</span></figure>
+</div>
+
+<div class="section" id="answers">
+<h2>Answers in two taps</h2>
+<p class="sub">Does it work, how does it compare, how does it work, and can you trust it.</p>
+<div class="grid3">
+<a class="feature" href="16-validation-and-benchmarks.html"><h3>Benchmarks</h3><p>Measured precision and recall on pinned cases.</p></a>
+<a class="feature" href="30-comparison.html"><h3>Compare</h3><p>Where RachnaSutra and other tools each do better.</p></a>
+<a class="feature" href="03-architecture.html"><h3>Architecture</h3><p>What runs on your machine and what does not.</p></a>
+<a class="feature" href="14-faq-and-glossary.html"><h3>FAQ</h3><p>Plain answers, including what the tool does not check.</p></a>
+</div>
 </div>
 
 <div class="section" id="start">
@@ -85,6 +103,7 @@
 <a class="btn" href="18-quick-tour.html">Take the tour</a>
 <a class="btn ghost" href="05-user-guide.html">User guide</a>
 <a class="btn ghost" href="https://github.com/shahvatsalofficial/rachnasutra" rel="noopener">Star on GitHub</a>
+<a class="btn ghost" href="https://shahvatsal.com/open-source/rachnasutra" rel="noopener">RachnaSutra product page</a>
 </div>
 </div>
 </div>

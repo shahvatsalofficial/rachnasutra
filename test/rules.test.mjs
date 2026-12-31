@@ -4,8 +4,11 @@ import { mkdtemp, mkdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { runAudit } from '../dist/audit.js';
+import { OPT_IN_RULES } from '../dist/design-quality.js';
 import { RULE_CATALOG } from '../dist/rules.js';
 import { FALSE_POSITIVE_GUARDS, RULE_CASES } from '../fixtures/rule-cases.mjs';
+
+const auditConfig = (rule) => (OPT_IN_RULES.has(rule) ? { exclude: [], disableRules: [], extends: 'design-quality' } : undefined);
 
 async function project(files, binaries = {}) {
   const root = await mkdtemp(path.join(tmpdir(), 'rachnasutra-rule-'));
@@ -26,14 +29,14 @@ test('every catalogued rule has a failing and a passing case', () => {
 for (const c of RULE_CASES) {
   const label = `${c.rule}${c.name ? ` (${c.name})` : ''}`;
   test(`${label}: fires on the failing input with file:line evidence`, async () => {
-    const res = await runAudit(await project(c.bad, c.badBinary));
+    const res = await runAudit(await project(c.bad, c.badBinary), { config: auditConfig(c.rule) });
     const hits = res.findings.filter((f) => f.rule === c.rule);
     assert.ok(hits.length >= 1, `expected ${c.rule}, got ${[...new Set(res.findings.map((f) => f.rule))].join(',') || 'none'}`);
     assert.ok(hits[0].file && hits[0].evidence.length > 0);
     if (c.rule !== 'RS-PERF-002') assert.ok(hits[0].line >= 1);
   });
   test(`${label}: stays silent on the passing input`, async () => {
-    const res = await runAudit(await project(c.good, c.goodBinary));
+    const res = await runAudit(await project(c.good, c.goodBinary), { config: auditConfig(c.rule) });
     assert.deepEqual(res.findings.filter((f) => f.rule === c.rule).map((f) => `${f.file}:${f.line} ${f.title}`), []);
   });
 }

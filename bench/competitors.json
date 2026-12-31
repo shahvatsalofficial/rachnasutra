@@ -1,0 +1,15 @@
+{
+  "checked": "2026-12-30",
+  "local": {
+    "rachnasutra": { "name": "RachnaSutra", "source": "https://github.com/shahvatsalofficial/rachnasutra", "needsRunningPage": false, "needsNetwork": false },
+    "axe-core": { "name": "axe-core", "source": "https://github.com/dequelabs/axe-core", "fileTypes": ["rendered DOM"], "needsRunningPage": true, "needsNetwork": false, "outputFormats": ["json"] },
+    "lighthouse": { "name": "Lighthouse", "source": "https://github.com/GoogleChrome/lighthouse", "fileTypes": ["rendered page"], "needsRunningPage": true, "needsNetwork": false, "outputFormats": ["json", "html", "csv"] },
+    "pa11y": { "name": "Pa11y", "source": "https://github.com/pa11y/pa11y", "fileTypes": ["rendered page"], "needsRunningPage": true, "needsNetwork": false }
+  },
+  "listed": [
+    { "id": "accesslint", "name": "AccessLint", "kind": "hosted", "source": "https://www.accesslint.com", "summary": "Hosted accessibility review for pull requests." },
+    { "id": "wave", "name": "WAVE", "kind": "hosted", "source": "https://wave.webaim.org/", "summary": "Web accessibility evaluation of a live page." },
+    { "id": "deslint", "name": "Deslint", "kind": "design", "source": "https://github.com/jaydrao215/deslint", "summary": "Design-token and design-system linting." },
+    { "id": "rams", "name": "Rams", "kind": "hosted", "source": "https://www.rams.ai/github", "summary": "Hosted AI design review on pull requests." }
+  ]
+}

@@ -2,7 +2,9 @@ import { createContext, Script } from 'node:vm';
 import { composite, contrastRatio, parseColor, type Rgb } from './color.js';
 import { TW_COLOR } from './tw-color.js';
 import { excerpt } from './redact.js';
+import { DESIGN_QUALITY_RULES, designQualityHits } from './design-quality.js';
 import { EXTRA_RULES, extraHits } from './rules-pack.js';
+import { spanAt } from './syntax.js';
 import type { Category, Confidence, Evidence, Severity, SourceFile } from './types.js';
 
 export interface RawHit {
@@ -14,6 +16,9 @@ export interface RawHit {
   confidence: Confidence;
   file: string;
   line?: number;
+  column?: number;
+  endLine?: number;
+  endColumn?: number;
   evidence: Evidence[];
   criterion?: string;
   user_impact: string;
@@ -41,6 +46,9 @@ export interface Doc {
 
 export const MARKUP_EXT = new Set(['.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte', '.astro', '.ejs', '.hbs', '.handlebars', '.njk', '.liquid', '.twig', '.erb', '.cshtml', '.razor', '.php', '.mdx']);
 export const STYLE_EXT = new Set(['.css', '.scss', '.sass', '.styl', '.less', '.pcss', '.postcss']);
+export const CODE_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
+/** Extensions the CLI reads. The pre-commit hook file pattern uses this same list. */
+export const SUPPORTED_EXT = [...new Set([...MARKUP_EXT, ...STYLE_EXT, ...CODE_EXT])].sort();
 
 const MAX_HITS_PER_RULE_PER_FILE = 15;
 
@@ -102,6 +110,69 @@ const hasSpread = (attrs: string): boolean => /\{\s*\.\.\./.test(attrs);
 /** Element is removed from the accessibility tree or not rendered, so name rules do not apply. */
 const isHidden = (attrs: string): boolean =>
   /\baria-hidden\s*=\s*["']?true/i.test(attrs) || /(^|[\s"'])hidden(\s|=|$|\/)/i.test(attrs) || /display\s*:\s*none|visibility\s*:\s*hidden/i.test(attrs);
+const VOID_TAG = /^(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/i;
+/** Ranges covered by a hidden, aria-hidden or display:none ancestor, including the ancestor tag. */
+function hiddenRanges(text: string): [number, number][] {
+  const ranges: [number, number][] = [];
+  const stack: { name: string; hidden: boolean }[] = [];
+  let openAt = -1;
+  for (const m of text.matchAll(/<\/?([A-Za-z][\w:-]*)\b([^>]*)\/?>/g)) {
+    const close = m[0].startsWith('</');
+    const name = m[1];
+    if (close) {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].name.toLowerCase() !== name.toLowerCase()) continue;
+        const wasHidden = stack[i].hidden;
+        stack.length = i;
+        if (wasHidden && !stack.some((s) => s.hidden) && openAt >= 0) {
+          ranges.push([openAt, m.index + m[0].length]);
+          openAt = -1;
+        }
+        break;
+      }
+      continue;
+    }
+    const parentHidden = stack.some((s) => s.hidden);
+    const hidden = parentHidden || isHidden(m[2]);
+    if (hidden && openAt < 0) openAt = m.index;
+    if (VOID_TAG.test(name) || m[0].endsWith('/>')) {
+      if (hidden && !parentHidden) {
+        ranges.push([m.index, m.index + m[0].length]);
+        if (!stack.some((s) => s.hidden)) openAt = -1;
+      }
+      continue;
+    }
+    stack.push({ name, hidden });
+  }
+  if (openAt >= 0) ranges.push([openAt, text.length]);
+  return ranges;
+}
+const inHidden = (ranges: [number, number][], index: number): boolean => ranges.some(([a, b]) => index >= a && index < b);
+const focusBase = (part: string): string => part.replace(/:focus-visible|:focus-within|:focus\b/gi, '').replace(/\s+/g, ' ').trim().toLowerCase();
+const visibleFocus = (body: string): boolean => {
+  if (/box-shadow\s*:\s*(?!none\b)/i.test(body)) return true;
+  const outline = /(?:^|[;\s])outline\s*:\s*([^;]+)/i.exec(body);
+  if (outline && !/^(none|0)\b/i.test(outline[1].trim())) return true;
+  return /outline-width\s*:\s*(?!0\b)\d/i.test(body);
+};
+const printOnly = (query: string): boolean => {
+  const q = query.toLowerCase();
+  return /\bprint\b/.test(q) && !/\bnot\s+print\b/.test(q) && !/\bscreen\b|\ball\b/.test(q);
+};
+function printRanges(css: string): [number, number][] {
+  const out: [number, number][] = [];
+  for (const m of css.matchAll(/@media\b([^{]+)\{/gi)) {
+    if (!printOnly(m[1])) continue;
+    let depth = 1;
+    let i = m.index + m[0].length;
+    for (; i < css.length && depth; i++) {
+      if (css[i] === '{') depth++;
+      else if (css[i] === '}') depth--;
+    }
+    out.push([m.index, i]);
+  }
+  return out;
+}
 const nonEmptyAttr = (attrs: string, name: string): boolean => {
   const v = attrVal(attrs, name);
   return v !== undefined && v.trim() !== '';
@@ -159,6 +230,8 @@ export interface RuleCtx {
   fileTimeLimitMs?: number;
   /** Receives the files on which the rules were stopped. */
   timedOut?: Set<string>;
+  /** When false, skip rules that need the whole project, such as RS-RESP-003. */
+  projectWide?: boolean;
 }
 
 // the only use of vm: its timeout can stop a pattern that is already running. No file content is evaluated.
@@ -222,8 +295,8 @@ function mk(
   index: number,
   base: Omit<RawHit, 'file' | 'line' | 'evidence'>,
 ): RawHit {
-  const line = lineAt(doc.text, index);
-  return { ...base, file: doc.file.rel, line, evidence: [{ path: doc.file.rel, line, excerpt: lineExcerpt(lineText(doc.source ?? doc.text, line)) }] };
+  const span = spanAt(doc.text, index);
+  return { ...base, file: doc.file.rel, ...span, evidence: [{ path: doc.file.rel, ...span, excerpt: lineExcerpt(lineText(doc.source ?? doc.text, span.line)) }] };
 }
 
 /**
@@ -255,16 +328,39 @@ function resolveVars(value: string, vars: Map<string, string>, depth = 0): strin
   return next === value ? value : resolveVars(next, vars, depth + 1);
 }
 
+const PREPROC_SKIP = /^(?:media|import|charset|supports|keyframes|font-face|page|namespace|layer|container|use|forward|mixin|include|function|return|if|else|each|for|while)$/i;
+
+/** Simple SCSS `$name` and Less `@name` colours declared in one stylesheet. A name with two values stays unresolved. */
+function preprocVariables(text: string): Map<string, string> {
+  const seen = new Map<string, Set<string>>();
+  for (const m of text.matchAll(/(?:^|[;\s{])([$@][A-Za-z_][\w-]{0,99})\s*:\s*([^;{}]{1,200})/g)) {
+    const name = m[1];
+    if (name.startsWith('@') && PREPROC_SKIP.test(name.slice(1))) continue;
+    const value = m[2].replace(/!\s*default/i, '').trim();
+    if (!seen.has(name)) seen.set(name, new Set());
+    seen.get(name)?.add(value.toLowerCase());
+  }
+  return new Map([...seen].filter(([, values]) => values.size === 1).map(([name, values]) => [name, [...values][0]]));
+}
+
+/** Replace `$name` and `@name` with the value declared in the same file. */
+function resolvePreproc(value: string, vars: Map<string, string>, depth = 0): string {
+  if (depth > 5 || !/[$@]/.test(value)) return value;
+  const next = value.replace(/(?<![\w-])([$@][A-Za-z_][\w-]{0,99})\b/g, (all, name: string) => vars.get(name) ?? all);
+  return next === value ? value : resolvePreproc(next, vars, depth + 1);
+}
+
 /** The colour a declaration value paints. The background shorthand may put other words after it. */
-function colorValue(raw: string, vars: Map<string, string>): Rgb | null {
-  const v = resolveVars(raw.replace(/!\s*important/i, '').trim(), vars);
+function colorValue(raw: string, vars: Map<string, string>, preproc?: Map<string, string>): Rgb | null {
+  const resolved = preproc ? resolvePreproc(raw, preproc) : raw;
+  const v = resolveVars(resolved.replace(/!\s*important/i, '').trim(), vars);
   return parseColor(v) ?? parseColor(/^(?:#[0-9a-fA-F]+|[a-zA-Z-]+\([^()]{0,100}\)|[a-zA-Z]+)(?=\s|$)/.exec(v)?.[0] ?? '');
 }
 
 /** Text over background, or null when either cannot be measured. See-through text is blended first. */
-function textRatio(fg: string, bg: string, vars: Map<string, string>): number | null {
-  const f = colorValue(fg, vars);
-  const g = colorValue(bg, vars);
+function textRatio(fg: string, bg: string, vars: Map<string, string>, preproc?: Map<string, string>): number | null {
+  const f = colorValue(fg, vars, preproc);
+  const g = colorValue(bg, vars, preproc);
   // what shows through a see-through background is unknown
   if (!f || !g || g.a !== undefined) return null;
   return contrastRatio(composite(f, g), g);
@@ -281,16 +377,27 @@ const DISABLED_SELECTOR = /:disabled|\[disabled|\[aria-disabled\s*=\s*["']?true|
 const disabledSelector = (selector: string): boolean =>
   selector.split(',').every((part) => DISABLED_SELECTOR.test(part.replace(/:not\([^()]{0,100}\)/g, '')));
 
+/** One Tailwind colour utility, with an optional `dark:` prefix. Opacity modifiers stay unresolved. */
+function twUtility(cls: string, variant: '' | 'dark', prop: 'text' | 'bg'): string | undefined {
+  const prefix = variant ? `${variant}:` : '';
+  const hex = new RegExp(`(?:^|\\s)${prefix}${prop}-\\[(#[0-9a-fA-F]{3,6})\\]`).exec(cls);
+  if (hex) return hex[1];
+  const name = new RegExp(`(?:^|\\s)${prefix}${prop}-([a-z]+(?:-\\d{2,3})?)(?=\\s|$)`).exec(cls);
+  if (!name || name[1].includes('/')) return undefined;
+  return TW_COLOR[name[1]];
+}
+
 /** Tailwind arbitrary hex utilities and JSX style objects. Named palettes and the cascade are not resolved. */
 function reportUtilityContrast(d: Doc, t: string, vars: Map<string, string>, push: (h: RawHit) => void, unmeasured: (what: string) => void): void {
-  const judge = (index: number, fgRaw: string, bgRaw: string, where: string): void => {
+  const judge = (index: number, fgRaw: string, bgRaw: string, where: string, theme?: string): void => {
     if (isDisabled(tagAround(t, index))) return;
     const ratio = textRatio(fgRaw, bgRaw, vars);
     if (ratio === null) return unmeasured(`${d.file.rel}:${lineAt(t, index)}`);
     if (ratio >= 4.5) return;
+    const named = theme ? `${theme} theme: ` : '';
     push(mk(d, index, {
       rule: 'RS-A11Y-013', category: 'accessibility',
-      title: `Text contrast ${ratio.toFixed(2)}:1 is below 4.5:1 (${fgRaw} on ${bgRaw})`,
+      title: `Text contrast ${ratio.toFixed(2)}:1 is below 4.5:1 (${named}${fgRaw} on ${bgRaw})`,
       severity: ratio < 3 ? 'high' : 'medium', confidence: 'medium',
       criterion: 'WCAG 2.2: 1.4.3 Contrast (Minimum)',
       user_impact: 'Low-vision users and anyone in bright light may be unable to read this text.',
@@ -301,13 +408,17 @@ function reportUtilityContrast(d: Doc, t: string, vars: Map<string, string>, pus
   };
   for (const m of t.matchAll(/\b(?:class|className)\s*=\s*(?:"([^"]*)"|'([^']*)'|\{`([^`]*)`\})/g)) {
     const cls = m[1] ?? m[2] ?? m[3] ?? '';
-    const fgHex = /(?:^|\s)text-\[(#[0-9a-fA-F]{3,6})\]/.exec(cls);
-    const bgHex = /(?:^|\s)bg-\[(#[0-9a-fA-F]{3,6})\]/.exec(cls);
-    const fgName = /(?:^|\s)text-([a-z]+(?:-\d{2,3})?)(?=\s|$)/.exec(cls);
-    const bgName = /(?:^|\s)bg-([a-z]+(?:-\d{2,3})?)(?=\s|$)/.exec(cls);
-    const fg = fgHex?.[1] ?? (fgName && !fgName[1].includes('/') ? TW_COLOR[fgName[1]] : undefined);
-    const bg = bgHex?.[1] ?? (bgName && !bgName[1].includes('/') ? TW_COLOR[bgName[1]] : undefined);
-    if (fg && bg) judge(m.index, fg, bg, 'Tailwind utilities on one class string. Opacity modifiers, CSS variables and the cascade are not resolved.');
+    const lightFg = twUtility(cls, '', 'text');
+    const lightBg = twUtility(cls, '', 'bg');
+    const hasDark = /(?:^|\s)dark:(?:text|bg)-/.test(cls);
+    const darkFg = twUtility(cls, 'dark', 'text') ?? lightFg;
+    const darkBg = twUtility(cls, 'dark', 'bg') ?? lightBg;
+    const where = 'Tailwind utilities on one class string. Opacity modifiers, CSS variables and the cascade are not resolved.';
+    if (lightFg && lightBg) judge(m.index, lightFg, lightBg, where, hasDark ? 'light' : undefined);
+    if (hasDark && darkFg && darkBg) judge(m.index, darkFg, darkBg, where, 'dark');
+    else if (hasDark && (lightFg || lightBg || twUtility(cls, 'dark', 'text') || twUtility(cls, 'dark', 'bg'))) {
+      unmeasured(`${d.file.rel}:${lineAt(t, m.index)}`);
+    }
   }
   for (const m of t.matchAll(/\b(?:style|css)=\{\{([\s\S]{0,2000}?)\}\}|\b(?:styled(?:\.\w+|\([^()]{0,500}\))|css)\(\{([^{}]*)\}\)/g)) {
     const body = m[1] ?? m[2];
@@ -369,12 +480,13 @@ export function runRules(ctx: RuleCtx): RawHit[] {
   // ---- markup rules ----
   for (const d of markup) guard(d.file.rel, () => {
     const t = d.text;
+    const hidden = hiddenRanges(t);
 
     for (const m of t.matchAll(tagRe('img'))) {
       if (hasSpread(m[2])) continue;
       const decorative = /\brole\s*=\s*["'](presentation|none)["']/i.test(m[2]);
       const named = nonEmptyAttr(m[2], 'aria-label') || nonEmptyAttr(m[2], 'aria-labelledby') || nonEmptyAttr(m[2], 'title');
-      if (!hasAttr(m[2], 'alt') && !isHidden(m[2]) && !decorative && !named) {
+      if (!hasAttr(m[2], 'alt') && !isHidden(m[2]) && !inHidden(hidden, m.index) && !decorative && !named) {
         push(mk(d, m.index, {
           rule: 'RS-A11Y-001', category: 'accessibility', title: 'Image has no alt attribute', severity: 'high', confidence: 'high',
           criterion: 'WCAG 2.2: 1.1.1 Non-text Content',
@@ -396,7 +508,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
     }
 
     for (const m of t.matchAll(tagRe('div|span|svg|i|figure'))) {
-      if (!/\brole\s*=\s*["']img["']/i.test(m[2]) || hasSpread(m[2]) || isHidden(m[2])) continue;
+      if (!/\brole\s*=\s*["']img["']/i.test(m[2]) || hasSpread(m[2]) || isHidden(m[2]) || inHidden(hidden, m.index)) continue;
       const named = nonEmptyAttr(m[2], 'aria-label') || nonEmptyAttr(m[2], 'aria-labelledby') || nonEmptyAttr(m[2], 'title') || nonEmptyAttr(m[2], 'alt');
       const after = t.slice(m.index, m.index + 600);
       const close = after.search(new RegExp(`</${m[1]}>`, 'i'));
@@ -434,7 +546,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
     }
 
     for (const m of t.matchAll(tagRe('iframe'))) {
-      if (hasSpread(m[2]) || isHidden(m[2])) continue;
+      if (hasSpread(m[2]) || isHidden(m[2]) || inHidden(hidden, m.index)) continue;
       if (!nonEmptyAttr(m[2], 'title') && !nonEmptyAttr(m[2], 'aria-label') && !nonEmptyAttr(m[2], 'aria-labelledby')) {
         push(mk(d, m.index, {
           rule: 'RS-A11Y-017', category: 'accessibility', title: 'Frame has no title', severity: 'high', confidence: 'high',
@@ -589,7 +701,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
 
     const labelledIds = new Set([...t.matchAll(/<label\b[^>]{0,2000}\b(?:for|htmlFor)\s*=\s*["']([^"']+)["']/gi)].map((x) => x[1]));
     for (const m of t.matchAll(/<button\b([^>]{0,2000})>([\s\S]{0,2000}?)<\/button>/gi)) {
-      if (labelledIds.has(attrVal(m[1], 'id') ?? '\u0000') || hasSpread(m[1]) || isHidden(m[1]) || nonEmptyAttr(m[1], 'aria-label') || nonEmptyAttr(m[1], 'aria-labelledby') || nonEmptyAttr(m[1], 'title')) continue;
+      if (labelledIds.has(attrVal(m[1], 'id') ?? '\u0000') || hasSpread(m[1]) || isHidden(m[1]) || inHidden(hidden, m.index) || nonEmptyAttr(m[1], 'aria-label') || nonEmptyAttr(m[1], 'aria-labelledby') || nonEmptyAttr(m[1], 'title')) continue;
       const cn = contentName(m[2]);
       if (cn === 'named' || cn === 'unknown') continue;
       push(mk(d, m.index, {
@@ -602,7 +714,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       }));
     }
     for (const m of t.matchAll(/<a\b([^>]{0,2000})>([\s\S]{0,2000}?)<\/a>/gi)) {
-      if (!hasAttr(m[1], 'href') || hasSpread(m[1]) || isHidden(m[1]) || nonEmptyAttr(m[1], 'aria-label') || nonEmptyAttr(m[1], 'aria-labelledby') || nonEmptyAttr(m[1], 'title')) continue;
+      if (!hasAttr(m[1], 'href') || hasSpread(m[1]) || isHidden(m[1]) || inHidden(hidden, m.index) || nonEmptyAttr(m[1], 'aria-label') || nonEmptyAttr(m[1], 'aria-labelledby') || nonEmptyAttr(m[1], 'title')) continue;
       const cn = contentName(m[2]);
       if (cn === 'named' || cn === 'unknown') continue;
       push(mk(d, m.index, {
@@ -636,7 +748,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       const a = m[2];
       const type = (attrVal(a, 'type') ?? 'text').toLowerCase();
       if (m[1].toLowerCase() === 'input' && ['hidden', 'submit', 'button', 'reset', 'image'].includes(type)) continue;
-      if (hasSpread(a) || isHidden(a) || nonEmptyAttr(a, 'aria-label') || nonEmptyAttr(a, 'aria-labelledby') || nonEmptyAttr(a, 'title')) continue;
+      if (hasSpread(a) || isHidden(a) || inHidden(hidden, m.index) || nonEmptyAttr(a, 'aria-label') || nonEmptyAttr(a, 'aria-labelledby') || nonEmptyAttr(a, 'title')) continue;
       const id = attrVal(a, 'id');
       // an id built by a template literal holds braces, which attrVal cannot read
       const key = id ?? /\bid\s*=\s*\{(`[^`]*`)\}/.exec(a)?.[1];
@@ -667,7 +779,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
 
     for (const m of t.matchAll(tagRe('div|span|li|p|td|section'))) {
       const a = m[2];
-      if (/\bonclick\s*=|\bonClick\s*=/.test(a) && !hasAttr(a, 'role') && !hasAttr(a, 'tabindex') && !hasAttr(a, 'tabIndex')) {
+      if (/\bonclick\s*=|\bonClick\s*=|@click(?:\.[\w-]+)*\s*=|\bv-on:click(?:\.[\w-]+)*\s*=|\(click\)\s*=/.test(a) && !hasAttr(a, 'role') && !hasAttr(a, 'tabindex') && !hasAttr(a, 'tabIndex')) {
         push(mk(d, m.index, {
           rule: 'RS-A11Y-007', category: 'accessibility', title: `Click handler on non-interactive <${m[1]}> without role or tabindex`, severity: 'high', confidence: 'high',
           criterion: 'WCAG 2.2: 2.1.1 Keyboard, 4.1.2 Name, Role, Value',
@@ -719,6 +831,16 @@ export function runRules(ctx: RuleCtx): RawHit[] {
   // ---- style rules ----
   const reducedMotion = styleBlocks.some((b) => /prefers-reduced-motion/.test(b.text));
   const hasFocusStyle = styleBlocks.some((b) => /:focus-visible/.test(b.text));
+  const focusReplacement = new Set<string>();
+  for (const b of styleBlocks) {
+    for (const m of b.text.replace(/#\{[^{}]*\}/g, (x) => 'X'.repeat(x.length)).matchAll(/(?<![^{}])([^{}]+)\{([^{}]*)\}/g)) {
+      const selector = cleanSelector(m[1]);
+      if (!visibleFocus(m[2])) continue;
+      for (const part of selector.split(',')) {
+        if (/:focus-visible|:focus\b/.test(part)) focusReplacement.add(focusBase(part));
+      }
+    }
+  }
   let firstMotion: { doc: Doc; index: number } | undefined;
   let firstHover: { doc: Doc; index: number } | undefined;
   let anyFocus = false;
@@ -737,6 +859,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
 
     if (/@media|@container|clamp\(|auto-fit|auto-fill|flex-wrap/.test(b.text)) anyResponsive = true;
     if (/:focus/.test(b.text)) anyFocus = true;
+    const printed = printRanges(b.text);
     if (!firstHover) {
       const m = /:hover/.exec(b.text);
       if (m) firstHover = { doc: b.doc, index: abs(m.index) };
@@ -750,6 +873,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       const k = m[0].toLowerCase();
       colors.set(k, (colors.get(k) ?? 0) + 1);
     }
+    const preproc = preprocVariables(b.text);
 
     // SCSS interpolation (#{...}) contains braces; blank it out with same-length filler so offsets stay valid
     for (const m of b.text.replace(/#\{[^{}]*\}/g, (x) => 'X'.repeat(x.length)).matchAll(/(?<![^{}])([^{}]+)\{([^{}]*)\}/g)) {
@@ -762,7 +886,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       const fg = /(?:^|[;\s])color\s*:\s*([^;]{1,200})/.exec(body);
       const bg = /(?:^|[;\s])background(?:-color)?\s*:\s*([^;]{1,200})/.exec(body);
       if (fg && bg && !disabledSelector(selector)) {
-        const ratio = /text-shadow|opacity|gradient|filter|mix-blend|background-image/i.test(body) ? null : textRatio(fg[1], bg[1], vars);
+        const ratio = /text-shadow|opacity|gradient|filter|mix-blend|background-image/i.test(body) ? null : textRatio(fg[1], bg[1], vars, preproc);
         if (ratio === null) unmeasured(`${b.doc.file.rel}: ${selector.slice(0, 40)}`);
         else {
           const shown = (v: string): string => v.replace(/!\s*important/i, '').trim();
@@ -772,15 +896,17 @@ export function runRules(ctx: RuleCtx): RawHit[] {
           const large = size >= 24 || (bold && size >= 18.66);
           const need = large ? 3 : 4.5;
           if (ratio < need) {
+            const theme = /[$@][A-Za-z_]/.test(`${fg[1]} ${bg[1]}`) ? (b.doc.file.ext === '.less' ? 'less' : 'scss') : '';
+            const named = theme ? `${theme} theme: ` : '';
             hit(bodyAt + body.search(/color\s*:/), {
               rule: 'RS-A11Y-013', category: 'accessibility',
-              title: `Text contrast ${ratio.toFixed(2)}:1 is below ${need}:1 (${shown(fg[1])} on ${shown(bg[1])})`,
-              severity: ratio < 3 ? 'high' : 'medium', confidence: 'high',
+              title: `Text contrast ${ratio.toFixed(2)}:1 is below ${need}:1 (${named}${shown(fg[1])} on ${shown(bg[1])})`,
+              severity: ratio < 3 ? 'high' : 'medium', confidence: inHidden(printed, bodyAt) ? 'medium' : 'high',
               criterion: 'WCAG 2.2: 1.4.3 Contrast (Minimum)',
               user_impact: 'Low-vision users and anyone in bright light may be unable to read this text.',
               recommended_fix: `Darken the text or lighten the background until the ratio is at least ${need}:1.`,
               verification: 'Re-run the audit; spot-check the rendered colour pair with a contrast tool.',
-              limitations: 'Measured from the declarations in one rule, with custom properties that have a single value on :root. Cascade, opacity, gradients and images are not resolved.',
+              limitations: inHidden(printed, bodyAt) ? 'This pair is inside @media print, so screen contrast is not confirmed.' : 'Measured from the declarations in one rule, with custom properties that have a single value on :root. Cascade, opacity, gradients and images are not resolved.',
             });
           }
         }
@@ -789,7 +915,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       const borderPaint = /(?:^|[;\s])border-color\s*:\s*(#[0-9a-fA-F]{3,6}\b|white|black|red|gray|grey|silver)\b|border\s*:\s*[^;{}]{0,200}?\s(#[0-9a-fA-F]{3,6}\b|white|black|red|gray|grey|silver)\b/.exec(body);
       if (bg && borderPaint && !disabledSelector(selector) && /button|input|select|textarea|(^|[\s.#])a($|[\s:.,])|btn/i.test(selector) && !/text-shadow|opacity|gradient|filter|mix-blend/i.test(body)) {
         const edge = parseColor(borderPaint[1] ?? borderPaint[2]);
-        const fill = colorValue(bg[1], vars);
+        const fill = colorValue(bg[1], vars, preproc);
         if (edge && fill && fill.a === undefined) {
           const ratio = contrastRatio(composite(edge, fill), fill);
           if (ratio < 3) {
@@ -810,7 +936,8 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       // focus outline removal
       if (/outline\s*:\s*(none|0)\b|outline-width\s*:\s*0/.test(body) && !/:focus-visible/.test(selector) && !/:not\(:focus/.test(selector)
         && (/:focus/.test(selector) || !/:active|:hover|:disabled|::|:before|:after/.test(selector))) {
-        const replaced = /box-shadow\s*:\s*(?!none)/.test(body) || /border(-color)?\s*:/.test(body) && /:focus/.test(selector);
+        const replaced = /box-shadow\s*:\s*(?!none)/.test(body) || /border(-color)?\s*:/.test(body) && /:focus/.test(selector)
+          || selector.split(',').every((part) => focusReplacement.has(focusBase(part)));
         if (!replaced) {
           hit(bodyAt + body.search(/outline/), {
             rule: 'RS-A11Y-010', category: 'accessibility', title: `Focus indicator removed (${selector.slice(0, 50)})`,
@@ -870,7 +997,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
   });
 
   const styleDocs = styleBlocks.length > 0;
-  if (styleDocs && firstMotion && !reducedMotion) {
+  if (ctx.projectWide !== false && styleDocs && firstMotion && !reducedMotion) {
     push(mk(firstMotion.doc, firstMotion.index, {
       rule: 'RS-MOT-001', category: 'motion', title: 'Animations or transitions exist but no prefers-reduced-motion handling', severity: 'medium', confidence: 'high',
       criterion: 'WCAG 2.2: 2.3.3 Animation from Interactions (AAA, best practice)',
@@ -880,7 +1007,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       limitations: 'Motion may be handled in JavaScript; only CSS was scanned.',
     }));
   }
-  if (firstHover && !anyFocus) {
+  if (ctx.projectWide !== false && firstHover && !anyFocus) {
     push(mk(firstHover.doc, firstHover.index, {
       rule: 'RS-A11Y-011', category: 'accessibility', title: ':hover styles exist but no :focus or :focus-visible styles', severity: 'medium', confidence: 'medium',
       criterion: 'WCAG 2.2: 2.4.7 Focus Visible',
@@ -890,7 +1017,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       limitations: 'Default browser focus rings may still apply.',
     }));
   }
-  if (anyStyle && !anyResponsive && markup.length) {
+  if (ctx.projectWide !== false && anyStyle && !anyResponsive && markup.length) {
     const d = styleBlocks[0].doc;
     push(mk(d, 0, {
       rule: 'RS-RESP-003', category: 'responsive', title: 'No responsive CSS found (media/container queries, clamp, grid auto-fit, flex-wrap)', severity: 'medium', confidence: 'medium',
@@ -900,7 +1027,7 @@ export function runRules(ctx: RuleCtx): RawHit[] {
       limitations: 'CSS frameworks (Tailwind, Bootstrap) supply responsive rules not visible in source CSS.',
     }));
   }
-  if (anyStyle && cssVars === 0 && colors.size >= 12) {
+  if (ctx.projectWide !== false && anyStyle && cssVars === 0 && colors.size >= 12) {
     const d = styleBlocks[0].doc;
     push(mk(d, 0, {
       rule: 'RS-TOK-001', category: 'design-system', title: `${colors.size} distinct hard-coded colours and no CSS custom properties`, severity: 'low', confidence: 'medium',
@@ -943,6 +1070,9 @@ export function runRules(ctx: RuleCtx): RawHit[] {
   });
 
   for (const h of extraHits(ctx.docs.map((d) => ({ text: d.text, rel: d.file.rel, kind: d.kind })))) push(h);
+  for (const d of ctx.docs) guard(d.file.rel, () => {
+    for (const h of designQualityHits([{ text: d.text, rel: d.file.rel, kind: d.kind }])) push(h);
+  });
 
   // oversized images
   for (const a of ctx.assets) {
@@ -1001,4 +1131,5 @@ export const RULE_CATALOG: RuleDoc[] = [
   { id: 'RS-I18N-003', title: 'Fixed pixel width near long text', category: 'responsive', severity: 'low', criterion: 'WCAG 1.4.4' },
   { id: 'RS-I18N-004', title: 'Image alt is a sentence', category: 'content', severity: 'low', criterion: 'WCAG 1.1.1' },
   ...EXTRA_RULES,
+  ...DESIGN_QUALITY_RULES,
 ];

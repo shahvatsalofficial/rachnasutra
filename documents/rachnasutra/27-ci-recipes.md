@@ -21,7 +21,7 @@ For GitHub, GitLab, Azure Pipelines, Jenkins, Bitbucket, CircleCI and reviewdog.
 ## Rules that hold for every format
 
 - The gate is the same: `--fail-on` decides the exit code, whatever the format. A scan that stopped early, could not read a file or found nothing does not pass.
-- `junit`, `gitlab`, `checkstyle`, `rdjson`, `csv`, `summary` and `pr-comment` hold no time stamp and no source code. The same code gives the same file.
+- `junit`, `gitlab`, `checkstyle`, `rdjson`, `csv`, `summary` and `pr-comment` hold no time stamp and no source code. The same code gives the same file. Checkstyle and rdjson include the 1-based column. rdjson `end.column` is exclusive, as SARIF defines it.
 - Silenced findings are left out. With a baseline, `junit` marks accepted findings as skipped, `csv` has a `baseline` column and `summary` counts them apart. `gitlab`, `checkstyle` and `rdjson` list them, because those tools compare runs themselves.
 - Only `junit` and `summary` can say in the file that a scan was partial. For the others, trust the exit code.
 - The tool makes no network call. `npx` needs the network once to fetch the package.
@@ -122,3 +122,7 @@ npx --yes rachnasutra export --format summary .
 ```
 
 It shows the counts and the first five open findings. File names come from the repository, so read it before you paste it.
+
+## pre-commit
+
+Add the README recipe to `.pre-commit-config.yaml`. The hook id is `rachnasutra`. It runs on the same file types the CLI reads and passes those file names to `rachnasutra ci --fail-on high --allow-partial`. A high finding fails the commit. `npm run check:precommit` checks that the hook patterns equal the CLI extension list and runs `pre-commit try-repo` on a planted-bad file and a clean file.

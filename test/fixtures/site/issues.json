@@ -1,0 +1,62 @@
+[
+  {
+    "number": 94,
+    "url": "https://github.com/shahvatsalofficial/rachnasutra/issues/94",
+    "title": "Known gap: Static analysis does not render pages, run scripts or measure Core Web Vitals",
+    "state": "OPEN"
+  },
+  {
+    "number": 95,
+    "url": "https://github.com/shahvatsalofficial/rachnasutra/issues/95",
+    "title": "Known gap: Findings are not a WCAG conformance statement",
+    "state": "OPEN"
+  },
+  {
+    "number": 96,
+    "url": "https://github.com/shahvatsalofficial/rachnasutra/issues/96",
+    "title": "Known gap: There is no numeric quality score",
+    "state": "OPEN"
+  },
+  {
+    "number": 97,
+    "url": "https://github.com/shahvatsalofficial/rachnasutra/issues/97",
+    "title": "Known gap: CSS frameworks, CSS-in-JS and runtime-injected markup are only partly visible",
+    "state": "OPEN"
+  },
+  {
+    "number": 98,
+    "url": "https://github.com/shahvatsalofficial/rachnasutra/issues/98",
+    "title": "Known gap: Contrast is measured only for literal colour pairs",
+    "state": "OPEN"
+  },
+  {
+    "number": 99,
+    "url": "https://github.com/shahvatsalofficial/rachnasutra/issues/99",
+    "title": "Known gap: Host adapters have not been smoke tested in live AI hosts",
+    "state": "OPEN"
+  },
+  {
+    "number": 100,
+    "url": "https://github.com/shahvatsalofficial/rachnasutra/issues/100",
+    "title": "Known gap: Angular, Solid and Qwik templates use the general scan",
+    "state": "OPEN"
+  },
+  {
+    "number": 101,
+    "url": "https://github.com/shahvatsalofficial/rachnasutra/issues/101",
+    "title": "Known gap: Browser mode needs a separate Playwright install",
+    "state": "OPEN"
+  },
+  {
+    "number": 102,
+    "url": "https://github.com/shahvatsalofficial/rachnasutra/issues/102",
+    "title": "Known gap: The MCP handler answers only after stdin closes",
+    "state": "OPEN"
+  },
+  {
+    "number": 103,
+    "url": "https://github.com/shahvatsalofficial/rachnasutra/issues/103",
+    "title": "Known gap: macOS is not tested in CI",
+    "state": "OPEN"
+  }
+]

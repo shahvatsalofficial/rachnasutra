@@ -27,8 +27,8 @@ Defined in `src/types.ts`.
 | `severity` | enum | critical, high, medium, low, info |
 | `confidence` | enum | high, medium, low |
 | `status` | enum | `confirmed` when confidence is high, otherwise `review-required` |
-| `file`, `line` | string, number | Location, relative to the audited root |
-| `evidence` | array | `{ path, line, excerpt }`, with excerpt redacted and truncated to 160 characters |
+| `file`, `line`, `column`, `endLine`, `endColumn` | string, number | Location, relative to the audited root. Columns are 1-based. `endColumn` is exclusive, as SARIF defines it. Fingerprints do not use the column. |
+| `evidence` | array | `{ path, line, column, endLine, endColumn, excerpt }`, with excerpt redacted and truncated to 160 characters |
 | `criterion` | string | WCAG success criterion when applicable |
 | `user_impact`, `recommended_fix`, `verification`, `limitations` | string | Required narrative fields |
 | `fingerprint` | string | First 12 hex characters of SHA-256 over `rule|file|excerpt` |
@@ -46,12 +46,13 @@ Defined in `src/types.ts`.
 - Always ignores: `node_modules`, `.git`, `.venv`, `venv`, `__pycache__`, `.next`, `.nuxt`, `.svelte-kit`, `.idea`, `.vscode`, `.rachnasutra`, `rachnasutra-reports`, `graphify-out`.
 - Ignores `dist`, `build`, `out`, `target`, `vendor`, `coverage` and `reports` only at the scan root or beside a project file (`package.json`, `pom.xml`, `Cargo.toml`, `composer.json`, `go.mod`, `build.gradle`). Elsewhere, such as `src/reports`, they are source folders.
 - Markup files: `.html`, `.htm`, `.jsx`, `.tsx`, `.vue`, `.svelte`, `.astro`, `.ejs`, `.hbs`, `.handlebars`, `.njk`, `.liquid`, `.twig`, `.erb`, `.cshtml`, `.razor`, `.php`, `.mdx`, and `.js`, `.mjs` or `.cjs` files that contain JSX. Style files: `.css`, `.scss`, `.sass`, `.styl`, `.less`, `.pcss`, `.postcss`. JSX in plain JavaScript is detected by a heuristic; list a misread file in `.rachnasutraignore`. Indented Sass and Stylus are converted line by line; multi-line selectors and mixins are read loosely.
-- A folder name listed in the root `.gitignore` marks an output folder as generated wherever it sits. `.rachnasutraignore` lists further path prefixes. Reports list the folders that were skipped.
+- Root and nested `.gitignore` files are read without calling git. Negation (`!keep.html`) and nested ignore files apply. JSON `skipped.gitignore` counts files those rules skipped. `--no-gitignore` restores the old skip list. A folder name listed in the root `.gitignore` still marks an output folder as generated wherever it sits. `.rachnasutraignore` lists further path prefixes. Reports list the folders that were skipped.
 - The configuration schema is `schemas/config.schema.json`.
 - Symlinks are counted and skipped.
 - User `exclude` entries match a path or a path prefix.
 - Image files (png, jpg, gif, webp, avif, svg) are measured for size; raster images are not read as text.
 - Defaults: 5,000 files, 512 KB per file, 15 s. The report records `truncated` when a limit stops the walk.
+- `audit` accepts a folder, one or more files, `--stdin-filename`, `--changed [base]` and `--staged`. File, stdin, changed and staged scans are partial: `truncated` is true, project-wide rules such as RS-RESP-003 stay off, and a gate needs `--allow-partial`. `--changed` and `--staged` use local git only.
 - `safeJoin(root, rel)` resolves a path and throws if it escapes the root.
 
 ## Rule engine (`src/rules.ts`)
@@ -102,7 +103,7 @@ Patterns mask AWS access keys, GitHub tokens (`ghp_`, `gho_`, ...), fine-grained
 |---|---|
 | JSON | Whole result plus summary |
 | Markdown | Table cells escape `|`, backticks and newlines |
-| HTML | Self-contained; all dynamic values pass through `escHtml`; no scripts; Auto, Light, Dark and Mix themes; severity and status filters (CSS `:has`); code context with two lines either side; print styles; semantic tables with captions and scoped headers |
+| HTML | Self-contained; all dynamic values pass through `escHtml`; one inline script for search and copy; Auto, Light, Dark and Mix themes; severity and status filters (CSS `:has`); findings grouped by file; code context with two lines either side; print styles; semantic tables with captions and scoped headers |
 | SARIF | Version 2.1.0; rules from the catalogue; severity mapped to `error`, `warning`, `note`; `partialFingerprints.rachnasutra` carries the fingerprint |
 
 ## Adapters (`src/adapters.ts`)
@@ -133,6 +134,7 @@ Patterns mask AWS access keys, GitHub tokens (`ghp_`, `gho_`, ...), fine-grained
   "exclude": ["vendor", "public/legacy"],
   "disableRules": ["RS-TOK-001"],
   "failOn": "high",
+  "extends": "design-quality",
   "maxFiles": 5000,
   "maxFileBytes": 524288,
   "maxTotalBytes": 104857600,

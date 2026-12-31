@@ -1,11 +1,11 @@
 name: CodeQL
 
+# Pull requests and pushes to main run CodeQL inside ci.yml. This is the weekly run.
+
 on:
-  push:
-    branches: [main]
-  pull_request:
   schedule:
     - cron: "41 3 * * 2"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -21,7 +21,7 @@ jobs:
       matrix:
         language: [javascript-typescript, actions]
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     permissions:
       contents: read
       security-events: write

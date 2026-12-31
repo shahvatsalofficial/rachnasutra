@@ -24,3 +24,13 @@ body:
       description: Name the WCAG criterion if you know it.
     validations:
       required: true
+  - type: markdown
+    attributes:
+      value: |
+        Delivery rules for any change that follows:
+        - No macOS runners in CI.
+        - CODEOWNERS lists @vatsalshah-ai.
+        - The main ruleset asks for 0 approvals and no code owner review.
+        - No pull request job waits for a manual approval.
+        - No blocking Lighthouse, live-URL or online vulnerability check on pull requests.
+        - Every job has timeout-minutes of 10 or less.

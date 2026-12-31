@@ -1,0 +1,974 @@
+{
+  "version": "0.21.0",
+  "date": "2026-12-30",
+  "commit": "073277829b26eaef6e57ec30bdba6e39a6210033",
+  "cases": {
+    "sha256": "1677357c85f7a3c61b0fda0f49a81deb93c3cc2dc3e1ba79b6020fc878c5b62c",
+    "count": 120,
+    "rules": [
+      "23a2a8",
+      "b5c3f8",
+      "2779a5",
+      "97a4e1",
+      "c487ae",
+      "e086e5",
+      "cae760",
+      "59796f"
+    ]
+  },
+  "method": "axe-core in jsdom; Lighthouse snapshot mode and Pa11y (htmlcs, WCAG2AA) in headless Chromium on 127.0.0.1. Each tool is limited to the rules that match the ACT rule. Install size is the package plus its runtime dependencies on disk.",
+  "tools": [
+    {
+      "id": "rachnasutra",
+      "name": "RachnaSutra",
+      "kind": "local",
+      "version": "0.21.0",
+      "source": "https://github.com/shahvatsalofficial/rachnasutra",
+      "metrics": {
+        "precision": {
+          "value": 0.761,
+          "source": "bench/compare.mjs",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "recall": {
+          "value": 0.795,
+          "source": "bench/compare.mjs",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "fileTypes": {
+          "value": [
+            ".html",
+            ".htm",
+            ".jsx",
+            ".tsx",
+            ".vue",
+            ".svelte",
+            ".astro",
+            ".ejs",
+            ".hbs",
+            ".handlebars",
+            ".njk",
+            ".liquid",
+            ".twig",
+            ".erb",
+            ".cshtml",
+            ".razor",
+            ".php",
+            ".mdx",
+            ".css",
+            ".scss",
+            ".sass",
+            ".styl",
+            ".less",
+            ".pcss",
+            ".postcss"
+          ],
+          "source": "src/rules.ts",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "needsRunningPage": {
+          "value": false,
+          "source": "https://github.com/shahvatsalofficial/rachnasutra",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "needsNetwork": {
+          "value": false,
+          "source": "https://github.com/shahvatsalofficial/rachnasutra",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "runtimeDependencies": {
+          "value": 0,
+          "source": "package.json",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "installBytes": {
+          "value": 1578306,
+          "source": "npm pack",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "outputFormats": {
+          "value": [
+            "json",
+            "md",
+            "sarif",
+            "html",
+            "junit",
+            "gitlab",
+            "checkstyle",
+            "rdjson",
+            "csv",
+            "summary",
+            "pr-comment"
+          ],
+          "source": "src/cli.ts",
+          "date": "2026-12-30",
+          "measured": true
+        }
+      },
+      "scores": {
+        "rows": [
+          {
+            "act": "23a2a8",
+            "name": "Image has non-empty accessible name",
+            "ours": "RS-A11Y-001",
+            "TP": 3,
+            "FP": 2,
+            "FN": 2,
+            "TN": 11,
+            "cases": 18,
+            "precision": 0.6,
+            "recall": 0.6
+          },
+          {
+            "act": "b5c3f8",
+            "name": "HTML page has lang attribute",
+            "ours": "RS-A11Y-002",
+            "TP": 4,
+            "FP": 0,
+            "FN": 0,
+            "TN": 3,
+            "cases": 7,
+            "precision": 1,
+            "recall": 1
+          },
+          {
+            "act": "2779a5",
+            "name": "HTML page has non-empty title",
+            "ours": "RS-A11Y-008",
+            "TP": 5,
+            "FP": 1,
+            "FN": 0,
+            "TN": 5,
+            "cases": 11,
+            "precision": 0.833,
+            "recall": 1
+          },
+          {
+            "act": "97a4e1",
+            "name": "Button has non-empty accessible name",
+            "ours": "RS-A11Y-004",
+            "TP": 4,
+            "FP": 1,
+            "FN": 1,
+            "TN": 11,
+            "cases": 17,
+            "precision": 0.8,
+            "recall": 0.8
+          },
+          {
+            "act": "c487ae",
+            "name": "Link has non-empty accessible name",
+            "ours": "RS-A11Y-004",
+            "TP": 9,
+            "FP": 1,
+            "FN": 2,
+            "TN": 16,
+            "cases": 28,
+            "precision": 0.9,
+            "recall": 0.818
+          },
+          {
+            "act": "e086e5",
+            "name": "Form field has non-empty accessible name",
+            "ours": "RS-A11Y-005",
+            "TP": 3,
+            "FP": 2,
+            "FN": 4,
+            "TN": 8,
+            "cases": 17,
+            "precision": 0.6,
+            "recall": 0.429
+          },
+          {
+            "act": "cae760",
+            "name": "Iframe element has non-empty accessible name",
+            "ours": "RS-A11Y-017",
+            "TP": 4,
+            "FP": 1,
+            "FN": 0,
+            "TN": 5,
+            "cases": 10,
+            "precision": 0.8,
+            "recall": 1
+          },
+          {
+            "act": "59796f",
+            "name": "Image button has non-empty accessible name",
+            "ours": "RS-A11Y-029",
+            "TP": 3,
+            "FP": 3,
+            "FN": 0,
+            "TN": 6,
+            "cases": 12,
+            "precision": 0.5,
+            "recall": 1
+          }
+        ],
+        "total": {
+          "TP": 35,
+          "FP": 11,
+          "FN": 9,
+          "TN": 65,
+          "cases": 120,
+          "precision": 0.761,
+          "recall": 0.795
+        }
+      }
+    },
+    {
+      "id": "axe-core",
+      "name": "axe-core",
+      "kind": "local",
+      "version": "4.14.1",
+      "source": "https://github.com/dequelabs/axe-core",
+      "metrics": {
+        "precision": {
+          "value": 0.927,
+          "source": "bench/compare.mjs",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "recall": {
+          "value": 0.864,
+          "source": "bench/compare.mjs",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "fileTypes": {
+          "value": [
+            "rendered DOM"
+          ],
+          "source": "https://github.com/dequelabs/axe-core",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "needsRunningPage": {
+          "value": true,
+          "source": "https://github.com/dequelabs/axe-core",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "needsNetwork": {
+          "value": false,
+          "source": "https://github.com/dequelabs/axe-core",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "runtimeDependencies": {
+          "value": 0,
+          "source": "bench/tools/package-lock.json",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "installBytes": {
+          "value": 3437349,
+          "source": "bench/tools/node_modules",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "outputFormats": {
+          "value": [
+            "json"
+          ],
+          "source": "https://github.com/dequelabs/axe-core",
+          "date": "2026-12-30",
+          "measured": false
+        }
+      },
+      "scores": {
+        "rows": [
+          {
+            "act": "23a2a8",
+            "name": "Image has non-empty accessible name",
+            "ours": "RS-A11Y-001",
+            "TP": 4,
+            "FP": 0,
+            "FN": 1,
+            "TN": 13,
+            "cases": 18,
+            "precision": 1,
+            "recall": 0.8
+          },
+          {
+            "act": "b5c3f8",
+            "name": "HTML page has lang attribute",
+            "ours": "RS-A11Y-002",
+            "TP": 4,
+            "FP": 2,
+            "FN": 0,
+            "TN": 1,
+            "cases": 7,
+            "precision": 0.667,
+            "recall": 1
+          },
+          {
+            "act": "2779a5",
+            "name": "HTML page has non-empty title",
+            "ours": "RS-A11Y-008",
+            "TP": 5,
+            "FP": 1,
+            "FN": 0,
+            "TN": 5,
+            "cases": 11,
+            "precision": 0.833,
+            "recall": 1
+          },
+          {
+            "act": "97a4e1",
+            "name": "Button has non-empty accessible name",
+            "ours": "RS-A11Y-004",
+            "TP": 4,
+            "FP": 0,
+            "FN": 1,
+            "TN": 12,
+            "cases": 17,
+            "precision": 1,
+            "recall": 0.8
+          },
+          {
+            "act": "c487ae",
+            "name": "Link has non-empty accessible name",
+            "ours": "RS-A11Y-004",
+            "TP": 10,
+            "FP": 0,
+            "FN": 1,
+            "TN": 17,
+            "cases": 28,
+            "precision": 1,
+            "recall": 0.909
+          },
+          {
+            "act": "e086e5",
+            "name": "Form field has non-empty accessible name",
+            "ours": "RS-A11Y-005",
+            "TP": 4,
+            "FP": 0,
+            "FN": 3,
+            "TN": 10,
+            "cases": 17,
+            "precision": 1,
+            "recall": 0.571
+          },
+          {
+            "act": "cae760",
+            "name": "Iframe element has non-empty accessible name",
+            "ours": "RS-A11Y-017",
+            "TP": 4,
+            "FP": 0,
+            "FN": 0,
+            "TN": 6,
+            "cases": 10,
+            "precision": 1,
+            "recall": 1
+          },
+          {
+            "act": "59796f",
+            "name": "Image button has non-empty accessible name",
+            "ours": "RS-A11Y-029",
+            "TP": 3,
+            "FP": 0,
+            "FN": 0,
+            "TN": 9,
+            "cases": 12,
+            "precision": 1,
+            "recall": 1
+          }
+        ],
+        "total": {
+          "TP": 38,
+          "FP": 3,
+          "FN": 6,
+          "TN": 73,
+          "cases": 120,
+          "precision": 0.927,
+          "recall": 0.864
+        }
+      }
+    },
+    {
+      "id": "lighthouse",
+      "name": "Lighthouse",
+      "kind": "local",
+      "version": "13.9.1",
+      "source": "https://github.com/GoogleChrome/lighthouse",
+      "metrics": {
+        "precision": {
+          "value": 0.927,
+          "source": "bench/compare.mjs",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "recall": {
+          "value": 0.864,
+          "source": "bench/compare.mjs",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "fileTypes": {
+          "value": [
+            "rendered page"
+          ],
+          "source": "https://github.com/GoogleChrome/lighthouse",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "needsRunningPage": {
+          "value": true,
+          "source": "https://github.com/GoogleChrome/lighthouse",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "needsNetwork": {
+          "value": false,
+          "source": "https://github.com/GoogleChrome/lighthouse",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "runtimeDependencies": {
+          "value": 19,
+          "source": "bench/tools/package-lock.json",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "installBytes": {
+          "value": 84509560,
+          "source": "bench/tools/node_modules",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "outputFormats": {
+          "value": [
+            "json",
+            "html",
+            "csv"
+          ],
+          "source": "https://github.com/GoogleChrome/lighthouse",
+          "date": "2026-12-30",
+          "measured": false
+        }
+      },
+      "scores": {
+        "rows": [
+          {
+            "act": "23a2a8",
+            "name": "Image has non-empty accessible name",
+            "ours": "RS-A11Y-001",
+            "TP": 4,
+            "FP": 0,
+            "FN": 1,
+            "TN": 13,
+            "cases": 18,
+            "precision": 1,
+            "recall": 0.8
+          },
+          {
+            "act": "b5c3f8",
+            "name": "HTML page has lang attribute",
+            "ours": "RS-A11Y-002",
+            "TP": 4,
+            "FP": 2,
+            "FN": 0,
+            "TN": 1,
+            "cases": 7,
+            "precision": 0.667,
+            "recall": 1
+          },
+          {
+            "act": "2779a5",
+            "name": "HTML page has non-empty title",
+            "ours": "RS-A11Y-008",
+            "TP": 5,
+            "FP": 1,
+            "FN": 0,
+            "TN": 5,
+            "cases": 11,
+            "precision": 0.833,
+            "recall": 1
+          },
+          {
+            "act": "97a4e1",
+            "name": "Button has non-empty accessible name",
+            "ours": "RS-A11Y-004",
+            "TP": 4,
+            "FP": 0,
+            "FN": 1,
+            "TN": 12,
+            "cases": 17,
+            "precision": 1,
+            "recall": 0.8
+          },
+          {
+            "act": "c487ae",
+            "name": "Link has non-empty accessible name",
+            "ours": "RS-A11Y-004",
+            "TP": 10,
+            "FP": 0,
+            "FN": 1,
+            "TN": 17,
+            "cases": 28,
+            "precision": 1,
+            "recall": 0.909
+          },
+          {
+            "act": "e086e5",
+            "name": "Form field has non-empty accessible name",
+            "ours": "RS-A11Y-005",
+            "TP": 4,
+            "FP": 0,
+            "FN": 3,
+            "TN": 10,
+            "cases": 17,
+            "precision": 1,
+            "recall": 0.571
+          },
+          {
+            "act": "cae760",
+            "name": "Iframe element has non-empty accessible name",
+            "ours": "RS-A11Y-017",
+            "TP": 4,
+            "FP": 0,
+            "FN": 0,
+            "TN": 6,
+            "cases": 10,
+            "precision": 1,
+            "recall": 1
+          },
+          {
+            "act": "59796f",
+            "name": "Image button has non-empty accessible name",
+            "ours": "RS-A11Y-029",
+            "TP": 3,
+            "FP": 0,
+            "FN": 0,
+            "TN": 9,
+            "cases": 12,
+            "precision": 1,
+            "recall": 1
+          }
+        ],
+        "total": {
+          "TP": 38,
+          "FP": 3,
+          "FN": 6,
+          "TN": 73,
+          "cases": 120,
+          "precision": 0.927,
+          "recall": 0.864
+        }
+      }
+    },
+    {
+      "id": "pa11y",
+      "name": "Pa11y",
+      "kind": "local",
+      "version": "10.0.0",
+      "source": "https://github.com/pa11y/pa11y",
+      "metrics": {
+        "precision": {
+          "value": 0.578,
+          "source": "bench/compare.mjs",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "recall": {
+          "value": 0.841,
+          "source": "bench/compare.mjs",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "fileTypes": {
+          "value": [
+            "rendered page"
+          ],
+          "source": "https://github.com/pa11y/pa11y",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "needsRunningPage": {
+          "value": true,
+          "source": "https://github.com/pa11y/pa11y",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "needsNetwork": {
+          "value": false,
+          "source": "https://github.com/pa11y/pa11y",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "runtimeDependencies": {
+          "value": 9,
+          "source": "bench/tools/package-lock.json",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "installBytes": {
+          "value": 33234344,
+          "source": "bench/tools/node_modules",
+          "date": "2026-12-30",
+          "measured": true
+        },
+        "outputFormats": {
+          "value": [
+            "cli",
+            "csv",
+            "html",
+            "json",
+            "tsv"
+          ],
+          "source": "pa11y/lib/reporters",
+          "date": "2026-12-30",
+          "measured": true
+        }
+      },
+      "scores": {
+        "rows": [
+          {
+            "act": "23a2a8",
+            "name": "Image has non-empty accessible name",
+            "ours": "RS-A11Y-001",
+            "TP": 3,
+            "FP": 4,
+            "FN": 2,
+            "TN": 9,
+            "cases": 18,
+            "precision": 0.429,
+            "recall": 0.6
+          },
+          {
+            "act": "b5c3f8",
+            "name": "HTML page has lang attribute",
+            "ours": "RS-A11Y-002",
+            "TP": 3,
+            "FP": 2,
+            "FN": 1,
+            "TN": 1,
+            "cases": 7,
+            "precision": 0.6,
+            "recall": 0.75
+          },
+          {
+            "act": "2779a5",
+            "name": "HTML page has non-empty title",
+            "ours": "RS-A11Y-008",
+            "TP": 5,
+            "FP": 2,
+            "FN": 0,
+            "TN": 4,
+            "cases": 11,
+            "precision": 0.714,
+            "recall": 1
+          },
+          {
+            "act": "97a4e1",
+            "name": "Button has non-empty accessible name",
+            "ours": "RS-A11Y-004",
+            "TP": 5,
+            "FP": 2,
+            "FN": 0,
+            "TN": 10,
+            "cases": 17,
+            "precision": 0.714,
+            "recall": 1
+          },
+          {
+            "act": "c487ae",
+            "name": "Link has non-empty accessible name",
+            "ours": "RS-A11Y-004",
+            "TP": 10,
+            "FP": 7,
+            "FN": 1,
+            "TN": 10,
+            "cases": 28,
+            "precision": 0.588,
+            "recall": 0.909
+          },
+          {
+            "act": "e086e5",
+            "name": "Form field has non-empty accessible name",
+            "ours": "RS-A11Y-005",
+            "TP": 4,
+            "FP": 2,
+            "FN": 3,
+            "TN": 8,
+            "cases": 17,
+            "precision": 0.667,
+            "recall": 0.571
+          },
+          {
+            "act": "cae760",
+            "name": "Iframe element has non-empty accessible name",
+            "ours": "RS-A11Y-017",
+            "TP": 4,
+            "FP": 4,
+            "FN": 0,
+            "TN": 2,
+            "cases": 10,
+            "precision": 0.5,
+            "recall": 1
+          },
+          {
+            "act": "59796f",
+            "name": "Image button has non-empty accessible name",
+            "ours": "RS-A11Y-029",
+            "TP": 3,
+            "FP": 4,
+            "FN": 0,
+            "TN": 5,
+            "cases": 12,
+            "precision": 0.429,
+            "recall": 1
+          }
+        ],
+        "total": {
+          "TP": 37,
+          "FP": 27,
+          "FN": 7,
+          "TN": 49,
+          "cases": 120,
+          "precision": 0.578,
+          "recall": 0.841
+        }
+      }
+    },
+    {
+      "id": "accesslint",
+      "name": "AccessLint",
+      "kind": "hosted",
+      "version": null,
+      "source": "https://www.accesslint.com",
+      "summary": "Hosted accessibility review for pull requests.",
+      "metrics": {
+        "precision": {
+          "value": null,
+          "source": "https://www.accesslint.com",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "recall": {
+          "value": null,
+          "source": "https://www.accesslint.com",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "fileTypes": {
+          "value": null,
+          "source": "https://www.accesslint.com",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "needsRunningPage": {
+          "value": null,
+          "source": "https://www.accesslint.com",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "needsNetwork": {
+          "value": null,
+          "source": "https://www.accesslint.com",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "runtimeDependencies": {
+          "value": null,
+          "source": "https://www.accesslint.com",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "installBytes": {
+          "value": null,
+          "source": "https://www.accesslint.com",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "outputFormats": {
+          "value": null,
+          "source": "https://www.accesslint.com",
+          "date": "2026-12-30",
+          "measured": false
+        }
+      }
+    },
+    {
+      "id": "wave",
+      "name": "WAVE",
+      "kind": "hosted",
+      "version": null,
+      "source": "https://wave.webaim.org/",
+      "summary": "Web accessibility evaluation of a live page.",
+      "metrics": {
+        "precision": {
+          "value": null,
+          "source": "https://wave.webaim.org/",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "recall": {
+          "value": null,
+          "source": "https://wave.webaim.org/",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "fileTypes": {
+          "value": null,
+          "source": "https://wave.webaim.org/",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "needsRunningPage": {
+          "value": null,
+          "source": "https://wave.webaim.org/",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "needsNetwork": {
+          "value": null,
+          "source": "https://wave.webaim.org/",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "runtimeDependencies": {
+          "value": null,
+          "source": "https://wave.webaim.org/",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "installBytes": {
+          "value": null,
+          "source": "https://wave.webaim.org/",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "outputFormats": {
+          "value": null,
+          "source": "https://wave.webaim.org/",
+          "date": "2026-12-30",
+          "measured": false
+        }
+      }
+    },
+    {
+      "id": "deslint",
+      "name": "Deslint",
+      "kind": "design",
+      "version": null,
+      "source": "https://github.com/jaydrao215/deslint",
+      "summary": "Design-token and design-system linting.",
+      "metrics": {
+        "precision": {
+          "value": null,
+          "source": "https://github.com/jaydrao215/deslint",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "recall": {
+          "value": null,
+          "source": "https://github.com/jaydrao215/deslint",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "fileTypes": {
+          "value": null,
+          "source": "https://github.com/jaydrao215/deslint",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "needsRunningPage": {
+          "value": null,
+          "source": "https://github.com/jaydrao215/deslint",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "needsNetwork": {
+          "value": null,
+          "source": "https://github.com/jaydrao215/deslint",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "runtimeDependencies": {
+          "value": null,
+          "source": "https://github.com/jaydrao215/deslint",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "installBytes": {
+          "value": null,
+          "source": "https://github.com/jaydrao215/deslint",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "outputFormats": {
+          "value": null,
+          "source": "https://github.com/jaydrao215/deslint",
+          "date": "2026-12-30",
+          "measured": false
+        }
+      }
+    },
+    {
+      "id": "rams",
+      "name": "Rams",
+      "kind": "hosted",
+      "version": null,
+      "source": "https://www.rams.ai/github",
+      "summary": "Hosted AI design review on pull requests.",
+      "metrics": {
+        "precision": {
+          "value": null,
+          "source": "https://www.rams.ai/github",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "recall": {
+          "value": null,
+          "source": "https://www.rams.ai/github",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "fileTypes": {
+          "value": null,
+          "source": "https://www.rams.ai/github",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "needsRunningPage": {
+          "value": null,
+          "source": "https://www.rams.ai/github",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "needsNetwork": {
+          "value": null,
+          "source": "https://www.rams.ai/github",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "runtimeDependencies": {
+          "value": null,
+          "source": "https://www.rams.ai/github",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "installBytes": {
+          "value": null,
+          "source": "https://www.rams.ai/github",
+          "date": "2026-12-30",
+          "measured": false
+        },
+        "outputFormats": {
+          "value": null,
+          "source": "https://www.rams.ai/github",
+          "date": "2026-12-30",
+          "measured": false
+        }
+      }
+    }
+  ]
+}

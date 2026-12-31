@@ -25,7 +25,7 @@ These personas are **assumed**, not the result of user research.
 | ID | Requirement | Status | Verified by |
 |---|---|---|---|
 | FR-01 | Scan HTML, JSX, TSX, Vue, Svelte, Astro and CSS/SCSS/LESS files under a path | implemented | broken fixture test, JSX test |
-| FR-02 | Apply 26 deterministic rules and emit findings with id, rule, severity, confidence, status, file, line, evidence, criterion, impact, fix, verification, limitations | implemented | schema validation in tests |
+| FR-02 | Apply the rules in the catalogue and emit findings with id, rule, severity, confidence, status, file, line, evidence, criterion, impact, fix, verification, limitations | implemented | schema validation in tests |
 | FR-03 | Measure text contrast from literal colour pairs and compare with 4.5:1 (3:1 for large text) | implemented | contrast tests |
 | FR-04 | Never claim unrun checks passed; show coverage states | implemented | coverage test |
 | FR-05 | Output JSON, Markdown, accessible HTML and SARIF 2.1.0 | implemented | report tests, SARIF test |
@@ -47,7 +47,7 @@ These personas are **assumed**, not the result of user research.
 | NFR-01 | Privacy | No network, telemetry or model calls; secret redaction in excerpts |
 | NFR-02 | Safety | Audited files are never modified; writes only report files, install and uninstall; path containment |
 | NFR-03 | Determinism | Rules are pure functions of file contents; output is sorted; test asserts identical results across runs |
-| NFR-04 | Portability | Node.js 22 or newer, Node 20 on a best-effort basis; no shell dependencies; CI matrix for Windows, macOS, Linux |
+| NFR-04 | Portability | Node.js 22 or newer, Node 20 on a best-effort basis; no shell dependencies; CI matrix for Windows and Linux; macOS is not tested |
 | NFR-05 | Resource bounds | Limits on file count, file size and time; truncation is reported |
 | NFR-06 | Accessibility of the report | HTML report uses semantic tables, captions, scoped headers, focus styles, light and dark themes |
 | NFR-07 | Honesty | Documented limitations in every report; no numeric score |
@@ -103,7 +103,7 @@ Each finding has: ID (`RS-1a2b3c4d`, from the fingerprint, stable between runs),
 |---|---|
 | Clean install works without an API key | Met: no runtime dependencies, no key code |
 | `doctor` states what is available and unavailable | Met: static audit can pass or fail. Browser and visual print NOTE because doctor does not launch a browser |
-| Static audit on a flawed fixture is deterministic and evidenced | Met: 22 findings, identical across runs |
+| Static audit on a flawed fixture is deterministic and evidenced | Met: 23 findings, identical across runs |
 | JSON, Markdown, HTML reports validate and show coverage | Met: JSON validated against the contract in tests; coverage in every format |
 | Generated skill files are valid | Met: 13 of 13 pass `verify` |
 | No source changes or network use in default mode | Met: test asserts files unchanged and no reports directory created |

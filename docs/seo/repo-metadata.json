@@ -1,0 +1,18 @@
+{
+  "description": "Offline UI/UX audit and accessibility audit for front-end code. WCAG-oriented rules, file and line evidence, and agent skills. No API key.",
+  "homepage": "https://shahvatsalofficial.github.io/rachnasutra/",
+  "topics": [
+    "ui-ux",
+    "accessibility",
+    "wcag",
+    "a11y",
+    "design-system",
+    "agent-skills",
+    "claude-code",
+    "cursor",
+    "github-copilot",
+    "sarif",
+    "cli",
+    "offline"
+  ]
+}

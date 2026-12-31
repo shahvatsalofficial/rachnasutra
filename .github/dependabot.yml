@@ -8,7 +8,7 @@ updates:
       default-days: 7
     open-pull-requests-limit: 5
   - package-ecosystem: github-actions
-    directory: /
+    directories: ["/", "/action"]
     schedule:
       interval: weekly
     cooldown:

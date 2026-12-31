@@ -1,6 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vatsal Shah
 name: Publish
 
-# Publishes package.json's version to npm. Does not run on every push to main.
+# Publishes package.json's version to npm after scripts/release-decision.mjs agrees.
 # Requires a trusted publisher on npmjs.com for this file name: publish.yml
 # Leave the npm environment field empty. This workflow does not set one.
 # No NPM_TOKEN. The npm CLI bundled with Node 24 uses GitHub's OIDC token.
@@ -15,14 +17,21 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
 jobs:
   publish:
     if: github.repository == 'shahvatsalofficial/rachnasutra'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     permissions:
       contents: read
+      checks: read
       id-token: write
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     env:
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
     steps:
@@ -34,22 +43,36 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
+      - name: Release decision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-decision.mjs
+      - name: Read the version
+        id: version
+        run: node scripts/publish-steps.mjs version
       - run: npm ci
       - name: Software bill of materials for the package
-        run: npm sbom --sbom-format cyclonedx --omit dev > sbom.cdx.json
+        run: node scripts/publish-steps.mjs sbom
       - name: Publish to npm
-        run: |
-          set -euo pipefail
-          VERSION="$(node -p "require('./package.json').version")"
-          if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
-            TAG="${GITHUB_REF_NAME#v}"
-            if [ "$TAG" != "$VERSION" ]; then
-              echo "Tag ${GITHUB_REF_NAME} does not match package.json ${VERSION}."
-              exit 1
-            fi
-          fi
-          if npm view "rachnasutra@${VERSION}" version >/dev/null 2>&1; then
-            echo "rachnasutra@${VERSION} is already on npm. Bump package.json before publishing."
-            exit 1
-          fi
-          npm publish --access public
+        run: npm publish --access public
+
+  verify-published:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Install the published version and run verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHED_VERSION: ${{ needs.publish.outputs.version }}
+        run: node scripts/verify-published.mjs

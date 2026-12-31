@@ -1,40 +1,21 @@
 # Architecture
 
-## Overview
-
 RachnaSutra AI is a single TypeScript package with no runtime dependencies. It combines a deterministic analysis engine with a set of Agent Skills. The engine produces evidence; the skills tell an AI assistant how to use that evidence safely. The two layers are independent: the CLI works without any AI, and the skills work (with less evidence) without the CLI.
 
-<figure>
-<svg viewBox="0 0 860 420" role="img" aria-labelledby="t1 d1" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="14">
-<title id="t1">RachnaSutra AI architecture</title>
-<desc id="d1">A project's source files flow into the CLI, which walks files, runs rules, builds a result, and renders reports. Agent Skills sit beside the CLI and are installed into AI IDE folders by the adapter module.</desc>
-<rect x="20" y="30" width="170" height="90" rx="10" fill="none" stroke="#8a3b12" stroke-width="2"/>
-<text x="105" y="70" text-anchor="middle" fill="currentColor" font-weight="700">Project source</text>
-<text x="105" y="92" text-anchor="middle" fill="currentColor">HTML, JSX, CSS, images</text>
-<rect x="250" y="20" width="330" height="250" rx="12" fill="none" stroke="#0b5cad" stroke-width="2"/>
-<text x="415" y="46" text-anchor="middle" fill="currentColor" font-weight="700">CLI engine (read-only)</text>
-<rect x="270" y="60" width="130" height="44" rx="8" fill="none" stroke="currentColor"/><text x="335" y="87" text-anchor="middle" fill="currentColor">fsutil: bounded walk</text>
-<rect x="430" y="60" width="130" height="44" rx="8" fill="none" stroke="currentColor"/><text x="495" y="87" text-anchor="middle" fill="currentColor">config + limits</text>
-<rect x="270" y="125" width="130" height="44" rx="8" fill="none" stroke="currentColor"/><text x="335" y="152" text-anchor="middle" fill="currentColor">rules: 26 checks</text>
-<rect x="430" y="125" width="130" height="44" rx="8" fill="none" stroke="currentColor"/><text x="495" y="152" text-anchor="middle" fill="currentColor">color: contrast</text>
-<rect x="270" y="190" width="130" height="44" rx="8" fill="none" stroke="currentColor"/><text x="335" y="217" text-anchor="middle" fill="currentColor">audit: sort, dedupe</text>
-<rect x="430" y="190" width="130" height="44" rx="8" fill="none" stroke="currentColor"/><text x="495" y="217" text-anchor="middle" fill="currentColor">tokens: inventory</text>
-<rect x="640" y="30" width="200" height="130" rx="10" fill="none" stroke="#1d6b3f" stroke-width="2"/>
-<text x="740" y="58" text-anchor="middle" fill="currentColor" font-weight="700">Reports</text>
-<text x="740" y="84" text-anchor="middle" fill="currentColor">JSON, Markdown</text>
-<text x="740" y="106" text-anchor="middle" fill="currentColor">HTML, SARIF 2.1.0</text>
-<text x="740" y="132" text-anchor="middle" fill="currentColor">verify: baseline diff</text>
-<rect x="20" y="320" width="400" height="80" rx="10" fill="none" stroke="#7a5200" stroke-width="2"/>
-<text x="220" y="352" text-anchor="middle" fill="currentColor" font-weight="700">13 Agent Skills (canonical: skills/)</text>
-<text x="220" y="376" text-anchor="middle" fill="currentColor">prime, access, adapt, tokens, audit, verify ...</text>
-<rect x="470" y="320" width="370" height="80" rx="10" fill="none" stroke="#7a5200" stroke-width="2"/>
-<text x="655" y="352" text-anchor="middle" fill="currentColor" font-weight="700">Host adapters (hash-tracked install)</text>
-<text x="655" y="376" text-anchor="middle" fill="currentColor">.claude  .cursor  .agents  .github  .gemini</text>
-<path d="M190 75 H250" stroke="currentColor" stroke-width="2"/><path d="M580 95 H640" stroke="currentColor" stroke-width="2"/>
-<path d="M420 360 H470" stroke="currentColor" stroke-width="2"/><path d="M415 270 V320" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
-</svg>
-<figcaption>Solid arrows are data flow. The dashed arrow shows skills invoking the CLI when the host allows shell access.</figcaption>
-</figure>
+## Overview
+
+![RachnaSutra AI architecture](diagrams/arch-overview.svg "One engine, several entry points. Counts come from the code.")
+
+<!-- gen:arch-counts -->
+| Measure | Value |
+|---|---|
+| Rules | 71 |
+| Modules in `src` | 52 |
+| Lines of TypeScript | 9,152 |
+| File types read | 25 |
+| Output formats | 11 |
+| Agent Skills | 13 |
+<!-- /gen:arch-counts -->
 
 ![Inside one audit run: walk, read, apply rules, filter and dedupe, assign status, render](diagrams/audit-pipeline.svg "The audit pipeline. Same files in, same findings and IDs out.")
 
@@ -43,29 +24,75 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 ## Design goals
 
 1. **Evidence over opinion.** Every output is traceable to source text or a measurement.
-2. **Safe by construction.** No network code exists in the package. Writes are limited and contained.
+2. **Safe by construction.** A static audit makes no network calls. Browser mode serves files on 127.0.0.1 only. Writes are limited and contained.
 3. **Honest about coverage.** The result model has first-class "not run" states.
 4. **Portable.** Pure Node.js, no native modules, no shell dependency.
-5. **Small and auditable.** About 2,000 lines of TypeScript; no runtime dependencies to vet.
+5. **Small and auditable.** No runtime dependencies to vet.
 
-## Component responsibilities
+## Modules
 
-| Component | File | Responsibility |
-|---|---|---|
-| CLI | `src/cli.ts` | Argument parsing, command dispatch, exit codes, output |
-| Audit orchestrator | `src/audit.ts` | Load config, walk files, run rules, sort, dedupe, fingerprint, assemble coverage and tokens |
-| Rules | `src/rules.ts` and `src/rules-pack.ts` | 53 rules and the rule catalogue |
-| Colour maths | `src/color.ts` | Colour parsing and WCAG contrast ratio |
-| Token inspector | `src/tokens.ts` | Counts of custom properties, colours, font sizes, spacing, radii |
-| File system | `src/fsutil.ts` | Bounded, symlink-safe walk; `safeJoin`; text reading |
-| Redaction | `src/redact.ts` | Mask secrets in excerpts and report text |
-| Reports | `src/report.ts` | JSON, Markdown, HTML and SARIF renderers; escaping |
-| Adapters | `src/adapters.ts` | Host specs, install plan, install, uninstall, doctor, detection |
-| Verification | `src/verify.ts` | Package integrity checks, report validation, baseline comparison |
-| Types | `src/types.ts` | Result model |
-| Skills | `skills/*/SKILL.md` | Canonical agent instructions |
+Every file in `src` is listed here. The list and line counts are generated from the code.
 
-## Data flow for `audit`
+<!-- gen:arch-modules -->
+| Area | File | Lines | Responsibility |
+|---|---|---|---|
+| Agents | `src/adapters.ts` | 288 | Host specs, install plan, install, uninstall, doctor and detection |
+| Agents | `src/agent-rules.ts` | 28 | Marked instruction block for agent rule files |
+| Agents | `src/mcp-path.ts` | 32 | Keep MCP tool paths inside the workspace root |
+| Agents | `src/mcp.ts` | 112 | JSON-RPC handler for the MCP server on stdin |
+| Browser | `src/browser.ts` | 399 | Optional Playwright audit served on 127.0.0.1, with axe-core and Lighthouse |
+| Browser | `src/pixel-diff.ts` | 131 | Pixel comparison for visual checks |
+| Browser | `src/stories.ts` | 54 | Storybook index reading |
+| Browser | `src/watch.ts` | 54 | Watch mode diff and local report page |
+| CLI | `src/bundle.ts` | 101 | Support bundle zip with redacted config |
+| CLI | `src/cli.ts` | 1239 | Argument parsing, command dispatch, exit codes and output |
+| CLI | `src/completion.ts` | 49 | Shell completion scripts |
+| CLI | `src/errors.ts` | 20 | Error codes |
+| CLI | `src/explain.ts` | 91 | Offline rule explanations |
+| CLI | `src/help.ts` | 115 | Per-command help and flag suggestions |
+| CLI | `src/import-config.ts` | 354 | Read local Pa11y, axe and Lighthouse JSON |
+| CLI | `src/index.ts` | 7 | Public Node API |
+| CLI | `src/migrate.ts` | 28 | Add the config schema pointer |
+| CLI | `src/scan-scope.ts` | 118 | Resolve a folder, files, stdin, or local git changed and staged paths |
+| CLI | `src/setup.ts` | 143 | init and doctor helpers |
+| Engine | `src/aria-data.ts` | 93 | Dated WAI-ARIA 1.2 role and attribute lists |
+| Engine | `src/audit.ts` | 429 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
+| Engine | `src/baseline.ts` | 66 | Read and apply the baseline of accepted findings |
+| Engine | `src/benchmark.ts` | 116 | Judge the planted benchmark corpus |
+| Engine | `src/cache.ts` | 90 | Content-hash cache for changed files |
+| Engine | `src/color.ts` | 139 | Colour parsing and WCAG contrast ratio |
+| Engine | `src/design-quality.ts` | 176 | Opt-in design-quality rules for the design-quality preset |
+| Engine | `src/fix.ts` | 173 | Fix plans and the few safe automatic fixes |
+| Engine | `src/frameworks.ts` | 63 | Rewrite Vue, Svelte and Astro templates before the rules run |
+| Engine | `src/fsutil.ts` | 200 | Bounded, symlink-safe walk, safe path joins and text reading |
+| Engine | `src/gitignore.ts` | 81 | Read root and nested .gitignore files and match paths without calling git |
+| Engine | `src/i18n-check.ts` | 193 | Language and right-to-left checks |
+| Engine | `src/named-colors.ts` | 28 | CSS named colours |
+| Engine | `src/offline.ts` | 18 | Offline guard and path to the bundled handbook |
+| Engine | `src/presets.ts` | 95 | Config presets, overrides and plugin loading |
+| Engine | `src/privacy.ts` | 30 | Replace file paths with stable placeholders |
+| Engine | `src/redact.ts` | 68 | Mask secrets in excerpts and report text |
+| Engine | `src/rule-help.ts` | 93 | Plain-language help for every rule |
+| Engine | `src/rules-pack.ts` | 478 | Rules added after 0.17.0 |
+| Engine | `src/rules.ts` | 1135 | Core rules and the rule catalogue |
+| Engine | `src/syntax.ts` | 221 | Source conversions that keep line numbers, including blanked comments |
+| Engine | `src/token-compare.ts` | 226 | Compare a design token file with a project |
+| Engine | `src/tokens.ts` | 41 | Inventory of literal design values |
+| Engine | `src/tw-color.ts` | 36 | Tailwind default palette |
+| Engine | `src/types.ts` | 141 | Result model |
+| Engine | `src/verify.ts` | 161 | Package integrity checks, report validation and baseline comparison |
+| Engine | `src/wcag.ts` | 132 | WCAG 2.2 criteria and coverage mapping |
+| Engine | `src/workspaces.ts` | 70 | Detect local monorepo workspaces |
+| Reports | `src/acr.ts` | 104 | Draft accessibility conformance report; only a named person can sign off |
+| Reports | `src/compare-report.ts` | 99 | Compare two saved audit reports |
+| Reports | `src/formats.ts` | 139 | JUnit, GitLab, Checkstyle, rdjson, CSV and other CI formats |
+| Reports | `src/owners.ts` | 81 | Group findings by CODEOWNERS |
+| Reports | `src/report.ts` | 574 | JSON, Markdown, HTML and SARIF renderers with escaping |
+<!-- /gen:arch-modules -->
+
+Agent instructions live in `skills/*/SKILL.md`.
+
+## Data flow
 
 1. **Parse** command-line flags and resolve the target path.
 2. **Load config** from `rachnasutra.config.json` if present; reject unknown keys.
@@ -79,6 +106,45 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 10. **Render** the requested formats. With no format flags, `audit` writes Markdown, HTML and JSON to `./rachnasutra-reports`; `--json` or `--format` without `--out` print to stdout; `--no-report` prints only a summary.
 11. **Exit** with a code based on `--fail-on`.
 
+## Trust boundaries
+
+![Trust boundaries](diagrams/arch-trust.svg "Where untrusted input enters and what controls it.")
+
+| Boundary | Untrusted side | Control |
+|---|---|---|
+| Audited files to CLI | File text, names | Treated as data; never executed or evaluated; output escaped |
+| CLI to file system | Paths from flags and config | `safeJoin` containment; backups on overwrite |
+| Config plugins | Plugin modules | `audit` does not load them. Only a caller that passes `plugins` to `resolveConfig` runs plugin code |
+| Browser mode to network | Pages under test | Files are served on 127.0.0.1; Playwright is optional |
+| MCP client to CLI | JSON-RPC lines on stdin | No socket is opened; unknown tools are rejected |
+| Skills to AI host | Repository text read by the model | Skills instruct treating content as data and asking before actions |
+| Reports to viewers | Report content | HTML escaping, one inline script, no remote assets |
+| Release to npm | Commits and workflow runs | Only a commit on main that passed `ci-gate` is published |
+
+## Browser mode
+
+`audit --mode browser` uses `src/browser.ts`. It serves the project on 127.0.0.1, opens it with Playwright, saves a screenshot and runs axe-core. Lighthouse runs when it is installed. Playwright is not a runtime dependency. When it or a browser is missing, the command exits with code 3. `browser-check` and `visual compare` build on the same module. See [Browser checks](32-browser-checks.md).
+
+## MCP server
+
+`rachnasutra mcp` reads JSON-RPC lines on stdin and answers on stdout through `src/mcp.ts`. It opens no socket.
+
+<!-- gen:arch-mcp -->
+Tools: `audit`, `explain`, `plan_fixes`, `verify`, `tokens`. Rules available to `audit`: 71.
+<!-- /gen:arch-mcp -->
+
+The handler answers each JSON-RPC line as it arrives and exits 0 when stdin closes. A bad line returns error -32700 and the server keeps running. Tool paths stay inside `--root` or the start folder. `plan_fixes` and `tokens` use the same local functions as the CLI. Live use inside an AI host has not been tested.
+
+## GitHub Action
+
+`action/action.yml` and `action/run.mjs` install a pinned `rachnasutra` release into a temporary folder, audit the chosen path and expose `sarif-path` and `exit-code`. Inputs are validated before anything runs. See [GitHub Action](11-deployment-and-ci.md#github-action).
+
+## Release pipeline
+
+![Release pipeline](diagrams/arch-release.svg "From pull request to npm and the docs site.")
+
+Every pull request runs the jobs under `ci-gate`. After a merge, `ci-gate` runs again on `main`. Only then do the release and docs workflows start. npm publishing uses trusted publishing from GitHub Actions. See [How a release happens](11-deployment-and-ci.md#how-a-release-happens).
+
 ## Key design decisions
 
 | Decision | Choice | Reason | Trade-off |
@@ -86,21 +152,12 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 | Analysis method | Regex and light parsing over source | Zero dependencies, fast, deterministic | Cannot resolve the CSS cascade or runtime DOM; heuristics have false positives |
 | Confidence model | `high` only for deterministic patterns or measurements | Keeps CI gates trustworthy | Some real issues appear as review-required |
 | Scoring | No numeric score | A score would reward partial scans | Less convenient for dashboards |
-| Status of browser features | Exit code 3, no partial output | Avoid fake results | Users wait for the planned module |
+| Browser mode | Opt-in; exit code 3 when Playwright or a browser is missing | Avoid fake results and keep zero runtime dependencies | Users install Playwright themselves |
 | Skill naming | Prefix `rachnasutra-` | Avoid collisions in shared skill folders | Longer names |
 | Install tracking | SHA-256 manifest in `.rachnasutra/` | Safe uninstall and drift detection | One extra hidden folder |
 | Fingerprints | Hash of rule, file and excerpt | Survive line shifts when comparing baselines | Editing the flagged line changes the fingerprint |
 | Dependencies | None at runtime | Smaller supply-chain surface | More code to maintain in-house |
-| Single package | No monorepo yet | No empty modules; simpler review | Future split may be needed when browser audit lands |
-
-## Trust boundaries
-
-| Boundary | Untrusted side | Control |
-|---|---|---|
-| Audited files to CLI | File text, names | Treated as data; never executed or evaluated; output escaped |
-| CLI to file system | Paths from flags and config | `safeJoin` containment; backups on overwrite |
-| Skills to AI host | Repository text read by the model | Skills instruct treating content as data and asking before actions |
-| Reports to viewers | Report content | HTML escaping, no scripts, no remote assets |
+| Single package | No monorepo yet | No empty modules; simpler review | A future split may be needed as the package grows |
 
 ## Extension points
 
@@ -110,7 +167,7 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 | A host | `HOSTS` in `src/adapters.ts` | Cite vendor docs; start as `experimental` |
 | A report format | `src/report.ts` and the `emitAudit` function | Keep escaping rules |
 | A skill | `skills/<name>/SKILL.md` | Must pass `verify` |
-| A browser module (planned) | New module behind the same finding schema | Must be opt-in with authorization controls |
+| A browser check | `src/browser.ts` | Opt-in, local only, same finding schema |
 
 ## Scalability and limits
 

@@ -1,12 +1,33 @@
 (function () {
   var root = document.documentElement;
-  var themeBtn = document.querySelector('.theme-btn');
-  if (themeBtn) themeBtn.addEventListener('click', function () {
-    var order = ['light', 'dark', 'mix'];
-    var cur = root.getAttribute('data-theme') || 'light';
-    var next = order[(order.indexOf(cur) + 1) % order.length];
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('rs-theme', next); } catch (e) {}
+  var theme = document.getElementById('theme');
+  var prefersDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function applyTheme(choice) {
+    root.setAttribute('data-theme-choice', choice);
+    root.setAttribute('data-theme', choice === 'auto' ? (prefersDark && prefersDark.matches ? 'dark' : 'light') : choice);
+    theme.value = choice;
+  }
+  if (theme) {
+    applyTheme(root.getAttribute('data-theme-choice') || 'auto');
+    theme.addEventListener('change', function () {
+      var choice = theme.value;
+      if (['auto', 'light', 'dark', 'mix'].indexOf(choice) < 0) return;
+      applyTheme(choice);
+      try { if (choice === 'auto') localStorage.removeItem('rs-theme'); else localStorage.setItem('rs-theme', choice); } catch (e) {}
+    });
+    if (prefersDark && prefersDark.addEventListener) prefersDark.addEventListener('change', function () { if (theme.value === 'auto') applyTheme('auto'); });
+  }
+
+  var navBtn = document.querySelector('.nav-btn');
+  function setTopNav(open) {
+    if (!navBtn) return;
+    document.body.classList.toggle('nav-open', open);
+    navBtn.setAttribute('aria-expanded', String(open));
+  }
+  if (navBtn) navBtn.addEventListener('click', function () {
+    var open = !document.body.classList.contains('nav-open');
+    if (open) setNav(false);
+    setTopNav(open);
   });
 
   var side = document.getElementById('sidebar');
@@ -28,6 +49,7 @@
   function closeNav() { setNav(false); }
   if (btn && side) {
     btn.addEventListener('click', function () {
+      setTopNav(false);
       setNav(!side.classList.contains('open'));
     });
     side.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });
@@ -86,10 +108,17 @@
   }
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === '/' && q && document.activeElement !== q && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
-    if (e.key === 'Escape') { if (res) res.hidden = true; closeNav(); }
+    if (e.key === '/' && q && document.activeElement !== q && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
+    if (e.key === 'Escape') {
+      if (res) res.hidden = true;
+      closeNav();
+      if (document.body.classList.contains('nav-open')) { setTopNav(false); navBtn.focus(); }
+    }
   });
-  document.addEventListener('click', function (e) { if (res && !e.target.closest('.search')) res.hidden = true; });
+  document.addEventListener('click', function (e) {
+    if (res && !e.target.closest('.search')) res.hidden = true;
+    if (!e.target.closest('.navrow')) setTopNav(false);
+  });
 
   var links = [].slice.call(document.querySelectorAll('.toc a'));
   if ('IntersectionObserver' in window && links.length) {
@@ -99,89 +128,4 @@
     }, { rootMargin: '-10% 0px -80% 0px' });
     document.querySelectorAll('article h2[id], article h3[id]').forEach(function (h) { io.observe(h); });
   }
-
-  // Docs-site analytics only. The CLI still sends nothing.
-  // GTM-5B9T9DKQ and GA4 G-NCE7N2K8JZ load after Accept. Decline keeps them off.
-  var GTM_ID = 'GTM-5B9T9DKQ';
-  var GA_ID = 'G-NCE7N2K8JZ';
-  var CONSENT_KEY = 'rs-analytics';
-  var banner = document.getElementById('consent');
-  var acceptBtn = document.getElementById('consent-accept');
-  var declineBtn = document.getElementById('consent-decline');
-  var reopen = document.getElementById('consent-reopen');
-
-  function analyticsChoice() {
-    try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
-  }
-
-  function setAnalyticsChoice(value) {
-    try { localStorage.setItem(CONSENT_KEY, value); } catch (e) {}
-  }
-
-  function hideBanner() {
-    if (banner) banner.hidden = true;
-  }
-
-  function showBanner() {
-    if (banner) banner.hidden = false;
-  }
-
-  function loadAnalytics() {
-    if (window.__rsAnalyticsLoaded) return;
-    window.__rsAnalyticsLoaded = true;
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    window.gtag = gtag;
-    gtag('consent', 'update', {
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      analytics_storage: 'granted'
-    });
-    gtag('js', new Date());
-    gtag('config', GA_ID, { anonymize_ip: true });
-    var ga = document.createElement('script');
-    ga.async = true;
-    ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-    document.head.appendChild(ga);
-    var gtm = document.createElement('script');
-    gtm.async = true;
-    gtm.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
-    document.head.appendChild(gtm);
-  }
-
-  window.dataLayer = window.dataLayer || [];
-  function gtagDefault() { window.dataLayer.push(arguments); }
-  window.gtag = window.gtag || gtagDefault;
-  window.gtag('consent', 'default', {
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-    analytics_storage: 'denied',
-    wait_for_update: 500
-  });
-
-  var choice = analyticsChoice();
-  if (choice === 'yes') {
-    hideBanner();
-    loadAnalytics();
-  } else if (choice === 'no') {
-    hideBanner();
-  } else {
-    showBanner();
-  }
-
-  if (acceptBtn) acceptBtn.addEventListener('click', function () {
-    setAnalyticsChoice('yes');
-    hideBanner();
-    loadAnalytics();
-  });
-  if (declineBtn) declineBtn.addEventListener('click', function () {
-    setAnalyticsChoice('no');
-    hideBanner();
-  });
-  if (reopen) reopen.addEventListener('click', function (e) {
-    e.preventDefault();
-    showBanner();
-  });
 })();

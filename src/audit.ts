@@ -3,18 +3,18 @@ import { promises as fs, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { packageRoot } from './adapters.js';
 import { redact } from './redact.js';
-import { indentedToCss, jsonErrorOffset, lineColumn, looksLikeJsx, stripMdxCode } from './syntax.js';
+import { blankComments, blankInertTemplates, indentedToCss, jsonErrorOffset, lineColumn, looksLikeJsx, spanAt, stripMdxCode } from './syntax.js';
 import { exists, readText, walk, clearTextCache } from './fsutil.js';
 import { checkI18n, I18N_META } from './i18n-check.js';
 import { normalizeFramework } from './frameworks.js';
+import { OPT_IN_RULES, designQualityOn } from './design-quality.js';
 import { PRESETS, resolveConfig } from './presets.js';
-import { MARKUP_EXT, RULE_CATALOG, STYLE_EXT, runRules, type Directive, type Doc, type RawHit } from './rules.js';
+import { CODE_EXT, MARKUP_EXT, RULE_CATALOG, STYLE_EXT, runRules, type Directive, type Doc, type RawHit } from './rules.js';
 import { inspectTokens } from './tokens.js';
-import type { AuditConfig, AuditResult, CoverageEntry, Finding, Severity } from './types.js';
+import type { AuditConfig, AuditResult, Corpus, CoverageEntry, Finding, Severity, SourceFile } from './types.js';
 
 export const SEVERITY_ORDER: Severity[] = ['critical', 'high', 'medium', 'low', 'info'];
 
-const CODE_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
 const JS_EXT = new Set(['.js', '.mjs', '.cjs']);
 const SERVER_TAG_EXT = new Set(['.php', '.erb', '.ejs', '.cshtml']);
 
@@ -164,6 +164,13 @@ export interface AuditOptions {
   uncapped?: boolean;
   /** When set, only these relative paths are read. Other files stay on disk and are not audited. */
   only?: ReadonlySet<string>;
+  /** File, stdin, changed or staged scan. Project-wide rules stay off. */
+  partial?: boolean;
+  partialReason?: string;
+  /** Audit this text as one file. Used by --stdin-filename. */
+  stdin?: { name: string; text: string };
+  /** When false, do not apply .gitignore rules. */
+  gitignore?: boolean;
 }
 
 /** Two redacted lines either side of each finding, for the HTML report. */
@@ -199,10 +206,48 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   const root = path.resolve(rootArg);
   clearTextCache();
   const config = opts.config ?? (await loadConfig(root));
-  const corpus = await walk(root, { exclude: config.exclude, maxFiles: config.maxFiles, maxFileBytes: config.maxFileBytes, maxTotalBytes: config.maxTotalBytes, timeBudgetMs: config.timeBudgetMs });
+  const emptySkip = { ignoredDirs: 0, tooLarge: 0, binary: 0, symlinks: 0, overBudget: 0, excluded: 0, unreadable: 0, gitignore: 0 };
+  let corpus: Corpus;
+  if (opts.stdin) {
+    corpus = { root, files: [], assets: [], skipped: emptySkip, skippedDirs: [], truncated: false };
+  } else if (opts.partial && opts.only) {
+    const files: SourceFile[] = [];
+    const skipped = { ...emptySkip };
+    for (const rel of opts.only) {
+      const abs = path.resolve(root, rel);
+      const stat = await fs.lstat(abs).catch(() => null);
+      if (!stat) continue;
+      if (stat.isSymbolicLink()) { skipped.symlinks++; continue; }
+      if (!stat.isFile()) continue;
+      files.push({ rel: rel.split('\\').join('/'), abs, size: stat.size, ext: path.extname(rel).toLowerCase() });
+    }
+    corpus = { root, files, assets: [], skipped, skippedDirs: [], truncated: false };
+  } else {
+    corpus = await walk(root, { exclude: config.exclude, maxFiles: config.maxFiles, maxFileBytes: config.maxFileBytes, maxTotalBytes: config.maxTotalBytes, timeBudgetMs: config.timeBudgetMs, gitignore: opts.gitignore });
+  }
 
   const docs: Doc[] = [];
   const fileTypes: Record<string, number> = {};
+  if (opts.stdin) {
+    const name = opts.stdin.name.split('\\').join('/');
+    const ext = path.extname(name).toLowerCase() || '.html';
+    const file = { rel: name, abs: path.join(root, name), size: Buffer.byteLength(opts.stdin.text), ext };
+    const text = opts.stdin.text;
+    const prepared = normalizeFramework(text, ext) ?? text;
+    const isMarkup = MARKUP_EXT.has(ext) || (JS_EXT.has(ext) && looksLikeJsx(text));
+    const isStyle = STYLE_EXT.has(ext);
+    if (isMarkup || isStyle) {
+      fileTypes[ext] = 1;
+      const scanned = ext === '.mdx' ? stripMdxCode(prepared) : ext === '.sass' || ext === '.styl' ? indentedToCss(prepared) : prepared;
+      const uncommented = blankComments(scanned, ext);
+      const visible = ext === '.html' || ext === '.htm' ? blankInertTemplates(uncommented) : uncommented;
+      docs.push({ file, text: visible, source: text, kind: isMarkup ? 'markup' : 'style', isHtmlDoc: ext === '.html' || ext === '.htm' });
+    }
+    const extracted = extractCssInJs(text);
+    if (extracted && CODE_EXT.has(ext)) {
+      docs.push({ file, text: blankComments(extracted, '.css'), source: text, kind: 'style', isHtmlDoc: false });
+    }
+  }
   for (const f of corpus.files) {
     if (opts.only && !opts.only.has(f.rel.split('\\').join('/'))) continue;
     let isMarkup = MARKUP_EXT.has(f.ext);
@@ -218,36 +263,40 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
       const scanned = SERVER_TAG_EXT.has(f.ext) ? prepared.replace(/<[?%][\s\S]*?[?%]>/g, (x) => x.replace(/[^\r\n]/g, 'T'))
         : f.ext === '.mdx' ? stripMdxCode(prepared)
           : f.ext === '.sass' || f.ext === '.styl' ? indentedToCss(prepared) : prepared;
-      docs.push({ file: f, text: scanned, source: text, kind: isMarkup ? 'markup' : 'style', isHtmlDoc: f.ext === '.html' || f.ext === '.htm' });
+      const uncommented = blankComments(scanned, f.ext);
+      const visible = f.ext === '.html' || f.ext === '.htm' ? blankInertTemplates(uncommented) : uncommented;
+      docs.push({ file: f, text: visible, source: text, kind: isMarkup ? 'markup' : 'style', isHtmlDoc: f.ext === '.html' || f.ext === '.htm' });
     }
     const extracted = extractCssInJs(text);
     if (extracted && CODE_EXT.has(f.ext)) {
-      docs.push({ file: f, text: extracted, source: text, kind: 'style', isHtmlDoc: false });
+      docs.push({ file: f, text: blankComments(extracted, '.css'), source: text, kind: 'style', isHtmlDoc: false });
     }
   }
 
   const silenced: RawHit[] = [];
   const overflow: RawHit[] = [];
   const directives: Directive[] = [];
-  const wanted = (h: RawHit): boolean => !config.disableRules.includes(h.rule) && (!opts.categories || opts.categories.includes(h.category));
+  const wanted = (h: RawHit): boolean => !config.disableRules.includes(h.rule) && (!opts.categories || opts.categories.includes(h.category)) && (!OPT_IN_RULES.has(h.rule) || designQualityOn(config.extends));
   const unmeasured: string[] = [];
   const timedOut = new Set<string>();
   const raw = runRules({
     docs, assets: corpus.assets, imageBudgetBytes: (config.imageBudgetKb ?? 500) * 1024,
     maxPerRule: opts.uncapped ? Infinity : undefined, suppressed: silenced, overflow, directives, unmeasured, timedOut, fileTimeLimitMs: config.fileTimeLimitMs,
+    projectWide: !opts.partial,
   }).filter(wanted);
 
   const i18nSeen = new Set<string>();
   for (const doc of docs) {
     for (const hit of checkI18n(doc.source ?? doc.text, doc.file.rel)) {
-      const key = `${hit.rule}|${doc.file.rel}|${hit.line}`;
+      const key = `${hit.rule}|${doc.file.rel}|${hit.line}|${hit.index}`;
       if (i18nSeen.has(key)) continue;
       i18nSeen.add(key);
       const meta = I18N_META[hit.rule];
       if (!meta) continue;
+      const span = spanAt(doc.source ?? doc.text, hit.index);
       const next: RawHit = {
         rule: hit.rule, category: meta.category, title: hit.title, severity: meta.severity, confidence: 'medium',
-        file: doc.file.rel, line: hit.line, evidence: [{ path: doc.file.rel, line: hit.line }],
+        file: doc.file.rel, ...span, evidence: [{ path: doc.file.rel, ...span }],
         criterion: meta.criterion, user_impact: meta.user_impact, recommended_fix: meta.recommended_fix,
         verification: meta.verification, limitations: meta.limitations,
       };
@@ -257,13 +306,13 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
 
   raw.sort((a, b) =>
     SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity) ||
-    a.rule.localeCompare(b.rule) || a.file.localeCompare(b.file) || (a.line ?? 0) - (b.line ?? 0));
+    a.rule.localeCompare(b.rule) || a.file.localeCompare(b.file) || (a.line ?? 0) - (b.line ?? 0) || (a.column ?? 0) - (b.column ?? 0));
 
   const seen = new Set<string>();
   const findings: Finding[] = [];
   for (const h of raw) {
     const fp = fingerprint(h);
-    const key = `${fp}|${h.line ?? 0}`;
+    const key = `${fp}|${h.line ?? 0}|${h.column ?? 0}`;
     if (seen.has(key)) continue;
     seen.add(key);
     findings.push({
@@ -322,6 +371,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
 
   const notes: string[] = [];
   const gaps = [
+    ...(opts.partial ? [`this scan covered only ${opts.partialReason ?? 'part of the project'}. Project-wide rules were not run`] : []),
     ...(corpus.truncated ? ['the file or time limit was reached'] : []),
     ...(timedOut.size ? [`rules timed out on ${[...timedOut].slice(0, 10).join(', ')}`] : []),
     ...(corpus.skipped.unreadable ? [`${corpus.skipped.unreadable} file(s) or folder(s) could not be read`] : []),
@@ -337,7 +387,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   }
 
   // a comment for a rule that did not run this time cannot be called unused
-  const ran = (id: string): boolean => !config.disableRules.includes(id) && (!opts.categories || RULE_CATALOG.some((r) => r.id === id && opts.categories?.includes(r.category)));
+  const ran = (id: string): boolean => !config.disableRules.includes(id) && (!opts.categories || RULE_CATALOG.some((r) => r.id === id && opts.categories?.includes(r.category))) && (!OPT_IN_RULES.has(id) || designQualityOn(config.extends));
   const suppressionWarnings = directives
     .filter((d) => d.problem || (!d.used && ran(d.rule)))
     .map((d) => ({ file: d.file, line: d.at, message: d.problem ? `${d.rule}: ${d.problem}, so nothing is silenced` : `${d.rule}: unused, no finding matches` }));
@@ -359,7 +409,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
     filesScanned: docs.length,
     fileTypes,
     skipped: corpus.skipped,
-    truncated: corpus.truncated || timedOut.size > 0,
+    truncated: Boolean(opts.partial) || corpus.truncated || timedOut.size > 0,
     findings,
     ...(suppressed.length ? { suppressed } : {}),
     ...(capped.length ? { capped } : {}),

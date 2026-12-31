@@ -1,146 +1,162 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
-// Enable auto-merge for a Dependabot pull request only when the diff is a
-// patch or minor dependency bump and touches no product source.
-import { execFileSync } from 'node:child_process';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+// Enable auto-merge for a Dependabot pull request only when the change is a safe
+// dependency bump, ci-gate passed and main requires ci-gate.
+import { isDeepStrictEqual } from 'node:util';
+import { readFileSync } from 'node:fs';
+import { flag, gh, main } from './lib/check.mjs';
+import { api, gateRun, repo } from './lib/github.mjs';
 
-const ALLOWED = /^(package\.json|package-lock\.json|\.github\/workflows\/[^/]+\.ya?ml)$/;
-const LOCK_LINE = /^\s*"(?:version|resolved|integrity|[^"]+)":\s*"[^"]*",?\s*$/;
-const USES_LINE = /^\s*(?:- )?uses: ([^@\s]+)@([0-9a-f]{40}) # v(\d+\.\d+\.\d+)\s*$/;
+const BOT = 'dependabot[bot]';
+const WORKFLOW = /^(\.github\/workflows\/[^/]+|action\/action)\.ya?ml$/;
+const MARKER = '<!-- rachnasutra-automerge -->';
 
-/** @param {string} version */
 export function parseSemver(version) {
-  const match = /^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/.exec(version);
-  if (!match) return null;
-  return { major: Number(match[1]), minor: Number(match[2]), patch: Number(match[3]) };
+  const m = /^(\d+)\.(\d+)\.(\d+)$/.exec(version ?? '');
+  return m ? { major: +m[1], minor: +m[2], patch: +m[3] } : null;
 }
 
-/** Patch, or minor when the major is above 0. A 0.x minor is treated as breaking. */
-export function isSafeBump(from, to) {
-  const before = parseSemver(from);
-  const after = parseSemver(to);
-  if (!before || !after) return false;
-  if (after.major !== before.major) return false;
-  if (before.major === 0 && after.minor !== before.minor) return false;
-  if (after.minor !== before.minor) return after.minor > before.minor;
-  return after.patch >= before.patch;
+/** Patch, or minor when allowed and the major is above 0. Never a downgrade. */
+export function isSafeBump(from, to, { minor = true } = {}) {
+  const a = parseSemver(from);
+  const b = parseSemver(to);
+  if (!a || !b || a.major !== b.major) return false;
+  if (a.minor !== b.minor) return minor && a.major > 0 && b.minor > a.minor;
+  return b.patch >= a.patch;
 }
 
-/**
- * @param {string[]} files
- * @param {string} diff
- */
-export function reviewDependabotDiff(files, diff) {
-  if (!files.length) return { ok: false, reason: 'pull request changes no files' };
-  for (const file of files) {
-    if (!ALLOWED.test(file)) return { ok: false, reason: `unexpected file ${file}` };
+function rangeBump(from, to, opts) {
+  const re = /^([\^~]?)(\d+\.\d+\.\d+)$/;
+  const a = re.exec(from ?? '');
+  const b = re.exec(to ?? '');
+  return Boolean(a && b && a[1] === b[1] && isSafeBump(a[2], b[2], opts));
+}
+
+export function reviewPackage(before, after) {
+  const a = JSON.parse(before);
+  const b = JSON.parse(after);
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  for (const k of keys) {
+    if (k === 'dependencies' || k === 'devDependencies') continue;
+    if (!isDeepStrictEqual(a[k], b[k])) return `package.json ${k} changed`;
   }
-  const lines = diff.split(/\r?\n/);
-  /** @type {string[]} */
-  const removedVersions = [];
-  /** @type {string[]} */
-  const addedVersions = [];
-  /** @type {string[]} */
-  const removedUses = [];
-  /** @type {string[]} */
-  const addedUses = [];
-  let file = '';
-  for (const line of lines) {
-    if (line.startsWith('+++ b/')) {
-      file = line.slice(6);
+  for (const [k, minor] of [['dependencies', false], ['devDependencies', true]]) {
+    const x = a[k] ?? {};
+    const y = b[k] ?? {};
+    if (!isDeepStrictEqual(Object.keys(x).sort(), Object.keys(y).sort())) return `package.json ${k} list changed`;
+    for (const name of Object.keys(x)) if (x[name] !== y[name] && !rangeBump(x[name], y[name], { minor })) return `unsafe ${k} change ${name} ${x[name]} -> ${y[name]}`;
+  }
+  return null;
+}
+
+export function reviewLock(before, after) {
+  const a = JSON.parse(before);
+  const b = JSON.parse(after);
+  if (a.lockfileVersion !== b.lockfileVersion || a.name !== b.name || a.version !== b.version) return 'lockfile header changed';
+  const pa = a.packages ?? {};
+  const pb = b.packages ?? {};
+  for (const [key, next] of Object.entries(pb)) {
+    const prev = pa[key];
+    if (!prev) return `new lockfile entry ${key}`;
+    if (key === '') {
+      const why = reviewPackage(JSON.stringify(prev), JSON.stringify(next));
+      if (why) return `lockfile root: ${why}`;
       continue;
     }
-    if (!line.startsWith('+') && !line.startsWith('-')) continue;
-    if (line.startsWith('+++') || line.startsWith('---')) continue;
-    const body = line.slice(1);
-    if (file === 'package-lock.json' || file === 'package.json') {
-      if (file === 'package.json' && /^\s*"version":/.test(body) && !/devDependencies|dependencies/.test(body)) {
-        // The package's own version line is checked by pairing below only when it changes.
-      }
-      const version = /^\s*"version":\s*"([^"]+)"/.exec(body);
-      if (version) {
-        if (file === 'package.json') return { ok: false, reason: 'package version changed' };
-        (line.startsWith('-') ? removedVersions : addedVersions).push(version[1]);
-        continue;
-      }
-      if (file === 'package-lock.json' && LOCK_LINE.test(body)) continue;
-      if (file === 'package.json' && /^\s*"[^"]+":\s*"[^"]+",?\s*$/.test(body)) continue;
-      return { ok: false, reason: `unexpected ${file} line: ${body.trim()}` };
+    if (next.resolved && !next.resolved.startsWith('https://registry.npmjs.org/')) return `unexpected source for ${key}`;
+    if (next.hasInstallScript && !prev.hasInstallScript) return `new install script in ${key}`;
+    if (prev.dev && !next.dev) return `${key} became a runtime dependency`;
+    if (prev.version !== next.version && !isSafeBump(prev.version, next.version, { minor: next.dev === true })) return `unsafe bump ${key} ${prev.version} -> ${next.version}`;
+  }
+  return null;
+}
+
+export function reviewFiles(files) {
+  const names = Object.keys(files ?? {});
+  if (!names.length) return 'pull request changes no files';
+  for (const name of names) {
+    const { before, after } = files[name];
+    if (typeof before !== 'string' || typeof after !== 'string') return `${name} was added or removed`;
+    let why;
+    try {
+      if (name === 'package.json') why = reviewPackage(before, after);
+      else if (name === 'package-lock.json') why = reviewLock(before, after);
+      else if (WORKFLOW.test(name) || name === 'Dockerfile') why = `${name}: GitHub Actions and Docker updates are merged by hand`;
+      else why = `unexpected file ${name}`;
+    } catch {
+      why = `${name} could not be read`;
     }
-    if (file.startsWith('.github/workflows/')) {
-      const uses = USES_LINE.exec(body);
-      if (!uses) return { ok: false, reason: `unexpected workflow line: ${body.trim()}` };
-      (line.startsWith('-') ? removedUses : addedUses).push(`${uses[1]}@${uses[3]}`);
-      continue;
-    }
+    if (why) return why;
   }
-  if (removedVersions.length !== addedVersions.length) {
-    return { ok: false, reason: 'dependency version lines do not pair' };
-  }
-  for (let i = 0; i < removedVersions.length; i += 1) {
-    if (!isSafeBump(removedVersions[i], addedVersions[i])) {
-      return { ok: false, reason: `unsafe bump ${removedVersions[i]} -> ${addedVersions[i]}` };
-    }
-  }
-  if (removedUses.length !== addedUses.length) {
-    return { ok: false, reason: 'workflow pin lines do not pair' };
-  }
-  for (let i = 0; i < removedUses.length; i += 1) {
-    const [beforeAction, beforeVersion] = splitPin(removedUses[i]);
-    const [afterAction, afterVersion] = splitPin(addedUses[i]);
-    if (beforeAction !== afterAction) return { ok: false, reason: `action changed ${beforeAction} -> ${afterAction}` };
-    if (!isSafeBump(beforeVersion, afterVersion)) {
-      return { ok: false, reason: `unsafe action bump ${beforeVersion} -> ${afterVersion}` };
-    }
-  }
-  return { ok: true, reason: 'patch or minor dependency bump' };
+  return null;
 }
 
-/** GITHUB_TOKEN cannot merge a pull request that changes a workflow file. */
-export function needsWorkflowToken(files) {
-  return files.some((file) => file.startsWith('.github/workflows/'));
+export function requiresGate(rules) {
+  return Array.isArray(rules) && rules.some((r) => r.type === 'required_status_checks' && r.parameters?.required_status_checks?.some((c) => c.context === 'ci-gate'));
 }
 
-function splitPin(pin) {
-  const at = pin.lastIndexOf('@');
-  return [pin.slice(0, at), pin.slice(at + 1)];
+/** merge, hold or ignore. */
+export function decide(s) {
+  const hold = (reason, quiet = false) => ({ action: 'hold', reason, quiet });
+  if (s.author !== BOT) return { action: 'ignore', reason: 'not a Dependabot pull request' };
+  if (s.enabled !== 'true') return hold('AUTOMERGE_ENABLED is not true', true);
+  if (!requiresGate(s.rules)) return hold('could not confirm that main requires ci-gate', true);
+  if (!s.commits?.length || s.commits.some((c) => c !== BOT)) return hold('a commit is not from Dependabot');
+  if (s.gate?.conclusion !== 'success' || s.gate.head_sha !== s.sha) return hold(`ci-gate is ${s.gate?.conclusion ?? 'missing'}`);
+  const why = reviewFiles(s.files);
+  if (why) return hold(why);
+  return { action: 'merge', reason: 'safe dependency update' };
 }
 
-function gh(args) {
-  return execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 20_000_000 });
+function content(file, ref) {
+  try {
+    const c = api(`contents/${file}?ref=${ref}`);
+    return Buffer.from(c.content, 'base64').toString('utf8');
+  } catch { return null; }
 }
 
-function main() {
-  const repo = process.env.GITHUB_REPOSITORY || '';
-  const number = Number(process.env.PR_NUMBER || '');
-  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) throw new Error('GITHUB_REPOSITORY is not owner/name');
-  if (!Number.isInteger(number) || number < 1) throw new Error('PR_NUMBER is not a positive integer');
-  const pr = JSON.parse(gh(['api', `repos/${repo}/pulls/${number}`]));
-  if (pr.user?.login !== 'dependabot[bot]') {
-    console.log('skip: pull request is not from dependabot[bot]');
-    return;
+function gather(number) {
+  const pr = api(`pulls/${number}`);
+  const s = { author: pr.user?.login, enabled: process.env.AUTOMERGE_ENABLED ?? '', sha: pr.head.sha, autoMerge: Boolean(pr.auto_merge), state: pr.state };
+  if (s.author !== BOT || s.enabled !== 'true') return s;
+  try { s.rules = api('rules/branches/main'); } catch { s.rules = null; }
+  if (!requiresGate(s.rules)) return s;
+  s.commits = api(`pulls/${number}/commits?per_page=100`).map((c) => c.author?.login ?? '');
+  s.gate = gateRun(pr.head.sha);
+  const list = api(`pulls/${number}/files?per_page=100`);
+  const base = api(`compare/${pr.base.sha}...${pr.head.sha}`).merge_base_commit.sha;
+  s.files = Object.fromEntries(list.map((f) => [f.filename, f.status === 'modified' ? { before: content(f.filename, base), after: content(f.filename, pr.head.sha) } : { before: null, after: null }]));
+  return s;
+}
+
+function flagPr(number, reason) {
+  gh(['label', 'create', 'needs-attention', '--repo', repo(), '--force', '--color', 'D93F0B']);
+  gh(['pr', 'edit', String(number), '--repo', repo(), '--add-label', 'needs-attention']);
+  const body = `${MARKER}\nAuto-merge held: ${reason}.\n\nReview it and merge by hand, or close it.`;
+  const mine = api(`issues/${number}/comments?per_page=100`).find((c) => c.user?.type === 'Bot' && c.body?.startsWith(MARKER));
+  if (mine) gh(['api', '--method', 'PATCH', `repos/${repo()}/issues/comments/${mine.id}`, '-f', `body=${body}`]);
+  else gh(['pr', 'comment', String(number), '--repo', repo(), '--body-file', '-'], { input: body });
+}
+
+main(import.meta.url, 'dependabot-automerge', () => {
+  const file = flag('--fixture');
+  if (typeof file === 'string') {
+    console.log(JSON.stringify(decide(JSON.parse(readFileSync(file, 'utf8')))));
+    return [];
   }
-  const files = gh(['api', `repos/${repo}/pulls/${number}/files`, '--paginate', '--jq', '.[].filename'])
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean);
-  const diff = gh(['pr', 'diff', String(number), '--repo', repo]);
-  const review = reviewDependabotDiff(files, diff);
-  if (!review.ok) {
-    console.log(`skip: ${review.reason}`);
-    return;
+  const number = Number(process.env.PR_NUMBER);
+  if (!Number.isInteger(number) || number < 1) return ['PR_NUMBER is not a positive integer'];
+  const s = gather(number);
+  if (s.state !== 'open') return [];
+  const d = decide(s);
+  console.log(`${d.action}: ${d.reason}`);
+  if (d.action === 'ignore') return [];
+  if (d.action === 'hold') {
+    if (s.autoMerge) gh(['pr', 'merge', String(number), '--repo', repo(), '--disable-auto']);
+    if (!d.quiet) flagPr(number, d.reason);
+    return [];
   }
-  if (needsWorkflowToken(files)) {
-    console.log('skip: workflow file change needs a token with workflow permission');
-    return;
-  }
-  const sha = pr.head?.sha;
-  if (!/^[0-9a-f]{40}$/.test(sha || '')) throw new Error('pull request head sha is missing');
-  gh(['pr', 'merge', String(number), '--repo', repo, '--auto', '--squash', '--match-head-commit', sha]);
-  console.log(`auto-merge enabled for #${number} at ${sha}`);
-}
-
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+  gh(['pr', 'merge', String(number), '--repo', repo(), '--auto', '--squash', '--match-head-commit', s.sha]);
+  return [];
+});

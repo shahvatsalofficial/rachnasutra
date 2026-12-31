@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+<title id="t">HTML report</title>
+<desc id="d">Report a person can open in a browser. Seen ACT cases 73% precision and 73% recall.</desc>
+<rect width="1200" height="630" fill="#0F172A"/>
+<rect x="0" y="0" width="1200" height="14" fill="#38BDF8"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="80" y="110" font-size="32" font-weight="700" fill="#38BDF8">RachnaSutra AI</text>
+<text x="80" y="230" font-size="56" font-weight="700" fill="#F8FAFC">HTML report</text>
+<text x="80" y="300" font-size="28" fill="#CBD5E1">Report a person can open in a browser</text>
+<text x="80" y="470" font-size="64" font-weight="700" fill="#38BDF8">73%</text><text x="80" y="510" font-size="24" fill="#F8FAFC">seen precision</text>
+<text x="420" y="470" font-size="64" font-weight="700" fill="#38BDF8">73%</text><text x="420" y="510" font-size="24" fill="#F8FAFC">seen recall</text>
+<text x="760" y="470" font-size="64" font-weight="700" fill="#38BDF8">154</text><text x="760" y="510" font-size="24" fill="#F8FAFC">seen ACT cases</text>
+<text x="80" y="585" font-size="22" fill="#94A3B8">Source: bench/results.json, 2026-12-30. Test-set scores only.</text>
+</g>
+</svg>

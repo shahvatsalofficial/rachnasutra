@@ -18,7 +18,7 @@ When a Node.js line reaches its end of life, it is dropped in a minor release an
 |---|---|
 | Linux (Ubuntu) | Tested on every pull request |
 | Windows | Tested on every pull request |
-| macOS | Expected to work, not tested: the macOS jobs were cancelled by the CI service before they started |
+| macOS | not tested. Expected to work: the macOS jobs were cancelled by the CI service before they started |
 | Windows Subsystem for Linux | Expected to behave as Linux. Checked 2026-12-19: WSL is not installed on the maintainer PC. Ubuntu jobs are the Linux test. An issue that only asks for a WSL run, with no failing log, is closed |
 
 ## Browsers

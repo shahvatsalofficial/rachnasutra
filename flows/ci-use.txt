@@ -1,0 +1,10 @@
+CI use and what blocks a merge
+
+The CI command blocks a merge on findings at or above the threshold or when the scan is incomplete.
+
+1. Pull request runs rachnasutra ci
+2. Exit code 0: merge can proceed
+3. Exit code 1: findings at or above the threshold block the merge (after step 1)
+4. Exit code 5: an error or a partial scan blocks the merge (after step 1)
+5. Fix the findings or accept old ones with rachnasutra baseline (after step 3)
+6. Scope the path or raise the limits (after step 4)

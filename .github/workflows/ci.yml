@@ -1,20 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vatsal Shah
 name: CI
 
-# Required status checks on main must be exactly these eight jobs.
+# Every pull request check lives in this file. ci-gate needs all of them and is
+# the one required status check on main. No path filters.
 # macOS is not in CI. GitHub cancels queued macOS jobs after about 15 minutes
-# with zero steps (run 42096695892). That red workflow was removed.
+# with zero steps (run 42096695892).
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -22,9 +26,9 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        node: [20, 22, 24, 26]
+        node: [22, 24, 26]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 10
     env:
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
     steps:
@@ -39,30 +43,338 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run verify
-      - name: Generated HTML docs match the Markdown
-        run: npm run docs && git diff --exit-code -- documents/rachnasutra/html
-      - name: Good fixture must have no findings
-        run: node dist/cli.js audit fixtures/good-ui --no-report --fail-on info
-      - name: Broken fixture must fail the gate
-        shell: bash
-        run: |
-          set +e
-          node dist/cli.js audit fixtures/intentionally-broken-ui --no-report --fail-on high > /dev/null
-          test $? -eq 1
-          node dist/cli.js ci fixtures/intentionally-broken-ui --no-report --fail-on=high > /dev/null
-          test $? -eq 1
-      - name: Production dependencies must be empty
-        run: npm ls --omit=dev --depth=0
-      - name: The packed tarball installs and passes verify
-        shell: bash
-        run: |
-          set -euo pipefail
-          npm sbom --sbom-format cyclonedx --omit dev > sbom.cdx.json
-          grep -q '"bomFormat": *"CycloneDX"' sbom.cdx.json
-          npm pack --pack-destination "$RUNNER_TEMP"
-          mkdir "$RUNNER_TEMP/consumer"
-          cd "$RUNNER_TEMP/consumer"
-          npm init -y > /dev/null
-          npm install --no-audit --no-fund "$RUNNER_TEMP"/rachnasutra-*.tgz
-          npx --no-install rachnasutra verify
-          npx --no-install rachnasutra --version
+      - name: Repository checks
+        run: npm run checks
+      - name: Generated docs, fixtures and the packed tarball
+        run: node scripts/ci-smoke.mjs
+
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Tests keep a minimum coverage of the built code
+        run: >-
+          node --test --experimental-test-coverage --test-coverage-include='dist/**'
+          --test-coverage-lines=90 --test-coverage-branches=80 --test-coverage-functions=85
+
+  workflow-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: actionlint 1.7.12
+        run: docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: moderate
+          warn-only: true
+
+  zizmor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: 1.33.1
+          online-audits: false
+          strict-collection: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: High severity findings fail
+        env:
+          ZIZMOR_SARIF: ${{ steps.zizmor.outputs.output-file }}
+        run: npm run check:zizmor
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Scan the full history for secrets
+        run: npm run check:secrets
+
+  licences:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Licences are on the allow list
+        run: npm run check:licences
+
+  codeql:
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, actions]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-and-quality
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}
+
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Browser mode and the docs site at 390 and 1440 px
+        env:
+          SHOTS: ${{ runner.temp }}/shots
+        run: npm run check:browser
+      - name: Home gutter and overflow at 320, 390, 768 and 1440 px
+        run: npm run check:layout
+      - name: HTML report order, axe, search and copy
+        run: npm run check:report
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-${{ matrix.os }}
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore
+          retention-days: 7
+
+  landmarks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Docs landmarks and axe on every built page
+        run: npm run check:landmarks
+
+  vscode:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Headless VS Code diagnostics match the CLI
+        run: npm run check:vscode
+      - name: Keep the vsix
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vsix-${{ matrix.os }}
+          path: rachnasutra-vscode.vsix
+          if-no-files-found: ignore
+          retention-days: 7
+
+  precommit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - name: Pin pre-commit
+        run: python -m pip install pre-commit==4.0.1
+      - name: Hook patterns and try-repo on planted files
+        run: npm run check:precommit
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the static CLI image
+        run: docker build -t rachnasutra:ci .
+      - name: Image prints the version
+        run: docker run --rm rachnasutra:ci version
+
+  action-consumer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pack the release for an offline install
+        run: node scripts/action-consumer.mjs prepare
+      - name: Run the Action on a clean project
+        id: clean
+        uses: ./action
+        with:
+          path: consumer/clean
+      - name: Keep the clean report
+        env:
+          CLEAN_SARIF: ${{ steps.clean.outputs.sarif-path }}
+        run: node scripts/action-consumer.mjs keep
+      - name: Run the Action on a broken project
+        id: broken
+        continue-on-error: true
+        uses: ./action
+        with:
+          path: consumer/broken
+      - name: Check the Action outputs
+        env:
+          CLEAN_CODE: ${{ steps.clean.outputs.exit-code }}
+          BROKEN_CODE: ${{ steps.broken.outputs.exit-code }}
+          BROKEN_SARIF: ${{ steps.broken.outputs.sarif-path }}
+        run: node scripts/action-consumer.mjs verify
+      - name: Run the documented example outside the repository
+        run: npm run check:action
+
+  ci-gate:
+    if: always()
+    needs: [test, coverage, workflow-lint, dependency-review, zizmor, secret-scan, licences, codeql, browser, landmarks, vscode, precommit, docker, action-consumer]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Every needed job passed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: npm run check:gate
+
+  after-gate:
+    needs: ci-gate
+    if: always() && (github.event_name != 'pull_request' || github.event.pull_request.user.login == 'dependabot[bot]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Start follow-up workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          GATE_RESULT: ${{ needs.ci-gate.result }}
+        run: node scripts/after-gate.mjs

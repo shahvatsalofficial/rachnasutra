@@ -44,5 +44,12 @@ No numeric score is produced. Most categories are `partial` in static mode, so a
 | RS-CONT-001 | Vague link text | low | 2.4.4 |
 | RS-CONT-002 | Placeholder text | low | - |
 | RS-TRUST-001 | Urgency or scarcity wording | info | - |
+| RS-A11Y-035 | Invalid ARIA role | high | 4.1.2 |
+| RS-A11Y-036 | Invalid ARIA attribute or value | high | 4.1.2 |
+| RS-A11Y-037 | Focusable content inside aria-hidden | high | 4.1.2, 2.4.3 |
+| RS-A11Y-038 | Label points at a missing id | high | 1.3.1, 3.3.2 |
+| RS-A11Y-039 | Video has no captions track | high | 1.2.2 |
+| RS-A11Y-040 | Page refreshes or redirects on a timer | high | 2.2.1 |
+| RS-A11Y-041 | List contains a child that is not a list item | medium | 1.3.1 |
 
 Subjective visual critique is never a CI blocker. Gate CI on `confirmed-critical` or an explicit severity.

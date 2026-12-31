@@ -1,0 +1,11 @@
+{
+  "default": "Allow search and citation bots. No new training-bot rule is added. Current behaviour is recorded here.",
+  "bots": [
+    { "agent": "GPTBot", "purpose": "training", "rule": "Allow", "why": "Current robots.txt allows every agent. No new training rule is added." },
+    { "agent": "OAI-SearchBot", "purpose": "search", "rule": "Allow", "why": "Search and citation in ChatGPT search." },
+    { "agent": "ClaudeBot", "purpose": "training", "rule": "Allow", "why": "Current robots.txt allows every agent. No new training rule is added." },
+    { "agent": "Claude-SearchBot", "purpose": "search", "rule": "Allow", "why": "Search and citation in Claude." },
+    { "agent": "PerplexityBot", "purpose": "search", "rule": "Allow", "why": "Search and citation in Perplexity." },
+    { "agent": "Google-Extended", "purpose": "training", "rule": "Allow", "why": "Current robots.txt allows every agent. No new training rule is added." }
+  ]
+}

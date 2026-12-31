@@ -1,0 +1,127 @@
+{
+  "before": {
+    "rows": [
+      {
+        "act": "aaaaaa",
+        "name": "x",
+        "ours": "RS-A11Y-001",
+        "TP": 4,
+        "FP": 1,
+        "FN": 1,
+        "TN": 1,
+        "cases": 7,
+        "precision": 0.8,
+        "recall": 0.8
+      }
+    ],
+    "total": {
+      "TP": 4,
+      "FP": 1,
+      "FN": 1,
+      "TN": 1,
+      "cases": 7,
+      "precision": 0.8,
+      "recall": 0.8
+    }
+  },
+  "same": {
+    "rows": [
+      {
+        "act": "aaaaaa",
+        "name": "x",
+        "ours": "RS-A11Y-001",
+        "TP": 4,
+        "FP": 1,
+        "FN": 1,
+        "TN": 1,
+        "cases": 7,
+        "precision": 0.8,
+        "recall": 0.8
+      }
+    ],
+    "total": {
+      "TP": 4,
+      "FP": 1,
+      "FN": 1,
+      "TN": 1,
+      "cases": 7,
+      "precision": 0.8,
+      "recall": 0.8
+    }
+  },
+  "better": {
+    "rows": [
+      {
+        "act": "aaaaaa",
+        "name": "x",
+        "ours": "RS-A11Y-001",
+        "TP": 5,
+        "FP": 0,
+        "FN": 0,
+        "TN": 1,
+        "cases": 6,
+        "precision": 1,
+        "recall": 1
+      }
+    ],
+    "total": {
+      "TP": 5,
+      "FP": 0,
+      "FN": 0,
+      "TN": 1,
+      "cases": 6,
+      "precision": 1,
+      "recall": 1
+    }
+  },
+  "precisionFall": {
+    "rows": [
+      {
+        "act": "aaaaaa",
+        "name": "x",
+        "ours": "RS-A11Y-001",
+        "TP": 4,
+        "FP": 3,
+        "FN": 1,
+        "TN": 1,
+        "cases": 9,
+        "precision": 0.571,
+        "recall": 0.8
+      }
+    ],
+    "total": {
+      "TP": 4,
+      "FP": 3,
+      "FN": 1,
+      "TN": 1,
+      "cases": 9,
+      "precision": 0.571,
+      "recall": 0.8
+    }
+  },
+  "recallFall": {
+    "rows": [
+      {
+        "act": "aaaaaa",
+        "name": "x",
+        "ours": "RS-A11Y-001",
+        "TP": 3,
+        "FP": 0,
+        "FN": 2,
+        "TN": 1,
+        "cases": 6,
+        "precision": 1,
+        "recall": 0.6
+      }
+    ],
+    "total": {
+      "TP": 3,
+      "FP": 0,
+      "FN": 2,
+      "TN": 1,
+      "cases": 6,
+      "precision": 1,
+      "recall": 0.6
+    }
+  }
+}

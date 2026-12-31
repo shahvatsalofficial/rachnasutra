@@ -7,7 +7,7 @@ This page contains the recorded results of the automated test suite and sample r
 | Item | Value |
 |---|---|
 | Command | `npm test` (build, then `node --test test/`) |
-| Node.js | v24 on this machine. CI also runs Node 20, 22, 24 and 26 |
+| Node.js | v24 on this machine. CI also runs Node 22, 24 and 26 |
 | Operating system | Windows 11 (Git Bash) |
 | Tests | 305 |
 | Passed | 305 |
@@ -18,7 +18,7 @@ This page contains the recorded results of the automated test suite and sample r
 
 Typecheck (`npm run typecheck`) and package verification (`node dist/cli.js verify`, 29 PASS lines, 0 FAIL) were also run clean on the same commit.
 
-> **Note:** The recorded run used Node 24 on Windows. The blocking CI matrix is Windows and Linux on Node 20, 22, 24 and 26. macOS is not in CI. GitHub queued `macos-15` for 15 minutes on run 42096695892, then cancelled both jobs before any step. That is a missing runner, not a failed test. No macOS result is claimed.
+> **Note:** The recorded run used Node 24 on Windows. The blocking CI matrix is Windows and Linux on Node 22, 24 and 26. macOS is not in CI. GitHub queued `macos-15` for 15 minutes on run 42096695892, then cancelled both jobs before any step. That is a missing runner, not a failed test. No macOS result is claimed.
 
 ## What each test proves
 
@@ -51,7 +51,7 @@ Regression tests for flags, gates, redaction, verification, CSS-in-JS lines, the
 
 ## Per-rule tests (added in 0.2.0)
 
-The rule tests come from `fixtures/rule-cases.mjs`: for each of the 53 rules a failing input (the rule must fire, with file and line evidence) and a passing input (the rule must stay silent), plus guard inputs that look wrong but are correct, including regressions found by the benchmarks. The same inputs generate [Rule examples](15-rule-examples.md). Independent validation beyond the author's own fixtures is on [Validation and benchmarks](16-validation-and-benchmarks.md). The twenty rules added in 0.18.0 were not mapped to ACT cases. Their published check is the failing and passing fixture, not a new precision number.
+The rule tests come from `fixtures/rule-cases.mjs`: for each of the 71 rules a failing input (the rule must fire, with file and line evidence) and a passing input (the rule must stay silent), plus guard inputs that look wrong but are correct, including regressions found by the benchmarks. The same inputs generate [Rule examples](15-rule-examples.md). `fixtures/rule-corpus` stores those pairs as folders, with comment, template and framework variants. `npm run check:corpus` fails when a rule has no pair, a clean folder reports that rule, a bad folder does not, or the saved rule id and line drift. `npm run check:vscode` opens the same fixtures in headless VS Code and fails when a diagnostic rule or line differs from the CLI. `npm run check:precommit` fails when the hook file patterns differ from the CLI extension list, and runs `pre-commit try-repo` on a planted-bad file and a clean file. Independent validation beyond the author's own fixtures is on [Validation and benchmarks](16-validation-and-benchmarks.md). That page lists every rule as measured against an ACT rule or as not measured, with a reason.
 
 ## Sample run 1: intentionally broken fixture
 
@@ -59,7 +59,7 @@ The rule tests come from `fixtures/rule-cases.mjs`: for each of the 53 rules a f
 
 Command: `node dist/cli.js audit fixtures/intentionally-broken-ui`
 
-Result: **22 findings** (8 high, 8 medium, 5 low, 1 info) in 2 files.
+Result: **23 findings** (8 high, 8 medium, 5 low, 2 info) in 2 files.
 
 | ID | Severity / status | Rule | Location | Title |
 |---|---|---|---|---|
@@ -85,6 +85,7 @@ Result: **22 findings** (8 high, 8 medium, 5 low, 1 info) in 2 files.
 | RS-d1c68f89 | low / review-required | RS-PERF-001 | index.html:11 | Image has no explicit width and height |
 | RS-545e07e3 | low / confirmed | RS-VIS-001 | styles.css:4 | Very small text (10px) |
 | RS-081a88c1 | info / review-required | RS-TRUST-001 | index.html:19 | Urgency or scarcity wording needs review |
+| RS-081a88c1-2 | info / review-required | RS-TRUST-001 | index.html:19 | Urgency or scarcity wording needs review |
 
 Sample reports: [JSON](samples/broken-ui/latest.json), [Markdown](samples/broken-ui/latest.md), [HTML](samples/broken-ui/latest.html), [SARIF](samples/broken-ui/latest.sarif).
 

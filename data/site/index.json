@@ -1,0 +1,40 @@
+{
+  "product": "rachnasutra",
+  "gaps": "data/gaps.json",
+  "scenarios": "data/scenarios.json",
+  "flows": [
+    {
+      "id": "how-it-works",
+      "source": "flows/how-it-works.mmd",
+      "svg": "flows/how-it-works.svg",
+      "text": "flows/how-it-works.txt"
+    },
+    {
+      "id": "architecture",
+      "source": "flows/architecture.mmd",
+      "svg": "flows/architecture.svg",
+      "text": "flows/architecture.txt"
+    },
+    {
+      "id": "setup",
+      "source": "flows/setup.mmd",
+      "svg": "flows/setup.svg",
+      "text": "flows/setup.txt"
+    },
+    {
+      "id": "ci-use",
+      "source": "flows/ci-use.mmd",
+      "svg": "flows/ci-use.svg",
+      "text": "flows/ci-use.txt"
+    },
+    {
+      "id": "results",
+      "source": "flows/results.mmd",
+      "svg": "flows/results.svg",
+      "text": "flows/results.txt"
+    }
+  ],
+  "faq": "documents/rachnasutra/html/faq.json",
+  "benchmark": "bench/results.json",
+  "compare": "bench/comparison.json"
+}

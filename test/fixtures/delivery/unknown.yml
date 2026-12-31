@@ -1,0 +1,10 @@
+name: X
+on:
+  pull_request:
+jobs:
+  build:
+    mystery: 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: npm test

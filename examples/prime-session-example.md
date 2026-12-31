@@ -21,7 +21,7 @@ Only the specialists the task needs: `rachnasutra-access` (accessibility evidenc
 
 ## 3. Evidence
 
-Command: `rachnasutra audit fixtures/intentionally-broken-ui --json`. Result: 22 findings (8 high, 8 medium, 5 low, 1 info).
+Command: `rachnasutra audit fixtures/intentionally-broken-ui --json`. Result: 23 findings (8 high, 8 medium, 5 low, 2 info).
 
 Highest-severity findings, each verified against the source:
 

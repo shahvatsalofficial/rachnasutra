@@ -1,5 +1,7 @@
 # Benchmarks
 
+The current ACT and axe-core benchmark is `npm run bench`, with results in `bench/results.json`. This folder keeps the earlier runs and the real-world audit.
+
 Scripts and published results that test RachnaSutra against inputs it did not write. Everything here is opt-in (it needs network access or third-party tools) and is not part of `npm test`.
 
 | Script | What it does | Needs |
@@ -12,7 +14,7 @@ Scripts and published results that test RachnaSutra against inputs it did not wr
 
 Results are in `results/`:
 
-- `act.md`, `act.json`: ACT benchmark (latest run)
+- `act.md`, `act.json`: ACT benchmark (0.2.0 run)
 - `act-vs-axe.md`, `act-vs-axe.json`: head-to-head with axe-core
 - `real-world.md`, `real-world.json`: aggregate audit of 12 repositories
 - `real-world-sample-round{1,2}.json`, `real-world-sample.json` (round 3): the sampled findings with source context

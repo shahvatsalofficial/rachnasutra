@@ -1,8 +1,10 @@
 name: Browser
 
+# Weekly full browser mode, Lighthouse included. Pull requests run browser checks inside ci.yml.
+
 on:
-  push:
-    branches: [main]
+  schedule:
+    - cron: '29 4 * * 3'
   workflow_dispatch:
 
 permissions:
@@ -18,7 +20,7 @@ jobs:
     defaults:
       run:
         shell: bash
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,6 +34,10 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
       - run: npx playwright install --with-deps chromium
       - run: npm run build
+      - run: npm run docs
+      - name: Lighthouse on the local docs home, report only
+        continue-on-error: true
+        run: node scripts/lib/report.mjs lighthouse-docs scripts/lighthouse-docs.mjs
       - name: Broken page must produce a screenshot and axe findings
         run: |
           node dist/cli.js audit fixtures/intentionally-broken-ui --mode browser --format json --out rachnasutra-reports

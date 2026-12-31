@@ -1,0 +1,2 @@
+.fade { transition: opacity .3s; }
+@media (prefers-reduced-motion: reduce) { .fade { transition: none; } }

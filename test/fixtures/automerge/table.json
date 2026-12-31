@@ -1,0 +1,310 @@
+[
+  {
+    "name": "patch",
+    "want": "merge",
+    "input": {
+      "author": "dependabot[bot]",
+      "enabled": "true",
+      "sha": "ffffffffffffffffffffffffffffffffffffffff",
+      "rules": [
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "required_status_checks": [
+              {
+                "context": "ci-gate"
+              }
+            ]
+          }
+        }
+      ],
+      "commits": [
+        "dependabot[bot]"
+      ],
+      "gate": {
+        "head_sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "conclusion": "success"
+      },
+      "files": {
+        "package.json": {
+          "before": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.2.3\"}}",
+          "after": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.2.4\"}}"
+        }
+      },
+      "appToken": false
+    }
+  },
+  {
+    "name": "minor",
+    "want": "merge",
+    "input": {
+      "author": "dependabot[bot]",
+      "enabled": "true",
+      "sha": "ffffffffffffffffffffffffffffffffffffffff",
+      "rules": [
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "required_status_checks": [
+              {
+                "context": "ci-gate"
+              }
+            ]
+          }
+        }
+      ],
+      "commits": [
+        "dependabot[bot]"
+      ],
+      "gate": {
+        "head_sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "conclusion": "success"
+      },
+      "files": {
+        "package.json": {
+          "before": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.2.3\"}}",
+          "after": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.3.0\"}}"
+        }
+      },
+      "appToken": false
+    }
+  },
+  {
+    "name": "major",
+    "want": "hold",
+    "input": {
+      "author": "dependabot[bot]",
+      "enabled": "true",
+      "sha": "ffffffffffffffffffffffffffffffffffffffff",
+      "rules": [
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "required_status_checks": [
+              {
+                "context": "ci-gate"
+              }
+            ]
+          }
+        }
+      ],
+      "commits": [
+        "dependabot[bot]"
+      ],
+      "gate": {
+        "head_sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "conclusion": "success"
+      },
+      "files": {
+        "package.json": {
+          "before": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.2.3\"}}",
+          "after": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^2.0.0\"}}"
+        }
+      },
+      "appToken": false
+    }
+  },
+  {
+    "name": "failing check",
+    "want": "hold",
+    "input": {
+      "author": "dependabot[bot]",
+      "enabled": "true",
+      "sha": "ffffffffffffffffffffffffffffffffffffffff",
+      "rules": [
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "required_status_checks": [
+              {
+                "context": "ci-gate"
+              }
+            ]
+          }
+        }
+      ],
+      "commits": [
+        "dependabot[bot]"
+      ],
+      "gate": {
+        "head_sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "conclusion": "failure"
+      },
+      "files": {
+        "package.json": {
+          "before": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.2.3\"}}",
+          "after": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.2.4\"}}"
+        }
+      },
+      "appToken": false
+    }
+  },
+  {
+    "name": "person author",
+    "want": "ignore",
+    "input": {
+      "author": "someone",
+      "enabled": "true",
+      "sha": "ffffffffffffffffffffffffffffffffffffffff",
+      "rules": [
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "required_status_checks": [
+              {
+                "context": "ci-gate"
+              }
+            ]
+          }
+        }
+      ],
+      "commits": [
+        "dependabot[bot]"
+      ],
+      "gate": {
+        "head_sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "conclusion": "success"
+      },
+      "files": {
+        "package.json": {
+          "before": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.2.3\"}}",
+          "after": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.2.4\"}}"
+        }
+      },
+      "appToken": false
+    }
+  },
+  {
+    "name": "extra file",
+    "want": "hold",
+    "input": {
+      "author": "dependabot[bot]",
+      "enabled": "true",
+      "sha": "ffffffffffffffffffffffffffffffffffffffff",
+      "rules": [
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "required_status_checks": [
+              {
+                "context": "ci-gate"
+              }
+            ]
+          }
+        }
+      ],
+      "commits": [
+        "dependabot[bot]"
+      ],
+      "gate": {
+        "head_sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "conclusion": "success"
+      },
+      "files": {
+        "package.json": {
+          "before": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.2.3\"}}",
+          "after": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.2.4\"}}"
+        },
+        "src/cli.ts": {
+          "before": "a",
+          "after": "b"
+        }
+      },
+      "appToken": false
+    }
+  },
+  {
+    "name": "script line changed",
+    "want": "hold",
+    "input": {
+      "author": "dependabot[bot]",
+      "enabled": "true",
+      "sha": "ffffffffffffffffffffffffffffffffffffffff",
+      "rules": [
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "required_status_checks": [
+              {
+                "context": "ci-gate"
+              }
+            ]
+          }
+        }
+      ],
+      "commits": [
+        "dependabot[bot]"
+      ],
+      "gate": {
+        "head_sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "conclusion": "success"
+      },
+      "files": {
+        "package.json": {
+          "before": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.2.3\"}}",
+          "after": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"echo\"},\"devDependencies\":{\"dep\":\"^1.2.4\"}}"
+        }
+      },
+      "appToken": false
+    }
+  },
+  {
+    "name": "rules unreadable",
+    "want": "hold",
+    "input": {
+      "author": "dependabot[bot]",
+      "enabled": "true",
+      "sha": "ffffffffffffffffffffffffffffffffffffffff",
+      "rules": null,
+      "commits": [
+        "dependabot[bot]"
+      ],
+      "gate": {
+        "head_sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "conclusion": "success"
+      },
+      "files": {
+        "package.json": {
+          "before": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.2.3\"}}",
+          "after": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.2.4\"}}"
+        }
+      },
+      "appToken": false
+    }
+  },
+  {
+    "name": "switch off",
+    "want": "hold",
+    "input": {
+      "author": "dependabot[bot]",
+      "enabled": "false",
+      "sha": "ffffffffffffffffffffffffffffffffffffffff",
+      "rules": [
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "required_status_checks": [
+              {
+                "context": "ci-gate"
+              }
+            ]
+          }
+        }
+      ],
+      "commits": [
+        "dependabot[bot]"
+      ],
+      "gate": {
+        "head_sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "conclusion": "success"
+      },
+      "files": {
+        "package.json": {
+          "before": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.2.3\"}}",
+          "after": "{\"name\":\"x\",\"version\":\"1.0.0\",\"scripts\":{\"test\":\"node --test\"},\"devDependencies\":{\"dep\":\"^1.2.4\"}}"
+        }
+      },
+      "appToken": false
+    }
+  }
+]

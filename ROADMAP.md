@@ -4,9 +4,9 @@ What each feature does today is in [docs/status.md](docs/status.md). This page l
 
 ## Shipped
 
+- **0.21.0:** the GitHub Action works in any project, one ci-gate guards main, releases are gated, benchmarks are re-measured, and the docs site has one menu.
 - **0.20.0:** `benchmark` compares three planted pages with axe-core, Lighthouse and Pa11y. The 2026-12-14 run caught every planted check. That run is not the ACT score.
 - **0.19.0:** `import` reads pa11y, axe and Lighthouse JSON, maps a WCAG level, ignored rules and addresses, and writes a side-by-side note. Addresses are not opened. Script configs are not run.
-- **0.18.0:** twenty more static rules, Vue/Svelte/Astro template rewrite, pixel diff, and `browser-check`. The new rules have fixtures, not a new ACT score. Lighthouse mobile on the deployed site was 90 or higher in all four categories on the home, brand, FAQ, and rules pages. That is not a WCAG certificate.
 - **0.18.0:** twenty more static rules, Vue/Svelte/Astro template rewrite, pixel diff, and `browser-check`. The new rules have fixtures, not a new ACT score. Lighthouse mobile on the deployed site was 90 or higher in all four categories on the home, brand, FAQ, and rules pages. That is not a WCAG certificate.
 - **0.17.0:** `watch` on changed files, `agents` marked blocks, a dated comparison page, and a verify-this-package page. Live agent smoke, cosign, and a byte-identical rebuild are not in this release.
 - **0.16.0:** `tokens --compare`, `workspaces`, `mcp` on stdin, `docs`, `presets`, `cache`, and four i18n rules. Live host smoke, the Marketplace listing, and captioned GIFs are not in this release.
@@ -25,16 +25,20 @@ What each feature does today is in [docs/status.md](docs/status.md). This page l
 
 ## Next
 
-1. Rule quality: more precise contrast, published precision and recall for every rule, a maturity label on each rule
-2. Explain pages for every rule
-3. A programmatic Node API and stable, versioned output
-4. Report design: remembered theme, filters, a compare view
-5. A GitHub Action and a pre-commit hook
-6. Live smoke tests of each host adapter, then upgraded support labels
-7. Framework-aware parsing for Vue, Svelte, Angular and Astro
+1. Rule quality: more precise contrast and a maturity label on each rule
+2. Stable, versioned output
+3. Report design: remembered theme, filters, a compare view
+4. Live smoke tests of each host adapter, then upgraded support labels
+5. Framework-aware parsing for Angular
 
 There are no release dates: a release goes out when tested changes are waiting. The order can change. Suggestions are welcome as issues with a small example.
 
 ## Not planned
 
 Telemetry, hosted accounts, mandatory API keys, automatic global installs, a single "accessibility score", and any claim of legal compliance.
+
+## Known limits
+
+- Contrast is measured only for literal colour pairs.
+- Live smoke tests of each host adapter have not been run.
+- Angular, Solid and Qwik templates are read with the general JSX or HTML scan.

@@ -1,0 +1,991 @@
+{
+  "version": "0.21.0",
+  "date": "2026-12-30",
+  "commit": "32b3d89ca48084ecf10e2804c219d9c2e9faa3c9",
+  "cases": {
+    "sha256": "1677357c85f7a3c61b0fda0f49a81deb93c3cc2dc3e1ba79b6020fc878c5b62c",
+    "count": 233,
+    "source": "https://act-rules.github.io/testcases.json",
+    "sourceCommit": "9741a95ebe8921d568d1b69af73c1a2ed02532ef",
+    "license": "CC BY 4.0"
+  },
+  "tools": {
+    "axe-core": "4.14.1",
+    "jsdom": "26.1.0"
+  },
+  "seen": {
+    "rows": [
+      {
+        "act": "23a2a8",
+        "name": "Image has non-empty accessible name",
+        "ours": "RS-A11Y-001",
+        "TP": 3,
+        "FP": 0,
+        "FN": 2,
+        "TN": 13,
+        "cases": 18,
+        "precision": 1,
+        "recall": 0.6
+      },
+      {
+        "act": "b5c3f8",
+        "name": "HTML page has lang attribute",
+        "ours": "RS-A11Y-002",
+        "TP": 4,
+        "FP": 0,
+        "FN": 0,
+        "TN": 3,
+        "cases": 7,
+        "precision": 1,
+        "recall": 1
+      },
+      {
+        "act": "2779a5",
+        "name": "HTML page has non-empty title",
+        "ours": "RS-A11Y-008",
+        "TP": 5,
+        "FP": 1,
+        "FN": 0,
+        "TN": 5,
+        "cases": 11,
+        "precision": 0.833,
+        "recall": 1
+      },
+      {
+        "act": "b4f0c3",
+        "name": "Meta viewport allows for zoom",
+        "ours": "RS-A11Y-003",
+        "TP": 3,
+        "FP": 0,
+        "FN": 1,
+        "TN": 7,
+        "cases": 11,
+        "precision": 1,
+        "recall": 0.75
+      },
+      {
+        "act": "97a4e1",
+        "name": "Button has non-empty accessible name",
+        "ours": "RS-A11Y-004",
+        "TP": 4,
+        "FP": 1,
+        "FN": 1,
+        "TN": 11,
+        "cases": 17,
+        "precision": 0.8,
+        "recall": 0.8
+      },
+      {
+        "act": "c487ae",
+        "name": "Link has non-empty accessible name",
+        "ours": "RS-A11Y-004",
+        "TP": 9,
+        "FP": 1,
+        "FN": 2,
+        "TN": 16,
+        "cases": 28,
+        "precision": 0.9,
+        "recall": 0.818
+      },
+      {
+        "act": "e086e5",
+        "name": "Form field has non-empty accessible name",
+        "ours": "RS-A11Y-005",
+        "TP": 3,
+        "FP": 2,
+        "FN": 4,
+        "TN": 8,
+        "cases": 17,
+        "precision": 0.6,
+        "recall": 0.429
+      },
+      {
+        "act": "80f0bf",
+        "name": "Audio or video avoids automatically playing audio",
+        "ours": "RS-A11Y-012",
+        "TP": 2,
+        "FP": 3,
+        "FN": 0,
+        "TN": 3,
+        "cases": 8,
+        "precision": 0.4,
+        "recall": 1
+      },
+      {
+        "act": "afw4f7",
+        "name": "Text has minimum contrast",
+        "ours": "RS-A11Y-013",
+        "TP": 5,
+        "FP": 6,
+        "FN": 3,
+        "TN": 14,
+        "cases": 28,
+        "precision": 0.455,
+        "recall": 0.625
+      },
+      {
+        "act": "oj04fd",
+        "name": "Element in sequential focus order has visible focus",
+        "ours": "RS-A11Y-010",
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "TN": 8,
+        "cases": 9,
+        "precision": null,
+        "recall": 0
+      }
+    ],
+    "total": {
+      "TP": 38,
+      "FP": 14,
+      "FN": 14,
+      "TN": 88,
+      "cases": 154,
+      "precision": 0.731,
+      "recall": 0.731
+    }
+  },
+  "heldOut": {
+    "rows": [
+      {
+        "act": "3ea0c8",
+        "name": "Id attribute value is unique",
+        "ours": "RS-A11Y-016",
+        "TP": 3,
+        "FP": 2,
+        "FN": 0,
+        "TN": 5,
+        "cases": 10,
+        "precision": 0.6,
+        "recall": 1
+      },
+      {
+        "act": "cae760",
+        "name": "Iframe element has non-empty accessible name",
+        "ours": "RS-A11Y-017",
+        "TP": 4,
+        "FP": 1,
+        "FN": 0,
+        "TN": 5,
+        "cases": 10,
+        "precision": 0.8,
+        "recall": 1
+      },
+      {
+        "act": "ffd0e9",
+        "name": "Heading has non-empty accessible name",
+        "ours": "RS-A11Y-020",
+        "TP": 3,
+        "FP": 1,
+        "FN": 5,
+        "TN": 6,
+        "cases": 15,
+        "precision": 0.75,
+        "recall": 0.375
+      },
+      {
+        "act": "59796f",
+        "name": "Image button has non-empty accessible name",
+        "ours": "RS-A11Y-029",
+        "TP": 3,
+        "FP": 3,
+        "FN": 0,
+        "TN": 6,
+        "cases": 12,
+        "precision": 0.5,
+        "recall": 1
+      },
+      {
+        "act": "b40fd1",
+        "name": "Document has a landmark with non-repeated content",
+        "ours": "RS-A11Y-015",
+        "TP": 2,
+        "FP": 1,
+        "FN": 1,
+        "TN": 4,
+        "cases": 8,
+        "precision": 0.667,
+        "recall": 0.667
+      },
+      {
+        "act": "ye5d6e",
+        "name": "Document has an instrument to move focus to non-repeated content",
+        "ours": "RS-A11Y-018",
+        "TP": 0,
+        "FP": 0,
+        "FN": 3,
+        "TN": 9,
+        "cases": 12,
+        "precision": null,
+        "recall": 0
+      },
+      {
+        "act": "aizyf1",
+        "name": "Link is descriptive",
+        "ours": "RS-CONT-001",
+        "TP": 1,
+        "FP": 0,
+        "FN": 4,
+        "TN": 7,
+        "cases": 12,
+        "precision": 1,
+        "recall": 0.2
+      }
+    ],
+    "total": {
+      "TP": 16,
+      "FP": 8,
+      "FN": 13,
+      "TN": 42,
+      "cases": 79,
+      "precision": 0.667,
+      "recall": 0.552
+    }
+  },
+  "axe": {
+    "ours": {
+      "rows": [
+        {
+          "act": "23a2a8",
+          "name": "Image has non-empty accessible name",
+          "ours": "RS-A11Y-001",
+          "TP": 3,
+          "FP": 0,
+          "FN": 2,
+          "TN": 13,
+          "cases": 18,
+          "precision": 1,
+          "recall": 0.6
+        },
+        {
+          "act": "b5c3f8",
+          "name": "HTML page has lang attribute",
+          "ours": "RS-A11Y-002",
+          "TP": 4,
+          "FP": 0,
+          "FN": 0,
+          "TN": 3,
+          "cases": 7,
+          "precision": 1,
+          "recall": 1
+        },
+        {
+          "act": "2779a5",
+          "name": "HTML page has non-empty title",
+          "ours": "RS-A11Y-008",
+          "TP": 5,
+          "FP": 1,
+          "FN": 0,
+          "TN": 5,
+          "cases": 11,
+          "precision": 0.833,
+          "recall": 1
+        },
+        {
+          "act": "b4f0c3",
+          "name": "Meta viewport allows for zoom",
+          "ours": "RS-A11Y-003",
+          "TP": 3,
+          "FP": 0,
+          "FN": 1,
+          "TN": 7,
+          "cases": 11,
+          "precision": 1,
+          "recall": 0.75
+        },
+        {
+          "act": "97a4e1",
+          "name": "Button has non-empty accessible name",
+          "ours": "RS-A11Y-004",
+          "TP": 4,
+          "FP": 1,
+          "FN": 1,
+          "TN": 11,
+          "cases": 17,
+          "precision": 0.8,
+          "recall": 0.8
+        },
+        {
+          "act": "c487ae",
+          "name": "Link has non-empty accessible name",
+          "ours": "RS-A11Y-004",
+          "TP": 9,
+          "FP": 1,
+          "FN": 2,
+          "TN": 16,
+          "cases": 28,
+          "precision": 0.9,
+          "recall": 0.818
+        },
+        {
+          "act": "e086e5",
+          "name": "Form field has non-empty accessible name",
+          "ours": "RS-A11Y-005",
+          "TP": 3,
+          "FP": 2,
+          "FN": 4,
+          "TN": 8,
+          "cases": 17,
+          "precision": 0.6,
+          "recall": 0.429
+        },
+        {
+          "act": "cae760",
+          "name": "Iframe element has non-empty accessible name",
+          "ours": "RS-A11Y-017",
+          "TP": 4,
+          "FP": 1,
+          "FN": 0,
+          "TN": 5,
+          "cases": 10,
+          "precision": 0.8,
+          "recall": 1
+        },
+        {
+          "act": "ffd0e9",
+          "name": "Heading has non-empty accessible name",
+          "ours": "RS-A11Y-020",
+          "TP": 3,
+          "FP": 1,
+          "FN": 5,
+          "TN": 6,
+          "cases": 15,
+          "precision": 0.75,
+          "recall": 0.375
+        },
+        {
+          "act": "59796f",
+          "name": "Image button has non-empty accessible name",
+          "ours": "RS-A11Y-029",
+          "TP": 3,
+          "FP": 3,
+          "FN": 0,
+          "TN": 6,
+          "cases": 12,
+          "precision": 0.5,
+          "recall": 1
+        }
+      ],
+      "total": {
+        "TP": 41,
+        "FP": 10,
+        "FN": 15,
+        "TN": 80,
+        "cases": 146,
+        "precision": 0.804,
+        "recall": 0.732
+      }
+    },
+    "axe": {
+      "rows": [
+        {
+          "act": "23a2a8",
+          "name": "Image has non-empty accessible name",
+          "ours": "RS-A11Y-001",
+          "TP": 4,
+          "FP": 0,
+          "FN": 1,
+          "TN": 13,
+          "cases": 18,
+          "precision": 1,
+          "recall": 0.8
+        },
+        {
+          "act": "b5c3f8",
+          "name": "HTML page has lang attribute",
+          "ours": "RS-A11Y-002",
+          "TP": 4,
+          "FP": 2,
+          "FN": 0,
+          "TN": 1,
+          "cases": 7,
+          "precision": 0.667,
+          "recall": 1
+        },
+        {
+          "act": "2779a5",
+          "name": "HTML page has non-empty title",
+          "ours": "RS-A11Y-008",
+          "TP": 5,
+          "FP": 1,
+          "FN": 0,
+          "TN": 5,
+          "cases": 11,
+          "precision": 0.833,
+          "recall": 1
+        },
+        {
+          "act": "b4f0c3",
+          "name": "Meta viewport allows for zoom",
+          "ours": "RS-A11Y-003",
+          "TP": 4,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7,
+          "cases": 11,
+          "precision": 1,
+          "recall": 1
+        },
+        {
+          "act": "97a4e1",
+          "name": "Button has non-empty accessible name",
+          "ours": "RS-A11Y-004",
+          "TP": 4,
+          "FP": 0,
+          "FN": 1,
+          "TN": 12,
+          "cases": 17,
+          "precision": 1,
+          "recall": 0.8
+        },
+        {
+          "act": "c487ae",
+          "name": "Link has non-empty accessible name",
+          "ours": "RS-A11Y-004",
+          "TP": 10,
+          "FP": 0,
+          "FN": 1,
+          "TN": 17,
+          "cases": 28,
+          "precision": 1,
+          "recall": 0.909
+        },
+        {
+          "act": "e086e5",
+          "name": "Form field has non-empty accessible name",
+          "ours": "RS-A11Y-005",
+          "TP": 4,
+          "FP": 0,
+          "FN": 3,
+          "TN": 10,
+          "cases": 17,
+          "precision": 1,
+          "recall": 0.571
+        },
+        {
+          "act": "cae760",
+          "name": "Iframe element has non-empty accessible name",
+          "ours": "RS-A11Y-017",
+          "TP": 4,
+          "FP": 0,
+          "FN": 0,
+          "TN": 6,
+          "cases": 10,
+          "precision": 1,
+          "recall": 1
+        },
+        {
+          "act": "ffd0e9",
+          "name": "Heading has non-empty accessible name",
+          "ours": "RS-A11Y-020",
+          "TP": 8,
+          "FP": 0,
+          "FN": 0,
+          "TN": 7,
+          "cases": 15,
+          "precision": 1,
+          "recall": 1
+        },
+        {
+          "act": "59796f",
+          "name": "Image button has non-empty accessible name",
+          "ours": "RS-A11Y-029",
+          "TP": 3,
+          "FP": 0,
+          "FN": 0,
+          "TN": 9,
+          "cases": 12,
+          "precision": 1,
+          "recall": 1
+        }
+      ],
+      "total": {
+        "TP": 50,
+        "FP": 3,
+        "FN": 6,
+        "TN": 87,
+        "cases": 146,
+        "precision": 0.943,
+        "recall": 0.893
+      }
+    }
+  },
+  "rules": [
+    {
+      "rule": "RS-A11Y-001",
+      "title": "Image has no alt attribute",
+      "status": "measured",
+      "act": [
+        "23a2a8"
+      ],
+      "corpus": "seen"
+    },
+    {
+      "rule": "RS-A11Y-002",
+      "title": "Document has no lang attribute",
+      "status": "measured",
+      "act": [
+        "b5c3f8"
+      ],
+      "corpus": "seen"
+    },
+    {
+      "rule": "RS-A11Y-003",
+      "title": "Viewport meta disables zoom",
+      "status": "measured",
+      "act": [
+        "b4f0c3"
+      ],
+      "corpus": "seen"
+    },
+    {
+      "rule": "RS-A11Y-004",
+      "title": "Button or link has no accessible name",
+      "status": "measured",
+      "act": [
+        "97a4e1",
+        "c487ae"
+      ],
+      "corpus": "seen"
+    },
+    {
+      "rule": "RS-A11Y-005",
+      "title": "Form control has no programmatic label",
+      "status": "measured",
+      "act": [
+        "e086e5"
+      ],
+      "corpus": "seen"
+    },
+    {
+      "rule": "RS-A11Y-006",
+      "title": "Positive tabindex",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-007",
+      "title": "Click handler on non-interactive element",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-008",
+      "title": "Document has no title",
+      "status": "measured",
+      "act": [
+        "2779a5"
+      ],
+      "corpus": "seen"
+    },
+    {
+      "rule": "RS-A11Y-009",
+      "title": "Heading level skipped",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-010",
+      "title": "Focus indicator removed",
+      "status": "measured",
+      "act": [
+        "oj04fd"
+      ],
+      "corpus": "seen"
+    },
+    {
+      "rule": "RS-A11Y-011",
+      "title": "Hover styles without focus styles",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-012",
+      "title": "Media autoplays without muted or controls",
+      "status": "measured",
+      "act": [
+        "80f0bf"
+      ],
+      "corpus": "seen"
+    },
+    {
+      "rule": "RS-A11Y-013",
+      "title": "Text contrast below minimum (measured)",
+      "status": "measured",
+      "act": [
+        "afw4f7"
+      ],
+      "corpus": "seen"
+    },
+    {
+      "rule": "RS-A11Y-014",
+      "title": "Interactive target below 24x24 CSS px",
+      "status": "not measured",
+      "reason": "target size needs a rendered layout and no ACT rule maps to it"
+    },
+    {
+      "rule": "RS-A11Y-015",
+      "title": "No main landmark",
+      "status": "measured",
+      "act": [
+        "b40fd1"
+      ],
+      "corpus": "held-out"
+    },
+    {
+      "rule": "RS-A11Y-016",
+      "title": "Duplicate id",
+      "status": "measured",
+      "act": [
+        "3ea0c8"
+      ],
+      "corpus": "held-out"
+    },
+    {
+      "rule": "RS-A11Y-017",
+      "title": "Frame has no title",
+      "status": "measured",
+      "act": [
+        "cae760"
+      ],
+      "corpus": "held-out"
+    },
+    {
+      "rule": "RS-A11Y-018",
+      "title": "Navigation with no skip link",
+      "status": "measured",
+      "act": [
+        "ye5d6e"
+      ],
+      "corpus": "held-out"
+    },
+    {
+      "rule": "RS-A11Y-019",
+      "title": "Email or telephone field has no autocomplete",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-020",
+      "title": "Heading has no text",
+      "status": "measured",
+      "act": [
+        "ffd0e9"
+      ],
+      "corpus": "held-out"
+    },
+    {
+      "rule": "RS-A11Y-021",
+      "title": "Control border contrast below 3:1",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-022",
+      "title": "Empty lang on a part of the page",
+      "status": "not measured",
+      "reason": "ACT rule de46e4 checks invalid lang values; this rule checks only an empty lang"
+    },
+    {
+      "rule": "RS-RESP-001",
+      "title": "No viewport meta tag",
+      "status": "not measured",
+      "reason": "responsive rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-RESP-002",
+      "title": "Fixed width can overflow narrow viewports",
+      "status": "not measured",
+      "reason": "responsive rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-RESP-003",
+      "title": "No responsive CSS found",
+      "status": "not measured",
+      "reason": "responsive rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-VIS-001",
+      "title": "Very small text",
+      "status": "not measured",
+      "reason": "visual rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-PERF-001",
+      "title": "Image without width and height",
+      "status": "not measured",
+      "reason": "performance rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-PERF-002",
+      "title": "Oversized image asset",
+      "status": "not measured",
+      "reason": "performance rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-MOT-001",
+      "title": "No prefers-reduced-motion handling",
+      "status": "not measured",
+      "reason": "motion rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-TOK-001",
+      "title": "Hard-coded colours, no design tokens",
+      "status": "not measured",
+      "reason": "design-system rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-CONT-001",
+      "title": "Vague link text",
+      "status": "measured",
+      "act": [
+        "aizyf1"
+      ],
+      "corpus": "held-out"
+    },
+    {
+      "rule": "RS-CONT-002",
+      "title": "Placeholder text present",
+      "status": "not measured",
+      "reason": "content rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-TRUST-001",
+      "title": "Urgency or scarcity wording needs review",
+      "status": "not measured",
+      "reason": "trust rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-I18N-001",
+      "title": "Document has mixed language and no html lang",
+      "status": "not measured",
+      "reason": "content rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-I18N-002",
+      "title": "Physical left or right style in a right-to-left file",
+      "status": "not measured",
+      "reason": "content rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-I18N-003",
+      "title": "Fixed pixel width near long text",
+      "status": "not measured",
+      "reason": "responsive rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-I18N-004",
+      "title": "Image alt is a sentence",
+      "status": "not measured",
+      "reason": "content rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-A11Y-023",
+      "title": "Marquee element",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-024",
+      "title": "Blinking text",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-025",
+      "title": "Autofocus moves focus on load",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-026",
+      "title": "New window with no warning",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-027",
+      "title": "Data table has no header cell",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-028",
+      "title": "Interactive control nested inside another",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-029",
+      "title": "Image input has no alt",
+      "status": "measured",
+      "act": [
+        "59796f"
+      ],
+      "corpus": "held-out"
+    },
+    {
+      "rule": "RS-A11Y-030",
+      "title": "aria-hidden on main content",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-031",
+      "title": "Link does not go anywhere",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-032",
+      "title": "Select has no label",
+      "status": "not measured",
+      "reason": "shares ACT rule e086e5 with RS-A11Y-005, which already scores those cases"
+    },
+    {
+      "rule": "RS-A11Y-033",
+      "title": "Fieldset has no legend",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-034",
+      "title": "accesskey can steal a shortcut",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-035",
+      "title": "Invalid ARIA role",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-036",
+      "title": "Invalid ARIA attribute or value",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-037",
+      "title": "Focusable content inside aria-hidden",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-038",
+      "title": "Label points at a missing id",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-039",
+      "title": "Video has no captions track",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-040",
+      "title": "Page refreshes or redirects on a timer",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-041",
+      "title": "List contains a child that is not a list item",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-DQ-001",
+      "title": "More than one h1",
+      "status": "not measured",
+      "reason": "content rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-002",
+      "title": "Justified text",
+      "status": "not measured",
+      "reason": "visual rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-003",
+      "title": "Font size in points",
+      "status": "not measured",
+      "reason": "visual rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-PERF-003",
+      "title": "Parser-blocking script in the head",
+      "status": "not measured",
+      "reason": "performance rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-PERF-004",
+      "title": "Large data-URI image",
+      "status": "not measured",
+      "reason": "performance rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-RESP-004",
+      "title": "Viewport width is a fixed pixel count",
+      "status": "not measured",
+      "reason": "responsive rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-MOT-002",
+      "title": "Infinite animation and no reduced-motion escape",
+      "status": "not measured",
+      "reason": "motion rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-CONT-003",
+      "title": "Image alt is a file name",
+      "status": "not measured",
+      "reason": "content rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-004",
+      "title": "Transition animates every property",
+      "status": "not measured",
+      "reason": "visual rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-005",
+      "title": "Bounce or overshoot easing on UI motion",
+      "status": "not measured",
+      "reason": "motion rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-006",
+      "title": "Gradient clipped to text",
+      "status": "not measured",
+      "reason": "visual rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-007",
+      "title": "Card nested inside another card",
+      "status": "not measured",
+      "reason": "visual rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-008",
+      "title": "Letter spacing is very wide",
+      "status": "not measured",
+      "reason": "visual rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-009",
+      "title": "Too many font families",
+      "status": "not measured",
+      "reason": "visual rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-010",
+      "title": "Hard-coded colour beside a design token",
+      "status": "not measured",
+      "reason": "design-system rule; no ACT rule checks this condition"
+    }
+  ]
+}

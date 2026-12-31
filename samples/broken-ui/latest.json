@@ -2,9 +2,9 @@
   "schemaVersion": "1.1.0",
   "tool": {
     "name": "rachnasutra",
-    "version": "0.13.0"
+    "version": "0.21.0"
   },
-  "generatedAt": "2026-12-06T19:17:34.060Z",
+  "generatedAt": "2026-12-31T04:09:00.921Z",
   "root": "<project>\\fixtures\\intentionally-broken-ui",
   "mode": "static",
   "filesScanned": 2,
@@ -19,7 +19,8 @@
     "symlinks": 0,
     "overBudget": 0,
     "excluded": 0,
-    "unreadable": 0
+    "unreadable": 0,
+    "gitignore": 0
   },
   "truncated": false,
   "findings": [
@@ -37,10 +38,16 @@
       "limitations": "Whether the alt text is meaningful needs human review.",
       "file": "index.html",
       "line": 11,
+      "column": 3,
+      "endLine": 11,
+      "endColumn": 23,
       "evidence": [
         {
           "path": "index.html",
           "line": 11,
+          "column": 3,
+          "endLine": 11,
+          "endColumn": 23,
           "excerpt": "<img src=\"hero.jpg\">",
           "context": {
             "start": 9,
@@ -72,10 +79,16 @@
       "limitations": "None for the declared value.",
       "file": "index.html",
       "line": 5,
+      "column": 3,
+      "endLine": 5,
+      "endColumn": 89,
       "evidence": [
         {
           "path": "index.html",
           "line": 5,
+          "column": 3,
+          "endLine": 5,
+          "endColumn": 89,
           "excerpt": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\">",
           "context": {
             "start": 3,
@@ -107,10 +120,16 @@
       "limitations": "Content injected at runtime would not be seen by static analysis.",
       "file": "index.html",
       "line": 13,
+      "column": 3,
+      "endLine": 13,
+      "endColumn": 28,
       "evidence": [
         {
           "path": "index.html",
           "line": 13,
+          "column": 3,
+          "endLine": 13,
+          "endColumn": 28,
           "excerpt": "<button class=\"icon-btn\"></button>",
           "context": {
             "start": 11,
@@ -142,10 +161,16 @@
       "limitations": "Labels supplied by a component wrapper or at runtime are not visible to a static scan.",
       "file": "index.html",
       "line": 16,
+      "column": 5,
+      "endLine": 16,
+      "endColumn": 45,
       "evidence": [
         {
           "path": "index.html",
           "line": 16,
+          "column": 5,
+          "endLine": 16,
+          "endColumn": 45,
           "excerpt": "<input type=\"email\" placeholder=\"Email\">",
           "context": {
             "start": 14,
@@ -177,10 +202,16 @@
       "limitations": "Delegated key handlers elsewhere are not visible to a static scan.",
       "file": "index.html",
       "line": 12,
+      "column": 3,
+      "endLine": 12,
+      "endColumn": 42,
       "evidence": [
         {
           "path": "index.html",
           "line": 12,
+          "column": 3,
+          "endLine": 12,
+          "endColumn": 42,
           "excerpt": "<div class=\"card\" onclick=\"openCart()\">Open cart</div>",
           "context": {
             "start": 10,
@@ -212,10 +243,16 @@
       "limitations": "A replacement style in another rule or file may exist.",
       "file": "styles.css",
       "line": 2,
+      "column": 25,
+      "endLine": 2,
+      "endColumn": 26,
       "evidence": [
         {
           "path": "styles.css",
           "line": 2,
+          "column": 25,
+          "endLine": 2,
+          "endColumn": 26,
           "excerpt": "button:focus, a:focus { outline: none; }",
           "context": {
             "start": 1,
@@ -246,10 +283,16 @@
       "limitations": "Measured from literal inline declarations. Large-text exemption is not applied to inline styles.",
       "file": "index.html",
       "line": 20,
+      "column": 6,
+      "endLine": 20,
+      "endColumn": 7,
       "evidence": [
         {
           "path": "index.html",
           "line": 20,
+          "column": 6,
+          "endLine": 20,
+          "endColumn": 7,
           "excerpt": "<p style=\"color:#aaaaaa;background:#ffffff\">Light grey inline text</p>",
           "context": {
             "start": 18,
@@ -281,10 +324,16 @@
       "limitations": "Measured from the declarations in one rule, with custom properties that have a single value on :root. Cascade, opacity, gradients and images are not resolved.",
       "file": "styles.css",
       "line": 1,
+      "column": 45,
+      "endLine": 1,
+      "endColumn": 46,
       "evidence": [
         {
           "path": "styles.css",
           "line": 1,
+          "column": 45,
+          "endLine": 1,
+          "endColumn": 46,
           "excerpt": ".hero { width: 1200px; background: #ffffff; color: #999999; }",
           "context": {
             "start": 1,
@@ -314,10 +363,16 @@
       "limitations": "None for the missing attribute; the right language code is a content decision.",
       "file": "index.html",
       "line": 2,
+      "column": 1,
+      "endLine": 2,
+      "endColumn": 7,
       "evidence": [
         {
           "path": "index.html",
           "line": 2,
+          "column": 1,
+          "endLine": 2,
+          "endColumn": 7,
           "excerpt": "<html>",
           "context": {
             "start": 1,
@@ -348,10 +403,16 @@
       "limitations": "None for the declared value.",
       "file": "index.html",
       "line": 17,
+      "column": 24,
+      "endLine": 17,
+      "endColumn": 25,
       "evidence": [
         {
           "path": "index.html",
           "line": 17,
+          "column": 24,
+          "endLine": 17,
+          "endColumn": 25,
           "excerpt": "<input type=\"text\" tabindex=\"3\" aria-label=\"Name\">",
           "context": {
             "start": 15,
@@ -383,10 +444,16 @@
       "limitations": "A title may be set at runtime by a script.",
       "file": "index.html",
       "line": 2,
+      "column": 1,
+      "endLine": 2,
+      "endColumn": 7,
       "evidence": [
         {
           "path": "index.html",
           "line": 2,
+          "column": 1,
+          "endLine": 2,
+          "endColumn": 7,
           "excerpt": "<html>",
           "context": {
             "start": 1,
@@ -417,10 +484,16 @@
       "limitations": "Padding may enlarge the real target; selector-name match is heuristic.",
       "file": "styles.css",
       "line": 3,
+      "column": 13,
+      "endLine": 3,
+      "endColumn": 14,
       "evidence": [
         {
           "path": "styles.css",
           "line": 3,
+          "column": 13,
+          "endLine": 3,
+          "endColumn": 14,
           "excerpt": ".icon-btn { width: 16px; height: 16px; }",
           "context": {
             "start": 1,
@@ -452,10 +525,16 @@
       "limitations": "Only type=email and type=tel are checked. Other personal fields need a human look.",
       "file": "index.html",
       "line": 16,
+      "column": 5,
+      "endLine": 16,
+      "endColumn": 45,
       "evidence": [
         {
           "path": "index.html",
           "line": 16,
+          "column": 5,
+          "endLine": 16,
+          "endColumn": 45,
           "excerpt": "<input type=\"email\" placeholder=\"Email\">",
           "context": {
             "start": 14,
@@ -487,10 +566,16 @@
       "limitations": "Motion may be handled in JavaScript; only CSS was scanned.",
       "file": "styles.css",
       "line": 6,
+      "column": 8,
+      "endLine": 6,
+      "endColumn": 9,
       "evidence": [
         {
           "path": "styles.css",
           "line": 6,
+          "column": 8,
+          "endLine": 6,
+          "endColumn": 9,
           "excerpt": ".fade { transition: opacity 0.4s; animation: spin 2s infinite; }",
           "context": {
             "start": 4,
@@ -521,10 +606,16 @@
       "limitations": "A parent container or media query may constrain the element; not rendered.",
       "file": "styles.css",
       "line": 1,
+      "column": 8,
+      "endLine": 1,
+      "endColumn": 9,
       "evidence": [
         {
           "path": "styles.css",
           "line": 1,
+          "column": 8,
+          "endLine": 1,
+          "endColumn": 9,
           "excerpt": ".hero { width: 1200px; background: #ffffff; color: #999999; }",
           "context": {
             "start": 1,
@@ -553,10 +644,16 @@
       "limitations": "CSS frameworks (Tailwind, Bootstrap) supply responsive rules not visible in source CSS.",
       "file": "styles.css",
       "line": 1,
+      "column": 1,
+      "endLine": 1,
+      "endColumn": 2,
       "evidence": [
         {
           "path": "styles.css",
           "line": 1,
+          "column": 1,
+          "endLine": 1,
+          "endColumn": 2,
           "excerpt": ".hero { width: 1200px; background: #ffffff; color: #999999; }",
           "context": {
             "start": 1,
@@ -586,10 +683,16 @@
       "limitations": "Heading order across included partials is not visible to a single-file scan.",
       "file": "index.html",
       "line": 10,
+      "column": 3,
+      "endLine": 10,
+      "endColumn": 7,
       "evidence": [
         {
           "path": "index.html",
           "line": 10,
+          "column": 3,
+          "endLine": 10,
+          "endColumn": 7,
           "excerpt": "<h3>Featured</h3>",
           "context": {
             "start": 8,
@@ -621,10 +724,16 @@
       "limitations": "A shared layout file may provide <main> for this page.",
       "file": "index.html",
       "line": 8,
+      "column": 1,
+      "endLine": 8,
+      "endColumn": 7,
       "evidence": [
         {
           "path": "index.html",
           "line": 8,
+          "column": 1,
+          "endLine": 8,
+          "endColumn": 7,
           "excerpt": "<body>",
           "context": {
             "start": 6,
@@ -656,10 +765,16 @@
       "limitations": "Surrounding context may make the purpose clear to sighted users.",
       "file": "index.html",
       "line": 14,
+      "column": 3,
+      "endLine": 14,
+      "endColumn": 19,
       "evidence": [
         {
           "path": "index.html",
           "line": 14,
+          "column": 3,
+          "endLine": 14,
+          "endColumn": 19,
           "excerpt": "<a href=\"/sale\">click here</a>",
           "context": {
             "start": 12,
@@ -690,10 +805,16 @@
       "limitations": "CSS elsewhere may already reserve the space; not measured at runtime.",
       "file": "index.html",
       "line": 11,
+      "column": 3,
+      "endLine": 11,
+      "endColumn": 23,
       "evidence": [
         {
           "path": "index.html",
           "line": 11,
+          "column": 3,
+          "endLine": 11,
+          "endColumn": 23,
           "excerpt": "<img src=\"hero.jpg\">",
           "context": {
             "start": 9,
@@ -725,10 +846,16 @@
       "limitations": "Context (legal footers, labels) may justify small text; this is a readability signal.",
       "file": "styles.css",
       "line": 4,
+      "column": 9,
+      "endLine": 4,
+      "endColumn": 10,
       "evidence": [
         {
           "path": "styles.css",
           "line": 4,
+          "column": 9,
+          "endLine": 4,
+          "endColumn": 10,
           "excerpt": ".note { font-size: 10px; }",
           "context": {
             "start": 2,
@@ -759,10 +886,56 @@
       "limitations": "Wording alone does not prove the claim is false.",
       "file": "index.html",
       "line": 19,
+      "column": 21,
+      "endLine": 19,
+      "endColumn": 22,
       "evidence": [
         {
           "path": "index.html",
           "line": 19,
+          "column": 21,
+          "endLine": 19,
+          "endColumn": 22,
+          "excerpt": "<p class=\"urgent\">Hurry! Only 3 left in stock.</p>",
+          "context": {
+            "start": 17,
+            "lines": [
+              "    <input type=\"text\" tabindex=\"3\" aria-label=\"Name\">",
+              "  </form>",
+              "  <p class=\"urgent\">Hurry! Only 3 left in stock.</p>",
+              "  <p style=\"color:#aaaaaa;background:#ffffff\">Light grey inline text</p>",
+              "</body>"
+            ]
+          }
+        }
+      ],
+      "platform": "web",
+      "status": "review-required",
+      "fingerprint": "081a88c1fd44"
+    },
+    {
+      "id": "RS-081a88c1-2",
+      "rule": "RS-TRUST-001",
+      "category": "trust",
+      "title": "Urgency or scarcity wording needs review",
+      "severity": "info",
+      "confidence": "low",
+      "user_impact": "False scarcity or urgency is a dark pattern that manipulates users.",
+      "recommended_fix": "Confirm the claim is true and sourced from real data; otherwise remove it.",
+      "verification": "Human review of the data source behind the claim.",
+      "limitations": "Wording alone does not prove the claim is false.",
+      "file": "index.html",
+      "line": 19,
+      "column": 28,
+      "endLine": 19,
+      "endColumn": 29,
+      "evidence": [
+        {
+          "path": "index.html",
+          "line": 19,
+          "column": 28,
+          "endLine": 19,
+          "endColumn": 29,
           "excerpt": "<p class=\"urgent\">Hurry! Only 3 left in stock.</p>",
           "context": {
             "start": 17,
@@ -785,13 +958,13 @@
     {
       "category": "accessibility (static)",
       "state": "partial",
-      "checks": 22,
+      "checks": 41,
       "detail": "Source patterns and measured literal colour contrast only. Keyboard, screen-reader and axe runtime checks were not run."
     },
     {
       "category": "responsive (static)",
       "state": "partial",
-      "checks": 3,
+      "checks": 5,
       "detail": "Viewport meta, fixed widths and responsive CSS presence. No viewport was rendered."
     },
     {
@@ -803,19 +976,19 @@
     {
       "category": "content",
       "state": "partial",
-      "checks": 3,
+      "checks": 8,
       "detail": "Link text, placeholder copy and urgency wording only. No tone or localisation review."
     },
     {
       "category": "performance (static)",
       "state": "partial",
-      "checks": 2,
+      "checks": 4,
       "detail": "Image dimensions and asset size only. Core Web Vitals were not measured."
     },
     {
       "category": "motion",
       "state": "partial",
-      "checks": 1,
+      "checks": 2,
       "detail": "CSS reduced-motion handling only."
     },
     {
@@ -881,7 +1054,7 @@
       "high": 8,
       "medium": 8,
       "low": 5,
-      "info": 1
+      "info": 2
     },
     "byCategory": {
       "accessibility": 15,
@@ -890,9 +1063,9 @@
       "content": 1,
       "performance": 1,
       "visual": 1,
-      "trust": 1
+      "trust": 2
     },
     "confirmed": 13,
-    "reviewRequired": 9
+    "reviewRequired": 10
   }
 }

@@ -1,0 +1,24 @@
+{
+  "questions": [
+    "What is RachnaSutra?",
+    "Is it free?",
+    "Does it work offline?",
+    "Does it send my code or data anywhere?",
+    "How is it different from the closest rivals?",
+    "How do I install it?",
+    "What does it not do?",
+    "Who is it for?",
+    "What do I get?",
+    "Does it check WCAG?",
+    "How accurate are the checks?",
+    "Does it work in CI?",
+    "Can my AI editor use it?",
+    "What files does it read?",
+    "How do I read a result?",
+    "What should I do about a false positive?",
+    "Does it work on Windows and Linux?",
+    "How do I report a bug?",
+    "Where are the benchmarks?",
+    "Does the docs site track me?"
+  ]
+}

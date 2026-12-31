@@ -1,0 +1,10 @@
+What runs offline and what leaves the machine
+
+The audit, reports and skills stay on your machine. Only installing the package and optional browser mode on a remote address use the network.
+
+1. Install the package from npm: uses the network
+2. rachnasutra audit: offline
+3. Reports written to disk: offline
+4. Agent skills in your project: offline (after step 2)
+5. Optional browser mode on local files: 127.0.0.1 (after step 2)
+6. Browser mode with --url: opens the address you give

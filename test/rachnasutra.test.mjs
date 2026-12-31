@@ -144,7 +144,8 @@ test('malicious content is escaped in HTML and Markdown reports', async () => {
   res.findings[0].title = '<script>alert(3)</script> | pipe';
   const html = renderHtml(res);
   assert.ok(!/<script>alert/.test(html));
-  assert.ok(!html.includes('<script'));
+  assert.ok(!html.includes('evil"><script>'));
+  assert.equal((html.match(/<script/g) ?? []).length, 1);
   const md = renderMarkdown(res);
   assert.ok(!md.includes('\n| <'));
 });
@@ -232,7 +233,8 @@ test('CLI: exit codes, json, not-available honesty, usage errors', async () => {
   const v = cli('visual', 'baseline');
   assert.equal(v.status, 3);
   assert.match(v.stdout, /Nothing was rendered/i);
-  assert.equal(cli('audit', '--mode', 'browser').status, 3);
+  const b = cli('audit', '--mode', 'browser');
+  assert.equal(b.status, 3, `${b.stdout}${b.stderr}`);
   assert.equal(cli('bogus').status, 2);
   assert.equal(cli('skills', 'install').status, 2);
   assert.equal(cli('accessibility', BROKEN, '--json').status, 0);

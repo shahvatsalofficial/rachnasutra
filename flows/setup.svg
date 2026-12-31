@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 562" width="360" height="562" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif">
+<title id="t">Setup and what to do when a step fails</title>
+<desc id="d">Check the setup, fix usage errors, install skills and run a first audit.</desc>
+<rect width="360" height="562" fill="#fbfaf7"/>
+<text x="16" y="40" font-size="17" font-weight="700" fill="#1c1a17">Setup and what to do when a</text>
+<text x="16" y="60" font-size="17" font-weight="700" fill="#1c1a17">step fails</text>
+<rect x="12" y="76" width="336" height="38" rx="10" fill="#ffffff" stroke="#8a3b12" stroke-width="1.5"/>
+<text x="36" y="101" font-size="14" font-weight="700" text-anchor="middle" fill="#8a3b12">1</text>
+<text x="58" y="101" font-size="14" fill="#1c1a17">Run rachnasutra doctor</text>
+<line x1="36" y1="114" x2="36" y2="128" stroke="#5b564f" stroke-width="2"/>
+<rect x="12" y="128" width="336" height="38" rx="10" fill="#ffffff" stroke="#8a3b12" stroke-width="1.5"/>
+<text x="36" y="153" font-size="14" font-weight="700" text-anchor="middle" fill="#8a3b12">2</text>
+<text x="58" y="153" font-size="14" fill="#1c1a17">Exit code 0: continue</text>
+<line x1="36" y1="166" x2="36" y2="180" stroke="#5b564f" stroke-width="2"/>
+<rect x="12" y="180" width="336" height="72" rx="10" fill="#ffffff" stroke="#8a3b12" stroke-width="1.5"/>
+<text x="36" y="205" font-size="14" font-weight="700" text-anchor="middle" fill="#8a3b12">3</text>
+<text x="58" y="205" font-size="14" fill="#1c1a17">Exit code 2: read the message and</text>
+<text x="58" y="223" font-size="14" fill="#1c1a17">fix the flag or config</text>
+<text x="58" y="239" font-size="12" fill="#5b564f">after step 1</text>
+<line x1="36" y1="252" x2="36" y2="266" stroke="#5b564f" stroke-width="2"/>
+<rect x="12" y="266" width="336" height="72" rx="10" fill="#ffffff" stroke="#8a3b12" stroke-width="1.5"/>
+<text x="36" y="291" font-size="14" font-weight="700" text-anchor="middle" fill="#8a3b12">4</text>
+<text x="58" y="291" font-size="14" fill="#1c1a17">Run rachnasutra init to see a</text>
+<text x="58" y="309" font-size="14" fill="#1c1a17">proposed setup</text>
+<text x="58" y="325" font-size="12" fill="#5b564f">after step 2</text>
+<line x1="36" y1="338" x2="36" y2="352" stroke="#5b564f" stroke-width="2"/>
+<rect x="12" y="352" width="336" height="56" rx="10" fill="#ffffff" stroke="#8a3b12" stroke-width="1.5"/>
+<text x="36" y="377" font-size="14" font-weight="700" text-anchor="middle" fill="#8a3b12">5</text>
+<text x="58" y="377" font-size="14" fill="#1c1a17">Run rachnasutra skills install</text>
+<text x="58" y="395" font-size="14" fill="#1c1a17">--dry-run</text>
+<line x1="36" y1="408" x2="36" y2="422" stroke="#5b564f" stroke-width="2"/>
+<rect x="12" y="422" width="336" height="56" rx="10" fill="#ffffff" stroke="#8a3b12" stroke-width="1.5"/>
+<text x="36" y="447" font-size="14" font-weight="700" text-anchor="middle" fill="#8a3b12">6</text>
+<text x="58" y="447" font-size="14" fill="#1c1a17">Run rachnasutra audit for the</text>
+<text x="58" y="465" font-size="14" fill="#1c1a17">first report</text>
+<line x1="36" y1="478" x2="36" y2="492" stroke="#5b564f" stroke-width="2"/>
+<rect x="12" y="492" width="336" height="56" rx="10" fill="#ffffff" stroke="#8a3b12" stroke-width="1.5"/>
+<text x="36" y="517" font-size="14" font-weight="700" text-anchor="middle" fill="#8a3b12">7</text>
+<text x="58" y="517" font-size="14" fill="#1c1a17">Exit code 3 in browser mode:</text>
+<text x="58" y="535" font-size="14" fill="#1c1a17">install Playwright</text>
+</svg>

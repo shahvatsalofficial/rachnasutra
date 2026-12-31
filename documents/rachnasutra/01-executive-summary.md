@@ -47,10 +47,20 @@ All items below are backed by automated tests or captured output. See [Testing a
 
 Fixtures written by the author only prove the code does what the author intended, so the audit was also tested against inputs it did not write. Details, weaknesses included, are in [Validation and benchmarks](16-validation-and-benchmarks.md).
 
+<!-- gen:bench -->
+Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e9faa3c9. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
+
+| Benchmark | Cases | Precision / recall |
+|---|---|---|
+| Seen ACT cases (10 ACT rules, used to fix rules earlier) | 154 | 73% / 73% |
+| Held-out ACT cases (7 ACT rules, never used to fix rules) | 79 | 67% / 55% |
+| RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 80% / 73% |
+| axe-core 4.14.1 on the same cases | 146 | 94% / 89% |
+| Rules measured | 16 of 71 | the rest are listed as not measured |
+<!-- /gen:bench -->
+
 | Check | Result |
 |---|---|
-| W3C ACT Rules test cases (154 cases, 10 rules) | Precision 71% and recall 65% after fixing defects the benchmark exposed (53% and 38% on the first run) |
-| axe-core 4.10.2 on the same 109 cases for 7 rules | axe-core is more accurate (92% / 83% against 81% / 73%); RachnaSutra is a complement that works on source files in CI |
 | 12 public repositories, 1,360 files | 767 findings; manual spot check of 95 findings: 77% strict and 93% lenient precision, 7 false-positive patterns found and fixed |
 | Before and after on a real template | 14 findings resolved, 0 introduced; axe-core agrees (12 link-name violations to 0) |
 

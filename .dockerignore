@@ -2,3 +2,4 @@ node_modules
 dist
 rachnasutra-reports
 .git
+bench/tools/node_modules

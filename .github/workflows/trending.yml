@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vatsal Shah
+name: Trending
+
+on:
+  schedule:
+    - cron: '27 9 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - name: Refresh the watchlist date and generated launch files
+        run: node scripts/trending-refresh.mjs
+      - run: npm run docs
+      - name: Open a pull request if the watchlist changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REFRESH_NAME: trending
+          REFRESH_TITLE: "docs: refresh trending watchlist"
+          REFRESH_BODY: "Monthly watchlist refresh. No live ranking claims."
+        run: node scripts/refresh-pr.mjs

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "refreshed": "2026-12-30",
+  "topics": [
+    { "id": "wcag-22", "topic": "WCAG 2.2 checks in front-end code", "page": "06-audit-rules-reference.md", "idea": "Which WCAG 2.2 items a static scan can and cannot prove" },
+    { "id": "contrast", "topic": "Measured text contrast from CSS colour pairs", "page": "16-validation-and-benchmarks.md", "idea": "Show a measured contrast miss and the fix" },
+    { "id": "ci-gate", "topic": "A CI gate that fails only on confirmed findings", "page": "11-deployment-and-ci.md", "idea": "Why a merge gate should not fail on taste" },
+    { "id": "privacy", "topic": "Offline audits with no telemetry", "page": "08-security-and-privacy.md", "idea": "What a static audit reads, writes and never sends" },
+    { "id": "gaps", "topic": "Known misses published with sources", "page": "33-gaps-and-flows.md", "idea": "How to read a gaps list before you trust a clean report" },
+    { "id": "windows", "topic": "Windows and Linux support, macOS not tested", "page": "26-support-matrix.md", "idea": "Say which platforms were actually tested" },
+    { "id": "agents", "topic": "Safe use of UI audit skills in AI editors", "page": "21-ai-agent-safety.md", "idea": "Ask before edit, then verify the fix" },
+    { "id": "supply", "topic": "Provenance and package verification", "page": "31-verify-this-package.md", "idea": "Check which workflow published the npm package" },
+    { "id": "architecture", "topic": "One engine for CLI, Action and skills", "page": "03-architecture.md", "idea": "Walk the data flow from file scan to SARIF" },
+    { "id": "limits", "topic": "A clean report is not a WCAG certificate", "page": "09-legal-and-compliance.md", "idea": "What the tool does not establish" }
+  ]
+}
