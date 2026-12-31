@@ -98,11 +98,12 @@ export function blankInertTemplates(text: string): string {
   return out.join('');
 }
 
-const STRINGS_AND_COMMENTS = /'(?:\\.|[^'\\\r\n])*'|"(?:\\.|[^"\\\r\n])*"|`(?:\\.|[^`\\])*`|\/\/[^\r\n]*|\/\*[\s\S]*?(?:\*\/|$(?![\s\S]))/g;
+const STRINGS_AND_COMMENTS = /'(?:\\.|[^'\\\r\n])*'?|"(?:\\.|[^"\\\r\n])*"?|`(?:\\.|[^`\\])*`?|\/\/[^\r\n]*|\/\*[\s\S]*?(?:\*\/|$(?![\s\S]))/g;
 
 /** Plain .js files count as markup only when they clearly contain JSX. HTML inside strings does not count. */
 export function looksLikeJsx(source: string): boolean {
-  const text = source.replace(STRINGS_AND_COMMENTS, '""');
+  // Closing quotes are optional so one unclosed quote is scanned once; such a match is kept as it was.
+  const text = source.replace(STRINGS_AND_COMMENTS, (m) => (/^["'`]/.test(m) && (m.length < 2 || m[m.length - 1] !== m[0]) ? m : '""'));
   return /(?:\breturn|=>|[(=?:&|])\s*(?:\(\s*)?<(?:>|[A-Za-z][\w.:-]*[\s/>])/.test(text) && /<\/[A-Za-z][\w.:-]*>|<\/>|\/>/.test(text);
 }
 

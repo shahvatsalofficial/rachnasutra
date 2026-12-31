@@ -13,6 +13,14 @@ test('hostile input does not stall the scanners', () => {
   assert.ok(Date.now() - started < 3000, `took ${Date.now() - started} ms`);
 });
 
+test('unclosed quotes do not stall JSX detection', () => {
+  const started = Date.now();
+  for (const bit of ["'\\", '"\\', '`\\']) looksLikeJsx(bit.repeat(100_000));
+  assert.ok(Date.now() - started < 3000, `took ${Date.now() - started} ms`);
+  assert.ok(looksLikeJsx("const a = 1; // don't\nreturn <p>it's</p>;"));
+  assert.ok(!looksLikeJsx("const s = 'return <p></p>';"));
+});
+
 test('unclosed script tags do not stall framework parsing', () => {
   const started = Date.now();
   for (const bit of ['<script>', '<script ', '</script ']) normalizeFramework(bit.repeat(40_000), '.vue');
