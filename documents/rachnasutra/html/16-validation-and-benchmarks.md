@@ -173,7 +173,7 @@ The 0.2.0 run and its case lists stay in [act.md](../../benchmarks/results/act.m
 
 ## Per-rule tests
 
-`fixtures/rule-cases.mjs` holds one failing and one passing input for each rule and a set of inputs that look wrong but are correct. `test/rules.test.mjs` asserts all of them, and `npm run examples` regenerates [Rule examples](15-rule-examples.md) from the same data, so the published examples cannot drift from the tested behaviour. A test also fails if a rule is added to the catalogue without a case.
+`fixtures/rule-cases.mjs` holds one failing and one passing input for each rule and a set of inputs that look wrong but are correct. `test/rules.test.mjs` asserts all of them, and `npm run examples` regenerates [Rule examples](15-rule-examples.md) from the same data, so the published examples cannot drift from the tested behaviour. A test also fails if a rule is added to the catalogue without a case. `fixtures/rule-corpus` is the folder form of that corpus, including comment, template and framework variants. `npm run check:corpus` fails when a pair is missing or the rule id and line snapshot drifts.
 
 ## Real-world audit of public repositories
 

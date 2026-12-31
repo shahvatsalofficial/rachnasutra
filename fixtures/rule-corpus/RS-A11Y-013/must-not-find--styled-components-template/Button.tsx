@@ -1,0 +1,1 @@
+const B = styled.button`color: #1a1a1a; background: #ffffff;`;
