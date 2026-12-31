@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { flag, main } from './lib/check.mjs';
 
-export const REQUIRED = ['test', 'coverage', 'workflow-lint', 'dependency-review', 'zizmor', 'secret-scan', 'licences', 'codeql', 'browser', 'landmarks', 'docker', 'action-consumer'];
+export const REQUIRED = ['test', 'coverage', 'workflow-lint', 'dependency-review', 'zizmor', 'secret-scan', 'licences', 'codeql', 'browser', 'landmarks', 'vscode', 'docker', 'action-consumer'];
 
 /** Jobs that may be skipped, and the events on which that is allowed. */
 export const ALLOW_SKIP = { 'dependency-review': ['push', 'workflow_dispatch'] };

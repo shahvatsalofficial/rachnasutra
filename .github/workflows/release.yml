@@ -46,6 +46,10 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ inputs.sha }}
+      - run: npm ci
+      - run: npm run build
+      - name: Pack the VS Code extension
+        run: node scripts/pack-vscode.mjs
       - name: Tag and release a new version
         env:
           GH_TOKEN: ${{ github.token }}

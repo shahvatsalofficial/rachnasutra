@@ -11,7 +11,7 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 |---|---|
 | Rules | 64 |
 | Modules in `src` | 51 |
-| Lines of TypeScript | 8,888 |
+| Lines of TypeScript | 8,901 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -51,7 +51,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | CLI | `src/explain.ts` | 91 | Offline rule explanations |
 | CLI | `src/help.ts` | 114 | Per-command help and flag suggestions |
 | CLI | `src/import-config.ts` | 354 | Read local Pa11y, axe and Lighthouse JSON |
-| CLI | `src/index.ts` | 6 | Public Node API |
+| CLI | `src/index.ts` | 7 | Public Node API |
 | CLI | `src/migrate.ts` | 28 | Add the config schema pointer |
 | CLI | `src/scan-scope.ts` | 100 | Resolve a folder, files, stdin, or local git changed and staged paths |
 | CLI | `src/setup.ts` | 143 | init and doctor helpers |
@@ -61,7 +61,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/benchmark.ts` | 116 | Judge the planted benchmark corpus |
 | Engine | `src/cache.ts` | 90 | Content-hash cache for changed files |
 | Engine | `src/color.ts` | 139 | Colour parsing and WCAG contrast ratio |
-| Engine | `src/fix.ts` | 161 | Fix plans and the few safe automatic fixes |
+| Engine | `src/fix.ts` | 173 | Fix plans and the few safe automatic fixes |
 | Engine | `src/frameworks.ts` | 44 | Rewrite Vue, Svelte and Astro templates before the rules run |
 | Engine | `src/fsutil.ts` | 200 | Bounded, symlink-safe walk, safe path joins and text reading |
 | Engine | `src/gitignore.ts` | 81 | Read root and nested .gitignore files and match paths without calling git |

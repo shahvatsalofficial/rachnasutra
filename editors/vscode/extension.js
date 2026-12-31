@@ -1,66 +1,89 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
 
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const vscode = require('vscode');
 
-const RULES = ['RS-A11Y-001', 'RS-A11Y-003', 'RS-A11Y-004', 'RS-A11Y-006', 'RS-A11Y-010'];
-const LANGUAGES = ['html', 'css', 'scss', 'javascript', 'javascriptreact', 'typescript', 'typescriptreact'];
-const MAX_CHARS = 1_000_000;
+const SITE = 'https://shahvatsalofficial.github.io/rachnasutra';
+const MAX_CHARS = 512 * 1024;
+const LANG = new Set([
+  'html', 'css', 'scss', 'less', 'sass',
+  'javascript', 'javascriptreact', 'typescript', 'typescriptreact',
+  'vue', 'svelte', 'astro', 'mdx', 'php',
+]);
+const EXT = new Set([
+  '.html', '.htm', '.css', '.scss', '.sass', '.styl', '.less', '.pcss', '.postcss',
+  '.js', '.jsx', '.mjs', '.cjs', '.ts', '.tsx', '.vue', '.svelte', '.astro', '.mdx', '.php',
+]);
 
-function commentFor(languageId, code) {
-  if (languageId === 'css' || languageId === 'scss') return `/* rachnasutra-disable-next-line ${code} */`;
-  if (languageId === 'javascript' || languageId === 'typescript') return `// rachnasutra-disable-next-line ${code}`;
-  if (languageId === 'javascriptreact' || languageId === 'typescriptreact') return `{/* rachnasutra-disable-next-line ${code} */}`;
+const slug = (s) => String(s).toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function engineDir() {
+  const packed = path.join(__dirname, 'engine');
+  if (fs.existsSync(path.join(packed, 'index.js'))) return packed;
+  return path.join(__dirname, '..', '..', 'dist');
+}
+
+function load(name) {
+  return import(pathToFileURL(path.join(engineDir(), name)).href);
+}
+
+function wanted(document) {
+  if (!document || document.uri.scheme !== 'file') return false;
+  if (LANG.has(document.languageId)) return true;
+  return EXT.has(path.extname(document.fileName).toLowerCase());
+}
+
+function commentFor(document, code) {
+  const id = document.languageId;
+  if (id === 'css' || id === 'scss' || id === 'less' || id === 'sass') return `/* rachnasutra-disable-next-line ${code} */`;
+  if (id === 'javascript' || id === 'typescript') return `// rachnasutra-disable-next-line ${code}`;
+  if (id === 'javascriptreact' || id === 'typescriptreact') return `{/* rachnasutra-disable-next-line ${code} */}`;
   return `<!-- rachnasutra-disable-next-line ${code} -->`;
 }
 
-function lineHits(lines) {
-  const hits = [];
-  const add = (line, code, message, severity) => hits.push({ line, code, message, severity });
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    if (/<img\b/i.test(line) && !/\balt\s*=/i.test(line) && !/\baria-hidden\b/i.test(line)) {
-      add(i, 'RS-A11Y-001', 'Image has no alt attribute', vscode.DiagnosticSeverity.Error);
-    }
-    if (/viewport/i.test(line)) {
-      const locked = /user-scalable\s*=\s*["']?no/i.test(line);
-      const max = line.match(/maximum-scale\s*=\s*["']?([0-9.]+)/i);
-      if (locked || (max && Number(max[1]) < 2)) {
-        add(i, 'RS-A11Y-003', 'Viewport meta disables or limits zoom', vscode.DiagnosticSeverity.Error);
-      }
-    }
-    const named = /\baria-label\s*=|\baria-labelledby\s*=|\btitle\s*=/i.test(line);
-    if (!named && (/<button\b[^>]*>\s*<\/button>/i.test(line) || /<a\b[^>]*\bhref\s*=[^>]*>\s*<\/a>/i.test(line))) {
-      add(i, 'RS-A11Y-004', 'Button or link has no accessible name', vscode.DiagnosticSeverity.Error);
-    }
-    const tab = line.match(/\btabindex\s*=\s*["'{]?(\d+)/i);
-    if (tab && Number(tab[1]) >= 1) {
-      add(i, 'RS-A11Y-006', 'Positive tabindex overrides natural focus order', vscode.DiagnosticSeverity.Warning);
-    }
-  }
-  for (let i = 0; i < lines.length; i++) {
-    if (!/:focus/.test(lines[i])) continue;
-    const end = Math.min(lines.length, i + 12);
-    for (let j = i; j < end; j++) {
-      if (j > i && lines[j].includes('}')) break;
-      const block = lines.slice(i, j + 1).join('\n');
-      if (/outline\s*:\s*(none|0)\b/.test(lines[j]) && !/box-shadow\s*:/.test(block)) {
-        add(j, 'RS-A11Y-010', 'Focus indicator removed', vscode.DiagnosticSeverity.Error);
-        break;
-      }
-    }
-  }
-  return hits;
+function severityOf(level) {
+  if (level === 'critical' || level === 'high') return vscode.DiagnosticSeverity.Error;
+  if (level === 'medium') return vscode.DiagnosticSeverity.Warning;
+  return vscode.DiagnosticSeverity.Information;
 }
 
-function scan(document) {
-  if (!LANGUAGES.includes(document.languageId)) return [];
+function rangeOf(document, finding) {
+  const line = Math.max(0, (finding.line ?? 1) - 1);
+  const start = Math.max(0, (finding.column ?? 1) - 1);
+  const endLine = Math.max(line, (finding.endLine ?? finding.line ?? 1) - 1);
+  const endCol = finding.endColumn ? Math.max(0, finding.endColumn - 1) : document.lineAt(Math.min(line, document.lineCount - 1)).range.end.character;
+  const last = Math.min(endLine, document.lineCount - 1);
+  return new vscode.Range(Math.min(line, document.lineCount - 1), start, last, endCol);
+}
+
+function ruleHref(catalog, id) {
+  const rule = catalog.find((r) => r.id === id);
+  const hash = rule ? slug(`${rule.id} ${rule.title}`) : slug(id);
+  return vscode.Uri.parse(`${SITE}/06-audit-rules-reference.html#${hash}`);
+}
+
+async function findingsFor(document) {
   const text = document.getText();
   if (text.length > MAX_CHARS) return [];
-  return lineHits(text.split(/\r?\n/)).map((hit) => {
-    const diagnostic = new vscode.Diagnostic(document.lineAt(hit.line).range, hit.message, hit.severity);
+  const { runAudit } = await load('audit.js');
+  const folder = vscode.workspace.getWorkspaceFolder(document.uri)?.uri.fsPath ?? path.dirname(document.uri.fsPath);
+  const name = path.basename(document.fileName) || 'stdin.html';
+  const result = await runAudit(folder, { partial: true, partialReason: 'stdin', stdin: { name, text } });
+  return result.findings;
+}
+
+async function scan(document) {
+  if (!wanted(document)) return [];
+  const { RULE_CATALOG } = await load('rules.js');
+  const findings = await findingsFor(document);
+  return findings.map((finding) => {
+    const diagnostic = new vscode.Diagnostic(rangeOf(document, finding), finding.title, severityOf(finding.severity));
     diagnostic.source = 'RachnaSutra';
-    diagnostic.code = hit.code;
+    diagnostic.code = { value: finding.rule, target: ruleHref(RULE_CATALOG, finding.rule) };
+    diagnostic.relatedInformation = undefined;
     return diagnostic;
   });
 }
@@ -68,10 +91,15 @@ function scan(document) {
 function activate(context) {
   const collection = vscode.languages.createDiagnosticCollection('rachnasutra');
   context.subscriptions.push(collection);
+  const timers = new Map();
 
   const refresh = (document) => {
-    if (!document || document.uri.scheme !== 'file') return;
-    collection.set(document.uri, scan(document));
+    if (!wanted(document)) return;
+    const key = document.uri.toString();
+    clearTimeout(timers.get(key));
+    timers.set(key, setTimeout(() => {
+      scan(document).then((diags) => collection.set(document.uri, diags)).catch(() => collection.set(document.uri, []));
+    }, 200));
   };
 
   for (const document of vscode.workspace.textDocuments) refresh(document);
@@ -81,20 +109,45 @@ function activate(context) {
     vscode.window.onDidChangeActiveTextEditor((editor) => editor && refresh(editor.document)),
   );
 
-  context.subscriptions.push(vscode.languages.registerCodeActionsProvider(LANGUAGES.map((language) => ({ language })), {
-    provideCodeActions(document, _range, codeContext) {
+  context.subscriptions.push(vscode.commands.registerCommand('rachnasutra.openRule', async (rule) => {
+    const { RULE_CATALOG } = await load('rules.js');
+    await vscode.env.openExternal(ruleHref(RULE_CATALOG, String(rule || '')));
+  }));
+
+  const selector = [...LANG].map((language) => ({ language }));
+  context.subscriptions.push(vscode.languages.registerCodeActionsProvider(selector, {
+    async provideCodeActions(document, _range, codeContext) {
       const actions = [];
+      const { applySafeFix } = await load('fix.js');
+      const findings = await findingsFor(document);
       for (const diagnostic of codeContext.diagnostics) {
-        const code = String(diagnostic.code || '');
-        if (!RULES.includes(code)) continue;
-        const action = new vscode.CodeAction(`Insert comment for ${code}`, vscode.CodeActionKind.QuickFix);
-        action.diagnostics = [diagnostic];
-        action.isPreferred = true;
-        const line = document.lineAt(diagnostic.range.start.line);
-        const indent = /^\s*/.exec(line.text)[0];
-        action.edit = new vscode.WorkspaceEdit();
-        action.edit.insert(document.uri, new vscode.Position(line.lineNumber, 0), `${indent}${commentFor(document.languageId, code)}\n`);
-        actions.push(action);
+        if (diagnostic.source !== 'RachnaSutra') continue;
+        const code = typeof diagnostic.code === 'object' ? String(diagnostic.code.value) : String(diagnostic.code || '');
+        const line = diagnostic.range.start.line + 1;
+        const finding = findings.find((f) => f.rule === code && f.line === line);
+        if (finding) {
+          const next = applySafeFix(document.getText(), finding);
+          if (next && next !== document.getText()) {
+            const fix = new vscode.CodeAction(`Apply safe fix for ${code}`, vscode.CodeActionKind.QuickFix);
+            fix.diagnostics = [diagnostic];
+            fix.isPreferred = true;
+            fix.edit = new vscode.WorkspaceEdit();
+            const full = new vscode.Range(document.positionAt(0), document.positionAt(document.getText().length));
+            fix.edit.replace(document.uri, full, next);
+            actions.push(fix);
+          }
+        }
+        const comment = new vscode.CodeAction(`Insert comment for ${code}`, vscode.CodeActionKind.QuickFix);
+        comment.diagnostics = [diagnostic];
+        const row = document.lineAt(diagnostic.range.start.line);
+        const indent = /^\s*/.exec(row.text)[0];
+        comment.edit = new vscode.WorkspaceEdit();
+        comment.edit.insert(document.uri, new vscode.Position(row.lineNumber, 0), `${indent}${commentFor(document, code)}\n`);
+        actions.push(comment);
+        const open = new vscode.CodeAction(`Open rule page for ${code}`, vscode.CodeActionKind.QuickFix);
+        open.diagnostics = [diagnostic];
+        open.command = { command: 'rachnasutra.openRule', title: 'Open rule page', arguments: [code] };
+        actions.push(open);
       }
       return actions;
     },
@@ -103,4 +156,4 @@ function activate(context) {
 
 function deactivate() {}
 
-module.exports = { activate, deactivate };
+module.exports = { activate, deactivate, findingsFor, scan };

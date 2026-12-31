@@ -3,8 +3,8 @@
 
 # RachnaSutra for VS Code
 
-Local editor MVP. It opens a diagnostic collection for `RS-A11Y-001`, `RS-A11Y-003`, `RS-A11Y-004`, `RS-A11Y-006`, and `RS-A11Y-010`. The quick fix inserts a `rachnasutra-disable-next-line` comment above the line.
+Local editor extension. It runs the same static engine as the CLI, including Vue, Svelte and Astro files. Diagnostics use the CLI rule id and line. A quick fix applies a safe fixer when one exists, or inserts a `rachnasutra-disable-next-line` comment. Each diagnostic links to the rule page.
 
-The Marketplace listing is not done. This extension is private and is not published.
+CI builds a `.vsix` under the byte budget. The Marketplace listing is not done. This extension stays private until the owner publishes it. Open VSX publish is also not done.
 
-Load it from this folder with the VS Code command **Developer: Install Extension from Location...**, or launch an Extension Development Host with this folder as the extension. Do not publish it.
+Load a built `.vsix` with **Extensions: Install from VSIX...**, or launch an Extension Development Host with this folder as the extension. The scan makes no network call.

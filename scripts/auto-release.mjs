@@ -31,6 +31,7 @@ main(import.meta.url, 'auto-release', () => {
   if (plan.action === 'stop') return [plan.reason];
   if (plan.action === 'none' || flag('--dry-run')) return [];
   gh(['release', 'create', plan.tag, '--repo', repo(), '--target', sha, '--title', plan.tag, '--notes-file', '-'], { input: plan.notes });
+  gh(['release', 'upload', plan.tag, 'rachnasutra-vscode.vsix', '--repo', repo(), '--clobber']);
   gh(['workflow', 'run', 'publish.yml', '--repo', repo(), '--ref', plan.tag]);
   console.log(`started publish.yml on ${plan.tag}`);
   return [];

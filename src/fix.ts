@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Vatsal Shah
 /** Patches for the few findings that have exactly one safe fix. Everything else stays a proposal in `plan-fixes`. */
 import { promises as fs } from 'node:fs';
 import { runAudit } from './audit.js';
@@ -112,6 +114,16 @@ function unifiedDiff(file: string, before: string[], after: string[]): string {
     added += newCount - (end - start);
   }
   return out;
+}
+
+/** Apply one safe fixer to file text. Returns null when the rule has no safe fix or the shape does not match. */
+export function applySafeFix(text: string, finding: Finding): string | null {
+  const fixer = FIXERS[finding.rule];
+  if (!fixer || !finding.line) return null;
+  const lines = splitLines(text);
+  const next = [...lines];
+  if (!fixer(next, finding.line - 1, finding.file)) return null;
+  return next.join('');
 }
 
 /** Plan the patches for a project. Reads only. */

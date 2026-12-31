@@ -27,6 +27,7 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 | Install / uninstall adapters | implemented | hash-tracked, backup on conflict |
 | Claude Code, Cursor, Codex, Copilot hosts | adapter | not smoke-tested in live hosts |
 | Gemini CLI host | experimental | path unconfirmed |
+| VS Code extension | implemented | Same CLI engine, all static rules, Vue/Svelte/Astro. `npm run check:vscode` matches rule and line. `.vsix` packed in CI under 2,000,000 bytes. Marketplace and Open VSX publish are not done |
 | Windsurf, Kiro, VS Code-specific adapters | planned | use generic Agent Skills copy |
 | Browser audit (Playwright), axe-core, Lighthouse | implemented when Playwright is installed | `audit --mode browser` launches Edge or Chromium, writes `screenshot.png`, runs axe-core, and tries Lighthouse. Exit 3 only when the browser cannot start |
 | Screenshot capture, visual baseline/compare | implemented when Playwright is installed | `visual compare` is a pixel diff with `--tolerance` and writes `diff.png`. `--mask` paints selectors flat before the shot. Not a byte compare |

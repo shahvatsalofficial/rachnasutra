@@ -9,6 +9,9 @@ rachnasutra-reports/
 .env.*
 !.env.example
 coverage/
+*.vsix
+.vscode-test/
+scratch-vscode.vsix
 
 # Agent scratch. Delete these. Never commit them.
 scratch/

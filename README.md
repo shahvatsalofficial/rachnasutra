@@ -168,6 +168,7 @@ Exit codes: `0` ok, `1` findings at or above threshold, `2` usage, `3` capabilit
 | OpenAI Codex | adapter | `.agents/skills/` + managed block in `AGENTS.md` |
 | GitHub Copilot | adapter | `.github/skills/` |
 | Gemini CLI | experimental | `.gemini/skills/` |
+| VS Code | implemented | `editors/vscode`; CI builds a `.vsix`. Marketplace listing is not done |
 
 "Adapter" means the files follow the vendor's documented layout; they have not been smoke-tested inside each live host by this project yet. Details: [docs/compatibility.md](docs/compatibility.md). No tool can inject a model into an arbitrary IDE; RachnaSutra does not touch IDE credentials.
 
@@ -514,6 +515,13 @@ The benchmark page shows the measured scores, the date, the commit and the cases
 <summary>Does the docs site track me?</summary>
 
 No. The docs site has no analytics, no cookies and no third-party scripts. Your theme choice stays in your own browser. GitHub Pages, which hosts the site, keeps its own access logs. The command line tool still sends nothing during a static audit. You can read the privacy page for what each part reads, writes and sends. Checked on 2026-12-30. See PRIVACY.md. More: [08-security-and-privacy.html](documents/rachnasutra/08-security-and-privacy.md).
+
+</details>
+
+<details>
+<summary>Does it work in VS Code?</summary>
+
+Yes. The VS Code extension uses the same static engine as the command line. It underlines findings in the open file, offers the safe automatic fixes, and links each rule to the docs page. Continuous integration builds an install package. The Marketplace listing is not published yet. A scan makes no network call. Checked on 2026-12-30. See the VS Code folder in the repository. More: [11-deployment-and-ci.html](documents/rachnasutra/11-deployment-and-ci.md).
 
 </details>
 
