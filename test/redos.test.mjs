@@ -13,6 +13,12 @@ test('hostile input does not stall the scanners', () => {
   assert.ok(Date.now() - started < 3000, `took ${Date.now() - started} ms`);
 });
 
+test('unclosed script tags do not stall framework parsing', () => {
+  const started = Date.now();
+  for (const bit of ['<script>', '<script ', '</script ']) normalizeFramework(bit.repeat(40_000), '.vue');
+  assert.ok(Date.now() - started < 3000, `took ${Date.now() - started} ms`);
+});
+
 test('a script end tag with a space still ends the script', () => {
   assert.ok(!normalizeFramework('<script>const a = "<img>"</script ><template></template>', '.vue').includes('<img>'));
 });
