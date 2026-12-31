@@ -1,7 +1,7 @@
 {
-  "version": "0.21.0",
-  "date": "2026-12-30",
-  "commit": "32b3d89ca48084ecf10e2804c219d9c2e9faa3c9",
+  "version": "0.22.0",
+  "date": "2026-12-31",
+  "commit": "78551ef0c0186536ccf8c68e35402889490cdf1d",
   "cases": {
     "sha256": "1677357c85f7a3c61b0fda0f49a81deb93c3cc2dc3e1ba79b6020fc878c5b62c",
     "count": 233,
@@ -698,6 +698,24 @@
       "title": "Fixed width can overflow narrow viewports",
       "status": "not measured",
       "reason": "responsive rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-A11Y-042",
+      "title": "Blur with no reduced-transparency fallback",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-043",
+      "title": "Lost in forced colours",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
+    },
+    {
+      "rule": "RS-A11Y-044",
+      "title": "Fixed bar may cover focus",
+      "status": "not measured",
+      "reason": "no ACT rule checks the same condition"
     },
     {
       "rule": "RS-RESP-003",

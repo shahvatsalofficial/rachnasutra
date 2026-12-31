@@ -27,7 +27,8 @@ type Page = {
   evaluate: (script: string) => Promise<unknown>;
   close: () => Promise<void>;
 };
-type PwContext = { newPage: () => Promise<Page>; close: () => Promise<void> };
+type Route = { request: () => { url: () => string }; continue: () => Promise<void>; abort: () => Promise<void> };
+type PwContext = { newPage: () => Promise<Page>; close: () => Promise<void>; route: (pattern: string, handler: (route: Route) => Promise<void>) => Promise<void> };
 type PwBrowser = { newContext: () => Promise<PwContext>; close: () => Promise<void> };
 
 async function loadPlaywright(load: Loader): Promise<{ chromium: { launch: (opts?: Record<string, unknown>) => Promise<PwBrowser> } }> {
@@ -151,6 +152,8 @@ export interface BrowserOptions {
   routes?: string[];
   /** Only save a screenshot: no axe, viewport sweep or Lighthouse. */
   screenshotOnly?: boolean;
+  /** Abort every request that leaves this machine. Lighthouse is skipped: it loads the page outside this filter. */
+  localOnly?: boolean;
   /** CSS selectors painted flat before the screenshot. The text is cleared. */
   mask?: string[];
   load?: Loader;
@@ -198,6 +201,7 @@ export async function runBrowserAudit(root: string, outDir: string, opts: Browse
   let lighthouse = 'Lighthouse did not run.';
   try {
     const context = await browser.newContext();
+    if (opts.localOnly) await context.route('**/*', (route) => (/^(?:data:|blob:|https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(?:\/|$))/i.test(route.request().url()) ? route.continue() : route.abort()));
     const page = await context.newPage();
     for (const [i, target] of pages.entries()) {
       // without --url or routes the finding keeps pointing at the file that was served
@@ -227,7 +231,7 @@ export async function runBrowserAudit(root: string, outDir: string, opts: Browse
       }
       await page.setViewportSize({ width: 1280, height: 720 });
     }
-    if (!opts.screenshotOnly) {
+    if (!opts.screenshotOnly && !opts.localOnly) {
       try {
         const lhMod = await load('lighthouse') as { default: (url: string, flags: Record<string, unknown>) => Promise<{ lhr?: { categories?: Record<string, { score: number | null }> } }> };
         let timer: NodeJS.Timeout | undefined;

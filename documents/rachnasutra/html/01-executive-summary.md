@@ -47,7 +47,7 @@ All items below are backed by automated tests or captured output. See [Testing a
 
 Fixtures written by the author only prove the code does what the author intended, so the audit was also tested against inputs it did not write. Details, weaknesses included, are in [Validation and benchmarks](16-validation-and-benchmarks.md).
 
-Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e9faa3c9. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
+Measured on version 0.22.0, 2026-12-31, commit 78551ef0c0186536ccf8c68e35402889490cdf1d. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
 
 | Benchmark | Cases | Precision / recall |
 |---|---|---|
@@ -55,7 +55,7 @@ Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e
 | Held-out ACT cases (7 ACT rules, never used to fix rules) | 79 | 67% / 55% |
 | RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 80% / 73% |
 | axe-core 4.14.1 on the same cases | 146 | 94% / 89% |
-| Rules measured | 16 of 71 | the rest are listed as not measured |
+| Rules measured | 16 of 74 | the rest are listed as not measured |
 
 | Check | Result |
 |---|---|

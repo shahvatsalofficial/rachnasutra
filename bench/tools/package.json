@@ -7,5 +7,8 @@
     "jsdom": "26.1.0",
     "lighthouse": "13.9.1",
     "pa11y": "10.0.0"
+  },
+  "overrides": {
+    "parse5": "8.1.1"
   }
 }

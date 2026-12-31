@@ -2,9 +2,9 @@
   "schemaVersion": "1.1.0",
   "tool": {
     "name": "rachnasutra",
-    "version": "0.21.0"
+    "version": "0.22.0"
   },
-  "generatedAt": "2026-12-31T04:09:02.994Z",
+  "generatedAt": "2026-12-31T13:00:15.701Z",
   "root": "<project>\\fixtures\\good-ui",
   "mode": "static",
   "filesScanned": 2,
@@ -28,7 +28,7 @@
     {
       "category": "accessibility (static)",
       "state": "partial",
-      "checks": 41,
+      "checks": 44,
       "detail": "Source patterns and measured literal colour contrast only. Keyboard, screen-reader and axe runtime checks were not run."
     },
     {
@@ -40,7 +40,7 @@
     {
       "category": "design system",
       "state": "partial",
-      "checks": 1,
+      "checks": 2,
       "detail": "Token inventory from literal CSS values; no Figma, Storybook or component API inspection."
     },
     {
@@ -58,7 +58,7 @@
     {
       "category": "motion",
       "state": "partial",
-      "checks": 2,
+      "checks": 3,
       "detail": "CSS reduced-motion handling only."
     },
     {

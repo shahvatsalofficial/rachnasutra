@@ -19,7 +19,7 @@ inputs:
   version:
     description: Exact rachnasutra version to install from npm.
     required: false
-    default: 0.21.0
+    default: 0.22.0
 
 outputs:
   sarif-path:

@@ -1,6 +1,6 @@
 # Benchmark results
 
-Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e9faa3c9.
+Measured on version 0.22.0, 2026-12-31, commit 78551ef0c0186536ccf8c68e35402889490cdf1d.
 
 233 pinned W3C ACT test cases (CC BY 4.0, ACT Rules Community Group). axe-core 4.14.1 in jsdom 26.1.0.
 
@@ -77,6 +77,9 @@ Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e
 | RS-A11Y-022 | Empty lang on a part of the page | not measured | ACT rule de46e4 checks invalid lang values; this rule checks only an empty lang |
 | RS-RESP-001 | No viewport meta tag | not measured | responsive rule; no ACT rule checks this condition |
 | RS-RESP-002 | Fixed width can overflow narrow viewports | not measured | responsive rule; no ACT rule checks this condition |
+| RS-A11Y-042 | Blur with no reduced-transparency fallback | not measured | no ACT rule checks the same condition |
+| RS-A11Y-043 | Lost in forced colours | not measured | no ACT rule checks the same condition |
+| RS-A11Y-044 | Fixed bar may cover focus | not measured | no ACT rule checks the same condition |
 | RS-RESP-003 | No responsive CSS found | not measured | responsive rule; no ACT rule checks this condition |
 | RS-VIS-001 | Very small text | not measured | visual rule; no ACT rule checks this condition |
 | RS-PERF-001 | Image without width and height | not measured | performance rule; no ACT rule checks this condition |

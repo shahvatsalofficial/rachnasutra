@@ -39,6 +39,9 @@ No numeric score is produced. Most categories are `partial` in static mode, so a
 | RS-VIS-001 | Text under 12px | low | - |
 | RS-PERF-001 | Image without width and height | low | - |
 | RS-PERF-002 | Image over budget | medium | - |
+| RS-A11Y-042 | Blur with no reduced-transparency fallback | low | practice |
+| RS-A11Y-043 | Lost in forced colours | medium | 2.4.7 |
+| RS-A11Y-044 | Fixed bar may cover focus | low | 2.4.11 |
 | RS-MOT-001 | No reduced-motion handling | medium | 2.3.3 (AAA, practice) |
 | RS-TOK-001 | Many hard-coded colours, no tokens | low | - |
 | RS-CONT-001 | Vague link text | low | 2.4.4 |

@@ -7,7 +7,7 @@ This page answers one question: **how do we know the audit is right?** Test fixt
 The ACT Rules Community Group publishes machine-readable test cases ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) with expected outcomes `passed`, `failed` and `inapplicable`. A pinned, checksummed copy is in `bench/cases/act.json`. Each case page is audited in static mode. A `failed` case where our rule fires is a true positive; a `passed` or `inapplicable` case where it fires is a false positive. The tables and charts in this section are generated from `bench/results.json`.
 
 <!-- gen:bench -->
-Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e9faa3c9. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
+Measured on version 0.22.0, 2026-12-31, commit 78551ef0c0186536ccf8c68e35402889490cdf1d. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
 
 | Benchmark | Cases | Precision / recall |
 |---|---|---|
@@ -15,7 +15,7 @@ Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e
 | Held-out ACT cases (7 ACT rules, never used to fix rules) | 79 | 67% / 55% |
 | RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 80% / 73% |
 | axe-core 4.14.1 on the same cases | 146 | 94% / 89% |
-| Rules measured | 16 of 71 | the rest are listed as not measured |
+| Rules measured | 16 of 74 | the rest are listed as not measured |
 
 ![Precision and recall on the seen and held-out cases](diagrams/chart-bench-summary.svg "Seen and held-out results, generated from bench/results.json.")
 
@@ -78,7 +78,7 @@ axe-core 4.14.1 ran in jsdom 26.1.0 on the same cases, limited to the matching r
 
 ### Every rule
 
-16 of 71 rules have an ACT match. The others are marked not measured with a reason. Each of them still has a failing and a passing fixture.
+16 of 74 rules have an ACT match. The others are marked not measured with a reason. Each of them still has a failing and a passing fixture.
 
 | Rule | What it checks | Status | Detail |
 |---|---|---|---|
@@ -106,6 +106,9 @@ axe-core 4.14.1 ran in jsdom 26.1.0 on the same cases, limited to the matching r
 | RS-A11Y-022 | Empty lang on a part of the page | not measured | ACT rule de46e4 checks invalid lang values; this rule checks only an empty lang |
 | RS-RESP-001 | No viewport meta tag | not measured | responsive rule; no ACT rule checks this condition |
 | RS-RESP-002 | Fixed width can overflow narrow viewports | not measured | responsive rule; no ACT rule checks this condition |
+| RS-A11Y-042 | Blur with no reduced-transparency fallback | not measured | no ACT rule checks the same condition |
+| RS-A11Y-043 | Lost in forced colours | not measured | no ACT rule checks the same condition |
+| RS-A11Y-044 | Fixed bar may cover focus | not measured | no ACT rule checks the same condition |
 | RS-RESP-003 | No responsive CSS found | not measured | responsive rule; no ACT rule checks this condition |
 | RS-VIS-001 | Very small text | not measured | visual rule; no ACT rule checks this condition |
 | RS-PERF-001 | Image without width and height | not measured | performance rule; no ACT rule checks this condition |

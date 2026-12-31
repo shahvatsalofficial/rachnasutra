@@ -94,7 +94,7 @@ export function tool(id, spec, version, values, date) {
 }
 
 export function listed(spec, date) {
-  return { id: spec.id, name: spec.name, kind: spec.kind, version: null, source: spec.source, summary: spec.summary, metrics: Object.fromEntries(METRICS.map((k) => [k, { value: null, source: spec.source, date, measured: false }])) };
+  return { id: spec.id, name: spec.name, kind: spec.kind, version: null, source: spec.source, summary: spec.summary, claims: spec.claims ?? [], metrics: Object.fromEntries(METRICS.map((k) => [k, { value: null, source: spec.source, date, measured: false }])) };
 }
 
 export async function measure({ date, commit, reuse = false }) {
@@ -140,13 +140,13 @@ export async function measure({ date, commit, reuse = false }) {
     version: pkg.version, date, commit,
     cases: { sha256: pin.sha256, count: subset.length, rules: rules.map((m) => m.act) },
     method: 'axe-core in jsdom; Lighthouse snapshot mode and Pa11y (htmlcs, WCAG2AA) in headless Chromium on 127.0.0.1. Each tool is limited to the rules that match the ACT rule. Install size is the package plus its runtime dependencies on disk.',
-    tools: [...tools, ...cfg.listed.map((s) => listed(s, cfg.checked))],
+    tools: [...tools, ...cfg.listed.map((s) => listed(s, s.checked ?? cfg.checked))],
   };
 }
 
 /** Install size differs a little by platform, so only scores and versions count as a change. */
 export function changed(before, after) {
-  const key = (r) => [r.version, r.cases, r.tools.map((t) => [t.id, t.version, t.scores ?? null, t.source])];
+  const key = (r) => [r.version, r.cases, r.tools.map((t) => [t.id, t.version, t.scores ?? null, t.source, t.claims ?? []])];
   return !before || !isDeepStrictEqual(key(before), key(after));
 }
 

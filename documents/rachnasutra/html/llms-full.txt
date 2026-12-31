@@ -2,17 +2,17 @@
 
 > Offline UI/UX audit and accessibility audit for front-end code. Apache-2.0, created by Vatsal Shah.
 
-RachnaSutra AI 0.21.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit reads local files and makes no network call.
+RachnaSutra AI 0.22.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit reads local files and makes no network call.
 
 ## Facts
 
 - What: Offline UI/UX audit and accessibility audit for front-end code
 - Who: Front-end developers, designers who read reports, and teams that want a CI gate
 - Licence: Apache-2.0
-- Version: 0.21.0
+- Version: 0.22.0
 - Offline: Yes. A static audit reads local files and makes no network call.
 - Last release: 0.20.0 on 2026-12-14
-- Benchmark: Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e9faa3c9. Seen W3C ACT cases 73% / 73% precision / recall; held-out cases 67% / 55%; axe-core 94% / 89% against 80% / 73% on shared cases.
+- Benchmark: Measured on version 0.22.0, 2026-12-31, commit 78551ef0c0186536ccf8c68e35402889490cdf1d. Seen W3C ACT cases 73% / 73% precision / recall; held-out cases 67% / 55%; axe-core 94% / 89% against 80% / 73% on shared cases.
 - Product page: https://shahvatsal.com/open-source/rachnasutra
 
 ## Docs
@@ -60,7 +60,7 @@ RachnaSutra AI 0.21.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit re
 - [Is it free?](https://shahvatsalofficial.github.io/rachnasutra/q-is-it-free.html): Yes. RachnaSutra AI is free and open source under the Apache-2.0 license. You can install it from npm, run the audit, and read the reports without paying and without an account. The docs site is free to read. There is no paid tier and no feature locked behind a login.
 - [Does it work offline?](https://shahvatsalofficial.github.io/rachnasutra/q-does-it-work-offline.html): Yes. A static audit reads files already on your disk and writes reports next to them. It does not open the network and it does not call a model. Browser mode is different: it opens the page you name, and that page may load its own resources. The static path works with the network off.
 - [Does it send my code or data anywhere?](https://shahvatsalofficial.github.io/rachnasutra/q-does-it-send-my-code.html): No. The command line tool does not upload your code, your reports, or usage data. A static audit makes no network call. Reports can contain short source excerpts, so treat a report as carefully as the source. You can hide excerpts and paths with flags. The docs site also has no analytics and loads no third-party scripts.
-- [How is it different from the closest rivals?](https://shahvatsalofficial.github.io/rachnasutra/q-different-from-rivals.html): On the shared cases measured on 2026-12-30, axe-core scored 92.7% precision and 86.4% recall. Lighthouse scored 92.7% and 86.4%. RachnaSutra scored 76.1% and 79.5%. Pa11y scored 57.8% and 84.1%. axe-core and Lighthouse are better on those shared cases. RachnaSutra reads source files and needs no running page.
+- [How is it different from the closest rivals?](https://shahvatsalofficial.github.io/rachnasutra/q-different-from-rivals.html): On the shared cases measured on 2026-12-30, axe-core scored 92.7% precision and 86.4% recall. Lighthouse scored 92.7% and 86.4%. RachnaSutra scored 79.5% and 79.5%. Pa11y scored 57.8% and 84.1%. axe-core and Lighthouse are better on those shared cases. RachnaSutra reads source files and needs no running page.
 - [How do I install it?](https://shahvatsalofficial.github.io/rachnasutra/q-how-do-i-install.html): You do not need a global install for a first run. In a front-end project, run npx rachnasutra audit . with Node.js 22 or newer. That command reads the project and writes reports. To keep the skills, use the skills install command after a dry run. The README quick start has the same command.
 - [What does it not do?](https://shahvatsalofficial.github.io/rachnasutra/q-what-does-it-not-do.html): It does not certify WCAG, the ADA, Section 508 or EN 301 549. A clean report is not proof that a site is accessible. Static checks cover only part of those standards, and a person still needs to review the result. The gaps page lists known misses and what you can do now.
 - [Who is it for?](https://shahvatsalofficial.github.io/rachnasutra/q-who-is-it-for.html): It is for front-end developers, designers who read reports, and teams that want a CI gate before a merge. A coding assistant can use the skills, but the command line works without one. It is not a legal review and not a full manual audit. Use it to find problems and check the fix.
@@ -81,9 +81,9 @@ RachnaSutra AI 0.21.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit re
 - [How do I turn on the design-quality rules?](https://shahvatsalofficial.github.io/rachnasutra/q-design-quality.html): Add extends design-quality to the config, or pass --preset design-quality. The seven rules stay off by default, so a normal audit does not change. Each finding is low severity and needs a review. They fail a gate only when you raise the fail level to low.
 
 ## Compare
-- axe-core: precision 92.7%, recall 86.4% (2026-12-30)
-- Lighthouse: precision 92.7%, recall 86.4% (2026-12-30)
-- Pa11y: precision 57.8%, recall 84.1% (2026-12-30)
+- axe-core: precision 92.7%, recall 86.4% (2026-12-31)
+- Lighthouse: precision 92.7%, recall 86.4% (2026-12-31)
+- Pa11y: precision 57.8%, recall 84.1% (2026-12-31)
 
 ## Quick start
 ```
@@ -100,7 +100,7 @@ npx rachnasutra audit .
 
 RachnaSutra AI is an open-source UI/UX design engineering and auditing agent. It ships 13 portable Agent Skills, led by **RachnaSutra Prime**, and a keyless command-line tool that audits front-end source code for accessibility, responsive design, design-system, content and performance risks. This documentation set is written for four audiences: decision makers, product and design leads, engineers, and open-source contributors.
 
-> **Note:** This documentation describes version 0.21.0. The same pages are live at <https://shahvatsalofficial.github.io/rachnasutra/>. Every capability is labelled **implemented**, **adapter**, **planned** or **not-available**. Nothing planned is described as shipped. Browser mode runs when Playwright is installed. Live-host checks are not shipped.
+> **Note:** This documentation describes version 0.22.0. The same pages are live at <https://shahvatsalofficial.github.io/rachnasutra/>. Every capability is labelled **implemented**, **adapter**, **planned** or **not-available**. Nothing planned is described as shipped. Browser mode runs when Playwright is installed. Live-host checks are not shipped.
 
 ## Start here
 
@@ -232,7 +232,7 @@ All items below are backed by automated tests or captured output. See [Testing a
 Fixtures written by the author only prove the code does what the author intended, so the audit was also tested against inputs it did not write. Details, weaknesses included, are in [Validation and benchmarks](16-validation-and-benchmarks.md).
 
 <!-- gen:bench -->
-Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e9faa3c9. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
+Measured on version 0.22.0, 2026-12-31, commit 78551ef0c0186536ccf8c68e35402889490cdf1d. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
 
 | Benchmark | Cases | Precision / recall |
 |---|---|---|
@@ -240,7 +240,7 @@ Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e
 | Held-out ACT cases (7 ACT rules, never used to fix rules) | 79 | 67% / 55% |
 | RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 80% / 73% |
 | axe-core 4.14.1 on the same cases | 146 | 94% / 89% |
-| Rules measured | 16 of 71 | the rest are listed as not measured |
+| Rules measured | 16 of 74 | the rest are listed as not measured |
 <!-- /gen:bench -->
 
 | Check | Result |
@@ -414,9 +414,9 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 <!-- gen:arch-counts -->
 | Measure | Value |
 |---|---|
-| Rules | 71 |
-| Modules in `src` | 52 |
-| Lines of TypeScript | 9,152 |
+| Rules | 74 |
+| Modules in `src` | 53 |
+| Lines of TypeScript | 9,266 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -444,13 +444,14 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Agents | `src/adapters.ts` | 288 | Host specs, install plan, install, uninstall, doctor and detection |
 | Agents | `src/agent-rules.ts` | 28 | Marked instruction block for agent rule files |
 | Agents | `src/mcp-path.ts` | 32 | Keep MCP tool paths inside the workspace root |
-| Agents | `src/mcp.ts` | 112 | JSON-RPC handler for the MCP server on stdin |
-| Browser | `src/browser.ts` | 399 | Optional Playwright audit served on 127.0.0.1, with axe-core and Lighthouse |
+| Agents | `src/mcp-url.ts` | 28 | Browser check of a running local app for the MCP server |
+| Agents | `src/mcp.ts` | 115 | JSON-RPC handler for the MCP server on stdin |
+| Browser | `src/browser.ts` | 403 | Optional Playwright audit served on 127.0.0.1, with axe-core and Lighthouse |
 | Browser | `src/pixel-diff.ts` | 131 | Pixel comparison for visual checks |
 | Browser | `src/stories.ts` | 54 | Storybook index reading |
 | Browser | `src/watch.ts` | 54 | Watch mode diff and local report page |
 | CLI | `src/bundle.ts` | 101 | Support bundle zip with redacted config |
-| CLI | `src/cli.ts` | 1239 | Argument parsing, command dispatch, exit codes and output |
+| CLI | `src/cli.ts` | 1247 | Argument parsing, command dispatch, exit codes and output |
 | CLI | `src/completion.ts` | 49 | Shell completion scripts |
 | CLI | `src/errors.ts` | 20 | Error codes |
 | CLI | `src/explain.ts` | 91 | Offline rule explanations |
@@ -467,7 +468,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/cache.ts` | 90 | Content-hash cache for changed files |
 | Engine | `src/color.ts` | 139 | Colour parsing and WCAG contrast ratio |
 | Engine | `src/design-quality.ts` | 176 | Opt-in design-quality rules for the design-quality preset |
-| Engine | `src/fix.ts` | 173 | Fix plans and the few safe automatic fixes |
+| Engine | `src/fix.ts` | 184 | Fix plans and the few safe automatic fixes |
 | Engine | `src/frameworks.ts` | 63 | Rewrite Vue, Svelte and Astro templates before the rules run |
 | Engine | `src/fsutil.ts` | 200 | Bounded, symlink-safe walk, safe path joins and text reading |
 | Engine | `src/gitignore.ts` | 81 | Read root and nested .gitignore files and match paths without calling git |
@@ -477,9 +478,9 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/presets.ts` | 95 | Config presets, overrides and plugin loading |
 | Engine | `src/privacy.ts` | 30 | Replace file paths with stable placeholders |
 | Engine | `src/redact.ts` | 68 | Mask secrets in excerpts and report text |
-| Engine | `src/rule-help.ts` | 93 | Plain-language help for every rule |
+| Engine | `src/rule-help.ts` | 96 | Plain-language help for every rule |
 | Engine | `src/rules-pack.ts` | 478 | Rules added after 0.17.0 |
-| Engine | `src/rules.ts` | 1135 | Core rules and the rule catalogue |
+| Engine | `src/rules.ts` | 1192 | Core rules and the rule catalogue |
 | Engine | `src/syntax.ts` | 221 | Source conversions that keep line numbers, including blanked comments |
 | Engine | `src/token-compare.ts` | 226 | Compare a design token file with a project |
 | Engine | `src/tokens.ts` | 41 | Inventory of literal design values |
@@ -535,7 +536,7 @@ Agent instructions live in `skills/*/SKILL.md`.
 `rachnasutra mcp` reads JSON-RPC lines on stdin and answers on stdout through `src/mcp.ts`. It opens no socket.
 
 <!-- gen:arch-mcp -->
-Tools: `audit`, `explain`, `plan_fixes`, `verify`, `tokens`. Rules available to `audit`: 71.
+Tools: `audit`, `explain`, `plan_fixes`, `verify`, `tokens`, `audit_url`. Rules available to `audit`: 74.
 <!-- /gen:arch-mcp -->
 
 The handler answers each JSON-RPC line as it arrives and exits 0 when stdin closes. A bad line returns error -32700 and the server keeps running. Tool paths stay inside `--root` or the start folder. `plan_fixes` and `tokens` use the same local functions as the CLI. Live use inside an AI host has not been tested.
@@ -598,7 +599,7 @@ ArchSutra AI (architecture) and VigilSutra AI (security) are separate products b
 | Runtime dependencies | None |
 | Dev dependencies | `typescript`, `@types/node`, and optional browser tools `playwright`, `@axe-core/playwright`, `lighthouse` |
 | Entry point | `dist/cli.js` (bin `rachnasutra`) |
-| Tests | `node --test` (runs `test/*.test.mjs`); 305 tests |
+| Tests | `node --test` (runs `test/*.test.mjs`); 605 tests |
 | Build | `npm run build` (`tsc`) |
 
 ## Result model
@@ -1157,6 +1158,24 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 
 - **Trigger:** an image file larger than `imageBudgetKb` (default 500). **Confidence:** high.
 - **Why:** large images slow the page on slow or metered connections.
+
+### RS-A11Y-042 Blur with no reduced-transparency fallback
+
+- **Trigger:** a rule uses `backdrop-filter` with no solid background in that rule and no `prefers-reduced-transparency` anywhere in scanned CSS.
+- **Why:** text over a blurred, see-through surface can be unreadable for people with low vision.
+- **Cannot see:** a fallback set in another rule or by script. **Confidence:** medium.
+
+### RS-A11Y-043 Lost in forced colours
+
+- **Trigger:** a focus style hides the outline and shows focus only with `box-shadow`, or a rule sets `forced-color-adjust: none`.
+- **Why:** forced-colours mode removes shadows, so focus can disappear.
+- **Cannot see:** a visible outline added by another rule. **Confidence:** medium.
+
+### RS-A11Y-044 Fixed bar may cover focus
+
+- **Trigger:** a sticky or fixed bar at the top or bottom, and no `scroll-padding` or `scroll-margin` anywhere. WCAG 2.4.11.
+- **Why:** a focused control can scroll under the bar.
+- **Cannot see:** scroll offsets set by script. **Confidence:** medium.
 
 ## Motion
 
@@ -1780,7 +1799,7 @@ Regression tests for flags, gates, redaction, verification, CSS-in-JS lines, the
 
 ## Per-rule tests (added in 0.2.0)
 
-The rule tests come from `fixtures/rule-cases.mjs`: for each of the 71 rules a failing input (the rule must fire, with file and line evidence) and a passing input (the rule must stay silent), plus guard inputs that look wrong but are correct, including regressions found by the benchmarks. The same inputs generate [Rule examples](15-rule-examples.md). `fixtures/rule-corpus` stores those pairs as folders, with comment, template and framework variants. `npm run check:corpus` fails when a rule has no pair, a clean folder reports that rule, a bad folder does not, or the saved rule id and line drift. `npm run check:vscode` opens the same fixtures in headless VS Code and fails when a diagnostic rule or line differs from the CLI. `npm run check:precommit` fails when the hook file patterns differ from the CLI extension list, and runs `pre-commit try-repo` on a planted-bad file and a clean file. Independent validation beyond the author's own fixtures is on [Validation and benchmarks](16-validation-and-benchmarks.md). That page lists every rule as measured against an ACT rule or as not measured, with a reason.
+The rule tests come from `fixtures/rule-cases.mjs`: for each of the 74 rules a failing input (the rule must fire, with file and line evidence) and a passing input (the rule must stay silent), plus guard inputs that look wrong but are correct, including regressions found by the benchmarks. The same inputs generate [Rule examples](15-rule-examples.md). `fixtures/rule-corpus` stores those pairs as folders, with comment, template and framework variants. `npm run check:corpus` fails when a rule has no pair, a clean folder reports that rule, a bad folder does not, or the saved rule id and line drift. `npm run check:vscode` opens the same fixtures in headless VS Code and fails when a diagnostic rule or line differs from the CLI. `npm run check:precommit` fails when the hook file patterns differ from the CLI extension list, and runs `pre-commit try-repo` on a planted-bad file and a clean file. Independent validation beyond the author's own fixtures is on [Validation and benchmarks](16-validation-and-benchmarks.md). That page lists every rule as measured against an ACT rule or as not measured, with a reason.
 
 ## Sample run 1: intentionally broken fixture
 
@@ -1847,7 +1866,7 @@ node dist/cli.js verify
 node dist/cli.js audit fixtures/intentionally-broken-ui --format json,md,html,sarif --out reports
 ```
 
-Expected: 305 tests pass; `verify` prints only PASS lines; four report files are written.
+Expected: 605 tests pass; `verify` prints only PASS lines; four report files are written.
 
 ## Coverage of the test suite
 
@@ -1935,11 +1954,11 @@ jobs:
           persist-credentials: false
       - name: RachnaSutra
         id: rachnasutra
-        uses: shahvatsalofficial/rachnasutra/action@v0.21.0
+        uses: shahvatsalofficial/rachnasutra/action@v0.22.0
         with:
           fail-on: confirmed-critical
           path: .
-          version: 0.21.0
+          version: 0.22.0
       - name: Upload findings
         if: always() && steps.rachnasutra.outputs.sarif-path && github.event.pull_request.head.repo.fork != true
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
@@ -2127,11 +2146,11 @@ Unpublish is only available for 72 hours, and only if nothing else depends on th
 | planned | No code yet |
 | not-available | The CLI states it is unavailable and exits with code 3 |
 
-## Capability status (0.21.0)
+## Capability status (0.22.0)
 
 | Area | Status | Notes |
 |---|---|---|
-| Static audit CLI, 71 rules | implemented | Tests and fixtures. Includes the 0.18.0 pack (marquee, blink, autofocus, new window, table headers, nested controls, image inputs, aria-hidden, dead links, select, fieldset, accesskey, extra h1, justify, point sizes, blocking scripts, data-URI images, fixed viewport width, infinite animation, file-name alt) |
+| Static audit CLI, 74 rules | implemented | Tests and fixtures. Includes the 0.18.0 pack (marquee, blink, autofocus, new window, table headers, nested controls, image inputs, aria-hidden, dead links, select, fieldset, accesskey, extra h1, justify, point sizes, blocking scripts, data-URI images, fixed viewport width, infinite animation, file-name alt) |
 | Measured colour contrast | implemented | Literal values only |
 | JSON, Markdown, HTML, SARIF reports | implemented | Escaping tested |
 | SARIF rule tags and help links | implemented | [Deployment and CI](11-deployment-and-ci.md) |
@@ -2153,7 +2172,7 @@ Unpublish is only available for 72 hours, and only if nothing else depends on th
 | Container image | implemented | `Dockerfile`, static CLI, no browser. Built on GitHub Actions Ubuntu. Not built on the maintainer PC |
 | API or local-model provider modes | planned | Skills use the host model today |
 | Report viewer dashboard | partial | One HTML report per run, plus `history` counts |
-| Rule examples and per-rule tests | implemented | 71 rules, one failing and one passing case each |
+| Rule examples and per-rule tests | implemented | 74 rules, one failing and one passing case each |
 | `fix`, baseline gate, disable comments with reasons, privacy modes | implemented | see [User guide](05-user-guide.md) |
 | `acr` draft conformance table | implemented | Markdown and HTML. Not a conformance claim. See [Deployment and CI](11-deployment-and-ci.md) |
 | Error codes, `--quiet`, shell completion | implemented | [Errors, exit codes and output modes](22-errors-and-exit-codes.md) |
@@ -2484,7 +2503,7 @@ A check never changes your source files. It only writes report files. The `fix` 
 
 ### What does it check?
 
-It has 71 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](06-audit-rules-reference.md).
+It has 74 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](06-audit-rules-reference.md).
 
 ### What does it not check?
 
@@ -5859,7 +5878,7 @@ This page answers one question: **how do we know the audit is right?** Test fixt
 The ACT Rules Community Group publishes machine-readable test cases ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) with expected outcomes `passed`, `failed` and `inapplicable`. A pinned, checksummed copy is in `bench/cases/act.json`. Each case page is audited in static mode. A `failed` case where our rule fires is a true positive; a `passed` or `inapplicable` case where it fires is a false positive. The tables and charts in this section are generated from `bench/results.json`.
 
 <!-- gen:bench -->
-Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e9faa3c9. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
+Measured on version 0.22.0, 2026-12-31, commit 78551ef0c0186536ccf8c68e35402889490cdf1d. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
 
 | Benchmark | Cases | Precision / recall |
 |---|---|---|
@@ -5867,7 +5886,7 @@ Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e
 | Held-out ACT cases (7 ACT rules, never used to fix rules) | 79 | 67% / 55% |
 | RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 80% / 73% |
 | axe-core 4.14.1 on the same cases | 146 | 94% / 89% |
-| Rules measured | 16 of 71 | the rest are listed as not measured |
+| Rules measured | 16 of 74 | the rest are listed as not measured |
 
 ![Precision and recall on the seen and held-out cases](diagrams/chart-bench-summary.svg "Seen and held-out results, generated from bench/results.json.")
 
@@ -5930,7 +5949,7 @@ axe-core 4.14.1 ran in jsdom 26.1.0 on the same cases, limited to the matching r
 
 ### Every rule
 
-16 of 71 rules have an ACT match. The others are marked not measured with a reason. Each of them still has a failing and a passing fixture.
+16 of 74 rules have an ACT match. The others are marked not measured with a reason. Each of them still has a failing and a passing fixture.
 
 | Rule | What it checks | Status | Detail |
 |---|---|---|---|
@@ -5958,6 +5977,9 @@ axe-core 4.14.1 ran in jsdom 26.1.0 on the same cases, limited to the matching r
 | RS-A11Y-022 | Empty lang on a part of the page | not measured | ACT rule de46e4 checks invalid lang values; this rule checks only an empty lang |
 | RS-RESP-001 | No viewport meta tag | not measured | responsive rule; no ACT rule checks this condition |
 | RS-RESP-002 | Fixed width can overflow narrow viewports | not measured | responsive rule; no ACT rule checks this condition |
+| RS-A11Y-042 | Blur with no reduced-transparency fallback | not measured | no ACT rule checks the same condition |
+| RS-A11Y-043 | Lost in forced colours | not measured | no ACT rule checks the same condition |
+| RS-A11Y-044 | Fixed bar may cover focus | not measured | no ACT rule checks the same condition |
 | RS-RESP-003 | No responsive CSS found | not measured | responsive rule; no ACT rule checks this condition |
 | RS-VIS-001 | Very small text | not measured | visual rule; no ACT rule checks this condition |
 | RS-PERF-001 | Image without width and height | not measured | performance rule; no ACT rule checks this condition |
@@ -7135,11 +7157,11 @@ How RachnaSutra compares with other tools on the same test cases. Every number o
 ## Measured comparison
 
 <!-- gen:compare -->
-Measured on version 0.21.0, 2026-12-30, commit 073277829b26eaef6e57ec30bdba6e39a6210033, on 120 shared W3C ACT cases from 8 ACT rules. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/comparison.json).
+Measured on version 0.22.0, 2026-12-31, commit 83d686a134ef712bf647c3c3edc297a889dc8cd1, on 120 shared W3C ACT cases from 8 ACT rules. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/comparison.json).
 
 | Tool | Precision | Recall | Reads | Needs a running page | Needs network | Runtime dependencies | Install size | Output formats |
 |---|---|---|---|---|---|---|---|---|
-| RachnaSutra 0.21.0 | 76% | 80% | 25 source file types | no | no | 0 | 1,578,306 bytes | json, md, sarif, html, junit, gitlab, checkstyle, rdjson, csv, summary, pr-comment |
+| RachnaSutra 0.22.0 | 80% | 80% | 25 source file types | no | no | 0 | 2,605,782 bytes | json, md, sarif, html, junit, gitlab, checkstyle, rdjson, csv, summary, pr-comment |
 | axe-core 4.14.1 | 93% | 86% | rendered DOM | yes | no | 0 | 3,437,349 bytes | json |
 | Lighthouse 13.9.1 | 93% | 86% | rendered page | yes | no | 19 | 84,509,560 bytes | json, html, csv |
 | Pa11y 10.0.0 | 58% | 84% | rendered page | yes | no | 9 | 33,234,344 bytes | cli, csv, html, json, tsv |
@@ -7147,6 +7169,11 @@ Measured on version 0.21.0, 2026-12-30, commit 073277829b26eaef6e57ec30bdba6e39a
 | WAVE | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
 | Deslint | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
 | Rams | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| Impeccable | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| axe MCP server | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| Hallmark | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| ux-skill | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| Community Access agents | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
 
 ![Precision and recall of each measured tool](diagrams/chart-compare.svg "Same shared cases for every measured tool.")
 
@@ -7158,9 +7185,9 @@ axe-core in jsdom; Lighthouse snapshot mode and Pa11y (htmlcs, WCAG2AA) in headl
 ## Where others are better
 
 <!-- gen:compare-them -->
-- axe-core has better precision: 93% against 76% for RachnaSutra.
+- axe-core has better precision: 93% against 80% for RachnaSutra.
 - axe-core has better recall: 86% against 80% for RachnaSutra.
-- Lighthouse has better precision: 93% against 76% for RachnaSutra.
+- Lighthouse has better precision: 93% against 80% for RachnaSutra.
 - Lighthouse has better recall: 86% against 80% for RachnaSutra.
 - Pa11y has better recall: 84% against 80% for RachnaSutra.
 <!-- /gen:compare-them -->
@@ -7168,12 +7195,12 @@ axe-core in jsdom; Lighthouse snapshot mode and Pa11y (htmlcs, WCAG2AA) in headl
 ## Where we are better
 
 <!-- gen:compare-us -->
-- Better install size than axe-core: 1.6 MB against 3.4 MB.
+- Better install size than axe-core: 2.6 MB against 3.4 MB.
 - Better runtime dependencies than Lighthouse: 0 against 19.
-- Better install size than Lighthouse: 1.6 MB against 84.5 MB.
-- Better precision than Pa11y: 76% against 58%.
+- Better install size than Lighthouse: 2.6 MB against 84.5 MB.
+- Better precision than Pa11y: 80% against 58%.
 - Better runtime dependencies than Pa11y: 0 against 9.
-- Better install size than Pa11y: 1.6 MB against 33.2 MB.
+- Better install size than Pa11y: 2.6 MB against 33.2 MB.
 - Better output formats than Pa11y: 11 against 5.
 <!-- /gen:compare-us -->
 
@@ -7188,6 +7215,20 @@ Hosted and design tools are listed with their public source only.
 | WAVE | hosted | Web accessibility evaluation of a live page. | https://wave.webaim.org/ |
 | Deslint | design | Design-token and design-system linting. | https://github.com/jaydrao215/deslint |
 | Rams | hosted | Hosted AI design review on pull requests. | https://www.rams.ai/github |
+| Impeccable | design | Design skill and detector for coding agents. | https://github.com/pbakaus/impeccable |
+| axe MCP server | hosted | Accessibility scans from a coding agent, by Deque. | https://www.deque.com/blog/axe-mcp-server-now-has-a-free-plan/ |
+| Hallmark | design | Design skill that builds, redesigns and audits pages. | https://github.com/Nutlope/hallmark |
+| ux-skill | design | Design engine and linter for coding tools. | https://github.com/Laith0003/ux-skill |
+| Community Access agents | design | Accessibility review skills for coding agents. | https://github.com/Community-Access/accessibility-agents |
+
+#### What they do that RachnaSutra does not
+
+- **Impeccable**: Guides the agent while it designs, with commands to critique and polish a page. RachnaSutra does not design or restyle pages. ([source](https://github.com/pbakaus/impeccable), checked 2026-12-31)
+- **Impeccable**: Documents many more deterministic rules for generic AI-made design than the RachnaSutra design-quality preset. ([source](https://github.com/pbakaus/impeccable), checked 2026-12-31)
+- **axe MCP server**: Scans the rendered page with the axe-core engine by default. RachnaSutra is static unless browser mode is used. Deque says the free plan has unlimited scans. ([source](https://www.deque.com/blog/axe-mcp-server-now-has-a-free-plan/), checked 2026-12-31)
+- **Hallmark**: Builds and redesigns pages from themes and checks them in a real browser. RachnaSutra does not build pages. ([source](https://github.com/Nutlope/hallmark), checked 2026-12-31)
+- **ux-skill**: Generates a design system from a brand colour, with contrast checked and right-to-left support. RachnaSutra does not generate one. ([source](https://github.com/Laith0003/ux-skill), checked 2026-12-31)
+- **Community Access agents**: Has an edit gate that holds changes to interface files until an accessibility review has run. RachnaSutra only reports. ([source](https://github.com/Community-Access/accessibility-agents), checked 2026-12-31)
 <!-- /gen:compare-listed -->
 
 ## When to use which
@@ -7204,42 +7245,47 @@ Hosted and design tools are listed with their public source only.
 <!-- gen:compare-sources -->
 | Tool | Value | Source | Date |
 |---|---|---|---|
-| RachnaSutra 0.21.0 | Precision | bench/compare.mjs | 2026-12-30 |
-| RachnaSutra 0.21.0 | Recall | bench/compare.mjs | 2026-12-30 |
-| RachnaSutra 0.21.0 | Reads | src/rules.ts | 2026-12-30 |
-| RachnaSutra 0.21.0 | Needs a running page | https://github.com/shahvatsalofficial/rachnasutra | 2026-12-30 |
-| RachnaSutra 0.21.0 | Needs network | https://github.com/shahvatsalofficial/rachnasutra | 2026-12-30 |
-| RachnaSutra 0.21.0 | Runtime dependencies | package.json | 2026-12-30 |
-| RachnaSutra 0.21.0 | Install size | npm pack | 2026-12-30 |
-| RachnaSutra 0.21.0 | Output formats | src/cli.ts | 2026-12-30 |
-| axe-core 4.14.1 | Precision | bench/compare.mjs | 2026-12-30 |
-| axe-core 4.14.1 | Recall | bench/compare.mjs | 2026-12-30 |
-| axe-core 4.14.1 | Reads | https://github.com/dequelabs/axe-core | 2026-12-30 |
-| axe-core 4.14.1 | Needs a running page | https://github.com/dequelabs/axe-core | 2026-12-30 |
-| axe-core 4.14.1 | Needs network | https://github.com/dequelabs/axe-core | 2026-12-30 |
-| axe-core 4.14.1 | Runtime dependencies | bench/tools/package-lock.json | 2026-12-30 |
-| axe-core 4.14.1 | Install size | bench/tools/node_modules | 2026-12-30 |
-| axe-core 4.14.1 | Output formats | https://github.com/dequelabs/axe-core | 2026-12-30 |
-| Lighthouse 13.9.1 | Precision | bench/compare.mjs | 2026-12-30 |
-| Lighthouse 13.9.1 | Recall | bench/compare.mjs | 2026-12-30 |
-| Lighthouse 13.9.1 | Reads | https://github.com/GoogleChrome/lighthouse | 2026-12-30 |
-| Lighthouse 13.9.1 | Needs a running page | https://github.com/GoogleChrome/lighthouse | 2026-12-30 |
-| Lighthouse 13.9.1 | Needs network | https://github.com/GoogleChrome/lighthouse | 2026-12-30 |
-| Lighthouse 13.9.1 | Runtime dependencies | bench/tools/package-lock.json | 2026-12-30 |
-| Lighthouse 13.9.1 | Install size | bench/tools/node_modules | 2026-12-30 |
-| Lighthouse 13.9.1 | Output formats | https://github.com/GoogleChrome/lighthouse | 2026-12-30 |
-| Pa11y 10.0.0 | Precision | bench/compare.mjs | 2026-12-30 |
-| Pa11y 10.0.0 | Recall | bench/compare.mjs | 2026-12-30 |
-| Pa11y 10.0.0 | Reads | https://github.com/pa11y/pa11y | 2026-12-30 |
-| Pa11y 10.0.0 | Needs a running page | https://github.com/pa11y/pa11y | 2026-12-30 |
-| Pa11y 10.0.0 | Needs network | https://github.com/pa11y/pa11y | 2026-12-30 |
-| Pa11y 10.0.0 | Runtime dependencies | bench/tools/package-lock.json | 2026-12-30 |
-| Pa11y 10.0.0 | Install size | bench/tools/node_modules | 2026-12-30 |
-| Pa11y 10.0.0 | Output formats | pa11y/lib/reporters | 2026-12-30 |
+| RachnaSutra 0.22.0 | Precision | bench/compare.mjs | 2026-12-31 |
+| RachnaSutra 0.22.0 | Recall | bench/compare.mjs | 2026-12-31 |
+| RachnaSutra 0.22.0 | Reads | src/rules.ts | 2026-12-31 |
+| RachnaSutra 0.22.0 | Needs a running page | https://github.com/shahvatsalofficial/rachnasutra | 2026-12-31 |
+| RachnaSutra 0.22.0 | Needs network | https://github.com/shahvatsalofficial/rachnasutra | 2026-12-31 |
+| RachnaSutra 0.22.0 | Runtime dependencies | package.json | 2026-12-31 |
+| RachnaSutra 0.22.0 | Install size | npm pack | 2026-12-31 |
+| RachnaSutra 0.22.0 | Output formats | src/cli.ts | 2026-12-31 |
+| axe-core 4.14.1 | Precision | bench/compare.mjs | 2026-12-31 |
+| axe-core 4.14.1 | Recall | bench/compare.mjs | 2026-12-31 |
+| axe-core 4.14.1 | Reads | https://github.com/dequelabs/axe-core | 2026-12-31 |
+| axe-core 4.14.1 | Needs a running page | https://github.com/dequelabs/axe-core | 2026-12-31 |
+| axe-core 4.14.1 | Needs network | https://github.com/dequelabs/axe-core | 2026-12-31 |
+| axe-core 4.14.1 | Runtime dependencies | bench/tools/package-lock.json | 2026-12-31 |
+| axe-core 4.14.1 | Install size | bench/tools/node_modules | 2026-12-31 |
+| axe-core 4.14.1 | Output formats | https://github.com/dequelabs/axe-core | 2026-12-31 |
+| Lighthouse 13.9.1 | Precision | bench/compare.mjs | 2026-12-31 |
+| Lighthouse 13.9.1 | Recall | bench/compare.mjs | 2026-12-31 |
+| Lighthouse 13.9.1 | Reads | https://github.com/GoogleChrome/lighthouse | 2026-12-31 |
+| Lighthouse 13.9.1 | Needs a running page | https://github.com/GoogleChrome/lighthouse | 2026-12-31 |
+| Lighthouse 13.9.1 | Needs network | https://github.com/GoogleChrome/lighthouse | 2026-12-31 |
+| Lighthouse 13.9.1 | Runtime dependencies | bench/tools/package-lock.json | 2026-12-31 |
+| Lighthouse 13.9.1 | Install size | bench/tools/node_modules | 2026-12-31 |
+| Lighthouse 13.9.1 | Output formats | https://github.com/GoogleChrome/lighthouse | 2026-12-31 |
+| Pa11y 10.0.0 | Precision | bench/compare.mjs | 2026-12-31 |
+| Pa11y 10.0.0 | Recall | bench/compare.mjs | 2026-12-31 |
+| Pa11y 10.0.0 | Reads | https://github.com/pa11y/pa11y | 2026-12-31 |
+| Pa11y 10.0.0 | Needs a running page | https://github.com/pa11y/pa11y | 2026-12-31 |
+| Pa11y 10.0.0 | Needs network | https://github.com/pa11y/pa11y | 2026-12-31 |
+| Pa11y 10.0.0 | Runtime dependencies | bench/tools/package-lock.json | 2026-12-31 |
+| Pa11y 10.0.0 | Install size | bench/tools/node_modules | 2026-12-31 |
+| Pa11y 10.0.0 | Output formats | pa11y/lib/reporters | 2026-12-31 |
 | AccessLint | all values | https://www.accesslint.com | 2026-12-30 |
 | WAVE | all values | https://wave.webaim.org/ | 2026-12-30 |
 | Deslint | all values | https://github.com/jaydrao215/deslint | 2026-12-30 |
 | Rams | all values | https://www.rams.ai/github | 2026-12-30 |
+| Impeccable | all values | https://github.com/pbakaus/impeccable | 2026-12-31 |
+| axe MCP server | all values | https://www.deque.com/blog/axe-mcp-server-now-has-a-free-plan/ | 2026-12-31 |
+| Hallmark | all values | https://github.com/Nutlope/hallmark | 2026-12-31 |
+| ux-skill | all values | https://github.com/Laith0003/ux-skill | 2026-12-31 |
+| Community Access agents | all values | https://github.com/Community-Access/accessibility-agents | 2026-12-31 |
 <!-- /gen:compare-sources -->
 
 ## Reproduce
@@ -7431,6 +7477,15 @@ Each exit code and the next step to take.
 This page is generated from `CHANGELOG.md`.
 
 All notable changes follow [Semantic Versioning](https://semver.org/). Report schema version is tracked separately (`schemaVersion`).
+
+## 0.22.0
+
+What changed for me: a coding agent can check my running app, and three new rules cover user display preferences.
+
+- New MCP tool `audit_url` renders a running local app and checks it with axe-core and a viewport sweep. Only localhost and 127.0.0.1 unless the server starts with `--allow-remote`. It needs Playwright and reports an error without it.
+- New review-required rules: blur with no reduced-transparency fallback (RS-A11Y-042), lost in forced colours (RS-A11Y-043) and a fixed bar with no scroll-padding (RS-A11Y-044).
+- A mistyped command suggests the closest one. `fix` lists why each remaining rule needs a person, and puts the viewport meta tag on its own line.
+- The comparison page lists Impeccable, the axe MCP server, Hallmark, ux-skill and the Community Access agents, with a source and date for each claim.
 
 ## 0.21.0
 
@@ -7800,7 +7855,7 @@ Counts come from `data/growth.json`, refreshed weekly from the GitHub and npm AP
 
 One card for the release and one for each report type. Each shows seen ACT precision 73% and recall 73% from `bench/results.json`.
 
-- Release 0.21.0: `docs/brand/cards/release.svg`
+- Release 0.22.0: `docs/brand/cards/release.svg`
 - JSON report: `docs/brand/cards/json.svg`
 - Markdown report: `docs/brand/cards/markdown.svg`
 - HTML report: `docs/brand/cards/html.svg`
@@ -7855,7 +7910,7 @@ Checked on 2026-12-30. See the privacy page.
 
 ## How is it different from the closest rivals?
 
-On the shared cases measured on 2026-12-30, axe-core scored 92.7% precision and 86.4% recall. Lighthouse scored 92.7% and 86.4%. RachnaSutra scored 76.1% and 79.5%. Pa11y scored 57.8% and 84.1%. axe-core and Lighthouse are better on those shared cases. RachnaSutra reads source files and needs no running page.
+On the shared cases measured on 2026-12-30, axe-core scored 92.7% precision and 86.4% recall. Lighthouse scored 92.7% and 86.4%. RachnaSutra scored 79.5% and 79.5%. Pa11y scored 57.8% and 84.1%. axe-core and Lighthouse are better on those shared cases. RachnaSutra reads source files and needs no running page.
 
 Numbers come from bench/comparison.json, dated 2026-12-30.
 

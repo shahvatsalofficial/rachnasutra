@@ -14,6 +14,6 @@ Disclosure: I built this.
 
 RachnaSutra reads HTML, CSS and common component files, then writes a report with file and line evidence. A static audit makes no network call.
 
-Seen ACT cases: 73% precision and 73% recall on 154 cases, measured 2026-12-30.
+Seen ACT cases: 73% precision and 73% recall on 154 cases, measured 2026-12-31.
 
 Run npx rachnasutra audit fixtures/good-ui to see a clean first run. Feedback on false positives is welcome.

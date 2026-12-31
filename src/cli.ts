@@ -15,6 +15,7 @@ import { PRESETS } from './presets.js';
 import type { AuditConfig } from './types.js';
 import { compareTokens, renderTokenCompareHtml, renderTokenCompareMarkdown } from './token-compare.js';
 import { serveStdio } from './mcp.js';
+import { auditUrl } from './mcp-url.js';
 import { mcpError, resolveInside } from './mcp-path.js';
 import { AGENT_FILES, agentBlock, upsertMarked } from './agent-rules.js';
 import { diffFindings, renderWatchPage, startLocalReport, type WatchFinding } from './watch.js';
@@ -24,7 +25,7 @@ import { judgeCheck, renderBenchmark, type SavedBenchmark } from './benchmark.js
 import { importConfigs, readImportDir } from './import-config.js';
 import { groupFindings, parseCodeowners, renderGithubIssues, renderOwnersCsv, renderOwnersMarkdown, type OwnedFinding } from './owners.js';
 import { CONFIG_FILE, SEVERITY_ORDER, UsageError, assignIds, loadConfig, readConfigJson, runAudit, toolVersion, validateConfig } from './audit.js';
-import { applyFixes, planFixes } from './fix.js';
+import { applyFixes, planFixes, unfixedReasons } from './fix.js';
 import { exists } from './fsutil.js';
 import { applySetup, doctorExtras, planSetup, type Check } from './setup.js';
 import { renderCheckstyle, renderCsv, renderGitlab, renderJunit, renderPrComment, renderRdjson, renderSummary } from './formats.js';
@@ -45,7 +46,7 @@ const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, e
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
 const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff', 'budget', 'line', 'codeowners', 'compare', 'tolerance', 'mask', 'root', 'stdin-filename', 'preset']);
-const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf', 'offline', 'once', 'badge', 'staged', 'no-gitignore']);
+const BOOL_FLAGS = new Set(['allow-remote', 'json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf', 'offline', 'once', 'badge', 'staged', 'no-gitignore']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
 /** Format name to renderer and file name. The order decides which one goes to standard output. */
@@ -81,7 +82,7 @@ Deterministic commands (no AI, no network, read-only unless noted):
   design-system inspect [path]  token inventory; writes tokens.md and tokens.html to ./rachnasutra-reports
   tokens --compare <file> [path]  DTCG or Figma file vs code; no network; writes tokens-compare.md and tokens-compare.html
   workspaces [path]           list npm, pnpm, yarn and nx package roots from local files
-  mcp [--root dir]            JSON-RPC on stdin. Tools: audit, explain, plan_fixes, verify, tokens. No socket.
+  mcp [--root dir]            JSON-RPC on stdin. Tools: audit, explain, plan_fixes, verify, tokens, audit_url (local only unless --allow-remote).
   docs                        print the path of the bundled handbook. Does not use the network.
   watch [path]                re-audit files whose size or mtime changed. --once prints and exits. Otherwise serves the report on 127.0.0.1.
   agents [path]               print a marked block for CLAUDE.md, AGENTS.md, Copilot and Cursor. --apply writes only that block.
@@ -712,17 +713,18 @@ async function main(): Promise<number> {
       const { audit, patches } = await planFixes(target);
       const count = patches.reduce((n, p) => n + p.findings.length, 0);
       const rest = audit.findings.length - count;
+      const reasons = unfixedReasons(audit, patches).map((r) => `\n  ${r}`).join('');
       if (!args.flags.apply || dry) {
         if (json) write(JSON.stringify(patches.map((p) => ({ file: p.file, findings: p.findings.map((f) => f.id), diff: p.diff })), null, 2));
         else {
           // the diff alone goes to standard output, so it can be saved and applied by another tool
           if (patches.length) process.stdout.write(patches.map((p) => p.diff).join(''));
-          process.stderr.write(`${count} finding(s) in ${patches.length} file(s) have a patch. ${rest} need a person. Nothing was written.\n`);
+          process.stderr.write(`${count} finding(s) in ${patches.length} file(s) have a patch. ${rest} need a person. Nothing was written.${reasons}\n`);
         }
         return EXIT.ok;
       }
       if (!patches.length) {
-        write(`No finding has a patch. ${rest} need a person. Nothing was written.`);
+        write(`No finding has a patch. ${rest} need a person. Nothing was written.${reasons}`);
         return EXIT.ok;
       }
       if (!args.flags.yes) {
@@ -1146,6 +1148,7 @@ async function main(): Promise<number> {
           } catch (err) { return mcpError(err); }
         },
         verify: () => verifyPackage(),
+        auditUrl: (toolArgs: unknown) => auditUrl(arg(toolArgs, 'url'), { allowRemote: args.flags['allow-remote'] === true }),
         tokens: async (toolArgs: unknown) => {
           try {
             const folder = await resolveInside(workspace, arg(toolArgs, 'path', '.'));
@@ -1224,7 +1227,12 @@ async function main(): Promise<number> {
         }
       }
       if (NOT_AVAILABLE.includes(cmd)) return EXIT.notAvailable;
-      process.stderr.write(`Unknown command "${cmd}".\n${HELP}`);
+      const known = [...HELP.matchAll(/^  ([a-z][a-z-]*)( \S.*?)?(?:  |$)/gm)];
+      const close = suggest(cmd, known.map((m) => m[1]));
+      const usage = known.find((m) => m[1] === close);
+      process.stderr.write(usage
+        ? `Unknown command "${cmd}". Did you mean "${close}"?\nUsage: rachnasutra ${close}${(usage[2] ?? '').trimEnd()}\nSee: rachnasutra --help\n`
+        : `Unknown command "${cmd}".\n${HELP}`);
       return EXIT.usage;
   }
 }

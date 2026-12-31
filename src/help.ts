@@ -63,7 +63,7 @@ const COMMANDS: Record<string, { usage: string; summary: string; flags: string[]
   'design-system': { usage: 'design-system inspect [path]', summary: 'Design token inventory.', flags: ['json', 'no-report', 'out', 'dry-run'] },
   tokens: { usage: 'tokens --compare <file> [path]', summary: 'Compare a DTCG or Figma token file with colours, spacing and type in code. No network.', flags: ['compare', 'json', 'no-report', 'out', 'dry-run'] },
   workspaces: { usage: 'workspaces [path]', summary: 'List npm, pnpm, yarn and nx package roots from local files.', flags: ['json'] },
-  mcp: { usage: 'mcp [--root dir]', summary: 'JSON-RPC tools on stdin: audit, explain, plan_fixes, verify, tokens. Paths stay inside --root or the start folder. No socket. Live host smoke is not done.', flags: ['root'] },
+  mcp: { usage: 'mcp [--root dir] [--allow-remote]', summary: 'JSON-RPC tools on stdin: audit, explain, plan_fixes, verify, tokens, audit_url. Paths stay inside --root or the start folder. No socket. Live host smoke is not done.', flags: ['root'] },
   docs: { usage: 'docs', summary: 'Print the bundled handbook path. No network.', flags: [] },
   watch: { usage: 'watch [path]', summary: 'Re-audit files whose size or mtime changed. --once exits. Otherwise the report is on 127.0.0.1. macOS is not in CI.', flags: ['once', 'json'] },
   agents: { usage: 'agents [path]', summary: 'Print a marked block for CLAUDE.md, AGENTS.md, Copilot and Cursor. --apply writes only that block. A live agent session is not run.', flags: ['apply', 'dry-run'] },

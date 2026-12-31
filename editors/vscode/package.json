@@ -2,7 +2,7 @@
   "name": "rachnasutra-vscode",
   "displayName": "RachnaSutra",
   "description": "Local UI and accessibility diagnostics from the same RachnaSutra engine as the CLI. The Marketplace listing is not done.",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "private": true,
   "publisher": "shahvatsalofficial",
   "license": "Apache-2.0",
@@ -18,9 +18,24 @@
   ],
   "contributes": {
     "languages": [
-      { "id": "vue", "extensions": [".vue"] },
-      { "id": "svelte", "extensions": [".svelte"] },
-      { "id": "astro", "extensions": [".astro"] }
+      {
+        "id": "vue",
+        "extensions": [
+          ".vue"
+        ]
+      },
+      {
+        "id": "svelte",
+        "extensions": [
+          ".svelte"
+        ]
+      },
+      {
+        "id": "astro",
+        "extensions": [
+          ".astro"
+        ]
+      }
     ],
     "commands": [
       {

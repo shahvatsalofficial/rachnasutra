@@ -183,6 +183,24 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 - **Trigger:** an image file larger than `imageBudgetKb` (default 500). **Confidence:** high.
 - **Why:** large images slow the page on slow or metered connections.
 
+### RS-A11Y-042 Blur with no reduced-transparency fallback
+
+- **Trigger:** a rule uses `backdrop-filter` with no solid background in that rule and no `prefers-reduced-transparency` anywhere in scanned CSS.
+- **Why:** text over a blurred, see-through surface can be unreadable for people with low vision.
+- **Cannot see:** a fallback set in another rule or by script. **Confidence:** medium.
+
+### RS-A11Y-043 Lost in forced colours
+
+- **Trigger:** a focus style hides the outline and shows focus only with `box-shadow`, or a rule sets `forced-color-adjust: none`.
+- **Why:** forced-colours mode removes shadows, so focus can disappear.
+- **Cannot see:** a visible outline added by another rule. **Confidence:** medium.
+
+### RS-A11Y-044 Fixed bar may cover focus
+
+- **Trigger:** a sticky or fixed bar at the top or bottom, and no `scroll-padding` or `scroll-margin` anywhere. WCAG 2.4.11.
+- **Why:** a focused control can scroll under the bar.
+- **Cannot see:** scroll offsets set by script. **Confidence:** medium.
+
 ## Motion
 
 ### RS-MOT-001 No prefers-reduced-motion handling

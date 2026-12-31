@@ -2,17 +2,17 @@
 
 > Offline UI/UX audit and accessibility audit for front-end code. Apache-2.0, created by Vatsal Shah.
 
-RachnaSutra AI 0.21.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit reads local files and makes no network call.
+RachnaSutra AI 0.22.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit reads local files and makes no network call.
 
 ## Facts
 
 - What: Offline UI/UX audit and accessibility audit for front-end code
 - Who: Front-end developers, designers who read reports, and teams that want a CI gate
 - Licence: Apache-2.0
-- Version: 0.21.0
+- Version: 0.22.0
 - Offline: Yes. A static audit reads local files and makes no network call.
 - Last release: 0.20.0 on 2026-12-14
-- Benchmark: Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e9faa3c9. Seen W3C ACT cases 73% / 73% precision / recall; held-out cases 67% / 55%; axe-core 94% / 89% against 80% / 73% on shared cases.
+- Benchmark: Measured on version 0.22.0, 2026-12-31, commit 78551ef0c0186536ccf8c68e35402889490cdf1d. Seen W3C ACT cases 73% / 73% precision / recall; held-out cases 67% / 55%; axe-core 94% / 89% against 80% / 73% on shared cases.
 - Product page: https://shahvatsal.com/open-source/rachnasutra
 
 ## Docs
@@ -60,7 +60,7 @@ RachnaSutra AI 0.21.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit re
 - [Is it free?](https://shahvatsalofficial.github.io/rachnasutra/q-is-it-free.html): Yes. RachnaSutra AI is free and open source under the Apache-2.0 license. You can install it from npm, run the audit, and read the reports without paying and without an account. The docs site is free to read. There is no paid tier and no feature locked behind a login.
 - [Does it work offline?](https://shahvatsalofficial.github.io/rachnasutra/q-does-it-work-offline.html): Yes. A static audit reads files already on your disk and writes reports next to them. It does not open the network and it does not call a model. Browser mode is different: it opens the page you name, and that page may load its own resources. The static path works with the network off.
 - [Does it send my code or data anywhere?](https://shahvatsalofficial.github.io/rachnasutra/q-does-it-send-my-code.html): No. The command line tool does not upload your code, your reports, or usage data. A static audit makes no network call. Reports can contain short source excerpts, so treat a report as carefully as the source. You can hide excerpts and paths with flags. The docs site also has no analytics and loads no third-party scripts.
-- [How is it different from the closest rivals?](https://shahvatsalofficial.github.io/rachnasutra/q-different-from-rivals.html): On the shared cases measured on 2026-12-30, axe-core scored 92.7% precision and 86.4% recall. Lighthouse scored 92.7% and 86.4%. RachnaSutra scored 76.1% and 79.5%. Pa11y scored 57.8% and 84.1%. axe-core and Lighthouse are better on those shared cases. RachnaSutra reads source files and needs no running page.
+- [How is it different from the closest rivals?](https://shahvatsalofficial.github.io/rachnasutra/q-different-from-rivals.html): On the shared cases measured on 2026-12-30, axe-core scored 92.7% precision and 86.4% recall. Lighthouse scored 92.7% and 86.4%. RachnaSutra scored 79.5% and 79.5%. Pa11y scored 57.8% and 84.1%. axe-core and Lighthouse are better on those shared cases. RachnaSutra reads source files and needs no running page.
 - [How do I install it?](https://shahvatsalofficial.github.io/rachnasutra/q-how-do-i-install.html): You do not need a global install for a first run. In a front-end project, run npx rachnasutra audit . with Node.js 22 or newer. That command reads the project and writes reports. To keep the skills, use the skills install command after a dry run. The README quick start has the same command.
 - [What does it not do?](https://shahvatsalofficial.github.io/rachnasutra/q-what-does-it-not-do.html): It does not certify WCAG, the ADA, Section 508 or EN 301 549. A clean report is not proof that a site is accessible. Static checks cover only part of those standards, and a person still needs to review the result. The gaps page lists known misses and what you can do now.
 - [Who is it for?](https://shahvatsalofficial.github.io/rachnasutra/q-who-is-it-for.html): It is for front-end developers, designers who read reports, and teams that want a CI gate before a merge. A coding assistant can use the skills, but the command line works without one. It is not a legal review and not a full manual audit. Use it to find problems and check the fix.
@@ -81,9 +81,9 @@ RachnaSutra AI 0.21.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit re
 - [How do I turn on the design-quality rules?](https://shahvatsalofficial.github.io/rachnasutra/q-design-quality.html): Add extends design-quality to the config, or pass --preset design-quality. The seven rules stay off by default, so a normal audit does not change. Each finding is low severity and needs a review. They fail a gate only when you raise the fail level to low.
 
 ## Compare
-- axe-core: precision 92.7%, recall 86.4% (2026-12-30)
-- Lighthouse: precision 92.7%, recall 86.4% (2026-12-30)
-- Pa11y: precision 57.8%, recall 84.1% (2026-12-30)
+- axe-core: precision 92.7%, recall 86.4% (2026-12-31)
+- Lighthouse: precision 92.7%, recall 86.4% (2026-12-31)
+- Pa11y: precision 57.8%, recall 84.1% (2026-12-31)
 
 ## Quick start
 ```

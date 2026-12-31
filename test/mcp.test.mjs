@@ -20,8 +20,8 @@ const deps = {
   tokens: () => ({ colors: 2 }),
 };
 
-test('mcp lists five tools and does not open a socket', async () => {
-  assert.deepEqual([...TOOLS], ['audit', 'explain', 'plan_fixes', 'verify', 'tokens']);
+test('mcp lists six tools and does not open a socket', async () => {
+  assert.deepEqual([...TOOLS], ['audit', 'explain', 'plan_fixes', 'verify', 'tokens', 'audit_url']);
   const init = JSON.parse(await handleMessage('{"jsonrpc":"2.0","id":1,"method":"initialize"}', deps));
   assert.equal(init.result.protocolVersion, '2025-06-18');
   const supported = JSON.parse(await handleMessage('{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"1999-01-01"}}', deps));

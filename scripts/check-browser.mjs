@@ -195,6 +195,8 @@ main(import.meta.url, 'check-browser', async () => {
             if (shown !== 3) errors.push(`${name}@${width}: ${shown} of 3 architecture diagrams shown in ${theme}`);
           }
           await page.evaluate(() => { document.getElementById('theme').value = 'light'; document.getElementById('theme').dispatchEvent(new Event('change')); window.scrollTo(0, 0); });
+          // the theme switch fades button colours; axe must not read them half way
+          await page.evaluate(() => Promise.all(document.getAnimations().map((x) => x.finished.catch(() => {}))));
         }
         const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
         r.violations = axe.violations.map((v) => `${v.id} (${v.nodes[0]?.target.join(' ')})`);

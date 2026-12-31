@@ -10,7 +10,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
 <rect width="1040" height="746" fill="var(--bg)"/>
 <text x="24" y="36" class="h" text-anchor="start">Seen ACT cases: precision and recall</text>
-<text x="24" y="58" class="s" text-anchor="start">Measured on version 0.21.0, 2026-12-30. Generated from bench/results.json.</text>
+<text x="24" y="58" class="s" text-anchor="start">Measured on version 0.22.0, 2026-12-31. Generated from bench/results.json.</text>
 <line x1="354" y1="90" x2="354" y2="702" stroke="var(--grid)" stroke-width="1" />
 <text x="354" y="720" class="ax" text-anchor="middle">0%</text>
 <line x1="503" y1="90" x2="503" y2="702" stroke="var(--grid)" stroke-width="1" />
