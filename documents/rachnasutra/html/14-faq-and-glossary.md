@@ -146,7 +146,7 @@ A check never changes your source files. It only writes report files. The `fix` 
 
 ### What does it check?
 
-It has 71 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](06-audit-rules-reference.md).
+It has 74 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](06-audit-rules-reference.md).
 
 ### What does it not check?
 

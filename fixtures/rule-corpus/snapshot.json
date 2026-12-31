@@ -257,6 +257,27 @@
       "file": "big.png"
     }
   ],
+  "RS-A11Y-042/must-find": [
+    {
+      "rule": "RS-A11Y-042",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-043/must-find": [
+    {
+      "rule": "RS-A11Y-043",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-A11Y-044/must-find": [
+    {
+      "rule": "RS-A11Y-044",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
   "RS-MOT-001/must-find": [
     {
       "rule": "RS-MOT-001",
@@ -628,6 +649,9 @@
   "RS-VIS-001/must-not-find": [],
   "RS-PERF-001/must-not-find": [],
   "RS-PERF-002/must-not-find": [],
+  "RS-A11Y-042/must-not-find": [],
+  "RS-A11Y-043/must-not-find": [],
+  "RS-A11Y-044/must-not-find": [],
   "RS-MOT-001/must-not-find": [],
   "RS-TOK-001/must-not-find": [],
   "RS-CONT-001/must-not-find": [],

@@ -82,7 +82,9 @@ export function sources(c) {
 }
 
 export function listedTable(c) {
-  return ['| Tool | Kind | What it does | Source |', '|---|---|---|---|', ...c.tools.filter((t) => t.kind !== 'local').map((t) => `| ${t.name} | ${t.kind} | ${t.summary} | ${t.source} |`)].join('\n');
+  return ['| Tool | Kind | What it does | Source |', '|---|---|---|---|', ...c.tools.filter((t) => t.kind !== 'local').map((t) => `| ${t.name} | ${t.kind} | ${t.summary} | ${t.source} |`),
+    '', '#### What they do that RachnaSutra does not', '',
+    ...c.tools.flatMap((t) => (t.claims ?? []).map((x) => `- **${t.name}**: ${x.text} ([source](${x.source}), checked ${x.date})`))].join('\n');
 }
 
 export function blocks(c) {

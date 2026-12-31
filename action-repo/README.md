@@ -30,7 +30,7 @@ jobs:
         with:
           fail-on: confirmed-critical
           path: .
-          version: 0.21.0
+          version: 0.22.0
 ```
 
 ## Inputs
@@ -39,7 +39,7 @@ jobs:
 |---|---|---|
 | `fail-on` | `confirmed-critical` | `confirmed-critical`, or a severity |
 | `path` | `.` | Folder to scan. It must stay inside the workspace |
-| `version` | `0.21.0` | Exact `rachnasutra` version to install |
+| `version` | `0.22.0` | Exact `rachnasutra` version to install |
 
 ## Outputs
 

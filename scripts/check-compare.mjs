@@ -24,6 +24,7 @@ export function checkData(c, { mapping, pin, tools, version }) {
       if (!m.source || !DATE.test(m.date ?? '')) errors.push(`${t.id}.${k}: no source or date`);
       if (t.kind !== 'local' && (m.value !== null || m.measured)) errors.push(`${t.id}.${k}: a listed tool must not be scored`);
     }
+    for (const x of t.claims ?? []) if (!x.text || !/^https:\/\//.test(x.source ?? '') || !DATE.test(x.date ?? '')) errors.push(`${t.id}: claim without source and date`);
     if (t.kind !== 'local') { if (t.scores) errors.push(`${t.id}: a listed tool must not be scored`); continue; }
     const want = t.id === 'rachnasutra' ? c.version : tools[t.id];
     if (t.version !== want) errors.push(`${t.id}: version ${t.version}, expected ${want}`);

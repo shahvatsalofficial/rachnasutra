@@ -196,7 +196,7 @@ Everything below is reproducible from this repository.
 | Evidence | Result | Where |
 |---|---|---|
 | Automated tests | All tests pass on every pull request; the CI badge above is the live result. Blocking CI is Windows and Linux on Node 22, 24 and 26. macOS is not tested: GitHub cancels those jobs before a runner starts | [test-results.txt](https://github.com/shahvatsalofficial/rachnasutra/blob/main/documents/rachnasutra/evidence/test-results.txt) |
-| Every rule tested both ways | A failing and a passing input for all 71 rules, plus false-positive guards; `fixtures/rule-corpus` keeps those pairs as folders and `npm run check:corpus` locks the rule id and line | [rule examples](documents/rachnasutra/15-rule-examples.md) |
+| Every rule tested both ways | A failing and a passing input for all 74 rules, plus false-positive guards; `fixtures/rule-corpus` keeps those pairs as folders and `npm run check:corpus` locks the rule id and line | [rule examples](documents/rachnasutra/15-rule-examples.md) |
 | 12 public repositories | 1,360 files, 767 findings; manual check of 95 findings: **77% clearly real, 93% real or context-dependent**; 7 false-positive patterns found and fixed | [real-world.md](benchmarks/results/real-world.md) |
 | Before and after on a real template | 14 findings resolved, 0 introduced; axe-core agrees | [case study](case-studies/clean-blog/README.md) |
 | Intentionally flawed fixture | **23 findings**, each with file, line and column; identical on every run | [sample report](samples/broken-ui/latest.md) |
@@ -236,6 +236,11 @@ Measured on version 0.21.0, 2026-12-30, commit 073277829b26eaef6e57ec30bdba6e39a
 | WAVE | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
 | Deslint | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
 | Rams | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| Impeccable | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| axe MCP server | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| Hallmark | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| ux-skill | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| Community Access agents | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
 
 <img src="https://shahvatsalofficial.github.io/rachnasutra/diagrams/chart-compare.svg" alt="Precision and recall of each measured tool" width="800">
 

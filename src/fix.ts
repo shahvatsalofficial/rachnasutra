@@ -59,10 +59,10 @@ export const FIXERS: Record<string, Fixer> = {
     for (let i = at; i < Math.min(lines.length, at + 20); i++) {
       const head = /<head\b[^<>]*>/i.exec(lines[i]);
       if (!head) continue;
-      const eol = /\r\n$|\r$|\n$/.exec(lines[i])?.[0] ?? '\n';
+      const eol = /\r\n|\r|\n/.exec(lines.join(''))?.[0] ?? '\n';
       const indent = /^[ \t]*/.exec(lines[i])?.[0] ?? '';
       const cut = head.index + head[0].length;
-      lines[i] = `${lines[i].slice(0, cut)}${eol}${indent}  <meta name="viewport" content="width=device-width, initial-scale=1">${lines[i].slice(cut)}`;
+      lines[i] = `${lines[i].slice(0, cut)}${eol}${indent}  <meta name="viewport" content="width=device-width, initial-scale=1">${/^\s*$/.test(lines[i].slice(cut)) ? '' : `${eol}${indent}  `}${lines[i].slice(cut)}`;
       return true;
     }
     return false;
@@ -114,6 +114,17 @@ function unifiedDiff(file: string, before: string[], after: string[]): string {
     added += newCount - (end - start);
   }
   return out;
+}
+
+/** One line per rule that was left for a person, with why it needs a choice. */
+export function unfixedReasons(audit: AuditResult, patches: FilePatch[]): string[] {
+  const fixed = new Set(patches.flatMap((p) => p.findings.map((f) => f.id)));
+  const byRule = new Map<string, Finding[]>();
+  for (const f of audit.findings) if (!fixed.has(f.id)) byRule.set(f.rule, [...(byRule.get(f.rule) ?? []), f]);
+  return [...byRule].sort(([a], [b]) => a.localeCompare(b)).map(([rule, list]) => {
+    const why = Object.hasOwn(FIXERS, rule) ? 'the code is not in the shape the safe patch handles' : 'needs a choice';
+    return `${rule} (${list.length}) ${why}: ${list[0].recommended_fix}`;
+  });
 }
 
 /** Apply one safe fixer to file text. Returns null when the rule has no safe fix or the shape does not match. */

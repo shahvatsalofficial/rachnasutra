@@ -290,6 +290,58 @@ function lineExcerpt(line: string): string {
   return excerptMemo.out;
 }
 
+/** A background that stays readable when blur and translucency are switched off. */
+const SOLID_BACKGROUND = /(?:^|;)\s*background(?:-color)?\s*:\s*(?:#(?:[0-9a-f]{3}|[0-9a-f]{6})(?![0-9a-f])|rgb\(\s*\d+[\s,]+\d+[\s,]+\d+\s*\)|white\b|black\b)/i;
+
+/** Rules for reduced transparency, forced colours and focus hidden under a fixed bar. All need a person. */
+function preferenceRules(blocks: { doc: Doc; text: string; offset: number }[], projectWide: boolean, push: (hit: RawHit) => void): void {
+  const reducedTransparency = blocks.some((b) => /prefers-reduced-transparency/.test(b.text));
+  const scrollOffset = blocks.some((b) => /scroll-(?:padding|margin)/.test(b.text));
+  let bar: { doc: Doc; index: number } | undefined;
+  for (const b of blocks) {
+    for (const m of b.text.matchAll(/(?<![^{}])([^{}]+)\{([^{}]*)\}/g)) {
+      const body = m[2];
+      const at = (re: RegExp): number => b.offset + m.index + m[1].length + 1 + body.search(re);
+      if (!reducedTransparency && /(?:^|[;\s-])backdrop-filter\s*:\s*(?!none)/i.test(body) && !SOLID_BACKGROUND.test(body)) {
+        push(mk(b.doc, at(/backdrop-filter/i), {
+          rule: 'RS-A11Y-042', category: 'accessibility', title: 'Blurred translucent background with no reduced-transparency or solid fallback', severity: 'low', confidence: 'medium',
+          user_impact: 'People who turn transparency off, or have low vision, may not be able to read text over the blur.',
+          recommended_fix: 'Add a solid background colour, or a @media (prefers-reduced-transparency: reduce) rule that removes the blur.',
+          verification: 'Turn on reduced transparency in the OS and read the text on this surface.',
+          limitations: 'The solid fallback may be set in another rule or by script.',
+        }));
+      }
+      const shadowOnlyFocus = /:focus/.test(m[1]) && /(?:^|;)\s*box-shadow\s*:\s*(?!none)/i.test(body) && /(?:^|;)\s*outline\s*:\s*(?:none|0)\s*(?:!important\s*)?(?:;|$)/i.test(body) && !/(?:^|;)\s*border(?:-[a-z]+)?\s*:/i.test(body);
+      if (shadowOnlyFocus || /forced-color-adjust\s*:\s*none/i.test(body)) {
+        push(mk(b.doc, at(shadowOnlyFocus ? /box-shadow/i : /forced-color-adjust/i), {
+          rule: 'RS-A11Y-043', category: 'accessibility', title: shadowOnlyFocus ? 'Focus is shown only by box-shadow' : 'forced-color-adjust: none overrides the user\'s colours', severity: 'medium', confidence: 'medium',
+          criterion: 'WCAG 2.2: 2.4.7 Focus Visible',
+          user_impact: 'In forced-colours mode shadows are removed and the chosen colours matter, so focus or content can disappear.',
+          recommended_fix: shadowOnlyFocus ? 'Use outline: 2px solid transparent together with the shadow.' : 'Remove forced-color-adjust: none, or add styles for @media (forced-colors: active).',
+          verification: 'Turn on a contrast theme in Windows and tab through the page.',
+          limitations: 'Another rule may add a visible outline for the same element.',
+        }));
+      }
+      if (!bar && /position\s*:\s*(?:sticky|fixed)/i.test(body)) {
+        const top = /(?:^|;)\s*top\s*:\s*0/i.test(body);
+        const bottom = /(?:^|;)\s*bottom\s*:\s*0/i.test(body);
+        // both edges means a panel or overlay, not a bar
+        if (top !== bottom) bar = { doc: b.doc, index: at(/position/i) };
+      }
+    }
+  }
+  if (projectWide && bar && !scrollOffset) {
+    push(mk(bar.doc, bar.index, {
+      rule: 'RS-A11Y-044', category: 'accessibility', title: 'Sticky or fixed bar with no scroll-padding', severity: 'low', confidence: 'medium',
+      criterion: 'WCAG 2.2: 2.4.11 Focus Not Obscured (Minimum)',
+      user_impact: 'A focused control can scroll underneath the bar, so keyboard users cannot see it.',
+      recommended_fix: 'Set scroll-padding-top or scroll-padding-bottom on html to the height of the bar.',
+      verification: 'Tab through a long page and check the focused control is never under the bar.',
+      limitations: 'Scrolling may be offset by script.',
+    }));
+  }
+}
+
 function mk(
   doc: Doc,
   index: number,
@@ -996,6 +1048,8 @@ export function runRules(ctx: RuleCtx): RawHit[] {
     }
   });
 
+  preferenceRules(styleBlocks, ctx.projectWide !== false, push);
+
   const styleDocs = styleBlocks.length > 0;
   if (ctx.projectWide !== false && styleDocs && firstMotion && !reducedMotion) {
     push(mk(firstMotion.doc, firstMotion.index, {
@@ -1117,6 +1171,9 @@ export const RULE_CATALOG: RuleDoc[] = [
   { id: 'RS-A11Y-022', title: 'Empty lang on a part of the page', category: 'accessibility', severity: 'medium', criterion: 'WCAG 3.1.2' },
   { id: 'RS-RESP-001', title: 'No viewport meta tag', category: 'responsive', severity: 'medium', criterion: 'WCAG 1.4.10' },
   { id: 'RS-RESP-002', title: 'Fixed width can overflow narrow viewports', category: 'responsive', severity: 'medium', criterion: 'WCAG 1.4.10' },
+  { id: 'RS-A11Y-042', title: 'Blur with no reduced-transparency fallback', category: 'accessibility', severity: 'low' },
+  { id: 'RS-A11Y-043', title: 'Lost in forced colours', category: 'accessibility', severity: 'medium', criterion: 'WCAG 2.4.7' },
+  { id: 'RS-A11Y-044', title: 'Fixed bar may cover focus', category: 'accessibility', severity: 'low', criterion: 'WCAG 2.4.11' },
   { id: 'RS-RESP-003', title: 'No responsive CSS found', category: 'responsive', severity: 'medium' },
   { id: 'RS-VIS-001', title: 'Very small text', category: 'visual', severity: 'low' },
   { id: 'RS-PERF-001', title: 'Image without width and height', category: 'performance', severity: 'low' },

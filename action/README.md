@@ -26,11 +26,11 @@ jobs:
           persist-credentials: false
       - name: RachnaSutra
         id: rachnasutra
-        uses: shahvatsalofficial/rachnasutra/action@v0.21.0
+        uses: shahvatsalofficial/rachnasutra/action@v0.22.0
         with:
           fail-on: confirmed-critical
           path: .
-          version: 0.21.0
+          version: 0.22.0
       - name: Upload findings
         if: always() && steps.rachnasutra.outputs.sarif-path && github.event.pull_request.head.repo.fork != true
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7

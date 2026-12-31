@@ -4,6 +4,15 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 ## Unreleased
 
+## 0.22.0
+
+What changed for me: a coding agent can check my running app, and three new rules cover user display preferences.
+
+- New MCP tool `audit_url` renders a running local app and checks it with axe-core and a viewport sweep. Only localhost and 127.0.0.1 unless the server starts with `--allow-remote`. It needs Playwright and reports an error without it.
+- New review-required rules: blur with no reduced-transparency fallback (RS-A11Y-042), lost in forced colours (RS-A11Y-043) and a fixed bar with no scroll-padding (RS-A11Y-044).
+- A mistyped command suggests the closest one. `fix` lists why each remaining rule needs a person, and puts the viewport meta tag on its own line.
+- The comparison page lists Impeccable, the axe MCP server, Hallmark, ux-skill and the Community Access agents, with a source and date for each claim.
+
 ## 0.21.0
 
 What changed for me: the GitHub Action now runs in any project.

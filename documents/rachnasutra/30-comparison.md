@@ -17,6 +17,11 @@ Measured on version 0.21.0, 2026-12-30, commit 073277829b26eaef6e57ec30bdba6e39a
 | WAVE | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
 | Deslint | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
 | Rams | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| Impeccable | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| axe MCP server | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| Hallmark | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| ux-skill | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| Community Access agents | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
 
 ![Precision and recall of each measured tool](diagrams/chart-compare.svg "Same shared cases for every measured tool.")
 
@@ -58,6 +63,20 @@ Hosted and design tools are listed with their public source only.
 | WAVE | hosted | Web accessibility evaluation of a live page. | https://wave.webaim.org/ |
 | Deslint | design | Design-token and design-system linting. | https://github.com/jaydrao215/deslint |
 | Rams | hosted | Hosted AI design review on pull requests. | https://www.rams.ai/github |
+| Impeccable | design | Design skill and detector for coding agents. | https://github.com/pbakaus/impeccable |
+| axe MCP server | hosted | Accessibility scans from a coding agent, by Deque. | https://www.deque.com/blog/axe-mcp-server-now-has-a-free-plan/ |
+| Hallmark | design | Design skill that builds, redesigns and audits pages. | https://github.com/Nutlope/hallmark |
+| ux-skill | design | Design engine and linter for coding tools. | https://github.com/Laith0003/ux-skill |
+| Community Access agents | design | Accessibility review skills for coding agents. | https://github.com/Community-Access/accessibility-agents |
+
+#### What they do that RachnaSutra does not
+
+- **Impeccable**: Guides the agent while it designs, with commands to critique and polish a page. RachnaSutra does not design or restyle pages. ([source](https://github.com/pbakaus/impeccable), checked 2026-12-31)
+- **Impeccable**: Documents many more deterministic rules for generic AI-made design than the RachnaSutra design-quality preset. ([source](https://github.com/pbakaus/impeccable), checked 2026-12-31)
+- **axe MCP server**: Scans the rendered page with the axe-core engine by default. RachnaSutra is static unless browser mode is used. Deque says the free plan has unlimited scans. ([source](https://www.deque.com/blog/axe-mcp-server-now-has-a-free-plan/), checked 2026-12-31)
+- **Hallmark**: Builds and redesigns pages from themes and checks them in a real browser. RachnaSutra does not build pages. ([source](https://github.com/Nutlope/hallmark), checked 2026-12-31)
+- **ux-skill**: Generates a design system from a brand colour, with contrast checked and right-to-left support. RachnaSutra does not generate one. ([source](https://github.com/Laith0003/ux-skill), checked 2026-12-31)
+- **Community Access agents**: Has an edit gate that holds changes to interface files until an accessibility review has run. RachnaSutra only reports. ([source](https://github.com/Community-Access/accessibility-agents), checked 2026-12-31)
 <!-- /gen:compare-listed -->
 
 ## When to use which
@@ -110,6 +129,11 @@ Hosted and design tools are listed with their public source only.
 | WAVE | all values | https://wave.webaim.org/ | 2026-12-30 |
 | Deslint | all values | https://github.com/jaydrao215/deslint | 2026-12-30 |
 | Rams | all values | https://www.rams.ai/github | 2026-12-30 |
+| Impeccable | all values | https://github.com/pbakaus/impeccable | 2026-12-31 |
+| axe MCP server | all values | https://www.deque.com/blog/axe-mcp-server-now-has-a-free-plan/ | 2026-12-31 |
+| Hallmark | all values | https://github.com/Nutlope/hallmark | 2026-12-31 |
+| ux-skill | all values | https://github.com/Laith0003/ux-skill | 2026-12-31 |
+| Community Access agents | all values | https://github.com/Community-Access/accessibility-agents | 2026-12-31 |
 <!-- /gen:compare-sources -->
 
 ## Reproduce
