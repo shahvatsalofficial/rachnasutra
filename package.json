@@ -122,6 +122,7 @@
     "check:gate": "node scripts/ci-gate.mjs",
     "check:browser": "node scripts/check-browser.mjs",
     "check:layout": "node scripts/check-browser.mjs --layout-only",
+    "check:landmarks": "npm run build && node scripts/check-landmarks.mjs",
     "check:repo-settings": "node scripts/check-repo-settings.mjs --files-only",
     "ruleset:apply": "node scripts/apply-ruleset.mjs",
     "release:decision": "node scripts/release-decision.mjs",

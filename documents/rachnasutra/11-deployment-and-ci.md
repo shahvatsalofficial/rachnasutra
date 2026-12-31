@@ -183,7 +183,7 @@ The HTML documentation is live at <https://shahvatsalofficial.github.io/rachnasu
 
 ## How this repo protects itself
 
-Every pull request runs one set of checks in `.github/workflows/ci.yml`: tests on Windows and Linux with Node 22, 24 and 26, coverage, actionlint, dependency review, zizmor, CodeQL, browser checks, the Docker build and the Action consumer test. One job, `ci-gate`, needs all of them and fails if any failed, was cancelled or was skipped without a reason.
+Every pull request runs one set of checks in `.github/workflows/ci.yml`: tests on Windows and Linux with Node 22, 24 and 26, coverage, actionlint, dependency review, zizmor, CodeQL, browser checks, docs landmark axe, the Docker build and the Action consumer test. One job, `ci-gate`, needs all of them and fails if any failed, was cancelled or was skipped without a reason.
 
 The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull request is required, `ci-gate` must pass, history stays linear, and force pushes and deletion are blocked. `v*` tags cannot be moved or deleted. `node scripts/check-repo-settings.mjs` compares the live settings with these files, and a weekly report shows any drift.
 
@@ -195,7 +195,7 @@ The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull 
 
 | Workflow | Runs on | What fails it |
 |---|---|---|
-| `ci.yml` | pull request, `main`, manual | any job under `ci-gate`: tests, coverage under 90% lines, 80% branches or 85% functions, actionlint, dependency review, zizmor, secret scan, licences, CodeQL, browser checks, Docker, Action consumer |
+| `ci.yml` | pull request, `main`, manual | any job under `ci-gate`: tests, coverage under 90% lines, 80% branches or 85% functions, actionlint, dependency review, zizmor, secret scan, licences, CodeQL, browser checks, docs landmark axe, Docker, Action consumer |
 | `codeql.yml` | weekly, manual | the analysis cannot run. Findings go to the Security tab |
 | `security.yml` | weekly, manual | never. A vulnerable dependency or a bad signature opens one issue |
 | `scorecard.yml` | `main`, weekly | the analysis cannot run, or the overall score or any check is below `docs/scorecard-floor.json`. The test job rejects a commit that lowers the floor file. A score of 8 or higher is not required |
