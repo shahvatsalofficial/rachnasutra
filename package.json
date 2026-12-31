@@ -50,11 +50,14 @@
   },
   "types": "./types/index.d.ts",
   "bin": {
-    "rachnasutra": "dist/cli.js"
+    "rachnasutra": "dist/cli.js",
+    "rachnasutra-hook": "hooks/pre-commit.mjs"
   },
   "files": [
     "dist",
     "skills",
+    ".claude-plugin",
+    ".mcp.json",
     "cjs",
     "types",
     "schemas",
@@ -77,6 +80,8 @@
     "case-studies",
     "documents/rachnasutra/*.md",
     "fixtures",
+    "hooks",
+    ".pre-commit-hooks.yaml",
     "data/aria.json",
     "examples",
     "locales",
@@ -124,6 +129,12 @@
     "check:layout": "node scripts/check-browser.mjs --layout-only",
     "check:landmarks": "npm run build && node scripts/check-landmarks.mjs",
     "check:corpus": "npm run build && node scripts/check-rule-corpus.mjs",
+    "pack:vscode": "npm run build && node scripts/pack-vscode.mjs",
+    "check:vscode": "npm run build && node scripts/check-vscode.mjs",
+    "plugin": "node scripts/build-plugin.mjs",
+    "check:plugin": "npm run build && node scripts/check-plugin.mjs",
+    "precommit-hooks": "npm run build && node scripts/build-precommit.mjs",
+    "check:precommit": "npm run build && node scripts/build-precommit.mjs && node scripts/check-precommit.mjs",
     "corpus": "npm run build && node scripts/build-rule-corpus.mjs",
     "check:repo-settings": "node scripts/check-repo-settings.mjs --files-only",
     "ruleset:apply": "node scripts/apply-ruleset.mjs",
@@ -161,6 +172,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",
     "@types/node": "^26.6.6",
+    "@vscode/test-electron": "^2.4.1",
     "ajv": "^8.20.0",
     "lighthouse": "^13.6.0",
     "playwright": "^1.56.1",

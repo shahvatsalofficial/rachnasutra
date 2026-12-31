@@ -24,9 +24,12 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 | CodeQL, dependency review, audit, zizmor, actionlint, coverage floor | implemented | `.github/workflows/ci.yml`; `ci-gate` needs every pull request job and is the one required check |
 | Dependabot npm auto-merge | implemented | Off until `AUTOMERGE_ENABLED` is `true`. Safe npm bumps merge after `ci-gate`; Actions, Docker and major updates are merged by hand. |
 | 13 Agent Skills | implemented | structure validated by `verify` |
+| Claude Code plugin | implemented | `.claude-plugin/plugin.json` and `marketplace.json` list the skills and the MCP server. `npm run check:plugin` validates the pinned schemas. Live Claude CLI install runs when that CLI is present |
+| pre-commit framework | implemented | `.pre-commit-hooks.yaml` passes file names to the CLI. Hook patterns equal the CLI extension list. CI runs `pre-commit try-repo` with pin 4.0.1 against a temp hook repo that includes the built CLI |
 | Install / uninstall adapters | implemented | hash-tracked, backup on conflict |
 | Claude Code, Cursor, Codex, Copilot hosts | adapter | not smoke-tested in live hosts |
 | Gemini CLI host | experimental | path unconfirmed |
+| VS Code extension | implemented | Same CLI engine, all static rules, Vue/Svelte/Astro. `npm run check:vscode` matches rule and line. `.vsix` packed in CI under 2,000,000 bytes. Marketplace and Open VSX publish are not done |
 | Windsurf, Kiro, VS Code-specific adapters | planned | use generic Agent Skills copy |
 | Browser audit (Playwright), axe-core, Lighthouse | implemented when Playwright is installed | `audit --mode browser` launches Edge or Chromium, writes `screenshot.png`, runs axe-core, and tries Lighthouse. Exit 3 only when the browser cannot start |
 | Screenshot capture, visual baseline/compare | implemented when Playwright is installed | `visual compare` is a pixel diff with `--tolerance` and writes `diff.png`. `--mask` paints selectors flat before the shot. Not a byte compare |

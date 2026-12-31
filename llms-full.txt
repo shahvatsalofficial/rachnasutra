@@ -76,6 +76,8 @@ RachnaSutra AI 0.21.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit re
 - [How do I report a bug?](https://shahvatsalofficial.github.io/rachnasutra/q-report-a-bug.html): Open a GitHub issue and use the bug form. Include the command you ran, the exit code, and a small file that shows the problem. Do not paste secrets or private customer code. For a rule that fired on good code, use the false positive form instead. Security problems go to the security policy, not to a public issue.
 - [Where are the benchmarks?](https://shahvatsalofficial.github.io/rachnasutra/q-where-are-benchmarks.html): The benchmark page shows the measured scores, the date, the commit and the cases that were not measured. The comparison page shows RachnaSutra next to axe-core, Lighthouse and Pa11y on the same cases. Both pages are generated from data files in the repository. If a table and a data file disagree, the docs build fails.
 - [Does the docs site track me?](https://shahvatsalofficial.github.io/rachnasutra/q-docs-tracking.html): No. The docs site has no analytics, no cookies and no third-party scripts. Your theme choice stays in your own browser. GitHub Pages, which hosts the site, keeps its own access logs. The command line tool still sends nothing during a static audit. You can read the privacy page for what each part reads, writes and sends.
+- [Does it work in VS Code?](https://shahvatsalofficial.github.io/rachnasutra/q-vscode-extension.html): Yes. The VS Code extension uses the same static engine as the command line. It underlines findings in the open file, offers the safe automatic fixes, and links each rule to the docs page. Continuous integration builds an install package. The Marketplace listing is not published yet. A scan makes no network call.
+- [Can I run it with pre-commit?](https://shahvatsalofficial.github.io/rachnasutra/q-pre-commit.html): Yes. Add the README recipe to your pre-commit config. The hook checks the same file types as the command line and passes those file names to the CLI. A high finding fails the commit. The scan makes no network call. Continuous integration runs try-repo on a planted bad file and a clean file.
 
 ## Compare
 - axe-core: precision 92.7%, recall 86.4% (2026-12-30)
@@ -413,7 +415,7 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 |---|---|
 | Rules | 64 |
 | Modules in `src` | 51 |
-| Lines of TypeScript | 8,902 |
+| Lines of TypeScript | 8,903 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -453,17 +455,17 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | CLI | `src/explain.ts` | 91 | Offline rule explanations |
 | CLI | `src/help.ts` | 114 | Per-command help and flag suggestions |
 | CLI | `src/import-config.ts` | 354 | Read local Pa11y, axe and Lighthouse JSON |
-| CLI | `src/index.ts` | 6 | Public Node API |
+| CLI | `src/index.ts` | 7 | Public Node API |
 | CLI | `src/migrate.ts` | 28 | Add the config schema pointer |
-| CLI | `src/scan-scope.ts` | 109 | Resolve a folder, files, stdin, or local git changed and staged paths |
+| CLI | `src/scan-scope.ts` | 100 | Resolve a folder, files, stdin, or local git changed and staged paths |
 | CLI | `src/setup.ts` | 143 | init and doctor helpers |
 | Engine | `src/aria-data.ts` | 93 | Dated WAI-ARIA 1.2 role and attribute lists |
-| Engine | `src/audit.ts` | 429 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
+| Engine | `src/audit.ts` | 428 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
 | Engine | `src/baseline.ts` | 66 | Read and apply the baseline of accepted findings |
 | Engine | `src/benchmark.ts` | 116 | Judge the planted benchmark corpus |
 | Engine | `src/cache.ts` | 90 | Content-hash cache for changed files |
 | Engine | `src/color.ts` | 139 | Colour parsing and WCAG contrast ratio |
-| Engine | `src/fix.ts` | 161 | Fix plans and the few safe automatic fixes |
+| Engine | `src/fix.ts` | 173 | Fix plans and the few safe automatic fixes |
 | Engine | `src/frameworks.ts` | 44 | Rewrite Vue, Svelte and Astro templates before the rules run |
 | Engine | `src/fsutil.ts` | 200 | Bounded, symlink-safe walk, safe path joins and text reading |
 | Engine | `src/gitignore.ts` | 81 | Read root and nested .gitignore files and match paths without calling git |
@@ -475,7 +477,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/redact.ts` | 68 | Mask secrets in excerpts and report text |
 | Engine | `src/rule-help.ts` | 86 | Plain-language help for every rule |
 | Engine | `src/rules-pack.ts` | 478 | Rules added after 0.17.0 |
-| Engine | `src/rules.ts` | 1127 | Core rules and the rule catalogue |
+| Engine | `src/rules.ts` | 1125 | Core rules and the rule catalogue |
 | Engine | `src/syntax.ts` | 220 | Source conversions that keep line numbers, including blanked comments |
 | Engine | `src/token-compare.ts` | 226 | Compare a design token file with a project |
 | Engine | `src/tokens.ts` | 41 | Inventory of literal design values |
@@ -1413,7 +1415,7 @@ Add its ID to `disableRules` in `rachnasutra.config.json`. Unknown IDs are rejec
 
 An Agent Skill is a folder with a `SKILL.md` file: YAML frontmatter (`name`, `description`) plus instructions that an AI assistant loads when the task matches. RachnaSutra's canonical skills live in `skills/`. Long reference material sits in each skill's `references/` folder so the main file stays short.
 
-The format follows the open Agent Skills specification (https://agentskills.io/specification). Host-specific install locations are listed in [Technical reference](04-technical-reference.md) and the compatibility table.
+The format follows the open Agent Skills specification (https://agentskills.io/specification). Host-specific install locations are listed in [Technical reference](04-technical-reference.md) and the compatibility table. Claude Code can also install the same skills and the local MCP server with `claude plugin marketplace add shahvatsalofficial/rachnasutra` and `claude plugin install rachnasutra@rachnasutra`. `npm run check:plugin` checks those manifests.
 
 ## The 13 skills
 
@@ -1721,7 +1723,7 @@ Regression tests for flags, gates, redaction, verification, CSS-in-JS lines, the
 
 ## Per-rule tests (added in 0.2.0)
 
-The rule tests come from `fixtures/rule-cases.mjs`: for each of the 64 rules a failing input (the rule must fire, with file and line evidence) and a passing input (the rule must stay silent), plus guard inputs that look wrong but are correct, including regressions found by the benchmarks. The same inputs generate [Rule examples](15-rule-examples.md). `fixtures/rule-corpus` stores those pairs as folders, with comment, template and framework variants. `npm run check:corpus` fails when a rule has no pair, a clean folder reports that rule, a bad folder does not, or the saved rule id and line drift. Independent validation beyond the author's own fixtures is on [Validation and benchmarks](16-validation-and-benchmarks.md). That page lists every rule as measured against an ACT rule or as not measured, with a reason.
+The rule tests come from `fixtures/rule-cases.mjs`: for each of the 64 rules a failing input (the rule must fire, with file and line evidence) and a passing input (the rule must stay silent), plus guard inputs that look wrong but are correct, including regressions found by the benchmarks. The same inputs generate [Rule examples](15-rule-examples.md). `fixtures/rule-corpus` stores those pairs as folders, with comment, template and framework variants. `npm run check:corpus` fails when a rule has no pair, a clean folder reports that rule, a bad folder does not, or the saved rule id and line drift. `npm run check:vscode` opens the same fixtures in headless VS Code and fails when a diagnostic rule or line differs from the CLI. `npm run check:precommit` fails when the hook file patterns differ from the CLI extension list, and runs `pre-commit try-repo` on a planted-bad file and a clean file. Independent validation beyond the author's own fixtures is on [Validation and benchmarks](16-validation-and-benchmarks.md). That page lists every rule as measured against an ACT rule or as not measured, with a reason.
 
 ## Sample run 1: intentionally broken fixture
 
@@ -1818,6 +1820,8 @@ Evidence files were generated from this repository (commit 97fe9ee plus the docu
 | Cloned source | `npm install && npm run build && node dist/cli.js ...` | Only to install dev dependencies | None |
 | CI | `rachnasutra ci .` in a pipeline | Only to fetch the package | None |
 | IDE-assisted | Skills installed into the project | Per the IDE | The IDE's own model |
+| VS Code | `editors/vscode` and the CI `.vsix` | None at scan time | None |
+| pre-commit | `.pre-commit-hooks.yaml`, hook id `rachnasutra` | None at scan time | None |
 | Server or container | Same CLI, JSON output, exit codes | None at run time | None |
 
 For GitLab, Azure Pipelines, Jenkins, Bitbucket, CircleCI and reviewdog, see [CI recipes](27-ci-recipes.md).
@@ -2013,7 +2017,7 @@ The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull 
 | `repo-settings.yml` | weekly, manual | never. It reports drift in the job summary |
 | `bench.yml` | weekly, manual | the benchmark cannot run. New numbers open a pull request |
 
-Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates. When `AUTOMERGE_ENABLED` is `true`, a safe Dependabot update is set to auto-merge after `ci-gate` passes. GitHub Actions, Docker and major updates are always merged by hand. Anything unsafe or failed stays open with the `needs-attention` label. See [Dependency updates](../../CONTRIBUTING.md#dependency-updates).
+Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates. When `AUTOMERGE_ENABLED` is `true`, a safe Dependabot update is set to auto-merge after `ci-gate` passes. Workflow updates use a GitHub App token. Anything unsafe or failed stays open with the `needs-attention` label. See [Dependency updates](../../CONTRIBUTING.md#dependency-updates).
 
 ## Release and distribution
 
@@ -2464,6 +2468,18 @@ It is a warning about code that is actually fine. You can silence one with a com
 ### How do I report a bug?
 
 Open an issue on the [GitHub issues page](https://github.com/shahvatsalofficial/rachnasutra/issues). Say what you ran, what you saw and your Node.js version. Add a tiny code sample. Never paste passwords, keys or private code. More: [troubleshooting](24-troubleshooting.md).
+
+### How do I install the Claude Code plugin?
+
+Add the marketplace with `claude plugin marketplace add shahvatsalofficial/rachnasutra`, then run `claude plugin install rachnasutra@rachnasutra`. That loads the 13 skills and the local MCP server. Build the checkout first with `npm run build` when you install from source. More: [skills](07-skills-and-agents.md).
+
+### Does it work in VS Code?
+
+Yes. The editor extension runs the same static engine as the command line, including Vue, Svelte and Astro files. It underlines findings, offers a safe fix when one exists, and links the rule page. CI builds a package. The Marketplace listing is not done. More: [CI setup](11-deployment-and-ci.md).
+
+### Can I run it with pre-commit?
+
+Yes. Add the four-line recipe from the README to `.pre-commit-config.yaml`. The hook runs on the same file types the command line reads and passes those names to the CLI. A high finding fails the commit. The scan stays offline. More: [CI setup](11-deployment-and-ci.md).
 
 ### How do I use it in CI?
 
@@ -6789,6 +6805,10 @@ npx --yes rachnasutra export --format summary .
 
 It shows the counts and the first five open findings. File names come from the repository, so read it before you paste it.
 
+## pre-commit
+
+Add the README recipe to `.pre-commit-config.yaml`. The hook id is `rachnasutra`. It runs on the same file types the CLI reads and passes those file names to `rachnasutra ci --fail-on high --allow-partial`. A high finding fails the commit. `npm run check:precommit` checks that the hook patterns equal the CLI extension list and runs `pre-commit try-repo` on a planted-bad file and a clean file.
+
 
 # Community and contributors
 
@@ -7163,10 +7183,6 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 What changed for me: the GitHub Action now runs in any project.
 
-- Inline style contrast uses the 3:1 large-text limit. Thanks @ciweilanqiu (#104, fixes #98).
-- Passing files outside the current folder now works.
-- Several patterns that slowed down badly on hostile input are fixed.
-
 - `mcp` answers each JSON-RPC line while stdin stays open. A bad line returns error -32700. The process exits 0 when stdin closes.
 - MCP tools now publish a description, input schema and read-only annotations. Paths stay inside `--root`. A missing folder or a path outside the root returns `isError: true`. `ping` is answered.
 - Comment text is blanked before the rules run, and inert `<template>` content in HTML files is not scanned. Line numbers stay the same. `rachnasutra-disable` comments still work.
@@ -7182,6 +7198,9 @@ What changed for me: the GitHub Action now runs in any project.
 - The HTML report opens with the summary and Fix these first. Findings are grouped by file in collapsed details. Search and copy stay in the same offline file. Without script every finding is still listed. Print opens the details.
 - Docs tables now have unique region names from the nearest heading and the column titles. `npm run check:landmarks` runs axe on every built HTML page in light and dark at 390 and 1440 px, including `landmark-unique` (axe tags that rule best-practice, so WCAG tags alone miss it).
 - `fixtures/rule-corpus` holds a must-find and must-not-find folder for every rule, plus comment, template and framework variants. `npm run check:corpus` fails when a rule has no pair, a clean folder reports that rule, a bad folder does not, or the rule-and-line snapshot drifts.
+- `.pre-commit-hooks.yaml` lets the pre-commit framework run RachnaSutra on supported files. The hook passes those file names to the CLI. `npm run check:precommit` checks that the hook patterns equal the CLI extension list and runs `pre-commit try-repo` on a planted-bad file and a clean file.
+- Claude Code can install the 13 skills and the local MCP server from `.claude-plugin/marketplace.json`. `npm run check:plugin` validates the manifests against pinned schemas, fails when a skill path or version drifts, and checks the two README install commands.
+- The VS Code extension runs the same engine as the CLI for every static rule, including Vue, Svelte and Astro. Diagnostics match the CLI rule and line. A quick fix applies a safe fixer or inserts a disable comment, and each diagnostic links to the rule page. `npm run check:vscode` opens fixtures in headless VS Code on Windows and Linux. CI packs a `.vsix` under a 2,000,000 byte budget. The Marketplace listing is not published.
 - A scheduled report compares the Action default version with npm and prints NOT_RUN when npm cannot be reached. CI still fails when `package.json` and the Action default differ.
 - The Marketplace Action files for `rachnasutra-action` are generated by `scripts/build-action-repo.mjs`. A release workflow updates that repository and moves `v1` only after the Action tests pass. The live listing stays NOT_RUN until the owner creates the repository.
 - Share cards, a launch kit, a script-built demo GIF, a trending watchlist and public growth counts are generated from the data files. `--badge` adds the plain-text line Checked with RachnaSutra and stays off by default. A monthly workflow opens a pull request for the watchlist. A weekly workflow writes public stars, forks, clones and downloads, then opens a pull request.
@@ -7197,7 +7216,7 @@ What changed for me: the GitHub Action now runs in any project.
 - `npm run bench` re-measures accuracy on pinned W3C ACT cases, with a separate held-out set and an axe-core comparison. Every rule is listed as measured or not measured. Tables and charts are generated from `bench/results.json`, and CI fails when they drift or accuracy falls.
 - CI: `npm run check:delivery` enforces the delivery rules on Windows and Linux. macOS is shown as not tested. Dependency review now warns on pull requests.
 - Security: a full-history secret scan and a licence check run on pull requests, high severity zizmor findings fail, `npm audit` moved to a weekly report, and repository security settings are checked as code.
-- Dependabot: auto-merge now confirms that `main` requires `ci-gate`, checks each changed key, leaves GitHub Actions and Docker updates for a person, labels held updates `needs-attention` and obeys the `AUTOMERGE_ENABLED` switch.
+- Dependabot: auto-merge now confirms that `main` requires `ci-gate`, checks each changed key, supports workflow and Docker updates, labels held updates `needs-attention` and obeys the `AUTOMERGE_ENABLED` switch.
 - Safety net: missing checks on `main` are started, a red `main` opens one issue, a bad bot merge gets a revert pull request, and a monthly repo health issue lists what is waiting.
 - Release: a new version on `main` is tagged, released and published after `ci-gate` passes. `publish.yml` and the docs deploy both check `ci-gate` for the same commit, and the published package is verified.
 - CI: one `ci-gate` job now guards `main`. Browser, Docker, coverage, CodeQL and security checks run on every pull request. Node 20 left the CI matrix. Rulesets are stored in `.github/rulesets/`.
@@ -7670,3 +7689,15 @@ Checked on 2026-12-30. Sources are bench/results.json and bench/comparison.json.
 No. The docs site has no analytics, no cookies and no third-party scripts. Your theme choice stays in your own browser. GitHub Pages, which hosts the site, keeps its own access logs. The command line tool still sends nothing during a static audit. You can read the privacy page for what each part reads, writes and sends.
 
 Checked on 2026-12-30. See PRIVACY.md.
+
+## Does it work in VS Code?
+
+Yes. The VS Code extension uses the same static engine as the command line. It underlines findings in the open file, offers the safe automatic fixes, and links each rule to the docs page. Continuous integration builds an install package. The Marketplace listing is not published yet. A scan makes no network call.
+
+Checked on 2026-12-30. See the VS Code folder in the repository.
+
+## Can I run it with pre-commit?
+
+Yes. Add the README recipe to your pre-commit config. The hook checks the same file types as the command line and passes those file names to the CLI. A high finding fails the commit. The scan makes no network call. Continuous integration runs try-repo on a planted bad file and a clean file.
+
+Checked on 2026-12-30. See the deployment page.

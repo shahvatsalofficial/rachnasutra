@@ -8,6 +8,8 @@
 | Cloned source | `npm install && npm run build && node dist/cli.js ...` | Only to install dev dependencies | None |
 | CI | `rachnasutra ci .` in a pipeline | Only to fetch the package | None |
 | IDE-assisted | Skills installed into the project | Per the IDE | The IDE's own model |
+| VS Code | `editors/vscode` and the CI `.vsix` | None at scan time | None |
+| pre-commit | `.pre-commit-hooks.yaml`, hook id `rachnasutra` | None at scan time | None |
 | Server or container | Same CLI, JSON output, exit codes | None at run time | None |
 
 For GitLab, Azure Pipelines, Jenkins, Bitbucket, CircleCI and reviewdog, see [CI recipes](27-ci-recipes.md).

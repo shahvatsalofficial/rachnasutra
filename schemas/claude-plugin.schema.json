@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shahvatsalofficial.github.io/rachnasutra/schemas/claude-plugin.schema.json",
+  "title": "RachnaSutra Claude plugin manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "version", "description", "author", "license", "skills", "mcpServers"],
+  "properties": {
+    "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string" }
+      }
+    },
+    "homepage": { "type": "string" },
+    "repository": { "type": "string" },
+    "license": { "const": "Apache-2.0" },
+    "skills": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 13,
+      "items": { "type": "string", "pattern": "^\\./skills/rachnasutra-[a-z0-9-]+$" }
+    },
+    "mcpServers": { "type": "string", "const": "./.mcp.json" }
+  }
+}

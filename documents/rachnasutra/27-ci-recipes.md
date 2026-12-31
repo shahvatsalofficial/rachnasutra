@@ -122,3 +122,7 @@ npx --yes rachnasutra export --format summary .
 ```
 
 It shows the counts and the first five open findings. File names come from the repository, so read it before you paste it.
+
+## pre-commit
+
+Add the README recipe to `.pre-commit-config.yaml`. The hook id is `rachnasutra`. It runs on the same file types the CLI reads and passes those file names to `rachnasutra ci --fail-on high --allow-partial`. A high finding fails the commit. `npm run check:precommit` checks that the hook patterns equal the CLI extension list and runs `pre-commit try-repo` on a planted-bad file and a clean file.

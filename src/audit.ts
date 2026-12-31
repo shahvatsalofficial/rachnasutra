@@ -8,13 +8,12 @@ import { exists, readText, walk, clearTextCache } from './fsutil.js';
 import { checkI18n, I18N_META } from './i18n-check.js';
 import { normalizeFramework } from './frameworks.js';
 import { PRESETS, resolveConfig } from './presets.js';
-import { MARKUP_EXT, RULE_CATALOG, STYLE_EXT, runRules, type Directive, type Doc, type RawHit } from './rules.js';
+import { CODE_EXT, MARKUP_EXT, RULE_CATALOG, STYLE_EXT, runRules, type Directive, type Doc, type RawHit } from './rules.js';
 import { inspectTokens } from './tokens.js';
 import type { AuditConfig, AuditResult, Corpus, CoverageEntry, Finding, Severity, SourceFile } from './types.js';
 
 export const SEVERITY_ORDER: Severity[] = ['critical', 'high', 'medium', 'low', 'info'];
 
-const CODE_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
 const JS_EXT = new Set(['.js', '.mjs', '.cjs']);
 const SERVER_TAG_EXT = new Set(['.php', '.erb', '.ejs', '.cshtml']);
 

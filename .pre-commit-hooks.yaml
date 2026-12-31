@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vatsal Shah
+- id: rachnasutra
+  name: RachnaSutra
+  description: Static UI and accessibility audit of the listed files.
+  entry: rachnasutra-hook
+  language: node
+  pass_filenames: true
+  files: \.(astro|cjs|cshtml|css|ejs|erb|handlebars|hbs|htm|html|js|jsx|less|liquid|mdx|mjs|njk|pcss|php|postcss|razor|sass|scss|styl|svelte|ts|tsx|twig|vue)$

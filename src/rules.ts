@@ -45,6 +45,9 @@ export interface Doc {
 
 export const MARKUP_EXT = new Set(['.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte', '.astro', '.ejs', '.hbs', '.handlebars', '.njk', '.liquid', '.twig', '.erb', '.cshtml', '.razor', '.php', '.mdx']);
 export const STYLE_EXT = new Set(['.css', '.scss', '.sass', '.styl', '.less', '.pcss', '.postcss']);
+export const CODE_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs']);
+/** Extensions the CLI reads. The pre-commit hook file pattern uses this same list. */
+export const SUPPORTED_EXT = [...new Set([...MARKUP_EXT, ...STYLE_EXT, ...CODE_EXT])].sort();
 
 const MAX_HITS_PER_RULE_PER_FILE = 15;
 
