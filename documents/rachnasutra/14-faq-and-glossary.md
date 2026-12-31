@@ -146,7 +146,7 @@ A check never changes your source files. It only writes report files. The `fix` 
 
 ### What does it check?
 
-It has 64 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](06-audit-rules-reference.md).
+It has 71 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](06-audit-rules-reference.md).
 
 ### What does it not check?
 
@@ -192,9 +192,13 @@ Open an issue on the [GitHub issues page](https://github.com/shahvatsalofficial/
 
 Add the marketplace with `claude plugin marketplace add shahvatsalofficial/rachnasutra`, then run `claude plugin install rachnasutra@rachnasutra`. That loads the 13 skills and the local MCP server. Build the checkout first with `npm run build` when you install from source. More: [skills](07-skills-and-agents.md).
 
-### Does it work in VS Code?
+### Does it work in Visual Studio Code?
 
 Yes. The editor extension runs the same static engine as the command line, including Vue, Svelte and Astro files. It underlines findings, offers a safe fix when one exists, and links the rule page. CI builds a package. The Marketplace listing is not done. More: [CI setup](11-deployment-and-ci.md).
+
+### How do I turn on the design-quality rules?
+
+Add `"extends": "design-quality"` to the config, or pass `--preset design-quality`. Those seven rules stay off by default. Each finding is low and needs a review. They fail a gate only if you raise the fail level to low. More: [rules](06-audit-rules-reference.md).
 
 ### Can I run it with pre-commit?
 

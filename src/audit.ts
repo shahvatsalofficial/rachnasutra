@@ -7,6 +7,7 @@ import { blankComments, blankInertTemplates, indentedToCss, jsonErrorOffset, lin
 import { exists, readText, walk, clearTextCache } from './fsutil.js';
 import { checkI18n, I18N_META } from './i18n-check.js';
 import { normalizeFramework } from './frameworks.js';
+import { OPT_IN_RULES, designQualityOn } from './design-quality.js';
 import { PRESETS, resolveConfig } from './presets.js';
 import { CODE_EXT, MARKUP_EXT, RULE_CATALOG, STYLE_EXT, runRules, type Directive, type Doc, type RawHit } from './rules.js';
 import { inspectTokens } from './tokens.js';
@@ -275,7 +276,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   const silenced: RawHit[] = [];
   const overflow: RawHit[] = [];
   const directives: Directive[] = [];
-  const wanted = (h: RawHit): boolean => !config.disableRules.includes(h.rule) && (!opts.categories || opts.categories.includes(h.category));
+  const wanted = (h: RawHit): boolean => !config.disableRules.includes(h.rule) && (!opts.categories || opts.categories.includes(h.category)) && (!OPT_IN_RULES.has(h.rule) || designQualityOn(config.extends));
   const unmeasured: string[] = [];
   const timedOut = new Set<string>();
   const raw = runRules({
@@ -386,7 +387,7 @@ export async function runAudit(rootArg: string, opts: AuditOptions = {}): Promis
   }
 
   // a comment for a rule that did not run this time cannot be called unused
-  const ran = (id: string): boolean => !config.disableRules.includes(id) && (!opts.categories || RULE_CATALOG.some((r) => r.id === id && opts.categories?.includes(r.category)));
+  const ran = (id: string): boolean => !config.disableRules.includes(id) && (!opts.categories || RULE_CATALOG.some((r) => r.id === id && opts.categories?.includes(r.category))) && (!OPT_IN_RULES.has(id) || designQualityOn(config.extends));
   const suppressionWarnings = directives
     .filter((d) => d.problem || (!d.used && ran(d.rule)))
     .map((d) => ({ file: d.file, line: d.at, message: d.problem ? `${d.rule}: ${d.problem}, so nothing is silenced` : `${d.rule}: unused, no finding matches` }));

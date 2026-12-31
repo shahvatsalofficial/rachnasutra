@@ -131,8 +131,11 @@ rachnasutra config validate .
 | `exclude` | Paths or prefixes to skip |
 | `disableRules` | Rule IDs to turn off |
 | `failOn` | Default threshold for `audit` and `ci` when `--fail-on` is not passed |
+| `extends` | Preset name or list. `design-quality` turns on seven opt-in design rules |
 | `maxFiles` | File cap |
 | `imageBudgetKb` | Size above which an image is flagged |
+
+Pass `--preset design-quality` to turn those rules on for one run. They stay off by default.
 
 ## Install the skills in your AI IDE
 

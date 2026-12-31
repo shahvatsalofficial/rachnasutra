@@ -4,6 +4,7 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { runAudit } from '../dist/audit.js';
+import { OPT_IN_RULES } from '../dist/design-quality.js';
 import { RULE_CASES } from '../fixtures/rule-cases.mjs';
 import { EXTRA_CASES } from '../fixtures/rule-corpus-extra.mjs';
 import { ROOT, at, json } from './lib/check.mjs';
@@ -45,7 +46,7 @@ export async function build(root = ROOT) {
     const rel = `${c.rule}/${folderName(kind, c.name)}`;
     const dir = path.join(corpus, rel);
     writeFiles(dir, c.files, c.binaries);
-    snapshot[rel.replace(/\\/g, '/')] = hits(await runAudit(dir), c.rule);
+    snapshot[rel.replace(/\\/g, '/')] = hits(await runAudit(dir, { config: OPT_IN_RULES.has(c.rule) ? { exclude: [], disableRules: [], extends: 'design-quality' } : undefined }), c.rule);
   }
   writeFileSync(path.join(corpus, 'snapshot.json'), json(snapshot));
   return snapshot;

@@ -43,9 +43,10 @@ const FLAG_HELP: Record<string, string> = {
   changed: '--changed [base]       audit files changed since base (default HEAD). Local git only.',
   staged: '--staged               audit files staged in the git index. Local git only.',
   'no-gitignore': '--no-gitignore         scan files that .gitignore would skip. The old default skip list still applies.',
+  preset: '--preset <name>        turn on a config preset. design-quality adds the opt-in design rules.',
 };
 
-const AUDIT_FLAGS = ['json', 'no-report', 'out', 'format', 'fail-on', 'baseline', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'quiet', 'badge', 'stdin-filename', 'changed', 'staged', 'no-gitignore'];
+const AUDIT_FLAGS = ['json', 'no-report', 'out', 'format', 'fail-on', 'baseline', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'quiet', 'badge', 'stdin-filename', 'changed', 'staged', 'no-gitignore', 'preset'];
 
 const COMMANDS: Record<string, { usage: string; summary: string; flags: string[] }> = {
   init: { usage: 'init [path]', summary: 'Detect the project and AI hosts and propose a setup. Writes only with --apply.', flags: ['apply', 'yes', 'ci', 'dry-run'] },
@@ -58,7 +59,7 @@ const COMMANDS: Record<string, { usage: string; summary: string; flags: string[]
   accessibility: { usage: 'accessibility [path...]', summary: 'Audit limited to the accessibility rules.', flags: [...AUDIT_FLAGS, 'dry-run'] },
   ci: { usage: 'ci [path...]', summary: 'Audit with CI exit codes. Default gate: confirmed-critical.', flags: AUDIT_FLAGS },
   baseline: { usage: 'baseline [path]', summary: 'Accept current findings. A second run only removes fixed ones.', flags: ['baseline', 'force', 'dry-run', 'allow-empty', 'allow-partial'] },
-  export: { usage: 'export --format <name> [path...]', summary: 'Print one report format (default sarif).', flags: ['format', 'no-excerpts', 'redact-paths', 'stdin-filename', 'changed', 'staged', 'no-gitignore'] },
+  export: { usage: 'export --format <name> [path...]', summary: 'Print one report format (default sarif).', flags: ['format', 'no-excerpts', 'redact-paths', 'stdin-filename', 'changed', 'staged', 'no-gitignore', 'preset'] },
   'design-system': { usage: 'design-system inspect [path]', summary: 'Design token inventory.', flags: ['json', 'no-report', 'out', 'dry-run'] },
   tokens: { usage: 'tokens --compare <file> [path]', summary: 'Compare a DTCG or Figma token file with colours, spacing and type in code. No network.', flags: ['compare', 'json', 'no-report', 'out', 'dry-run'] },
   workspaces: { usage: 'workspaces [path]', summary: 'List npm, pnpm, yarn and nx package roots from local files.', flags: ['json'] },
@@ -66,7 +67,7 @@ const COMMANDS: Record<string, { usage: string; summary: string; flags: string[]
   docs: { usage: 'docs', summary: 'Print the bundled handbook path. No network.', flags: [] },
   watch: { usage: 'watch [path]', summary: 'Re-audit files whose size or mtime changed. --once exits. Otherwise the report is on 127.0.0.1. macOS is not in CI.', flags: ['once', 'json'] },
   agents: { usage: 'agents [path]', summary: 'Print a marked block for CLAUDE.md, AGENTS.md, Copilot and Cursor. --apply writes only that block. A live agent session is not run.', flags: ['apply', 'dry-run'] },
-  presets: { usage: 'presets', summary: 'List wcag22-aa, mobile-first, and strict.', flags: ['json'] },
+  presets: { usage: 'presets', summary: 'List wcag22-aa, mobile-first, strict, and design-quality.', flags: ['json'] },
   cache: { usage: 'cache [path]', summary: 'Write a content-hash cache and print how many files were reused.', flags: ['json'] },
   fix: { usage: 'fix [path] [--suggest|--apply]', summary: 'Patch the findings that have one safe fix: zoom blocking, positive tabindex, email and tel autocomplete, empty lang, missing viewport meta.', flags: ['suggest', 'apply', 'yes', 'dry-run', 'json'] },
   'plan-fixes': { usage: 'plan-fixes --report <file>', summary: 'Ordered fix proposal. Changes no source.', flags: ['report', 'out', 'json', 'no-report', 'dry-run'] },

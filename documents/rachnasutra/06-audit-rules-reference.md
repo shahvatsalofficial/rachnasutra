@@ -391,6 +391,57 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 - **Fix:** use `rem` or `px` on screen.
 - **Cannot see:** the difference between a screen rule and a print rule. Both are flagged.
 
+The next seven rules run only with the `design-quality` preset. Each finding is low and review-required.
+
+### RS-DQ-004 Transition animates every property
+
+- **Trigger:** `transition: all` or `transition-property: all`.
+- **Why:** every property moves, including layout, which can hide a state change.
+- **Fix:** name the properties that should move, such as opacity or transform.
+- **Cannot see:** a transition set only by script.
+
+### RS-DQ-005 Bounce or overshoot easing on UI motion
+
+- **Trigger:** a `cubic-bezier` whose y control point is below 0 or above 1.
+- **Why:** bounce motion can feel noisy and can bother people sensitive to movement.
+- **Fix:** keep the curve control points between 0 and 1.
+- **Cannot see:** a spring set only in script.
+
+### RS-DQ-006 Gradient clipped to text
+
+- **Trigger:** `background-clip: text` together with a gradient in the same file.
+- **Why:** gradient text often fails contrast on part of each letter.
+- **Fix:** use a solid text colour that meets contrast.
+- **Cannot see:** the rendered contrast of each letter.
+
+### RS-DQ-007 Card nested inside another card
+
+- **Trigger:** an element with class `card` inside another element with class `card`.
+- **Why:** nested cards add extra boxes and make the page look stacked.
+- **Fix:** keep one card surface. Use spacing or a heading for the inner group.
+- **Cannot see:** a card class named only at runtime.
+
+### RS-DQ-008 Letter spacing is very wide
+
+- **Trigger:** `letter-spacing` of `0.2em` or more, or `4px` or more.
+- **Why:** very wide tracking makes words harder to read.
+- **Fix:** keep letter spacing near the default.
+- **Cannot see:** tracking from a utility class in another file.
+
+### RS-DQ-009 Too many font families
+
+- **Trigger:** more than three named `font-family` values in one file. Generic families are ignored.
+- **Why:** many typefaces make the page look assembled from unrelated parts.
+- **Fix:** keep two or three families.
+- **Cannot see:** fonts loaded only by a webfont link.
+
+### RS-DQ-010 Hard-coded colour beside a design token
+
+- **Trigger:** the file defines a custom property and also sets a literal colour on a colour property.
+- **Why:** a literal colour next to tokens drifts when the theme changes.
+- **Fix:** replace the literal colour with the matching custom property.
+- **Cannot see:** a colour that only exists in an image.
+
 ### RS-PERF-003 Parser-blocking script in the head
 
 - **Trigger:** a `script` in `head` without `defer`, `async`, `type="module"`, or a JSON type.

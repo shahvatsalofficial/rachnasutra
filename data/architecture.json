@@ -13,6 +13,7 @@
   "color.ts": ["Engine", "Colour parsing and WCAG contrast ratio"],
   "compare-report.ts": ["Reports", "Compare two saved audit reports"],
   "completion.ts": ["CLI", "Shell completion scripts"],
+  "design-quality.ts": ["Engine", "Opt-in design-quality rules for the design-quality preset"],
   "errors.ts": ["CLI", "Error codes"],
   "explain.ts": ["CLI", "Offline rule explanations"],
   "fix.ts": ["Engine", "Fix plans and the few safe automatic fixes"],

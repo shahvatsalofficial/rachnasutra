@@ -117,3 +117,10 @@ Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e
 | RS-RESP-004 | Viewport width is a fixed pixel count | not measured | responsive rule; no ACT rule checks this condition |
 | RS-MOT-002 | Infinite animation and no reduced-motion escape | not measured | motion rule; no ACT rule checks this condition |
 | RS-CONT-003 | Image alt is a file name | not measured | content rule; no ACT rule checks this condition |
+| RS-DQ-004 | Transition animates every property | not measured | visual rule; no ACT rule checks this condition |
+| RS-DQ-005 | Bounce or overshoot easing on UI motion | not measured | motion rule; no ACT rule checks this condition |
+| RS-DQ-006 | Gradient clipped to text | not measured | visual rule; no ACT rule checks this condition |
+| RS-DQ-007 | Card nested inside another card | not measured | visual rule; no ACT rule checks this condition |
+| RS-DQ-008 | Letter spacing is very wide | not measured | visual rule; no ACT rule checks this condition |
+| RS-DQ-009 | Too many font families | not measured | visual rule; no ACT rule checks this condition |
+| RS-DQ-010 | Hard-coded colour beside a design token | not measured | design-system rule; no ACT rule checks this condition |

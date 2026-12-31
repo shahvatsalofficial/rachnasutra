@@ -14,7 +14,7 @@
 
 | Area | Status | Notes |
 |---|---|---|
-| Static audit CLI, 64 rules | implemented | Tests and fixtures. Includes the 0.18.0 pack (marquee, blink, autofocus, new window, table headers, nested controls, image inputs, aria-hidden, dead links, select, fieldset, accesskey, extra h1, justify, point sizes, blocking scripts, data-URI images, fixed viewport width, infinite animation, file-name alt) |
+| Static audit CLI, 71 rules | implemented | Tests and fixtures. Includes the 0.18.0 pack (marquee, blink, autofocus, new window, table headers, nested controls, image inputs, aria-hidden, dead links, select, fieldset, accesskey, extra h1, justify, point sizes, blocking scripts, data-URI images, fixed viewport width, infinite animation, file-name alt) |
 | Measured colour contrast | implemented | Literal values only |
 | JSON, Markdown, HTML, SARIF reports | implemented | Escaping tested |
 | SARIF rule tags and help links | implemented | [Deployment and CI](11-deployment-and-ci.md) |
@@ -36,7 +36,7 @@
 | Container image | implemented | `Dockerfile`, static CLI, no browser. Built on GitHub Actions Ubuntu. Not built on the maintainer PC |
 | API or local-model provider modes | planned | Skills use the host model today |
 | Report viewer dashboard | partial | One HTML report per run, plus `history` counts |
-| Rule examples and per-rule tests | implemented | 64 rules, one failing and one passing case each |
+| Rule examples and per-rule tests | implemented | 71 rules, one failing and one passing case each |
 | `fix`, baseline gate, disable comments with reasons, privacy modes | implemented | see [User guide](05-user-guide.md) |
 | `acr` draft conformance table | implemented | Markdown and HTML. Not a conformance claim. See [Deployment and CI](11-deployment-and-ci.md) |
 | Error codes, `--quiet`, shell completion | implemented | [Errors, exit codes and output modes](22-errors-and-exit-codes.md) |

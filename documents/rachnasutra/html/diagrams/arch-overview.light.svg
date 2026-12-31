@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560" role="img" aria-labelledby="t d">
 <title id="t">RachnaSutra AI architecture</title>
-<desc id="d">Source files flow into the CLI engine with 64 rules. Reports come out in 11 formats. Browser mode, the MCP server, the GitHub Action and 13 Agent Skills use the same engine.</desc>
+<desc id="d">Source files flow into the CLI engine with 71 rules. Reports come out in 11 formats. Browser mode, the MCP server, the GitHub Action and 13 Agent Skills use the same engine.</desc>
 <style>
 :root{--bg:#fbfaf7;--card:#ffffff;--fg:#1c1a17;--muted:#5b564f;--line:#bdb5a8;--brand:#8a3b12;--brand2:#f8e6da;--blue:#0b5cad;--blue2:#e4eefa;--green:#1d6b3f;--green2:#e2f3e9;--amber:#7a5200;--amber2:#fbf0d0;--red:#9a1f1f;--red2:#fbe4e4;--grid:#e7e2d8}
 text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;fill:var(--fg)}
@@ -10,7 +10,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
 <rect width="1040" height="560" fill="var(--bg)"/>
 <text x="24" y="36" class="h" text-anchor="start">RachnaSutra AI architecture</text>
-<text x="24" y="58" class="s" text-anchor="start">51 modules, 8,903 lines of TypeScript, no runtime dependencies</text>
+<text x="24" y="58" class="s" text-anchor="start">52 modules, 9,132 lines of TypeScript, no runtime dependencies</text>
 <rect x="24" y="110" width="190" height="100" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="1.6"/>
 <text x="119" y="146" class="t" text-anchor="middle">Project source</text>
 <text x="119" y="165" class="s" text-anchor="middle">25 file types</text>
@@ -18,7 +18,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans
 <rect x="274" y="90" width="420" height="140" rx="12" fill="var(--brand2)" stroke="var(--brand)" stroke-width="1.6"/>
 <text x="484" y="136.5" class="t" text-anchor="middle">CLI engine</text>
 <text x="484" y="155.5" class="s" text-anchor="middle">fsutil walk, config and limits</text>
-<text x="484" y="174.5" class="s" text-anchor="middle">64 rules and contrast maths</text>
+<text x="484" y="174.5" class="s" text-anchor="middle">71 rules and contrast maths</text>
 <text x="484" y="193.5" class="s" text-anchor="middle">audit: sort, dedupe, fingerprint</text>
 <rect x="754" y="110" width="262" height="100" rx="12" fill="var(--green2)" stroke="var(--green)" stroke-width="1.6"/>
 <text x="885" y="146" class="t" text-anchor="middle">Reports</text>

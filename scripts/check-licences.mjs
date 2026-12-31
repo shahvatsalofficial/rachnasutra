@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { ROOT, at, flag, main, npm, packed, readJson } from './lib/check.mjs';
 
-export const DEV_ALLOWED = ['MIT', 'ISC', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', '0BSD', 'BlueOak-1.0.0', 'CC0-1.0', 'MPL-2.0', 'Python-2.0', 'Unlicense'];
+export const DEV_ALLOWED = ['MIT', 'ISC', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', '0BSD', 'BlueOak-1.0.0', 'CC0-1.0', 'MPL-2.0', 'Python-2.0', 'Unlicense', 'Zlib'];
 export const PACKAGED_ALLOWED = ['Apache-2.0'];
 
 /** True when an SPDX expression is satisfied by the allow list. */

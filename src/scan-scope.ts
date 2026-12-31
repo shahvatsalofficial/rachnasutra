@@ -45,6 +45,26 @@ async function readStdin(): Promise<string> {
   return Buffer.concat(chunks).toString('utf8');
 }
 
+function inside(root: string, abs: string): boolean {
+  const rel = path.relative(root, abs);
+  return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+}
+
+/** Common parent of the given directories. Files on two Windows drives have none. */
+export function commonParent(dirs: string[]): string {
+  if (!dirs.length) throw new UsageError('Pass one folder, or one or more files.');
+  let root = path.resolve(dirs[0]);
+  for (const dir of dirs.slice(1)) {
+    const next = path.resolve(dir);
+    while (!inside(root, next)) {
+      const parent = path.dirname(root);
+      if (parent === root) throw new UsageError('Files are on different roots.');
+      root = parent;
+    }
+  }
+  return root;
+}
+
 async function existingFiles(root: string, rels: string[]): Promise<Set<string>> {
   const only = new Set<string>();
   for (const rel of rels) {
@@ -92,18 +112,7 @@ export async function resolveScope(opts: {
   if (stats.some((s) => !s.stat)) throw new UsageError(`No such path: ${stats.find((s) => !s.stat)?.p}`);
   if (stats.some((s) => s.stat?.isDirectory())) throw new UsageError('Mix of files and folders is not supported. Pass one folder, or files only.');
   // Files under the current folder keep it as the root. Otherwise the root is the files' shared parent.
-  const inside = (dir: string, file: string): boolean => {
-    const rel = path.relative(dir, file);
-    return rel !== '' && rel !== '..' && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel);
-  };
-  let root = cwd;
-  if (!stats.every((s) => inside(cwd, s.abs))) {
-    root = path.dirname(stats[0].abs);
-    while (!stats.every((s) => inside(root, s.abs))) {
-      if (path.dirname(root) === root) throw new UsageError('Files must be on the same drive.');
-      root = path.dirname(root);
-    }
-  }
+  const root = stats.every((s) => inside(cwd, s.abs)) ? cwd : commonParent(stats.map((s) => path.dirname(s.abs)));
   const only = new Set(stats.map((s) => toPosix(path.relative(root, s.abs))));
   return { root, only, partial: true, reason: 'selected files' };
 }

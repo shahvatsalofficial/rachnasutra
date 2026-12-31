@@ -84,7 +84,7 @@ await runAudit(${JSON.stringify(REPO)}, { partial: true, stdin: { name: 'index.h
   const run = spawnSync(process.execPath, ['--import', pathToFileURL(guard).href, probe], { encoding: 'utf8' });
   assert.notEqual(run.status, 97, run.stderr);
   assert.equal(run.status, 0, run.stderr);
-  for (const rel of ['editors/vscode/extension.js', 'editors/vscode/test/suite.js']) {
+  for (const rel of ['editors/vscode/extension.js', 'editors/vscode/suite.js']) {
     assert.doesNotMatch(await readFile(path.join(REPO, rel), 'utf8'), /from ['"](?:node:)?(?:http2?|https|net|tls|dns)['"]|\bfetch\(/);
   }
 });

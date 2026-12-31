@@ -14,7 +14,7 @@ Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e
 | Held-out ACT cases (7 ACT rules, never used to fix rules) | 79 | 67% / 55% |
 | RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 80% / 73% |
 | axe-core 4.14.1 on the same cases | 146 | 94% / 89% |
-| Rules measured | 16 of 64 | the rest are listed as not measured |
+| Rules measured | 16 of 71 | the rest are listed as not measured |
 
 ![Precision and recall on the seen and held-out cases](diagrams/chart-bench-summary.svg "Seen and held-out results, generated from bench/results.json.")
 
@@ -77,7 +77,7 @@ axe-core 4.14.1 ran in jsdom 26.1.0 on the same cases, limited to the matching r
 
 ### Every rule
 
-16 of 64 rules have an ACT match. The others are marked not measured with a reason. Each of them still has a failing and a passing fixture.
+16 of 71 rules have an ACT match. The others are marked not measured with a reason. Each of them still has a failing and a passing fixture.
 
 | Rule | What it checks | Status | Detail |
 |---|---|---|---|
@@ -145,6 +145,13 @@ axe-core 4.14.1 ran in jsdom 26.1.0 on the same cases, limited to the matching r
 | RS-RESP-004 | Viewport width is a fixed pixel count | not measured | responsive rule; no ACT rule checks this condition |
 | RS-MOT-002 | Infinite animation and no reduced-motion escape | not measured | motion rule; no ACT rule checks this condition |
 | RS-CONT-003 | Image alt is a file name | not measured | content rule; no ACT rule checks this condition |
+| RS-DQ-004 | Transition animates every property | not measured | visual rule; no ACT rule checks this condition |
+| RS-DQ-005 | Bounce or overshoot easing on UI motion | not measured | motion rule; no ACT rule checks this condition |
+| RS-DQ-006 | Gradient clipped to text | not measured | visual rule; no ACT rule checks this condition |
+| RS-DQ-007 | Card nested inside another card | not measured | visual rule; no ACT rule checks this condition |
+| RS-DQ-008 | Letter spacing is very wide | not measured | visual rule; no ACT rule checks this condition |
+| RS-DQ-009 | Too many font families | not measured | visual rule; no ACT rule checks this condition |
+| RS-DQ-010 | Hard-coded colour beside a design token | not measured | design-system rule; no ACT rule checks this condition |
 
 ### Known and accepted gaps
 

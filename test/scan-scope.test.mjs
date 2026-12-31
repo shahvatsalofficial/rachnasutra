@@ -81,6 +81,15 @@ test('one file, several files, and a path with spaces are partial scans', async 
   assert.ok(spaced.findings.some((f) => f.rule === 'RS-A11Y-001' || f.file.includes('my file.html')));
 });
 
+test('an absolute file outside the working folder still scans', () => {
+  const other = path.join(REPO, 'fixtures', 'intentionally-broken-ui', 'index.html');
+  const run = cli(tmpdir(), ['audit', other, '--format', 'json', '--no-report']);
+  const report = jsonOf(run);
+  assert.equal(report.truncated, true);
+  assert.equal(report.filesScanned, 1);
+  assert.equal(report.findings[0]?.file.replace(/\\/g, '/'), 'index.html');
+});
+
 test('stdin reads the named file and marks the scan partial', async () => {
   const root = await project('stdin');
   const run = cli(root, ['audit', '--stdin-filename', 'tw/from-stdin.html', '--format', 'json', '--no-report'], BAD);

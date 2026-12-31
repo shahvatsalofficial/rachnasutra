@@ -507,6 +507,55 @@
       "line": 1
     }
   ],
+  "RS-DQ-004/must-find": [
+    {
+      "rule": "RS-DQ-004",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-DQ-005/must-find": [
+    {
+      "rule": "RS-DQ-005",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-DQ-006/must-find": [
+    {
+      "rule": "RS-DQ-006",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-DQ-007/must-find": [
+    {
+      "rule": "RS-DQ-007",
+      "file": "index.html",
+      "line": 10
+    }
+  ],
+  "RS-DQ-008/must-find": [
+    {
+      "rule": "RS-DQ-008",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-DQ-009/must-find": [
+    {
+      "rule": "RS-DQ-009",
+      "file": "a.css",
+      "line": 1
+    }
+  ],
+  "RS-DQ-010/must-find": [
+    {
+      "rule": "RS-DQ-010",
+      "file": "a.css",
+      "line": 2
+    }
+  ],
   "RS-PERF-003/must-find": [
     {
       "rule": "RS-PERF-003",
@@ -614,6 +663,13 @@
   "RS-DQ-001/must-not-find": [],
   "RS-DQ-002/must-not-find": [],
   "RS-DQ-003/must-not-find": [],
+  "RS-DQ-004/must-not-find": [],
+  "RS-DQ-005/must-not-find": [],
+  "RS-DQ-006/must-not-find": [],
+  "RS-DQ-007/must-not-find": [],
+  "RS-DQ-008/must-not-find": [],
+  "RS-DQ-009/must-not-find": [],
+  "RS-DQ-010/must-not-find": [],
   "RS-PERF-003/must-not-find": [],
   "RS-PERF-004/must-not-find": [],
   "RS-RESP-004/must-not-find": [],

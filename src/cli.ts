@@ -10,7 +10,9 @@ import { bundleEntries, debugRecord, shrinkAround, zipStore } from './bundle.js'
 import { compareReports, renderCompareMarkdown } from './compare-report.js';
 import { auditCache, changedPaths } from './cache.js';
 import { assertOffline, docsPath } from './offline.js';
+import { presetNames } from './design-quality.js';
 import { PRESETS } from './presets.js';
+import type { AuditConfig } from './types.js';
 import { compareTokens, renderTokenCompareHtml, renderTokenCompareMarkdown } from './token-compare.js';
 import { serveStdio } from './mcp.js';
 import { mcpError, resolveInside } from './mcp-path.js';
@@ -42,7 +44,7 @@ import { resolveScope, type ScanScope } from './scan-scope.js';
 const EXIT = { ok: 0, findings: 1, usage: 2, notAvailable: 3, verifyFailed: 4, error: 5 } as const;
 const NOT_AVAILABLE = ['visual', 'browser'];
 const DEFAULT_REPORT_DIR = 'rachnasutra-reports';
-const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff', 'budget', 'line', 'codeowners', 'compare', 'tolerance', 'mask', 'root', 'stdin-filename']);
+const VALUE_FLAGS = new Set(['host', 'target', 'out', 'format', 'fail-on', 'report', 'mode', 'baseline', 'url', 'routes', 'signoff', 'budget', 'line', 'codeowners', 'compare', 'tolerance', 'mask', 'root', 'stdin-filename', 'preset']);
 const BOOL_FLAGS = new Set(['json', 'no-report', 'dry-run', 'force', 'verbose', 'version', 'help', 'allow-empty', 'allow-partial', 'no-excerpts', 'redact-paths', 'suggest', 'apply', 'yes', 'quiet', 'ci', 'list', 'hide-paths', 'debug', 'pdf', 'offline', 'once', 'badge', 'staged', 'no-gitignore']);
 /** Named in early plans, never built. Saying so beats "unknown". */
 const PLANNED_FLAGS = new Set(['viewport', 'base-url', 'profile', 'level']);
@@ -83,7 +85,7 @@ Deterministic commands (no AI, no network, read-only unless noted):
   docs                        print the path of the bundled handbook. Does not use the network.
   watch [path]                re-audit files whose size or mtime changed. --once prints and exits. Otherwise serves the report on 127.0.0.1.
   agents [path]               print a marked block for CLAUDE.md, AGENTS.md, Copilot and Cursor. --apply writes only that block.
-  presets                     list config presets: wcag22-aa, mobile-first, strict
+  presets                     list config presets: wcag22-aa, mobile-first, strict, design-quality
   cache [path]                content-hash cache under .rachnasutra/content-cache.json. Prints files, reused, and milliseconds.
   plan-fixes --report <file>  fix plan as fix-plan.md and fix-plan.html next to the JSON report
   fix [path]                  show patches for the few fixes with one safe answer (--suggest, the default)
@@ -230,6 +232,16 @@ async function confirm(question: string): Promise<boolean> {
 }
 
 const write = (s: string): void => void process.stdout.write(s.endsWith('\n') ? s : `${s}\n`);
+
+async function configWithPreset(root: string, flags: Record<string, string | boolean>): Promise<AuditConfig> {
+  const config = await loadConfig(root);
+  const preset = flags.preset;
+  if (preset === undefined) return config;
+  if (typeof preset !== 'string' || !Object.hasOwn(PRESETS, preset)) throw new UsageError(`--preset must be one of ${Object.keys(PRESETS).join(', ')}.`);
+  const names = presetNames(config.extends);
+  if (!names.includes(preset)) names.push(preset);
+  return { ...config, extends: names };
+}
 
 function failCode(res: AuditResult, th: string | undefined): number {
   if (!th) return EXIT.ok;
@@ -527,7 +539,7 @@ async function main(): Promise<number> {
     case 'audit':
     case 'accessibility':
     case 'ci': {
-      const config = await loadConfig(target);
+      const config = await configWithPreset(target, args.flags);
       const baselinePath = args.flags.baseline || config.baseline ? await baselineFile(target, config.baseline, args.flags.baseline) : undefined;
       const accepted = baselinePath ? await readBaseline(baselinePath) : null;
       if (baselinePath && !accepted) throw new UsageError(`No baseline at ${baselinePath}. Create it with: rachnasutra baseline`, 'RS-E003');
@@ -617,7 +629,8 @@ async function main(): Promise<number> {
     }
 
     case 'export': {
-      const res = await runAudit(target, { gitignore: !args.flags['no-gitignore'], ...(scope?.partial ? { partial: true, partialReason: scope.reason, only: scope.only, stdin: scope.stdin } : {}) });
+      const config = await configWithPreset(target, args.flags);
+      const res = await runAudit(target, { config, gitignore: !args.flags['no-gitignore'], ...(scope?.partial ? { partial: true, partialReason: scope.reason, only: scope.only, stdin: scope.stdin } : {}) });
       if (args.flags['no-excerpts']) stripSource(res);
       if (args.flags['redact-paths']) redactPaths(res);
       const format = String(args.flags.format ?? 'sarif');

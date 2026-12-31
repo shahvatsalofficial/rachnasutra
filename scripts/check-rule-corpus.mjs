@@ -4,7 +4,10 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { runAudit } from '../dist/audit.js';
+import { OPT_IN_RULES } from '../dist/design-quality.js';
 import { RULE_CATALOG } from '../dist/rules.js';
+
+const auditConfig = (rule) => (OPT_IN_RULES.has(rule) ? { exclude: [], disableRules: [], extends: 'design-quality' } : undefined);
 import { CORPUS } from './build-rule-corpus.mjs';
 import { at, main, rootArg } from './lib/check.mjs';
 
@@ -38,7 +41,7 @@ export async function check(root = rootArg()) {
         errors.push(`${rel}: folder name must start with must-find or must-not-find`);
         continue;
       }
-      const got = hits(await runAudit(dir), id);
+      const got = hits(await runAudit(dir, { config: auditConfig(id) }), id);
       if (expectFind && !got.length) errors.push(`${rel}: must-find produced no ${id} finding`);
       if (expectQuiet && got.length) errors.push(`${rel}: must-not-find produced ${got.map((h) => `${h.file}:${h.line}`).join(', ')}`);
       const want = snapshot[rel];

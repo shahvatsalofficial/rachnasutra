@@ -109,6 +109,8 @@ export interface AuditConfig {
   /** Wall-clock limit for walking the project. */
   timeBudgetMs?: number;
   imageBudgetKb?: number;
+  /** Config preset names. `design-quality` turns on the opt-in design rules. */
+  extends?: string | string[];
 }
 
 export interface AuditResult {

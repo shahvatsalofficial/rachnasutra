@@ -37,6 +37,7 @@ Each word in one plain sentence, with an example.
 | Vestibular disorder | A balance problem that moving things on screen can make worse | Large sliding animations cause dizziness |
 | Core Web Vitals | Google's measures of loading speed, response and layout stability | Static mode does not measure them |
 | CLI | Command line interface, a tool you run by typing in a terminal | `npx rachnasutra audit .` |
+| MCP | Model Context Protocol, a way for an AI assistant to call local tools | The Claude plugin starts a local MCP server |
 | Node.js | The free program that runs the tool | `node --version` shows yours |
 | npm | The package manager that comes with Node.js | `npx` is part of it |
 | CI | Continuous integration, checks that run by themselves on each change | A GitHub Actions job |

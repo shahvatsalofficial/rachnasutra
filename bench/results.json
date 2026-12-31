@@ -944,6 +944,48 @@
       "title": "Image alt is a file name",
       "status": "not measured",
       "reason": "content rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-004",
+      "title": "Transition animates every property",
+      "status": "not measured",
+      "reason": "visual rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-005",
+      "title": "Bounce or overshoot easing on UI motion",
+      "status": "not measured",
+      "reason": "motion rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-006",
+      "title": "Gradient clipped to text",
+      "status": "not measured",
+      "reason": "visual rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-007",
+      "title": "Card nested inside another card",
+      "status": "not measured",
+      "reason": "visual rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-008",
+      "title": "Letter spacing is very wide",
+      "status": "not measured",
+      "reason": "visual rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-009",
+      "title": "Too many font families",
+      "status": "not measured",
+      "reason": "visual rule; no ACT rule checks this condition"
+    },
+    {
+      "rule": "RS-DQ-010",
+      "title": "Hard-coded colour beside a design token",
+      "status": "not measured",
+      "reason": "design-system rule; no ACT rule checks this condition"
     }
   ]
 }

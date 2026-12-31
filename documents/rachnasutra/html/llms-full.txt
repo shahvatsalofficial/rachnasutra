@@ -76,8 +76,9 @@ RachnaSutra AI 0.21.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit re
 - [How do I report a bug?](https://shahvatsalofficial.github.io/rachnasutra/q-report-a-bug.html): Open a GitHub issue and use the bug form. Include the command you ran, the exit code, and a small file that shows the problem. Do not paste secrets or private customer code. For a rule that fired on good code, use the false positive form instead. Security problems go to the security policy, not to a public issue.
 - [Where are the benchmarks?](https://shahvatsalofficial.github.io/rachnasutra/q-where-are-benchmarks.html): The benchmark page shows the measured scores, the date, the commit and the cases that were not measured. The comparison page shows RachnaSutra next to axe-core, Lighthouse and Pa11y on the same cases. Both pages are generated from data files in the repository. If a table and a data file disagree, the docs build fails.
 - [Does the docs site track me?](https://shahvatsalofficial.github.io/rachnasutra/q-docs-tracking.html): No. The docs site has no analytics, no cookies and no third-party scripts. Your theme choice stays in your own browser. GitHub Pages, which hosts the site, keeps its own access logs. The command line tool still sends nothing during a static audit. You can read the privacy page for what each part reads, writes and sends.
-- [Does it work in VS Code?](https://shahvatsalofficial.github.io/rachnasutra/q-vscode-extension.html): Yes. The VS Code extension uses the same static engine as the command line. It underlines findings in the open file, offers the safe automatic fixes, and links each rule to the docs page. Continuous integration builds an install package. The Marketplace listing is not published yet. A scan makes no network call.
+- [Does it work in Visual Studio Code?](https://shahvatsalofficial.github.io/rachnasutra/q-vscode-extension.html): Yes. The Visual Studio Code extension uses the same static engine as the command line. It underlines findings in the open file, offers the safe automatic fixes, and links each rule to the docs page. Continuous integration builds an install package. The Marketplace listing is not published yet. A scan makes no network call.
 - [Can I run it with pre-commit?](https://shahvatsalofficial.github.io/rachnasutra/q-pre-commit.html): Yes. Add the README recipe to your pre-commit config. The hook checks the same file types as the command line and passes those file names to the CLI. A high finding fails the commit. The scan makes no network call. Continuous integration runs try-repo on a planted bad file and a clean file.
+- [How do I turn on the design-quality rules?](https://shahvatsalofficial.github.io/rachnasutra/q-design-quality.html): Add extends design-quality to the config, or pass --preset design-quality. The seven rules stay off by default, so a normal audit does not change. Each finding is low severity and needs a review. They fail a gate only when you raise the fail level to low.
 
 ## Compare
 - axe-core: precision 92.7%, recall 86.4% (2026-12-30)
@@ -239,7 +240,7 @@ Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e
 | Held-out ACT cases (7 ACT rules, never used to fix rules) | 79 | 67% / 55% |
 | RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 80% / 73% |
 | axe-core 4.14.1 on the same cases | 146 | 94% / 89% |
-| Rules measured | 16 of 64 | the rest are listed as not measured |
+| Rules measured | 16 of 71 | the rest are listed as not measured |
 <!-- /gen:bench -->
 
 | Check | Result |
@@ -413,9 +414,9 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 <!-- gen:arch-counts -->
 | Measure | Value |
 |---|---|
-| Rules | 64 |
-| Modules in `src` | 51 |
-| Lines of TypeScript | 8,903 |
+| Rules | 71 |
+| Modules in `src` | 52 |
+| Lines of TypeScript | 9,132 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -449,22 +450,23 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Browser | `src/stories.ts` | 54 | Storybook index reading |
 | Browser | `src/watch.ts` | 54 | Watch mode diff and local report page |
 | CLI | `src/bundle.ts` | 101 | Support bundle zip with redacted config |
-| CLI | `src/cli.ts` | 1226 | Argument parsing, command dispatch, exit codes and output |
+| CLI | `src/cli.ts` | 1239 | Argument parsing, command dispatch, exit codes and output |
 | CLI | `src/completion.ts` | 49 | Shell completion scripts |
 | CLI | `src/errors.ts` | 20 | Error codes |
 | CLI | `src/explain.ts` | 91 | Offline rule explanations |
-| CLI | `src/help.ts` | 114 | Per-command help and flag suggestions |
+| CLI | `src/help.ts` | 115 | Per-command help and flag suggestions |
 | CLI | `src/import-config.ts` | 354 | Read local Pa11y, axe and Lighthouse JSON |
 | CLI | `src/index.ts` | 7 | Public Node API |
 | CLI | `src/migrate.ts` | 28 | Add the config schema pointer |
-| CLI | `src/scan-scope.ts` | 100 | Resolve a folder, files, stdin, or local git changed and staged paths |
+| CLI | `src/scan-scope.ts` | 118 | Resolve a folder, files, stdin, or local git changed and staged paths |
 | CLI | `src/setup.ts` | 143 | init and doctor helpers |
 | Engine | `src/aria-data.ts` | 93 | Dated WAI-ARIA 1.2 role and attribute lists |
-| Engine | `src/audit.ts` | 428 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
+| Engine | `src/audit.ts` | 429 | Load config, walk files, run rules, sort, dedupe, fingerprint and assemble the result |
 | Engine | `src/baseline.ts` | 66 | Read and apply the baseline of accepted findings |
 | Engine | `src/benchmark.ts` | 116 | Judge the planted benchmark corpus |
 | Engine | `src/cache.ts` | 90 | Content-hash cache for changed files |
 | Engine | `src/color.ts` | 139 | Colour parsing and WCAG contrast ratio |
+| Engine | `src/design-quality.ts` | 176 | Opt-in design-quality rules for the design-quality preset |
 | Engine | `src/fix.ts` | 173 | Fix plans and the few safe automatic fixes |
 | Engine | `src/frameworks.ts` | 44 | Rewrite Vue, Svelte and Astro templates before the rules run |
 | Engine | `src/fsutil.ts` | 200 | Bounded, symlink-safe walk, safe path joins and text reading |
@@ -472,17 +474,17 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Engine | `src/i18n-check.ts` | 193 | Language and right-to-left checks |
 | Engine | `src/named-colors.ts` | 28 | CSS named colours |
 | Engine | `src/offline.ts` | 18 | Offline guard and path to the bundled handbook |
-| Engine | `src/presets.ts` | 94 | Config presets, overrides and plugin loading |
+| Engine | `src/presets.ts` | 95 | Config presets, overrides and plugin loading |
 | Engine | `src/privacy.ts` | 30 | Replace file paths with stable placeholders |
 | Engine | `src/redact.ts` | 68 | Mask secrets in excerpts and report text |
-| Engine | `src/rule-help.ts` | 86 | Plain-language help for every rule |
+| Engine | `src/rule-help.ts` | 93 | Plain-language help for every rule |
 | Engine | `src/rules-pack.ts` | 478 | Rules added after 0.17.0 |
-| Engine | `src/rules.ts` | 1125 | Core rules and the rule catalogue |
+| Engine | `src/rules.ts` | 1135 | Core rules and the rule catalogue |
 | Engine | `src/syntax.ts` | 220 | Source conversions that keep line numbers, including blanked comments |
 | Engine | `src/token-compare.ts` | 226 | Compare a design token file with a project |
 | Engine | `src/tokens.ts` | 41 | Inventory of literal design values |
 | Engine | `src/tw-color.ts` | 36 | Tailwind default palette |
-| Engine | `src/types.ts` | 139 | Result model |
+| Engine | `src/types.ts` | 141 | Result model |
 | Engine | `src/verify.ts` | 161 | Package integrity checks, report validation and baseline comparison |
 | Engine | `src/wcag.ts` | 132 | WCAG 2.2 criteria and coverage mapping |
 | Engine | `src/workspaces.ts` | 70 | Detect local monorepo workspaces |
@@ -533,7 +535,7 @@ Agent instructions live in `skills/*/SKILL.md`.
 `rachnasutra mcp` reads JSON-RPC lines on stdin and answers on stdout through `src/mcp.ts`. It opens no socket.
 
 <!-- gen:arch-mcp -->
-Tools: `audit`, `explain`, `plan_fixes`, `verify`, `tokens`. Rules available to `audit`: 64.
+Tools: `audit`, `explain`, `plan_fixes`, `verify`, `tokens`. Rules available to `audit`: 71.
 <!-- /gen:arch-mcp -->
 
 The handler answers each JSON-RPC line as it arrives and exits 0 when stdin closes. A bad line returns error -32700 and the server keeps running. Tool paths stay inside `--root` or the start folder. `plan_fixes` and `tokens` use the same local functions as the CLI. Live use inside an AI host has not been tested.
@@ -721,6 +723,7 @@ Patterns mask AWS access keys, GitHub tokens (`ghp_`, `gho_`, ...), fine-grained
   "exclude": ["vendor", "public/legacy"],
   "disableRules": ["RS-TOK-001"],
   "failOn": "high",
+  "extends": "design-quality",
   "maxFiles": 5000,
   "maxFileBytes": 524288,
   "maxTotalBytes": 104857600,
@@ -876,8 +879,11 @@ rachnasutra config validate .
 | `exclude` | Paths or prefixes to skip |
 | `disableRules` | Rule IDs to turn off |
 | `failOn` | Default threshold for `audit` and `ci` when `--fail-on` is not passed |
+| `extends` | Preset name or list. `design-quality` turns on seven opt-in design rules |
 | `maxFiles` | File cap |
 | `imageBudgetKb` | Size above which an image is flagged |
+
+Pass `--preset design-quality` to turn those rules on for one run. They stay off by default.
 
 ## Install the skills in your AI IDE
 
@@ -1360,6 +1366,57 @@ Each rule lists the trigger, the reason it matters, how to fix it, and what it c
 - **Fix:** use `rem` or `px` on screen.
 - **Cannot see:** the difference between a screen rule and a print rule. Both are flagged.
 
+The next seven rules run only with the `design-quality` preset. Each finding is low and review-required.
+
+### RS-DQ-004 Transition animates every property
+
+- **Trigger:** `transition: all` or `transition-property: all`.
+- **Why:** every property moves, including layout, which can hide a state change.
+- **Fix:** name the properties that should move, such as opacity or transform.
+- **Cannot see:** a transition set only by script.
+
+### RS-DQ-005 Bounce or overshoot easing on UI motion
+
+- **Trigger:** a `cubic-bezier` whose y control point is below 0 or above 1.
+- **Why:** bounce motion can feel noisy and can bother people sensitive to movement.
+- **Fix:** keep the curve control points between 0 and 1.
+- **Cannot see:** a spring set only in script.
+
+### RS-DQ-006 Gradient clipped to text
+
+- **Trigger:** `background-clip: text` together with a gradient in the same file.
+- **Why:** gradient text often fails contrast on part of each letter.
+- **Fix:** use a solid text colour that meets contrast.
+- **Cannot see:** the rendered contrast of each letter.
+
+### RS-DQ-007 Card nested inside another card
+
+- **Trigger:** an element with class `card` inside another element with class `card`.
+- **Why:** nested cards add extra boxes and make the page look stacked.
+- **Fix:** keep one card surface. Use spacing or a heading for the inner group.
+- **Cannot see:** a card class named only at runtime.
+
+### RS-DQ-008 Letter spacing is very wide
+
+- **Trigger:** `letter-spacing` of `0.2em` or more, or `4px` or more.
+- **Why:** very wide tracking makes words harder to read.
+- **Fix:** keep letter spacing near the default.
+- **Cannot see:** tracking from a utility class in another file.
+
+### RS-DQ-009 Too many font families
+
+- **Trigger:** more than three named `font-family` values in one file. Generic families are ignored.
+- **Why:** many typefaces make the page look assembled from unrelated parts.
+- **Fix:** keep two or three families.
+- **Cannot see:** fonts loaded only by a webfont link.
+
+### RS-DQ-010 Hard-coded colour beside a design token
+
+- **Trigger:** the file defines a custom property and also sets a literal colour on a colour property.
+- **Why:** a literal colour next to tokens drifts when the theme changes.
+- **Fix:** replace the literal colour with the matching custom property.
+- **Cannot see:** a colour that only exists in an image.
+
 ### RS-PERF-003 Parser-blocking script in the head
 
 - **Trigger:** a `script` in `head` without `defer`, `async`, `type="module"`, or a JSON type.
@@ -1723,7 +1780,7 @@ Regression tests for flags, gates, redaction, verification, CSS-in-JS lines, the
 
 ## Per-rule tests (added in 0.2.0)
 
-The rule tests come from `fixtures/rule-cases.mjs`: for each of the 64 rules a failing input (the rule must fire, with file and line evidence) and a passing input (the rule must stay silent), plus guard inputs that look wrong but are correct, including regressions found by the benchmarks. The same inputs generate [Rule examples](15-rule-examples.md). `fixtures/rule-corpus` stores those pairs as folders, with comment, template and framework variants. `npm run check:corpus` fails when a rule has no pair, a clean folder reports that rule, a bad folder does not, or the saved rule id and line drift. `npm run check:vscode` opens the same fixtures in headless VS Code and fails when a diagnostic rule or line differs from the CLI. `npm run check:precommit` fails when the hook file patterns differ from the CLI extension list, and runs `pre-commit try-repo` on a planted-bad file and a clean file. Independent validation beyond the author's own fixtures is on [Validation and benchmarks](16-validation-and-benchmarks.md). That page lists every rule as measured against an ACT rule or as not measured, with a reason.
+The rule tests come from `fixtures/rule-cases.mjs`: for each of the 71 rules a failing input (the rule must fire, with file and line evidence) and a passing input (the rule must stay silent), plus guard inputs that look wrong but are correct, including regressions found by the benchmarks. The same inputs generate [Rule examples](15-rule-examples.md). `fixtures/rule-corpus` stores those pairs as folders, with comment, template and framework variants. `npm run check:corpus` fails when a rule has no pair, a clean folder reports that rule, a bad folder does not, or the saved rule id and line drift. `npm run check:vscode` opens the same fixtures in headless VS Code and fails when a diagnostic rule or line differs from the CLI. `npm run check:precommit` fails when the hook file patterns differ from the CLI extension list, and runs `pre-commit try-repo` on a planted-bad file and a clean file. Independent validation beyond the author's own fixtures is on [Validation and benchmarks](16-validation-and-benchmarks.md). That page lists every rule as measured against an ACT rule or as not measured, with a reason.
 
 ## Sample run 1: intentionally broken fixture
 
@@ -2017,7 +2074,7 @@ The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull 
 | `repo-settings.yml` | weekly, manual | never. It reports drift in the job summary |
 | `bench.yml` | weekly, manual | the benchmark cannot run. New numbers open a pull request |
 
-Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates. When `AUTOMERGE_ENABLED` is `true`, a safe Dependabot update is set to auto-merge after `ci-gate` passes. Workflow updates use a GitHub App token. Anything unsafe or failed stays open with the `needs-attention` label. See [Dependency updates](../../CONTRIBUTING.md#dependency-updates).
+Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates. When `AUTOMERGE_ENABLED` is `true`, a safe Dependabot update is set to auto-merge after `ci-gate` passes. GitHub Actions, Docker and major updates are always merged by hand. Anything unsafe or failed stays open with the `needs-attention` label. See [Dependency updates](../../CONTRIBUTING.md#dependency-updates).
 
 ## Release and distribution
 
@@ -2074,7 +2131,7 @@ Unpublish is only available for 72 hours, and only if nothing else depends on th
 
 | Area | Status | Notes |
 |---|---|---|
-| Static audit CLI, 64 rules | implemented | Tests and fixtures. Includes the 0.18.0 pack (marquee, blink, autofocus, new window, table headers, nested controls, image inputs, aria-hidden, dead links, select, fieldset, accesskey, extra h1, justify, point sizes, blocking scripts, data-URI images, fixed viewport width, infinite animation, file-name alt) |
+| Static audit CLI, 71 rules | implemented | Tests and fixtures. Includes the 0.18.0 pack (marquee, blink, autofocus, new window, table headers, nested controls, image inputs, aria-hidden, dead links, select, fieldset, accesskey, extra h1, justify, point sizes, blocking scripts, data-URI images, fixed viewport width, infinite animation, file-name alt) |
 | Measured colour contrast | implemented | Literal values only |
 | JSON, Markdown, HTML, SARIF reports | implemented | Escaping tested |
 | SARIF rule tags and help links | implemented | [Deployment and CI](11-deployment-and-ci.md) |
@@ -2096,7 +2153,7 @@ Unpublish is only available for 72 hours, and only if nothing else depends on th
 | Container image | implemented | `Dockerfile`, static CLI, no browser. Built on GitHub Actions Ubuntu. Not built on the maintainer PC |
 | API or local-model provider modes | planned | Skills use the host model today |
 | Report viewer dashboard | partial | One HTML report per run, plus `history` counts |
-| Rule examples and per-rule tests | implemented | 64 rules, one failing and one passing case each |
+| Rule examples and per-rule tests | implemented | 71 rules, one failing and one passing case each |
 | `fix`, baseline gate, disable comments with reasons, privacy modes | implemented | see [User guide](05-user-guide.md) |
 | `acr` draft conformance table | implemented | Markdown and HTML. Not a conformance claim. See [Deployment and CI](11-deployment-and-ci.md) |
 | Error codes, `--quiet`, shell completion | implemented | [Errors, exit codes and output modes](22-errors-and-exit-codes.md) |
@@ -2427,7 +2484,7 @@ A check never changes your source files. It only writes report files. The `fix` 
 
 ### What does it check?
 
-It has 64 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](06-audit-rules-reference.md).
+It has 71 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](06-audit-rules-reference.md).
 
 ### What does it not check?
 
@@ -2473,9 +2530,13 @@ Open an issue on the [GitHub issues page](https://github.com/shahvatsalofficial/
 
 Add the marketplace with `claude plugin marketplace add shahvatsalofficial/rachnasutra`, then run `claude plugin install rachnasutra@rachnasutra`. That loads the 13 skills and the local MCP server. Build the checkout first with `npm run build` when you install from source. More: [skills](07-skills-and-agents.md).
 
-### Does it work in VS Code?
+### Does it work in Visual Studio Code?
 
 Yes. The editor extension runs the same static engine as the command line, including Vue, Svelte and Astro files. It underlines findings, offers a safe fix when one exists, and links the rule page. CI builds a package. The Marketplace listing is not done. More: [CI setup](11-deployment-and-ci.md).
+
+### How do I turn on the design-quality rules?
+
+Add `"extends": "design-quality"` to the config, or pass `--preset design-quality`. Those seven rules stay off by default. Each finding is low and needs a review. They fail a gate only if you raise the fail level to low. More: [rules](06-audit-rules-reference.md).
 
 ### Can I run it with pre-commit?
 
@@ -5357,6 +5418,190 @@ p { font-size: 1rem; }
 
 **Result:** rule did not fire
 
+## RS-DQ-004: Transition animates every property
+
+Category: visual. Default severity: low.
+
+**Failing input**
+
+```css
+/* a.css */
+button { transition: all 200ms ease; }
+```
+
+**Result:** `RS-9869fc8b` [low/review-required] Transition uses all, so every property animates at `a.css:1`
+
+**Passing input**
+
+```css
+/* a.css */
+button { transition: opacity 200ms ease; }
+```
+
+**Result:** rule did not fire
+
+## RS-DQ-005: Bounce or overshoot easing on UI motion
+
+Category: motion. Default severity: low.
+
+**Failing input**
+
+```css
+/* a.css */
+button { transition: transform 200ms cubic-bezier(0.2, 1.4, 0.3, 1); }
+```
+
+**Result:** `RS-269a8ba6` [low/review-required] Easing overshoots, so the motion bounces at `a.css:1`
+
+**Passing input**
+
+```css
+/* a.css */
+button { transition: transform 200ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+```
+
+**Result:** rule did not fire
+
+## RS-DQ-006: Gradient clipped to text
+
+Category: visual. Default severity: low.
+
+**Failing input**
+
+```css
+/* a.css */
+h1 { background: linear-gradient(#111, #eee); background-clip: text; }
+```
+
+**Result:** `RS-223794db` [low/review-required] A gradient is clipped to the text at `a.css:1`
+
+**Passing input**
+
+```css
+/* a.css */
+h1 { color: #111; }
+```
+
+**Result:** rule did not fire
+
+## RS-DQ-007: Card nested inside another card
+
+Category: visual. Default severity: low.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div class="card"><div class="card">Inner</div></div>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-b5f81cea` [low/review-required] A card sits inside another card at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div class="card">One card</div>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-DQ-008: Letter spacing is very wide
+
+Category: visual. Default severity: low.
+
+**Failing input**
+
+```css
+/* a.css */
+h1 { letter-spacing: 0.3em; }
+```
+
+**Result:** `RS-fb9f4594` [low/review-required] Letter spacing 0.3em is very wide at `a.css:1`
+
+**Passing input**
+
+```css
+/* a.css */
+h1 { letter-spacing: 0.02em; }
+```
+
+**Result:** rule did not fire
+
+## RS-DQ-009: Too many font families
+
+Category: visual. Default severity: low.
+
+**Failing input**
+
+```css
+/* a.css */
+h1 { font-family: Alpha, sans-serif; }
+h2 { font-family: Beta, sans-serif; }
+p { font-family: Gamma, sans-serif; }
+code { font-family: Delta, monospace; }
+```
+
+**Result:** `RS-b7af3998` [low/review-required] File uses 4 font families at `a.css:1`
+
+**Passing input**
+
+```css
+/* a.css */
+h1 { font-family: Alpha, sans-serif; }
+p { font-family: Beta, sans-serif; }
+```
+
+**Result:** rule did not fire
+
+## RS-DQ-010: Hard-coded colour beside a design token
+
+Category: design-system. Default severity: low.
+
+**Failing input**
+
+```css
+/* a.css */
+:root { --ink: #111; }
+p { color: #333; }
+```
+
+**Result:** `RS-d53a9e1c` [low/review-required] Hard-coded colour sits beside a design token at `a.css:2`
+
+**Passing input**
+
+```css
+/* a.css */
+:root { --ink: #111; }
+p { color: var(--ink); }
+```
+
+**Result:** rule did not fire
+
 ## RS-PERF-003: Parser-blocking script in the head
 
 Category: performance. Default severity: low.
@@ -5622,7 +5867,7 @@ Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e
 | Held-out ACT cases (7 ACT rules, never used to fix rules) | 79 | 67% / 55% |
 | RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 80% / 73% |
 | axe-core 4.14.1 on the same cases | 146 | 94% / 89% |
-| Rules measured | 16 of 64 | the rest are listed as not measured |
+| Rules measured | 16 of 71 | the rest are listed as not measured |
 
 ![Precision and recall on the seen and held-out cases](diagrams/chart-bench-summary.svg "Seen and held-out results, generated from bench/results.json.")
 
@@ -5685,7 +5930,7 @@ axe-core 4.14.1 ran in jsdom 26.1.0 on the same cases, limited to the matching r
 
 ### Every rule
 
-16 of 64 rules have an ACT match. The others are marked not measured with a reason. Each of them still has a failing and a passing fixture.
+16 of 71 rules have an ACT match. The others are marked not measured with a reason. Each of them still has a failing and a passing fixture.
 
 | Rule | What it checks | Status | Detail |
 |---|---|---|---|
@@ -5753,6 +5998,13 @@ axe-core 4.14.1 ran in jsdom 26.1.0 on the same cases, limited to the matching r
 | RS-RESP-004 | Viewport width is a fixed pixel count | not measured | responsive rule; no ACT rule checks this condition |
 | RS-MOT-002 | Infinite animation and no reduced-motion escape | not measured | motion rule; no ACT rule checks this condition |
 | RS-CONT-003 | Image alt is a file name | not measured | content rule; no ACT rule checks this condition |
+| RS-DQ-004 | Transition animates every property | not measured | visual rule; no ACT rule checks this condition |
+| RS-DQ-005 | Bounce or overshoot easing on UI motion | not measured | motion rule; no ACT rule checks this condition |
+| RS-DQ-006 | Gradient clipped to text | not measured | visual rule; no ACT rule checks this condition |
+| RS-DQ-007 | Card nested inside another card | not measured | visual rule; no ACT rule checks this condition |
+| RS-DQ-008 | Letter spacing is very wide | not measured | visual rule; no ACT rule checks this condition |
+| RS-DQ-009 | Too many font families | not measured | visual rule; no ACT rule checks this condition |
+| RS-DQ-010 | Hard-coded colour beside a design token | not measured | design-system rule; no ACT rule checks this condition |
 <!-- /gen:bench -->
 
 ### Known and accepted gaps
@@ -6611,6 +6863,7 @@ Each word in one plain sentence, with an example.
 | Vestibular disorder | A balance problem that moving things on screen can make worse | Large sliding animations cause dizziness |
 | Core Web Vitals | Google's measures of loading speed, response and layout stability | Static mode does not measure them |
 | CLI | Command line interface, a tool you run by typing in a terminal | `npx rachnasutra audit .` |
+| MCP | Model Context Protocol, a way for an AI assistant to call local tools | The Claude plugin starts a local MCP server |
 | Node.js | The free program that runs the tool | `node --version` shows yours |
 | npm | The package manager that comes with Node.js | `npx` is part of it |
 | CI | Continuous integration, checks that run by themselves on each change | A GitHub Actions job |
@@ -7183,6 +7436,10 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 What changed for me: the GitHub Action now runs in any project.
 
+- Inline style contrast uses the 3:1 large-text limit. Thanks @ciweilanqiu (#104, fixes #98).
+- Passing files outside the current folder now works.
+- Several patterns that slowed down badly on hostile input are fixed.
+
 - `mcp` answers each JSON-RPC line while stdin stays open. A bad line returns error -32700. The process exits 0 when stdin closes.
 - MCP tools now publish a description, input schema and read-only annotations. Paths stay inside `--root`. A missing folder or a path outside the root returns `isError: true`. `ping` is answered.
 - Comment text is blanked before the rules run, and inert `<template>` content in HTML files is not scanned. Line numbers stay the same. `rachnasutra-disable` comments still work.
@@ -7198,6 +7455,8 @@ What changed for me: the GitHub Action now runs in any project.
 - The HTML report opens with the summary and Fix these first. Findings are grouped by file in collapsed details. Search and copy stay in the same offline file. Without script every finding is still listed. Print opens the details.
 - Docs tables now have unique region names from the nearest heading and the column titles. `npm run check:landmarks` runs axe on every built HTML page in light and dark at 390 and 1440 px, including `landmark-unique` (axe tags that rule best-practice, so WCAG tags alone miss it).
 - `fixtures/rule-corpus` holds a must-find and must-not-find folder for every rule, plus comment, template and framework variants. `npm run check:corpus` fails when a rule has no pair, a clean folder reports that rule, a bad folder does not, or the rule-and-line snapshot drifts.
+- The opt-in preset `design-quality` adds seven low, review-required rules for `transition: all`, bounce easing, gradient text, nested cards, wide letter spacing, too many font families, and a hard-coded colour beside a token. Default audit results stay the same. These findings fail a gate only when the fail level is raised to low.
+- The VS Code suite file sits outside a `test` folder, so `npm test` does not load it. A file path outside the working folder uses that file's folder as the scan root. The glossary lists MCP. The licence check allows Zlib, which `pako` uses. The FAQ names Visual Studio Code in full.
 - `.pre-commit-hooks.yaml` lets the pre-commit framework run RachnaSutra on supported files. The hook passes those file names to the CLI. `npm run check:precommit` checks that the hook patterns equal the CLI extension list and runs `pre-commit try-repo` on a planted-bad file and a clean file.
 - Claude Code can install the 13 skills and the local MCP server from `.claude-plugin/marketplace.json`. `npm run check:plugin` validates the manifests against pinned schemas, fails when a skill path or version drifts, and checks the two README install commands.
 - The VS Code extension runs the same engine as the CLI for every static rule, including Vue, Svelte and Astro. Diagnostics match the CLI rule and line. A quick fix applies a safe fixer or inserts a disable comment, and each diagnostic links to the rule page. `npm run check:vscode` opens fixtures in headless VS Code on Windows and Linux. CI packs a `.vsix` under a 2,000,000 byte budget. The Marketplace listing is not published.
@@ -7216,7 +7475,7 @@ What changed for me: the GitHub Action now runs in any project.
 - `npm run bench` re-measures accuracy on pinned W3C ACT cases, with a separate held-out set and an axe-core comparison. Every rule is listed as measured or not measured. Tables and charts are generated from `bench/results.json`, and CI fails when they drift or accuracy falls.
 - CI: `npm run check:delivery` enforces the delivery rules on Windows and Linux. macOS is shown as not tested. Dependency review now warns on pull requests.
 - Security: a full-history secret scan and a licence check run on pull requests, high severity zizmor findings fail, `npm audit` moved to a weekly report, and repository security settings are checked as code.
-- Dependabot: auto-merge now confirms that `main` requires `ci-gate`, checks each changed key, supports workflow and Docker updates, labels held updates `needs-attention` and obeys the `AUTOMERGE_ENABLED` switch.
+- Dependabot: auto-merge now confirms that `main` requires `ci-gate`, checks each changed key, leaves GitHub Actions and Docker updates for a person, labels held updates `needs-attention` and obeys the `AUTOMERGE_ENABLED` switch.
 - Safety net: missing checks on `main` are started, a red `main` opens one issue, a bad bot merge gets a revert pull request, and a monthly repo health issue lists what is waiting.
 - Release: a new version on `main` is tagged, released and published after `ci-gate` passes. `publish.yml` and the docs deploy both check `ci-gate` for the same commit, and the published package is verified.
 - CI: one `ci-gate` job now guards `main`. Browser, Docker, coverage, CodeQL and security checks run on every pull request. Node 20 left the CI matrix. Rulesets are stored in `.github/rulesets/`.
@@ -7690,14 +7949,20 @@ No. The docs site has no analytics, no cookies and no third-party scripts. Your 
 
 Checked on 2026-12-30. See PRIVACY.md.
 
-## Does it work in VS Code?
+## Does it work in Visual Studio Code?
 
-Yes. The VS Code extension uses the same static engine as the command line. It underlines findings in the open file, offers the safe automatic fixes, and links each rule to the docs page. Continuous integration builds an install package. The Marketplace listing is not published yet. A scan makes no network call.
+Yes. The Visual Studio Code extension uses the same static engine as the command line. It underlines findings in the open file, offers the safe automatic fixes, and links each rule to the docs page. Continuous integration builds an install package. The Marketplace listing is not published yet. A scan makes no network call.
 
-Checked on 2026-12-30. See the VS Code folder in the repository.
+Checked on 2026-12-30. See the Visual Studio Code folder in the repository.
 
 ## Can I run it with pre-commit?
 
 Yes. Add the README recipe to your pre-commit config. The hook checks the same file types as the command line and passes those file names to the CLI. A high finding fails the commit. The scan makes no network call. Continuous integration runs try-repo on a planted bad file and a clean file.
 
 Checked on 2026-12-30. See the deployment page.
+
+## How do I turn on the design-quality rules?
+
+Add extends design-quality to the config, or pass --preset design-quality. The seven rules stay off by default, so a normal audit does not change. Each finding is low severity and needs a review. They fail a gate only when you raise the fail level to low.
+
+Checked on 2026-12-30. See the rules reference.

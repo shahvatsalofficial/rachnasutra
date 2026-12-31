@@ -196,7 +196,7 @@ Everything below is reproducible from this repository.
 | Evidence | Result | Where |
 |---|---|---|
 | Automated tests | All tests pass on every pull request; the CI badge above is the live result. Blocking CI is Windows and Linux on Node 22, 24 and 26. macOS is not tested: GitHub cancels those jobs before a runner starts | [test-results.txt](https://github.com/shahvatsalofficial/rachnasutra/blob/main/documents/rachnasutra/evidence/test-results.txt) |
-| Every rule tested both ways | A failing and a passing input for all 64 rules, plus false-positive guards; `fixtures/rule-corpus` keeps those pairs as folders and `npm run check:corpus` locks the rule id and line | [rule examples](documents/rachnasutra/15-rule-examples.md) |
+| Every rule tested both ways | A failing and a passing input for all 71 rules, plus false-positive guards; `fixtures/rule-corpus` keeps those pairs as folders and `npm run check:corpus` locks the rule id and line | [rule examples](documents/rachnasutra/15-rule-examples.md) |
 | 12 public repositories | 1,360 files, 767 findings; manual check of 95 findings: **77% clearly real, 93% real or context-dependent**; 7 false-positive patterns found and fixed | [real-world.md](benchmarks/results/real-world.md) |
 | Before and after on a real template | 14 findings resolved, 0 introduced; axe-core agrees | [case study](case-studies/clean-blog/README.md) |
 | Intentionally flawed fixture | **23 findings**, each with file, line and column; identical on every run | [sample report](samples/broken-ui/latest.md) |
@@ -216,7 +216,7 @@ Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e
 | Held-out ACT cases (7 ACT rules, never used to fix rules) | 79 | 67% / 55% |
 | RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 80% / 73% |
 | axe-core 4.14.1 on the same cases | 146 | 94% / 89% |
-| Rules measured | 16 of 64 | the rest are listed as not measured |
+| Rules measured | 16 of 71 | the rest are listed as not measured |
 <!-- /gen:bench -->
 
 Run `npm run bench` to measure again. Details: [Validation and benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md).
@@ -536,9 +536,9 @@ No. The docs site has no analytics, no cookies and no third-party scripts. Your 
 </details>
 
 <details>
-<summary>Does it work in VS Code?</summary>
+<summary>Does it work in Visual Studio Code?</summary>
 
-Yes. The VS Code extension uses the same static engine as the command line. It underlines findings in the open file, offers the safe automatic fixes, and links each rule to the docs page. Continuous integration builds an install package. The Marketplace listing is not published yet. A scan makes no network call. Checked on 2026-12-30. See the VS Code folder in the repository. More: [11-deployment-and-ci.html](documents/rachnasutra/11-deployment-and-ci.md).
+Yes. The Visual Studio Code extension uses the same static engine as the command line. It underlines findings in the open file, offers the safe automatic fixes, and links each rule to the docs page. Continuous integration builds an install package. The Marketplace listing is not published yet. A scan makes no network call. Checked on 2026-12-30. See the Visual Studio Code folder in the repository. More: [11-deployment-and-ci.html](documents/rachnasutra/11-deployment-and-ci.md).
 
 </details>
 
@@ -546,6 +546,13 @@ Yes. The VS Code extension uses the same static engine as the command line. It u
 <summary>Can I run it with pre-commit?</summary>
 
 Yes. Add the README recipe to your pre-commit config. The hook checks the same file types as the command line and passes those file names to the CLI. A high finding fails the commit. The scan makes no network call. Continuous integration runs try-repo on a planted bad file and a clean file. Checked on 2026-12-30. See the deployment page. More: [11-deployment-and-ci.html](documents/rachnasutra/11-deployment-and-ci.md).
+
+</details>
+
+<details>
+<summary>How do I turn on the design-quality rules?</summary>
+
+Add extends design-quality to the config, or pass --preset design-quality. The seven rules stay off by default, so a normal audit does not change. Each finding is low severity and needs a review. They fail a gate only when you raise the fail level to low. Checked on 2026-12-30. See the rules reference. More: [06-audit-rules-reference.html](documents/rachnasutra/06-audit-rules-reference.md).
 
 </details>
 

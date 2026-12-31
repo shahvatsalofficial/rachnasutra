@@ -2809,6 +2809,190 @@ p { font-size: 1rem; }
 
 **Result:** rule did not fire
 
+## RS-DQ-004: Transition animates every property
+
+Category: visual. Default severity: low.
+
+**Failing input**
+
+```css
+/* a.css */
+button { transition: all 200ms ease; }
+```
+
+**Result:** `RS-9869fc8b` [low/review-required] Transition uses all, so every property animates at `a.css:1`
+
+**Passing input**
+
+```css
+/* a.css */
+button { transition: opacity 200ms ease; }
+```
+
+**Result:** rule did not fire
+
+## RS-DQ-005: Bounce or overshoot easing on UI motion
+
+Category: motion. Default severity: low.
+
+**Failing input**
+
+```css
+/* a.css */
+button { transition: transform 200ms cubic-bezier(0.2, 1.4, 0.3, 1); }
+```
+
+**Result:** `RS-269a8ba6` [low/review-required] Easing overshoots, so the motion bounces at `a.css:1`
+
+**Passing input**
+
+```css
+/* a.css */
+button { transition: transform 200ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+```
+
+**Result:** rule did not fire
+
+## RS-DQ-006: Gradient clipped to text
+
+Category: visual. Default severity: low.
+
+**Failing input**
+
+```css
+/* a.css */
+h1 { background: linear-gradient(#111, #eee); background-clip: text; }
+```
+
+**Result:** `RS-223794db` [low/review-required] A gradient is clipped to the text at `a.css:1`
+
+**Passing input**
+
+```css
+/* a.css */
+h1 { color: #111; }
+```
+
+**Result:** rule did not fire
+
+## RS-DQ-007: Card nested inside another card
+
+Category: visual. Default severity: low.
+
+**Failing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div class="card"><div class="card">Inner</div></div>
+</main>
+</body>
+</html>
+```
+
+**Result:** `RS-b5f81cea` [low/review-required] A card sits inside another card at `index.html:10`
+
+**Passing input**
+
+```html
+/* index.html */
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T</title>
+</head>
+<body>
+<main>
+<div class="card">One card</div>
+</main>
+</body>
+</html>
+```
+
+**Result:** rule did not fire
+
+## RS-DQ-008: Letter spacing is very wide
+
+Category: visual. Default severity: low.
+
+**Failing input**
+
+```css
+/* a.css */
+h1 { letter-spacing: 0.3em; }
+```
+
+**Result:** `RS-fb9f4594` [low/review-required] Letter spacing 0.3em is very wide at `a.css:1`
+
+**Passing input**
+
+```css
+/* a.css */
+h1 { letter-spacing: 0.02em; }
+```
+
+**Result:** rule did not fire
+
+## RS-DQ-009: Too many font families
+
+Category: visual. Default severity: low.
+
+**Failing input**
+
+```css
+/* a.css */
+h1 { font-family: Alpha, sans-serif; }
+h2 { font-family: Beta, sans-serif; }
+p { font-family: Gamma, sans-serif; }
+code { font-family: Delta, monospace; }
+```
+
+**Result:** `RS-b7af3998` [low/review-required] File uses 4 font families at `a.css:1`
+
+**Passing input**
+
+```css
+/* a.css */
+h1 { font-family: Alpha, sans-serif; }
+p { font-family: Beta, sans-serif; }
+```
+
+**Result:** rule did not fire
+
+## RS-DQ-010: Hard-coded colour beside a design token
+
+Category: design-system. Default severity: low.
+
+**Failing input**
+
+```css
+/* a.css */
+:root { --ink: #111; }
+p { color: #333; }
+```
+
+**Result:** `RS-d53a9e1c` [low/review-required] Hard-coded colour sits beside a design token at `a.css:2`
+
+**Passing input**
+
+```css
+/* a.css */
+:root { --ink: #111; }
+p { color: var(--ink); }
+```
+
+**Result:** rule did not fire
+
 ## RS-PERF-003: Parser-blocking script in the head
 
 Category: performance. Default severity: low.

@@ -2,6 +2,7 @@ import { createContext, Script } from 'node:vm';
 import { composite, contrastRatio, parseColor, type Rgb } from './color.js';
 import { TW_COLOR } from './tw-color.js';
 import { excerpt } from './redact.js';
+import { DESIGN_QUALITY_RULES, designQualityHits } from './design-quality.js';
 import { EXTRA_RULES, extraHits } from './rules-pack.js';
 import { spanAt } from './syntax.js';
 import type { Category, Confidence, Evidence, Severity, SourceFile } from './types.js';
@@ -1069,6 +1070,9 @@ export function runRules(ctx: RuleCtx): RawHit[] {
   });
 
   for (const h of extraHits(ctx.docs.map((d) => ({ text: d.text, rel: d.file.rel, kind: d.kind })))) push(h);
+  for (const d of ctx.docs) guard(d.file.rel, () => {
+    for (const h of designQualityHits([{ text: d.text, rel: d.file.rel, kind: d.kind }])) push(h);
+  });
 
   // oversized images
   for (const a of ctx.assets) {
@@ -1127,4 +1131,5 @@ export const RULE_CATALOG: RuleDoc[] = [
   { id: 'RS-I18N-003', title: 'Fixed pixel width near long text', category: 'responsive', severity: 'low', criterion: 'WCAG 1.4.4' },
   { id: 'RS-I18N-004', title: 'Image alt is a sentence', category: 'content', severity: 'low', criterion: 'WCAG 1.1.1' },
   ...EXTRA_RULES,
+  ...DESIGN_QUALITY_RULES,
 ];

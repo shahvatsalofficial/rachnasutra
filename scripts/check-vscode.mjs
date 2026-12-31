@@ -51,7 +51,7 @@ async function ensureVscode() {
 
 function scanNetwork(root = ROOT) {
   const errors = [];
-  for (const rel of ['editors/vscode/extension.js', 'editors/vscode/test/suite.js']) {
+  for (const rel of ['editors/vscode/extension.js', 'editors/vscode/suite.js']) {
     const text = read(rel, root);
     if (NET.test(text)) errors.push(`${rel}: network call`);
   }
@@ -68,7 +68,7 @@ async function runHeadless(exe, root = ROOT) {
     await runTests({
       vscodeExecutablePath: exe,
       extensionDevelopmentPath: at('editors/vscode', root),
-      extensionTestsPath: at('editors/vscode/test/suite.js', root),
+      extensionTestsPath: at('editors/vscode/suite.js', root),
       launchArgs: [root, '--disable-extensions', '--disable-workspace-trust', '--disable-gpu', `--user-data-dir=${user}`, `--extensions-dir=${extDir}`],
       extensionTestsEnv: { RS_REPO: root, RS_RESULT: result },
     });

@@ -144,9 +144,9 @@
     },
     {
       "id": "vscode-extension",
-      "question": "Does it work in VS Code?",
-      "answer": "Yes. The VS Code extension uses the same static engine as the command line. It underlines findings in the open file, offers the safe automatic fixes, and links each rule to the docs page. Continuous integration builds an install package. The Marketplace listing is not published yet. A scan makes no network call.",
-      "detail": "Checked on 2026-12-30. See the VS Code folder in the repository.",
+      "question": "Does it work in Visual Studio Code?",
+      "answer": "Yes. The Visual Studio Code extension uses the same static engine as the command line. It underlines findings in the open file, offers the safe automatic fixes, and links each rule to the docs page. Continuous integration builds an install package. The Marketplace listing is not published yet. A scan makes no network call.",
+      "detail": "Checked on 2026-12-30. See the Visual Studio Code folder in the repository.",
       "source": "11-deployment-and-ci.html"
     },
     {
@@ -155,6 +155,13 @@
       "answer": "Yes. Add the README recipe to your pre-commit config. The hook checks the same file types as the command line and passes those file names to the CLI. A high finding fails the commit. The scan makes no network call. Continuous integration runs try-repo on a planted bad file and a clean file.",
       "detail": "Checked on 2026-12-30. See the deployment page.",
       "source": "11-deployment-and-ci.html"
+    },
+    {
+      "id": "design-quality",
+      "question": "How do I turn on the design-quality rules?",
+      "answer": "Add extends design-quality to the config, or pass --preset design-quality. The seven rules stay off by default, so a normal audit does not change. Each finding is low severity and needs a review. They fail a gate only when you raise the fail level to low.",
+      "detail": "Checked on 2026-12-30. See the rules reference.",
+      "source": "06-audit-rules-reference.html"
     }
   ]
 }

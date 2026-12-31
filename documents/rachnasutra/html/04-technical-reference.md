@@ -134,6 +134,7 @@ Patterns mask AWS access keys, GitHub tokens (`ghp_`, `gho_`, ...), fine-grained
   "exclude": ["vendor", "public/legacy"],
   "disableRules": ["RS-TOK-001"],
   "failOn": "high",
+  "extends": "design-quality",
   "maxFiles": 5000,
   "maxFileBytes": 524288,
   "maxTotalBytes": 104857600,

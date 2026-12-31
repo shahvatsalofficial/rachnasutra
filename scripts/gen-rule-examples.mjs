@@ -3,20 +3,21 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { runAudit } from '../dist/audit.js';
+import { OPT_IN_RULES } from '../dist/design-quality.js';
 import { RULE_CATALOG } from '../dist/rules.js';
 import { RULE_CASES } from '../fixtures/rule-cases.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const catalog = new Map(RULE_CATALOG.map((r) => [r.id, r]));
 
-async function run(files, binaries = {}) {
+async function run(files, binaries = {}, rule) {
   const dir = mkdtempSync(path.join(tmpdir(), 'rs-ex-'));
   for (const [rel, content] of Object.entries(files)) {
     mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
     writeFileSync(path.join(dir, rel), content);
   }
   for (const [rel, size] of Object.entries(binaries)) writeFileSync(path.join(dir, rel), Buffer.alloc(size));
-  const res = await runAudit(dir);
+  const res = await runAudit(dir, { config: rule && OPT_IN_RULES.has(rule) ? { exclude: [], disableRules: [], extends: 'design-quality' } : undefined });
   rmSync(dir, { recursive: true, force: true });
   return res;
 }
@@ -34,8 +35,8 @@ let n = 0;
 for (const c of RULE_CASES) {
   n++;
   const meta = catalog.get(c.rule);
-  const bad = await run(c.bad, c.badBinary);
-  const good = await run(c.good, c.goodBinary);
+  const bad = await run(c.bad, c.badBinary, c.rule);
+  const good = await run(c.good, c.goodBinary, c.rule);
   const hit = bad.findings.find((f) => f.rule === c.rule);
   const goodHits = good.findings.filter((f) => f.rule === c.rule).length;
   out.push(`## ${c.rule}${c.name ? ` (${c.name})` : ''}: ${meta.title}`, '');

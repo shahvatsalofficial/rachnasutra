@@ -1,0 +1,186 @@
+[
+  {
+    "rule": "RS-A11Y-001",
+    "file": "index.html",
+    "line": 11,
+    "fingerprint": "aa4b8fdf43dd",
+    "severity": "high",
+    "status": "confirmed"
+  },
+  {
+    "rule": "RS-A11Y-003",
+    "file": "index.html",
+    "line": 5,
+    "fingerprint": "e0515f76498a",
+    "severity": "high",
+    "status": "confirmed"
+  },
+  {
+    "rule": "RS-A11Y-004",
+    "file": "index.html",
+    "line": 13,
+    "fingerprint": "a2af78b04a0e",
+    "severity": "high",
+    "status": "confirmed"
+  },
+  {
+    "rule": "RS-A11Y-005",
+    "file": "index.html",
+    "line": 16,
+    "fingerprint": "a40e87751661",
+    "severity": "high",
+    "status": "review-required"
+  },
+  {
+    "rule": "RS-A11Y-007",
+    "file": "index.html",
+    "line": 12,
+    "fingerprint": "557c2e61c09b",
+    "severity": "high",
+    "status": "confirmed"
+  },
+  {
+    "rule": "RS-A11Y-010",
+    "file": "styles.css",
+    "line": 2,
+    "fingerprint": "90bf4b7fe8dc",
+    "severity": "high",
+    "status": "confirmed"
+  },
+  {
+    "rule": "RS-A11Y-013",
+    "file": "index.html",
+    "line": 20,
+    "fingerprint": "e89ec01d75d2",
+    "severity": "high",
+    "status": "confirmed"
+  },
+  {
+    "rule": "RS-A11Y-013",
+    "file": "styles.css",
+    "line": 1,
+    "fingerprint": "e578d80b06cd",
+    "severity": "high",
+    "status": "confirmed"
+  },
+  {
+    "rule": "RS-A11Y-002",
+    "file": "index.html",
+    "line": 2,
+    "fingerprint": "a7e19e3900af",
+    "severity": "medium",
+    "status": "confirmed"
+  },
+  {
+    "rule": "RS-A11Y-006",
+    "file": "index.html",
+    "line": 17,
+    "fingerprint": "de39f77cae81",
+    "severity": "medium",
+    "status": "confirmed"
+  },
+  {
+    "rule": "RS-A11Y-008",
+    "file": "index.html",
+    "line": 2,
+    "fingerprint": "6fc5c1505df4",
+    "severity": "medium",
+    "status": "confirmed"
+  },
+  {
+    "rule": "RS-A11Y-014",
+    "file": "styles.css",
+    "line": 3,
+    "fingerprint": "76d149b63700",
+    "severity": "medium",
+    "status": "review-required"
+  },
+  {
+    "rule": "RS-A11Y-019",
+    "file": "index.html",
+    "line": 16,
+    "fingerprint": "d5a33ed3df42",
+    "severity": "medium",
+    "status": "review-required"
+  },
+  {
+    "rule": "RS-MOT-001",
+    "file": "styles.css",
+    "line": 6,
+    "fingerprint": "cd7575536288",
+    "severity": "medium",
+    "status": "confirmed"
+  },
+  {
+    "rule": "RS-RESP-002",
+    "file": "styles.css",
+    "line": 1,
+    "fingerprint": "3c2677a99757",
+    "severity": "medium",
+    "status": "review-required"
+  },
+  {
+    "rule": "RS-RESP-003",
+    "file": "styles.css",
+    "line": 1,
+    "fingerprint": "9c3dab4b3bd7",
+    "severity": "medium",
+    "status": "review-required"
+  },
+  {
+    "rule": "RS-A11Y-009",
+    "file": "index.html",
+    "line": 10,
+    "fingerprint": "99a3c7a78030",
+    "severity": "low",
+    "status": "review-required"
+  },
+  {
+    "rule": "RS-A11Y-015",
+    "file": "index.html",
+    "line": 8,
+    "fingerprint": "5fc1dc510c8b",
+    "severity": "low",
+    "status": "review-required"
+  },
+  {
+    "rule": "RS-CONT-001",
+    "file": "index.html",
+    "line": 14,
+    "fingerprint": "ab30e71ba71e",
+    "severity": "low",
+    "status": "confirmed"
+  },
+  {
+    "rule": "RS-PERF-001",
+    "file": "index.html",
+    "line": 11,
+    "fingerprint": "d1c68f89d33e",
+    "severity": "low",
+    "status": "review-required"
+  },
+  {
+    "rule": "RS-VIS-001",
+    "file": "styles.css",
+    "line": 4,
+    "fingerprint": "545e07e35298",
+    "severity": "low",
+    "status": "confirmed"
+  },
+  {
+    "rule": "RS-TRUST-001",
+    "file": "index.html",
+    "line": 19,
+    "fingerprint": "081a88c1fd44",
+    "severity": "info",
+    "status": "review-required"
+  },
+  {
+    "rule": "RS-TRUST-001",
+    "file": "index.html",
+    "line": 19,
+    "fingerprint": "081a88c1fd44",
+    "severity": "info",
+    "status": "review-required"
+  }
+]
