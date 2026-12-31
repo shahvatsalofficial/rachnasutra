@@ -1,0 +1,2 @@
+.a { color: #222222; }
+@media (min-width: 40rem) { .a { color: #111111; } }

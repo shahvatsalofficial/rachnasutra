@@ -64,7 +64,7 @@ RachnaSutra AI 0.21.0. Last release 0.20.0 on 2026-12-14. Yes. A static audit re
 - [How do I install it?](https://shahvatsalofficial.github.io/rachnasutra/q-how-do-i-install.html): You do not need a global install for a first run. In a front-end project, run npx rachnasutra audit . with Node.js 22 or newer. That command reads the project and writes reports. To keep the skills, use the skills install command after a dry run. The README quick start has the same command.
 - [What does it not do?](https://shahvatsalofficial.github.io/rachnasutra/q-what-does-it-not-do.html): It does not certify WCAG, the ADA, Section 508 or EN 301 549. A clean report is not proof that a site is accessible. Static checks cover only part of those standards, and a person still needs to review the result. The gaps page lists known misses and what you can do now.
 - [Who is it for?](https://shahvatsalofficial.github.io/rachnasutra/q-who-is-it-for.html): It is for front-end developers, designers who read reports, and teams that want a CI gate before a merge. A coding assistant can use the skills, but the command line works without one. It is not a legal review and not a full manual audit. Use it to find problems and check the fix.
-- [What do I get?](https://shahvatsalofficial.github.io/rachnasutra/q-what-do-i-get.html): You get Markdown, HTML, JSON and SARIF reports. Each finding names the file, the line, the column, the rule and a suggested fix. The HTML report starts with the items to fix first. A verify command compares a later run with a baseline. The same engine feeds the GitHub Action and the skills.
+- [What do I get?](https://shahvatsalofficial.github.io/rachnasutra/q-what-do-i-get.html): You get Markdown, HTML, JSON and SARIF reports. Each finding names the file, the line, the column, the rule and a suggested fix. The HTML report starts with the summary, then the items to fix first. A verify command compares a later run with a baseline. The same engine feeds the GitHub Action and the skills.
 - [Does it check WCAG?](https://shahvatsalofficial.github.io/rachnasutra/q-does-it-check-wcag.html): It checks a subset of WCAG-oriented rules, such as text alternatives, labels, language, zoom and measured contrast from literal CSS colours. It does not cover every WCAG success criterion. The rules reference lists each rule, and the benchmark page says which rules were measured. Do not treat a passing run as a WCAG conformance claim.
 - [How accurate are the checks?](https://shahvatsalofficial.github.io/rachnasutra/q-how-accurate.html): Accuracy is measured on pinned W3C ACT test cases and published with the date and the commit. The benchmark page shows precision and recall for cases already seen, and a separate score for cases kept aside. It also shows axe-core on the shared cases. Those numbers describe the test set only.
 - [Does it work in CI?](https://shahvatsalofficial.github.io/rachnasutra/q-does-it-work-in-ci.html): Yes. The GitHub Action runs the audit in another repository and can upload SARIF. The ci command exits with code 1 only for confirmed problems, so a merge gate can rely on that code. A reusable workflow can post one comment and edit it later. Fork pull requests get the job summary.
@@ -413,7 +413,7 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 |---|---|
 | Rules | 64 |
 | Modules in `src` | 51 |
-| Lines of TypeScript | 8,875 |
+| Lines of TypeScript | 8,902 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -488,7 +488,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Reports | `src/compare-report.ts` | 99 | Compare two saved audit reports |
 | Reports | `src/formats.ts` | 139 | JUnit, GitLab, Checkstyle, rdjson, CSV and other CI formats |
 | Reports | `src/owners.ts` | 81 | Group findings by CODEOWNERS |
-| Reports | `src/report.ts` | 547 | JSON, Markdown, HTML and SARIF renderers with escaping |
+| Reports | `src/report.ts` | 574 | JSON, Markdown, HTML and SARIF renderers with escaping |
 <!-- /gen:arch-modules -->
 
 Agent instructions live in `skills/*/SKILL.md`.
@@ -519,7 +519,7 @@ Agent instructions live in `skills/*/SKILL.md`.
 | Browser mode to network | Pages under test | Files are served on 127.0.0.1; Playwright is optional |
 | MCP client to CLI | JSON-RPC lines on stdin | No socket is opened; unknown tools are rejected |
 | Skills to AI host | Repository text read by the model | Skills instruct treating content as data and asking before actions |
-| Reports to viewers | Report content | HTML escaping, no scripts, no remote assets |
+| Reports to viewers | Report content | HTML escaping, one inline script, no remote assets |
 | Release to npm | Commits and workflow runs | Only a commit on main that passed `ci-gate` is published |
 
 ## Browser mode
@@ -688,7 +688,7 @@ Patterns mask AWS access keys, GitHub tokens (`ghp_`, `gho_`, ...), fine-grained
 |---|---|
 | JSON | Whole result plus summary |
 | Markdown | Table cells escape `|`, backticks and newlines |
-| HTML | Self-contained; all dynamic values pass through `escHtml`; no scripts; Auto, Light, Dark and Mix themes; severity and status filters (CSS `:has`); code context with two lines either side; print styles; semantic tables with captions and scoped headers |
+| HTML | Self-contained; all dynamic values pass through `escHtml`; one inline script for search and copy; Auto, Light, Dark and Mix themes; severity and status filters (CSS `:has`); findings grouped by file; code context with two lines either side; print styles; semantic tables with captions and scoped headers |
 | SARIF | Version 2.1.0; rules from the catalogue; severity mapped to `error`, `warning`, `note`; `partialFingerprints.rachnasutra` carries the fingerprint |
 
 ## Adapters (`src/adapters.ts`)
@@ -795,7 +795,7 @@ Each line shows the ID, `[severity/status]`, rule, location and title. The last 
 rachnasutra audit .
 ```
 
-By default this writes **Markdown, HTML and JSON** reports to `./rachnasutra-reports/` (`latest.md`, `latest.html`, `latest.json`) and prints the path to open. Open `latest.html` in a browser for the easiest read; it starts with a "Fix these first" list. The folder is git-ignored because reports contain code excerpts. Pre-generated examples are in `samples/`.
+By default this writes **Markdown, HTML and JSON** reports to `./rachnasutra-reports/` (`latest.md`, `latest.html`, `latest.json`) and prints the path to open. Open `latest.html` in a browser for the easiest read; it starts with the summary, then a "Fix these first" list. The folder is git-ignored because reports contain code excerpts. Pre-generated examples are in `samples/`.
 
 | Want | Use |
 |---|---|
@@ -813,10 +813,12 @@ By default this writes **Markdown, HTML and JSON** reports to `./rachnasutra-rep
 
 In the HTML report:
 
-- **Theme:** Auto follows your system. Mix uses a dark header over a light page. The choice resets when the page reloads, because reports contain no script.
+- **Order:** summary, then Fix these first, then findings. Coverage and the not-checked note come after.
+- **Theme:** Auto follows your system. Mix uses a dark header over a light page. The choice resets when the page reloads.
+- **Search and copy:** type a file, rule or word to hide other findings. Copy writes `path:line`. Without script, every finding is still listed.
 - **Filters:** untick a severity or status to hide those findings. Counts and printouts still include everything. Filters need a browser that supports CSS `:has`; older browsers show every finding.
 - **Code context:** each finding shows up to two lines before and after, with the finding line highlighted. Secrets are redacted. `--no-excerpts` removes it. A file containing a private key block gets no context.
-- **Print:** prints in the light theme with all findings.
+- **Print:** prints in the light theme with all findings and with details open.
 
 ### Reading a finding
 
@@ -1515,7 +1517,7 @@ When skills run inside an AI IDE, the code the assistant reads is processed by t
 | T3 | Path traversal through flags or config | `safeJoin`; output and install targets resolved and contained | "security: traversal rejected..." |
 | T4 | Symlink escape | Symlinks are never followed | Walk implementation; counted in `skipped.symlinks` |
 | T5 | Secret leakage into reports | Redaction on excerpts and rendered text | "redact masks secrets; excerpts never leak them" |
-| T6 | Script injection in HTML or Markdown report | All dynamic values escaped; no scripts; no remote assets | "repository text cannot add HTML or remote images to any report" |
+| T6 | Script injection in HTML or Markdown report | All dynamic values escaped; one inline script with no remote assets | "repository text cannot add HTML or remote images to any report" |
 | T7 | Table or markup breakage in Markdown | Cell escaping | Same test |
 | T8 | Overwriting user-edited files | Hash manifest, conflict detection, backup, `--force` | "install/uninstall: dry-run, hash tracking, conflict, preserve edits" |
 | T9 | Resource exhaustion on huge repositories | File, size and time budgets; hit caps per rule and file | "walk skips node_modules, respects file limit and flags truncation" |
@@ -1531,7 +1533,7 @@ When skills run inside an AI IDE, the code the assistant reads is processed by t
 3. **Bounded work.** Defaults of 5,000 files, 512 KB per file, 100 MB in total, 15 seconds to read the tree and 10 seconds of rule time per file. A file that times out makes the scan partial, so a gate does not pass.
 4. **Redaction patterns.** AWS keys, GitHub tokens (classic and fine-grained), OpenAI-style keys, Slack tokens, Google API keys, private key headers, Stripe and npm tokens, JWTs, bearer tokens, passwords in URLs and connection strings, quoted credential assignments, upper-case environment assignments, and unquoted YAML or properties values after a credential name. Unquoted values that contain spaces, quotes or brackets are not recognised.
    `--no-excerpts` leaves source text out. `--redact-paths` replaces file paths with placeholders; excerpts can still mention paths, so use both before sharing outside your team. A test places marker secrets in a sample project and fails if one appears in any output file.
-5. **Report safety.** HTML uses no inline scripts and no external requests, so it can be opened offline and emailed safely.
+5. **Report safety.** HTML uses one inline script for search and copy, and no external requests, so it can be opened offline and emailed safely. Without script every finding is still listed.
 6. **CI permissions.** Workflows start with read access; a job that needs to write (publishing, Pages, security results) asks for it itself. [Checks on this repository](11-deployment-and-ci.md#checks-on-this-repository) lists the scans.
 7. **No elevated credentials** are used for pull requests from forks.
 
@@ -1719,7 +1721,7 @@ Regression tests for flags, gates, redaction, verification, CSS-in-JS lines, the
 
 ## Per-rule tests (added in 0.2.0)
 
-The rule tests come from `fixtures/rule-cases.mjs`: for each of the 64 rules a failing input (the rule must fire, with file and line evidence) and a passing input (the rule must stay silent), plus guard inputs that look wrong but are correct, including regressions found by the benchmarks. The same inputs generate [Rule examples](15-rule-examples.md). Independent validation beyond the author's own fixtures is on [Validation and benchmarks](16-validation-and-benchmarks.md). That page lists every rule as measured against an ACT rule or as not measured, with a reason.
+The rule tests come from `fixtures/rule-cases.mjs`: for each of the 64 rules a failing input (the rule must fire, with file and line evidence) and a passing input (the rule must stay silent), plus guard inputs that look wrong but are correct, including regressions found by the benchmarks. The same inputs generate [Rule examples](15-rule-examples.md). `fixtures/rule-corpus` stores those pairs as folders, with comment, template and framework variants. `npm run check:corpus` fails when a rule has no pair, a clean folder reports that rule, a bad folder does not, or the saved rule id and line drift. Independent validation beyond the author's own fixtures is on [Validation and benchmarks](16-validation-and-benchmarks.md). That page lists every rule as measured against an ACT rule or as not measured, with a reason.
 
 ## Sample run 1: intentionally broken fixture
 
@@ -1991,7 +1993,7 @@ The HTML documentation is live at <https://shahvatsalofficial.github.io/rachnasu
 
 ## How this repo protects itself
 
-Every pull request runs one set of checks in `.github/workflows/ci.yml`: tests on Windows and Linux with Node 22, 24 and 26, coverage, actionlint, dependency review, zizmor, CodeQL, browser checks, the Docker build and the Action consumer test. One job, `ci-gate`, needs all of them and fails if any failed, was cancelled or was skipped without a reason.
+Every pull request runs one set of checks in `.github/workflows/ci.yml`: tests on Windows and Linux with Node 22, 24 and 26, coverage, actionlint, dependency review, zizmor, CodeQL, browser checks, docs landmark axe, the Docker build and the Action consumer test. One job, `ci-gate`, needs all of them and fails if any failed, was cancelled or was skipped without a reason.
 
 The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull request is required, `ci-gate` must pass, history stays linear, and force pushes and deletion are blocked. `v*` tags cannot be moved or deleted. `node scripts/check-repo-settings.mjs` compares the live settings with these files, and a weekly report shows any drift.
 
@@ -2003,7 +2005,7 @@ The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull 
 
 | Workflow | Runs on | What fails it |
 |---|---|---|
-| `ci.yml` | pull request, `main`, manual | any job under `ci-gate`: tests, coverage under 90% lines, 80% branches or 85% functions, actionlint, dependency review, zizmor, secret scan, licences, CodeQL, browser checks, Docker, Action consumer |
+| `ci.yml` | pull request, `main`, manual | any job under `ci-gate`: tests, coverage under 90% lines, 80% branches or 85% functions, actionlint, dependency review, zizmor, secret scan, licences, CodeQL, browser checks, docs landmark axe, Docker, Action consumer |
 | `codeql.yml` | weekly, manual | the analysis cannot run. Findings go to the Security tab |
 | `security.yml` | weekly, manual | never. A vulnerable dependency or a bad signature opens one issue |
 | `scorecard.yml` | `main`, weekly | the analysis cannot run, or the overall score or any check is below `docs/scorecard-floor.json`. The test job rejects a commit that lowers the floor file. A score of 8 or higher is not required |
@@ -5764,7 +5766,7 @@ The 0.2.0 run and its case lists stay in [act.md](../../benchmarks/results/act.m
 
 ## Per-rule tests
 
-`fixtures/rule-cases.mjs` holds one failing and one passing input for each rule and a set of inputs that look wrong but are correct. `test/rules.test.mjs` asserts all of them, and `npm run examples` regenerates [Rule examples](15-rule-examples.md) from the same data, so the published examples cannot drift from the tested behaviour. A test also fails if a rule is added to the catalogue without a case.
+`fixtures/rule-cases.mjs` holds one failing and one passing input for each rule and a set of inputs that look wrong but are correct. `test/rules.test.mjs` asserts all of them, and `npm run examples` regenerates [Rule examples](15-rule-examples.md) from the same data, so the published examples cannot drift from the tested behaviour. A test also fails if a rule is added to the catalogue without a case. `fixtures/rule-corpus` is the folder form of that corpus, including comment, template and framework variants. `npm run check:corpus` fails when a pair is missing or the rule id and line snapshot drifts.
 
 ## Real-world audit of public repositories
 
@@ -5954,7 +5956,7 @@ Read each finding line like this: `RS-aa4b8fdf` is the stable ID, `[high/confirm
 
 ## Step 2. Open the HTML report
 
-Open `rachnasutra-reports/latest.html` in any browser. It is one self-contained file: no scripts, no network, works offline, has Auto, Light, Dark and Mix themes and severity filters, and is itself built to be accessible.
+Open `rachnasutra-reports/latest.html` in any browser. It is one self-contained file: no network, works offline, has Auto, Light, Dark and Mix themes and severity filters, and is itself built to be accessible. Search and copy use one inline script. Without script every finding is still listed.
 
 ![The HTML report: how to read it, summary tiles, and the Fix these first list with file and line](images/report-desktop.png "The top of a real report. Start with Fix these first.")
 
@@ -5962,7 +5964,7 @@ Open `rachnasutra-reports/latest.html` in any browser. It is one self-contained 
 
 The report is built in a fixed order, so once you have read one you can read them all:
 
-![Anatomy of the report: how to read this, summary tiles, fix these first, coverage, findings table, detail cards, limitations](diagrams/report-anatomy.svg "Seven parts, top to bottom. Part 4, Coverage, is the one most tools leave out.")
+![Anatomy of the report: summary tiles, fix these first, grouped findings, coverage, what was not checked, how to read, limitations](diagrams/report-anatomy.svg "Seven parts, top to bottom. Coverage is the one most tools leave out.")
 
 ### Why some findings say "confirmed" and some "review required"
 
@@ -7177,6 +7179,9 @@ What changed for me: the GitHub Action now runs in any project.
 - `audit`, `accessibility`, `ci` and `export` accept one or more files, `--stdin-filename`, `--changed [base]` and `--staged`. A file, stdin, changed or staged scan is partial: JSON has `truncated: true`, project-wide rules stay off, and a gate needs `--allow-partial`. `--changed` outside a git checkout exits 2.
 - Scans now honour root and nested `.gitignore` files without calling git. JSON `skipped.gitignore` counts the files those rules skipped. `--no-gitignore` restores the old default, which skipped only the fixed folder list and output names from the root `.gitignore`.
 - Findings now carry `column`, `endLine` and `endColumn`. SARIF, rdjson and checkstyle include those positions. Fingerprints stay independent of column, so an old baseline still matches. Two hits on one line are listed separately. The planted broken fixture now reports 23 findings, because two urgency phrases on one line are listed apart.
+- The HTML report opens with the summary and Fix these first. Findings are grouped by file in collapsed details. Search and copy stay in the same offline file. Without script every finding is still listed. Print opens the details.
+- Docs tables now have unique region names from the nearest heading and the column titles. `npm run check:landmarks` runs axe on every built HTML page in light and dark at 390 and 1440 px, including `landmark-unique` (axe tags that rule best-practice, so WCAG tags alone miss it).
+- `fixtures/rule-corpus` holds a must-find and must-not-find folder for every rule, plus comment, template and framework variants. `npm run check:corpus` fails when a rule has no pair, a clean folder reports that rule, a bad folder does not, or the rule-and-line snapshot drifts.
 - A scheduled report compares the Action default version with npm and prints NOT_RUN when npm cannot be reached. CI still fails when `package.json` and the Action default differ.
 - The Marketplace Action files for `rachnasutra-action` are generated by `scripts/build-action-repo.mjs`. A release workflow updates that repository and moves `v1` only after the Action tests pass. The live listing stays NOT_RUN until the owner creates the repository.
 - Share cards, a launch kit, a script-built demo GIF, a trending watchlist and public growth counts are generated from the data files. `--badge` adds the plain-text line Checked with RachnaSutra and stays off by default. A monthly workflow opens a pull request for the watchlist. A weekly workflow writes public stars, forks, clones and downloads, then opens a pull request.
@@ -7596,7 +7601,7 @@ Checked on 2026-12-30. Role guides are on the docs site.
 
 ## What do I get?
 
-You get Markdown, HTML, JSON and SARIF reports. Each finding names the file, the line, the column, the rule and a suggested fix. The HTML report starts with the items to fix first. A verify command compares a later run with a baseline. The same engine feeds the GitHub Action and the skills.
+You get Markdown, HTML, JSON and SARIF reports. Each finding names the file, the line, the column, the rule and a suggested fix. The HTML report starts with the summary, then the items to fix first. A verify command compares a later run with a baseline. The same engine feeds the GitHub Action and the skills.
 
 Checked on 2026-12-30. Report formats are listed in the user guide.
 

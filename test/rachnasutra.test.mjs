@@ -144,7 +144,8 @@ test('malicious content is escaped in HTML and Markdown reports', async () => {
   res.findings[0].title = '<script>alert(3)</script> | pipe';
   const html = renderHtml(res);
   assert.ok(!/<script>alert/.test(html));
-  assert.ok(!html.includes('<script'));
+  assert.ok(!html.includes('evil"><script>'));
+  assert.equal((html.match(/<script/g) ?? []).length, 1);
   const md = renderMarkdown(res);
   assert.ok(!md.includes('\n| <'));
 });

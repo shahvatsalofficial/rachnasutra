@@ -1,0 +1,1 @@
+export const Card = () => <p className="text-[#cccccc] bg-[#ffffff]">Price</p>;

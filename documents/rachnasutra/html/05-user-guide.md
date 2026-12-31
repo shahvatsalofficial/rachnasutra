@@ -52,7 +52,7 @@ Each line shows the ID, `[severity/status]`, rule, location and title. The last 
 rachnasutra audit .
 ```
 
-By default this writes **Markdown, HTML and JSON** reports to `./rachnasutra-reports/` (`latest.md`, `latest.html`, `latest.json`) and prints the path to open. Open `latest.html` in a browser for the easiest read; it starts with a "Fix these first" list. The folder is git-ignored because reports contain code excerpts. Pre-generated examples are in `samples/`.
+By default this writes **Markdown, HTML and JSON** reports to `./rachnasutra-reports/` (`latest.md`, `latest.html`, `latest.json`) and prints the path to open. Open `latest.html` in a browser for the easiest read; it starts with the summary, then a "Fix these first" list. The folder is git-ignored because reports contain code excerpts. Pre-generated examples are in `samples/`.
 
 | Want | Use |
 |---|---|
@@ -70,10 +70,12 @@ By default this writes **Markdown, HTML and JSON** reports to `./rachnasutra-rep
 
 In the HTML report:
 
-- **Theme:** Auto follows your system. Mix uses a dark header over a light page. The choice resets when the page reloads, because reports contain no script.
+- **Order:** summary, then Fix these first, then findings. Coverage and the not-checked note come after.
+- **Theme:** Auto follows your system. Mix uses a dark header over a light page. The choice resets when the page reloads.
+- **Search and copy:** type a file, rule or word to hide other findings. Copy writes `path:line`. Without script, every finding is still listed.
 - **Filters:** untick a severity or status to hide those findings. Counts and printouts still include everything. Filters need a browser that supports CSS `:has`; older browsers show every finding.
 - **Code context:** each finding shows up to two lines before and after, with the finding line highlighted. Secrets are redacted. `--no-excerpts` removes it. A file containing a private key block gets no context.
-- **Print:** prints in the light theme with all findings.
+- **Print:** prints in the light theme with all findings and with details open.
 
 ### Reading a finding
 

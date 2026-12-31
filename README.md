@@ -178,7 +178,7 @@ Everything below is reproducible from this repository.
 | Evidence | Result | Where |
 |---|---|---|
 | Automated tests | All tests pass on every pull request; the CI badge above is the live result. Blocking CI is Windows and Linux on Node 22, 24 and 26. macOS is not tested: GitHub cancels those jobs before a runner starts | [test-results.txt](https://github.com/shahvatsalofficial/rachnasutra/blob/main/documents/rachnasutra/evidence/test-results.txt) |
-| Every rule tested both ways | A failing and a passing input for all 64 rules, plus false-positive guards; the same inputs generate the docs | [rule examples](documents/rachnasutra/15-rule-examples.md) |
+| Every rule tested both ways | A failing and a passing input for all 64 rules, plus false-positive guards; `fixtures/rule-corpus` keeps those pairs as folders and `npm run check:corpus` locks the rule id and line | [rule examples](documents/rachnasutra/15-rule-examples.md) |
 | 12 public repositories | 1,360 files, 767 findings; manual check of 95 findings: **77% clearly real, 93% real or context-dependent**; 7 false-positive patterns found and fixed | [real-world.md](benchmarks/results/real-world.md) |
 | Before and after on a real template | 14 findings resolved, 0 introduced; axe-core agrees | [case study](case-studies/clean-blog/README.md) |
 | Intentionally flawed fixture | **23 findings**, each with file, line and column; identical on every run | [sample report](samples/broken-ui/latest.md) |
@@ -345,7 +345,7 @@ Each rule shows its WCAG tag and a link to its page. The job needs `security-eve
 
 ## How this repo protects itself
 
-Every pull request runs one set of checks in `.github/workflows/ci.yml`: tests on Windows and Linux with Node 22, 24 and 26, coverage, actionlint, dependency review, zizmor, CodeQL, browser checks, the Docker build and the Action consumer test. One job, `ci-gate`, needs all of them and fails if any failed, was cancelled or was skipped without a reason.
+Every pull request runs one set of checks in `.github/workflows/ci.yml`: tests on Windows and Linux with Node 22, 24 and 26, coverage, actionlint, dependency review, zizmor, CodeQL, browser checks, docs landmark axe, the Docker build and the Action consumer test. One job, `ci-gate`, needs all of them and fails if any failed, was cancelled or was skipped without a reason.
 
 The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull request is required, `ci-gate` must pass, history stays linear, and force pushes and deletion are blocked. `v*` tags cannot be moved or deleted. `node scripts/check-repo-settings.mjs` compares the live settings with these files, and a weekly report shows any drift.
 
@@ -436,7 +436,7 @@ It is for front-end developers, designers who read reports, and teams that want 
 <details>
 <summary>What do I get?</summary>
 
-You get Markdown, HTML, JSON and SARIF reports. Each finding names the file, the line, the column, the rule and a suggested fix. The HTML report starts with the items to fix first. A verify command compares a later run with a baseline. The same engine feeds the GitHub Action and the skills. Checked on 2026-12-30. Report formats are listed in the user guide. More: [05-user-guide.html](documents/rachnasutra/05-user-guide.md).
+You get Markdown, HTML, JSON and SARIF reports. Each finding names the file, the line, the column, the rule and a suggested fix. The HTML report starts with the summary, then the items to fix first. A verify command compares a later run with a baseline. The same engine feeds the GitHub Action and the skills. Checked on 2026-12-30. Report formats are listed in the user guide. More: [05-user-guide.html](documents/rachnasutra/05-user-guide.md).
 
 </details>
 

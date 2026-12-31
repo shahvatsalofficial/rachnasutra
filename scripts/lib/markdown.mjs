@@ -38,10 +38,23 @@ function figureHtml(src, alt, cap) {
   return `<figure class="shot"><a href="${esc(src)}" class="zoom" aria-label="Enlarge: ${esc(alt)}">${imgs}</a>${cap ? `<figcaption>${inline(cap)}</figcaption>` : ''}<span class="hint">Tap or click to enlarge</span></figure>`;
 }
 
+const plain = (s) => String(s).replace(/<[^>]+>/g, '').replace(/`/g, '').replace(/\s+/g, ' ').trim();
+
+/** Unique region name for a docs table. Same heading and columns get a counter. */
+export function tableLabel(heading, head, used) {
+  const cols = head.map(plain).filter(Boolean).join(', ');
+  const base = heading && cols ? `${heading}: ${cols}` : heading || cols || 'Table';
+  const n = (used.get(base) ?? 0) + 1;
+  used.set(base, n);
+  return n === 1 ? base : `${base} (${n})`;
+}
+
 export function convert(md) {
   const lines = md.replace(/\r\n/g, '\n').replace(/^<!-- \/?gen:[\w-]+ -->$/gm, '').split('\n');
   const out = [];
   const toc = [];
+  const used = new Map();
+  let heading = '';
   let i = 0;
   const isTableSep = (l) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(l);
   const cells = (l) => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'));
@@ -74,6 +87,7 @@ export function convert(md) {
       const level = h[1].length;
       const id = slug(h[2]);
       if (level === 2 || level === 3) toc.push({ level, id, text: h[2].replace(/`/g, '') });
+      heading = plain(h[2]);
       out.push(`<h${level} id="${id}">${inline(h[2])}${level > 1 ? `<a class="anchor" href="#${id}" aria-label="Link to this section">#</a>` : ''}</h${level}>`);
       i++;
       continue;
@@ -88,7 +102,7 @@ export function convert(md) {
       i += 2;
       const rows = [];
       while (i < lines.length && lines[i].includes('|') && lines[i].trim()) rows.push(cells(lines[i++]));
-      out.push(`<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr>${head.map((c) => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, k) => (k === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`);
+      out.push(`<div class="table-wrap" tabindex="0" role="region" aria-label="${esc(tableLabel(heading, head, used))}"><table><thead><tr>${head.map((c) => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, k) => (k === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`);
       continue;
     }
     if (/^>\s?/.test(line)) {

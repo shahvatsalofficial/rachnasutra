@@ -1,0 +1,1 @@
+export const Card = () => <p style={{ color: "#1a1a1a", backgroundColor: "#ffffff" }}>Price</p>;

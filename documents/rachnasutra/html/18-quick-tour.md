@@ -47,7 +47,7 @@ Read each finding line like this: `RS-aa4b8fdf` is the stable ID, `[high/confirm
 
 ## Step 2. Open the HTML report
 
-Open `rachnasutra-reports/latest.html` in any browser. It is one self-contained file: no scripts, no network, works offline, has Auto, Light, Dark and Mix themes and severity filters, and is itself built to be accessible.
+Open `rachnasutra-reports/latest.html` in any browser. It is one self-contained file: no network, works offline, has Auto, Light, Dark and Mix themes and severity filters, and is itself built to be accessible. Search and copy use one inline script. Without script every finding is still listed.
 
 ![The HTML report: how to read it, summary tiles, and the Fix these first list with file and line](images/report-desktop.png "The top of a real report. Start with Fix these first.")
 
@@ -55,7 +55,7 @@ Open `rachnasutra-reports/latest.html` in any browser. It is one self-contained 
 
 The report is built in a fixed order, so once you have read one you can read them all:
 
-![Anatomy of the report: how to read this, summary tiles, fix these first, coverage, findings table, detail cards, limitations](diagrams/report-anatomy.svg "Seven parts, top to bottom. Part 4, Coverage, is the one most tools leave out.")
+![Anatomy of the report: summary tiles, fix these first, grouped findings, coverage, what was not checked, how to read, limitations](diagrams/report-anatomy.svg "Seven parts, top to bottom. Coverage is the one most tools leave out.")
 
 ### Why some findings say "confirmed" and some "review required"
 

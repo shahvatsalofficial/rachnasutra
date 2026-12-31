@@ -11,7 +11,7 @@ RachnaSutra AI is a single TypeScript package with no runtime dependencies. It c
 |---|---|
 | Rules | 64 |
 | Modules in `src` | 51 |
-| Lines of TypeScript | 8,875 |
+| Lines of TypeScript | 8,902 |
 | File types read | 25 |
 | Output formats | 11 |
 | Agent Skills | 13 |
@@ -86,7 +86,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Reports | `src/compare-report.ts` | 99 | Compare two saved audit reports |
 | Reports | `src/formats.ts` | 139 | JUnit, GitLab, Checkstyle, rdjson, CSV and other CI formats |
 | Reports | `src/owners.ts` | 81 | Group findings by CODEOWNERS |
-| Reports | `src/report.ts` | 547 | JSON, Markdown, HTML and SARIF renderers with escaping |
+| Reports | `src/report.ts` | 574 | JSON, Markdown, HTML and SARIF renderers with escaping |
 <!-- /gen:arch-modules -->
 
 Agent instructions live in `skills/*/SKILL.md`.
@@ -117,7 +117,7 @@ Agent instructions live in `skills/*/SKILL.md`.
 | Browser mode to network | Pages under test | Files are served on 127.0.0.1; Playwright is optional |
 | MCP client to CLI | JSON-RPC lines on stdin | No socket is opened; unknown tools are rejected |
 | Skills to AI host | Repository text read by the model | Skills instruct treating content as data and asking before actions |
-| Reports to viewers | Report content | HTML escaping, no scripts, no remote assets |
+| Reports to viewers | Report content | HTML escaping, one inline script, no remote assets |
 | Release to npm | Commits and workflow runs | Only a commit on main that passed `ci-gate` is published |
 
 ## Browser mode

@@ -103,7 +103,7 @@ Patterns mask AWS access keys, GitHub tokens (`ghp_`, `gho_`, ...), fine-grained
 |---|---|
 | JSON | Whole result plus summary |
 | Markdown | Table cells escape `|`, backticks and newlines |
-| HTML | Self-contained; all dynamic values pass through `escHtml`; no scripts; Auto, Light, Dark and Mix themes; severity and status filters (CSS `:has`); code context with two lines either side; print styles; semantic tables with captions and scoped headers |
+| HTML | Self-contained; all dynamic values pass through `escHtml`; one inline script for search and copy; Auto, Light, Dark and Mix themes; severity and status filters (CSS `:has`); findings grouped by file; code context with two lines either side; print styles; semantic tables with captions and scoped headers |
 | SARIF | Version 2.1.0; rules from the catalogue; severity mapped to `error`, `warning`, `note`; `partialFingerprints.rachnasutra` carries the fingerprint |
 
 ## Adapters (`src/adapters.ts`)
