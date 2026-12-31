@@ -73,7 +73,7 @@ npm install
 npm test
 node dist/cli.js verify
 node dist/cli.js audit fixtures/intentionally-broken-ui --format json,md,html,sarif --out reports</code></pre>
-<p>Expected: 305 tests pass; <code>verify</code> prints only PASS lines; four report files are written.</p>
+<p>Expected: 605 tests pass; <code>verify</code> prints only PASS lines; four report files are written.</p>
 <h2 id="coverage-of-the-test-suite">Coverage of the test suite<a class="anchor" href="#coverage-of-the-test-suite" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Coverage of the test suite: Area, Covered by tests"><table><thead><tr><th scope="col">Area</th><th scope="col">Covered by tests</th></tr></thead><tbody><tr><th scope="row">Rules, true positives</th><td>Yes, for 14 rules through the broken fixture and for several more through inline cases</td></tr><tr><th scope="row">Rules, false positives</th><td>Good fixture and inline snippet tests</td></tr><tr><th scope="row">Every rule has a failing and a passing case</th><td>Yes, since 0.2.0</td></tr><tr><th scope="row">Security</th><td>Redaction, traversal, limits, escaping, injection</td></tr><tr><th scope="row">CLI</th><td>Exit codes, formats, read-only behaviour</td></tr><tr><th scope="row">Not covered</th><td>Cross-platform runs (CI only), live IDE behaviour, browser features (not implemented)</td></tr></tbody></table></div>
 <p>Remaining gaps: cross-platform runs are visible only in CI, live IDE behaviour is covered in <a href="17-host-smoke-tests.html">Host smoke tests</a>, and browser features are not implemented.</p>
@@ -95,7 +95,7 @@ node dist/cli.js audit fixtures/intentionally-broken-ui --format json,md,html,sa
 <div><h2>Project</h2><ul><li><a href="https://github.com/shahvatsalofficial/rachnasutra" rel="noopener">GitHub</a></li><li><a href="https://github.com/shahvatsalofficial/rachnasutra/releases" rel="noopener">Releases</a></li><li><a href="https://www.npmjs.com/package/rachnasutra" rel="noopener">npm</a></li><li><a href="https://shahvatsal.com/open-source/rachnasutra" rel="noopener">RachnaSutra product page</a></li></ul></div>
 <div><h2>Sutra family</h2><ul><li><a href="https://github.com/shahvatsalofficial/accesssutra-ai" rel="noopener">AccessSutra</a></li><li><a href="https://github.com/shahvatsalofficial/evalsutra" rel="noopener">EvalSutra</a></li><li><a href="https://github.com/shahvatsalofficial/intentsutra-ai" rel="noopener">IntentSutra</a></li><li><a href="https://github.com/shahvatsalofficial/governsutra-ai" rel="noopener">GovernSutra</a></li></ul></div>
 </div>
-<div class="foot-base">RachnaSutra AI 0.21.0 &middot; Created by <a href="https://shahvatsal.com" rel="noopener">Vatsal Shah</a> &middot; Apache-2.0 &middot; <a href="https://github.com/shahvatsalofficial/rachnasutra/blob/main/documents/rachnasutra/10-testing-and-evidence.md" rel="noopener">Edit this page on GitHub</a></div>
+<div class="foot-base">RachnaSutra AI 0.22.0 &middot; Created by <a href="https://shahvatsal.com" rel="noopener">Vatsal Shah</a> &middot; Apache-2.0 &middot; <a href="https://github.com/shahvatsalofficial/rachnasutra/blob/main/documents/rachnasutra/10-testing-and-evidence.md" rel="noopener">Edit this page on GitHub</a></div>
 </footer>
 <dialog id="lightbox" aria-label="Enlarged image"><button class="lb-close" aria-label="Close enlarged image">&times;</button><div class="lb-body"></div></dialog>
 <script src="search-index.js" defer></script>

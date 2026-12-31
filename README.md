@@ -25,7 +25,7 @@ RachnaSutra AI is an offline UI/UX audit and accessibility audit for front-end t
 | What | Offline UI/UX audit and accessibility audit for front-end code |
 | Who | Front-end developers, designers who read reports, and teams that want a CI gate |
 | Licence | Apache-2.0 |
-| Version | 0.21.0 |
+| Version | 0.22.0 |
 | Offline | Yes. A static audit reads local files and makes no network call. |
 | Last release | 0.20.0 on 2026-12-14 |
 
@@ -208,7 +208,7 @@ Everything below is reproducible from this repository.
 ### Benchmarks
 
 <!-- gen:bench -->
-Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e9faa3c9. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
+Measured on version 0.22.0, 2026-12-31, commit 78551ef0c0186536ccf8c68e35402889490cdf1d. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
 
 | Benchmark | Cases | Precision / recall |
 |---|---|---|
@@ -216,7 +216,7 @@ Measured on version 0.21.0, 2026-12-30, commit 32b3d89ca48084ecf10e2804c219d9c2e
 | Held-out ACT cases (7 ACT rules, never used to fix rules) | 79 | 67% / 55% |
 | RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 80% / 73% |
 | axe-core 4.14.1 on the same cases | 146 | 94% / 89% |
-| Rules measured | 16 of 71 | the rest are listed as not measured |
+| Rules measured | 16 of 74 | the rest are listed as not measured |
 <!-- /gen:bench -->
 
 Run `npm run bench` to measure again. Details: [Validation and benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md).
@@ -224,11 +224,11 @@ Run `npm run bench` to measure again. Details: [Validation and benchmarks](docum
 ### Compare
 
 <!-- gen:compare -->
-Measured on version 0.21.0, 2026-12-30, commit 073277829b26eaef6e57ec30bdba6e39a6210033, on 120 shared W3C ACT cases from 8 ACT rules. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/comparison.json).
+Measured on version 0.22.0, 2026-12-31, commit 78551ef0c0186536ccf8c68e35402889490cdf1d, on 120 shared W3C ACT cases from 8 ACT rules. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/comparison.json).
 
 | Tool | Precision | Recall | Reads | Needs a running page | Needs network | Runtime dependencies | Install size | Output formats |
 |---|---|---|---|---|---|---|---|---|
-| RachnaSutra 0.21.0 | 76% | 80% | 25 source file types | no | no | 0 | 1,578,306 bytes | json, md, sarif, html, junit, gitlab, checkstyle, rdjson, csv, summary, pr-comment |
+| RachnaSutra 0.22.0 | 80% | 80% | 25 source file types | no | no | 0 | 2,603,364 bytes | json, md, sarif, html, junit, gitlab, checkstyle, rdjson, csv, summary, pr-comment |
 | axe-core 4.14.1 | 93% | 86% | rendered DOM | yes | no | 0 | 3,437,349 bytes | json |
 | Lighthouse 13.9.1 | 93% | 86% | rendered page | yes | no | 19 | 84,509,560 bytes | json, html, csv |
 | Pa11y 10.0.0 | 58% | 84% | rendered page | yes | no | 9 | 33,234,344 bytes | cli, csv, html, json, tsv |
@@ -246,20 +246,20 @@ Measured on version 0.21.0, 2026-12-30, commit 073277829b26eaef6e57ec30bdba6e39a
 
 #### Where others are better
 
-- axe-core has better precision: 93% against 76% for RachnaSutra.
+- axe-core has better precision: 93% against 80% for RachnaSutra.
 - axe-core has better recall: 86% against 80% for RachnaSutra.
-- Lighthouse has better precision: 93% against 76% for RachnaSutra.
+- Lighthouse has better precision: 93% against 80% for RachnaSutra.
 - Lighthouse has better recall: 86% against 80% for RachnaSutra.
 - Pa11y has better recall: 84% against 80% for RachnaSutra.
 
 #### Where we are better
 
-- Better install size than axe-core: 1.6 MB against 3.4 MB.
+- Better install size than axe-core: 2.6 MB against 3.4 MB.
 - Better runtime dependencies than Lighthouse: 0 against 19.
-- Better install size than Lighthouse: 1.6 MB against 84.5 MB.
-- Better precision than Pa11y: 76% against 58%.
+- Better install size than Lighthouse: 2.6 MB against 84.5 MB.
+- Better precision than Pa11y: 80% against 58%.
 - Better runtime dependencies than Pa11y: 0 against 9.
-- Better install size than Pa11y: 1.6 MB against 33.2 MB.
+- Better install size than Pa11y: 2.6 MB against 33.2 MB.
 - Better output formats than Pa11y: 11 against 5.
 <!-- /gen:compare -->
 
@@ -327,11 +327,11 @@ jobs:
           persist-credentials: false
       - name: RachnaSutra
         id: rachnasutra
-        uses: shahvatsalofficial/rachnasutra/action@v0.21.0
+        uses: shahvatsalofficial/rachnasutra/action@v0.22.0
         with:
           fail-on: confirmed-critical
           path: .
-          version: 0.21.0
+          version: 0.22.0
       - name: Upload findings
         if: always() && steps.rachnasutra.outputs.sarif-path && github.event.pull_request.head.repo.fork != true
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
@@ -431,7 +431,7 @@ No. The command line tool does not upload your code, your reports, or usage data
 <details>
 <summary>How is it different from the closest rivals?</summary>
 
-On the shared cases measured on 2026-12-30, axe-core scored 92.7% precision and 86.4% recall. Lighthouse scored 92.7% and 86.4%. RachnaSutra scored 76.1% and 79.5%. Pa11y scored 57.8% and 84.1%. axe-core and Lighthouse are better on those shared cases. RachnaSutra reads source files and needs no running page. Numbers come from bench/comparison.json, dated 2026-12-30. More: [30-comparison.html](documents/rachnasutra/30-comparison.md).
+On the shared cases measured on 2026-12-30, axe-core scored 92.7% precision and 86.4% recall. Lighthouse scored 92.7% and 86.4%. RachnaSutra scored 79.5% and 79.5%. Pa11y scored 57.8% and 84.1%. axe-core and Lighthouse are better on those shared cases. RachnaSutra reads source files and needs no running page. Numbers come from bench/comparison.json, dated 2026-12-30. More: [30-comparison.html](documents/rachnasutra/30-comparison.md).
 
 </details>
 

@@ -4,13 +4,13 @@
   "runs": [
     {
       "properties": {
-        "ruleSet": "deb6ed0a",
+        "ruleSet": "eb46e6ca",
         "notice": "Automated checks cover only a part of WCAG. Manual review is needed."
       },
       "tool": {
         "driver": {
           "name": "RachnaSutra AI",
-          "version": "0.21.0",
+          "version": "0.22.0",
           "informationUri": "https://github.com/shahvatsalofficial/rachnasutra",
           "rules": [
             {
@@ -635,7 +635,7 @@
           "ruleId": "RS-A11Y-013",
           "level": "error",
           "message": {
-            "text": "Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff). Fix: Darken the text or lighten the background until the ratio is at least 4.5:1 (3:1 for large text)."
+            "text": "Text contrast 2.32:1 is below 4.5:1 (#aaaaaa on #ffffff). Fix: Darken the text or lighten the background until the ratio is at least 4.5:1."
           },
           "partialFingerprints": {
             "rachnasutra": "e89ec01d75d2"

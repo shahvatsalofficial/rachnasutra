@@ -1,10 +1,10 @@
 # RachnaSutra AI - UI/UX audit report
 
-- Generated: 2026-12-31T04:09:02.994Z
+- Generated: 2026-12-31T13:00:15.701Z
 - Mode: static (read-only, no network, no model)
 - Root: `<project>\fixtures\good-ui`
 - Files scanned: 2 (.html: 1, .css: 1)
-- Tool: rachnasutra 0.21.0
+- Tool: rachnasutra 0.22.0
 
 ## Executive summary
 
@@ -56,7 +56,7 @@ CSS custom properties: 4. Literal colour share: 56%.
 
 ## About this report
 
-- Tool: rachnasutra 0.21.0. Rule set: 64 rules (deb6ed0a). Date: 2026-12-31T04:09:02.994Z.
+- Tool: rachnasutra 0.22.0. Rule set: 74 rules (eb46e6ca). Date: 2026-12-31T13:00:15.701Z.
 - Not checked: browser runtime, visual review, screen-reader and keyboard testing, Core Web Vitals (lab and field).
 - Checked only in part: accessibility (static), responsive (static), design system, content, performance (static), motion.
 - Automated checks cover only a part of WCAG. Manual review is needed.

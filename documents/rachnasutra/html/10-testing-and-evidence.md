@@ -118,7 +118,7 @@ node dist/cli.js verify
 node dist/cli.js audit fixtures/intentionally-broken-ui --format json,md,html,sarif --out reports
 ```
 
-Expected: 305 tests pass; `verify` prints only PASS lines; four report files are written.
+Expected: 605 tests pass; `verify` prints only PASS lines; four report files are written.
 
 ## Coverage of the test suite
 

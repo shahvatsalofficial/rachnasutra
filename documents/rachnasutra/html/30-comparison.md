@@ -4,11 +4,11 @@ How RachnaSutra compares with other tools on the same test cases. Every number o
 
 ## Measured comparison
 
-Measured on version 0.21.0, 2026-12-30, commit 073277829b26eaef6e57ec30bdba6e39a6210033, on 120 shared W3C ACT cases from 8 ACT rules. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/comparison.json).
+Measured on version 0.22.0, 2026-12-31, commit 78551ef0c0186536ccf8c68e35402889490cdf1d, on 120 shared W3C ACT cases from 8 ACT rules. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/comparison.json).
 
 | Tool | Precision | Recall | Reads | Needs a running page | Needs network | Runtime dependencies | Install size | Output formats |
 |---|---|---|---|---|---|---|---|---|
-| RachnaSutra 0.21.0 | 76% | 80% | 25 source file types | no | no | 0 | 1,578,306 bytes | json, md, sarif, html, junit, gitlab, checkstyle, rdjson, csv, summary, pr-comment |
+| RachnaSutra 0.22.0 | 80% | 80% | 25 source file types | no | no | 0 | 2,603,364 bytes | json, md, sarif, html, junit, gitlab, checkstyle, rdjson, csv, summary, pr-comment |
 | axe-core 4.14.1 | 93% | 86% | rendered DOM | yes | no | 0 | 3,437,349 bytes | json |
 | Lighthouse 13.9.1 | 93% | 86% | rendered page | yes | no | 19 | 84,509,560 bytes | json, html, csv |
 | Pa11y 10.0.0 | 58% | 84% | rendered page | yes | no | 9 | 33,234,344 bytes | cli, csv, html, json, tsv |
@@ -30,20 +30,20 @@ axe-core in jsdom; Lighthouse snapshot mode and Pa11y (htmlcs, WCAG2AA) in headl
 
 ## Where others are better
 
-- axe-core has better precision: 93% against 76% for RachnaSutra.
+- axe-core has better precision: 93% against 80% for RachnaSutra.
 - axe-core has better recall: 86% against 80% for RachnaSutra.
-- Lighthouse has better precision: 93% against 76% for RachnaSutra.
+- Lighthouse has better precision: 93% against 80% for RachnaSutra.
 - Lighthouse has better recall: 86% against 80% for RachnaSutra.
 - Pa11y has better recall: 84% against 80% for RachnaSutra.
 
 ## Where we are better
 
-- Better install size than axe-core: 1.6 MB against 3.4 MB.
+- Better install size than axe-core: 2.6 MB against 3.4 MB.
 - Better runtime dependencies than Lighthouse: 0 against 19.
-- Better install size than Lighthouse: 1.6 MB against 84.5 MB.
-- Better precision than Pa11y: 76% against 58%.
+- Better install size than Lighthouse: 2.6 MB against 84.5 MB.
+- Better precision than Pa11y: 80% against 58%.
 - Better runtime dependencies than Pa11y: 0 against 9.
-- Better install size than Pa11y: 1.6 MB against 33.2 MB.
+- Better install size than Pa11y: 2.6 MB against 33.2 MB.
 - Better output formats than Pa11y: 11 against 5.
 
 ## Tools we list but do not score
@@ -84,38 +84,38 @@ Hosted and design tools are listed with their public source only.
 
 | Tool | Value | Source | Date |
 |---|---|---|---|
-| RachnaSutra 0.21.0 | Precision | bench/compare.mjs | 2026-12-30 |
-| RachnaSutra 0.21.0 | Recall | bench/compare.mjs | 2026-12-30 |
-| RachnaSutra 0.21.0 | Reads | src/rules.ts | 2026-12-30 |
-| RachnaSutra 0.21.0 | Needs a running page | https://github.com/shahvatsalofficial/rachnasutra | 2026-12-30 |
-| RachnaSutra 0.21.0 | Needs network | https://github.com/shahvatsalofficial/rachnasutra | 2026-12-30 |
-| RachnaSutra 0.21.0 | Runtime dependencies | package.json | 2026-12-30 |
-| RachnaSutra 0.21.0 | Install size | npm pack | 2026-12-30 |
-| RachnaSutra 0.21.0 | Output formats | src/cli.ts | 2026-12-30 |
-| axe-core 4.14.1 | Precision | bench/compare.mjs | 2026-12-30 |
-| axe-core 4.14.1 | Recall | bench/compare.mjs | 2026-12-30 |
-| axe-core 4.14.1 | Reads | https://github.com/dequelabs/axe-core | 2026-12-30 |
-| axe-core 4.14.1 | Needs a running page | https://github.com/dequelabs/axe-core | 2026-12-30 |
-| axe-core 4.14.1 | Needs network | https://github.com/dequelabs/axe-core | 2026-12-30 |
-| axe-core 4.14.1 | Runtime dependencies | bench/tools/package-lock.json | 2026-12-30 |
-| axe-core 4.14.1 | Install size | bench/tools/node_modules | 2026-12-30 |
-| axe-core 4.14.1 | Output formats | https://github.com/dequelabs/axe-core | 2026-12-30 |
-| Lighthouse 13.9.1 | Precision | bench/compare.mjs | 2026-12-30 |
-| Lighthouse 13.9.1 | Recall | bench/compare.mjs | 2026-12-30 |
-| Lighthouse 13.9.1 | Reads | https://github.com/GoogleChrome/lighthouse | 2026-12-30 |
-| Lighthouse 13.9.1 | Needs a running page | https://github.com/GoogleChrome/lighthouse | 2026-12-30 |
-| Lighthouse 13.9.1 | Needs network | https://github.com/GoogleChrome/lighthouse | 2026-12-30 |
-| Lighthouse 13.9.1 | Runtime dependencies | bench/tools/package-lock.json | 2026-12-30 |
-| Lighthouse 13.9.1 | Install size | bench/tools/node_modules | 2026-12-30 |
-| Lighthouse 13.9.1 | Output formats | https://github.com/GoogleChrome/lighthouse | 2026-12-30 |
-| Pa11y 10.0.0 | Precision | bench/compare.mjs | 2026-12-30 |
-| Pa11y 10.0.0 | Recall | bench/compare.mjs | 2026-12-30 |
-| Pa11y 10.0.0 | Reads | https://github.com/pa11y/pa11y | 2026-12-30 |
-| Pa11y 10.0.0 | Needs a running page | https://github.com/pa11y/pa11y | 2026-12-30 |
-| Pa11y 10.0.0 | Needs network | https://github.com/pa11y/pa11y | 2026-12-30 |
-| Pa11y 10.0.0 | Runtime dependencies | bench/tools/package-lock.json | 2026-12-30 |
-| Pa11y 10.0.0 | Install size | bench/tools/node_modules | 2026-12-30 |
-| Pa11y 10.0.0 | Output formats | pa11y/lib/reporters | 2026-12-30 |
+| RachnaSutra 0.22.0 | Precision | bench/compare.mjs | 2026-12-31 |
+| RachnaSutra 0.22.0 | Recall | bench/compare.mjs | 2026-12-31 |
+| RachnaSutra 0.22.0 | Reads | src/rules.ts | 2026-12-31 |
+| RachnaSutra 0.22.0 | Needs a running page | https://github.com/shahvatsalofficial/rachnasutra | 2026-12-31 |
+| RachnaSutra 0.22.0 | Needs network | https://github.com/shahvatsalofficial/rachnasutra | 2026-12-31 |
+| RachnaSutra 0.22.0 | Runtime dependencies | package.json | 2026-12-31 |
+| RachnaSutra 0.22.0 | Install size | npm pack | 2026-12-31 |
+| RachnaSutra 0.22.0 | Output formats | src/cli.ts | 2026-12-31 |
+| axe-core 4.14.1 | Precision | bench/compare.mjs | 2026-12-31 |
+| axe-core 4.14.1 | Recall | bench/compare.mjs | 2026-12-31 |
+| axe-core 4.14.1 | Reads | https://github.com/dequelabs/axe-core | 2026-12-31 |
+| axe-core 4.14.1 | Needs a running page | https://github.com/dequelabs/axe-core | 2026-12-31 |
+| axe-core 4.14.1 | Needs network | https://github.com/dequelabs/axe-core | 2026-12-31 |
+| axe-core 4.14.1 | Runtime dependencies | bench/tools/package-lock.json | 2026-12-31 |
+| axe-core 4.14.1 | Install size | bench/tools/node_modules | 2026-12-31 |
+| axe-core 4.14.1 | Output formats | https://github.com/dequelabs/axe-core | 2026-12-31 |
+| Lighthouse 13.9.1 | Precision | bench/compare.mjs | 2026-12-31 |
+| Lighthouse 13.9.1 | Recall | bench/compare.mjs | 2026-12-31 |
+| Lighthouse 13.9.1 | Reads | https://github.com/GoogleChrome/lighthouse | 2026-12-31 |
+| Lighthouse 13.9.1 | Needs a running page | https://github.com/GoogleChrome/lighthouse | 2026-12-31 |
+| Lighthouse 13.9.1 | Needs network | https://github.com/GoogleChrome/lighthouse | 2026-12-31 |
+| Lighthouse 13.9.1 | Runtime dependencies | bench/tools/package-lock.json | 2026-12-31 |
+| Lighthouse 13.9.1 | Install size | bench/tools/node_modules | 2026-12-31 |
+| Lighthouse 13.9.1 | Output formats | https://github.com/GoogleChrome/lighthouse | 2026-12-31 |
+| Pa11y 10.0.0 | Precision | bench/compare.mjs | 2026-12-31 |
+| Pa11y 10.0.0 | Recall | bench/compare.mjs | 2026-12-31 |
+| Pa11y 10.0.0 | Reads | https://github.com/pa11y/pa11y | 2026-12-31 |
+| Pa11y 10.0.0 | Needs a running page | https://github.com/pa11y/pa11y | 2026-12-31 |
+| Pa11y 10.0.0 | Needs network | https://github.com/pa11y/pa11y | 2026-12-31 |
+| Pa11y 10.0.0 | Runtime dependencies | bench/tools/package-lock.json | 2026-12-31 |
+| Pa11y 10.0.0 | Install size | bench/tools/node_modules | 2026-12-31 |
+| Pa11y 10.0.0 | Output formats | pa11y/lib/reporters | 2026-12-31 |
 | AccessLint | all values | https://www.accesslint.com | 2026-12-30 |
 | WAVE | all values | https://wave.webaim.org/ | 2026-12-30 |
 | Deslint | all values | https://github.com/jaydrao215/deslint | 2026-12-30 |

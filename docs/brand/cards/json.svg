@@ -10,6 +10,6 @@
 <text x="80" y="470" font-size="64" font-weight="700" fill="#38BDF8">73%</text><text x="80" y="510" font-size="24" fill="#F8FAFC">seen precision</text>
 <text x="420" y="470" font-size="64" font-weight="700" fill="#38BDF8">73%</text><text x="420" y="510" font-size="24" fill="#F8FAFC">seen recall</text>
 <text x="760" y="470" font-size="64" font-weight="700" fill="#38BDF8">154</text><text x="760" y="510" font-size="24" fill="#F8FAFC">seen ACT cases</text>
-<text x="80" y="585" font-size="22" fill="#94A3B8">Source: bench/results.json, 2026-12-30. Test-set scores only.</text>
+<text x="80" y="585" font-size="22" fill="#94A3B8">Source: bench/results.json, 2026-12-31. Test-set scores only.</text>
 </g>
 </svg>

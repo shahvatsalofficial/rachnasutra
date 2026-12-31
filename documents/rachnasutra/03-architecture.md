@@ -39,6 +39,7 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Agents | `src/adapters.ts` | 288 | Host specs, install plan, install, uninstall, doctor and detection |
 | Agents | `src/agent-rules.ts` | 28 | Marked instruction block for agent rule files |
 | Agents | `src/mcp-path.ts` | 32 | Keep MCP tool paths inside the workspace root |
+| Agents | `src/mcp-url.ts` | 28 | Browser check of a running local app for the MCP server |
 | Agents | `src/mcp.ts` | 115 | JSON-RPC handler for the MCP server on stdin |
 | Browser | `src/browser.ts` | 403 | Optional Playwright audit served on 127.0.0.1, with axe-core and Lighthouse |
 | Browser | `src/pixel-diff.ts` | 131 | Pixel comparison for visual checks |
@@ -88,7 +89,6 @@ Every file in `src` is listed here. The list and line counts are generated from 
 | Reports | `src/formats.ts` | 139 | JUnit, GitLab, Checkstyle, rdjson, CSV and other CI formats |
 | Reports | `src/owners.ts` | 81 | Group findings by CODEOWNERS |
 | Reports | `src/report.ts` | 574 | JSON, Markdown, HTML and SARIF renderers with escaping |
-| Unassigned | `src/mcp-url.ts` | 28 | missing description |
 <!-- /gen:arch-modules -->
 
 Agent instructions live in `skills/*/SKILL.md`.

@@ -1,10 +1,10 @@
 # RachnaSutra AI - UI/UX audit report
 
-- Generated: 2026-12-31T04:09:00.921Z
+- Generated: 2026-12-31T13:00:14.926Z
 - Mode: static (read-only, no network, no model)
 - Root: `<project>\fixtures\intentionally-broken-ui`
 - Files scanned: 2 (.html: 1, .css: 1)
-- Tool: rachnasutra 0.21.0
+- Tool: rachnasutra 0.22.0
 
 ## Executive summary
 
@@ -118,9 +118,9 @@ This is a static review. It does not certify WCAG conformance and gives no quali
 - Location: `index.html:20:6`
 - Evidence: `<p style="color:#aaaaaa;background:#ffffff">Light grey inline text</p>`
 - User impact: Low-vision users and anyone in bright light may be unable to read this text.
-- Fix: Darken the text or lighten the background until the ratio is at least 4.5:1 (3:1 for large text).
+- Fix: Darken the text or lighten the background until the ratio is at least 4.5:1.
 - Verify: Re-run the audit; spot-check the rendered colour pair with a contrast tool.
-- Limitations: Measured from literal inline declarations. Large-text exemption is not applied to inline styles.
+- Limitations: Measured from literal inline declarations. The large-text exemption (3:1 for ≥24px or ≥18.66px bold) is applied to inline styles.
 
 ### RS-e578d80b - Text contrast 2.85:1 is below 4.5:1 (#999999 on #ffffff)
 
@@ -307,7 +307,7 @@ CSS custom properties: 0. Literal colour share: 100%.
 
 ## About this report
 
-- Tool: rachnasutra 0.21.0. Rule set: 64 rules (deb6ed0a). Date: 2026-12-31T04:09:00.921Z.
+- Tool: rachnasutra 0.22.0. Rule set: 74 rules (eb46e6ca). Date: 2026-12-31T13:00:14.926Z.
 - Not checked: browser runtime, visual review, screen-reader and keyboard testing, Core Web Vitals (lab and field).
 - Checked only in part: accessibility (static), responsive (static), design system, content, performance (static), motion.
 - Automated checks cover only a part of WCAG. Manual review is needed.
