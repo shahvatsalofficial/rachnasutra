@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pack } from '../scripts/check-action.mjs';
 import { followUps } from '../scripts/after-gate.mjs';
-import { releasePlan } from '../scripts/auto-release.mjs';
+import { releasePlan, RELEASE_ASSETS } from '../scripts/auto-release.mjs';
 import { workflows } from '../scripts/check-repo-settings.mjs';
 import { docsSection, node, read, readJson } from '../scripts/lib/check.mjs';
 import { changelogSection, decide, gateDecision } from '../scripts/release-decision.mjs';
@@ -67,4 +67,15 @@ test('post-publish verification and its failure issue', () => {
 
 test('README and the docs explain how a release happens', () => {
   assert.deepEqual(docsSection('How a release happens', '11-deployment-and-ci.md', ['ci-gate', 'publish.yml']), []);
+});
+
+test('the release signs the extension and uploads the provenance with it', () => {
+  const wf = workflows()['release.yml'];
+  assert.equal(wf.jobs.release.permissions['id-token'], 'write');
+  assert.equal(wf.jobs.release.permissions.attestations, 'write');
+  const steps = wf.jobs.release.steps;
+  const sign = steps.findIndex((s) => /attest-build-provenance@[0-9a-f]{40}/.test(s.uses ?? ''));
+  assert.ok(sign >= 0 && sign < steps.findIndex((s) => /auto-release\.mjs/.test(s.run ?? '')));
+  assert.equal(steps[sign].with['subject-path'], 'rachnasutra-vscode.vsix');
+  assert.ok(RELEASE_ASSETS.includes('rachnasutra-vscode.vsix.intoto.jsonl'));
 });
