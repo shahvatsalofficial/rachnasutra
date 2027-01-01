@@ -6,6 +6,9 @@ import { flag, gh, main, read, readJson } from './lib/check.mjs';
 import { api, repo } from './lib/github.mjs';
 import { changelogSection, decide, gather } from './release-decision.mjs';
 
+// The .intoto.jsonl is written by release.yml; a missing file stops the release instead of shipping unsigned.
+export const RELEASE_ASSETS = ['rachnasutra-vscode.vsix', 'rachnasutra-vscode.vsix.intoto.jsonl'];
+
 export function releasePlan(facts, tagExists) {
   if (facts.published === true) return { action: 'none', reason: `${facts.version} is already published` };
   const errors = decide({ ...facts, ref: 'refs/heads/main' });
@@ -31,7 +34,7 @@ main(import.meta.url, 'auto-release', () => {
   if (plan.action === 'stop') return [plan.reason];
   if (plan.action === 'none' || flag('--dry-run')) return [];
   gh(['release', 'create', plan.tag, '--repo', repo(), '--target', sha, '--title', plan.tag, '--notes-file', '-'], { input: plan.notes });
-  gh(['release', 'upload', plan.tag, 'rachnasutra-vscode.vsix', '--repo', repo(), '--clobber']);
+  gh(['release', 'upload', plan.tag, ...RELEASE_ASSETS, '--repo', repo(), '--clobber']);
   gh(['workflow', 'run', 'publish.yml', '--repo', repo(), '--ref', plan.tag]);
   console.log(`started publish.yml on ${plan.tag}`);
   return [];

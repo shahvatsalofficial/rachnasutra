@@ -29,6 +29,8 @@ jobs:
       contents: write
       actions: write
       checks: read
+      id-token: write # sign the build provenance
+      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -50,6 +52,15 @@ jobs:
       - run: npm run build
       - name: Pack the VS Code extension
         run: node scripts/pack-vscode.mjs
+      - name: Sign the build provenance of the extension
+        id: provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: rachnasutra-vscode.vsix
+      - name: Keep the provenance next to the extension
+        env:
+          BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
+        run: cp "$BUNDLE" rachnasutra-vscode.vsix.intoto.jsonl
       - name: Tag and release a new version
         env:
           GH_TOKEN: ${{ github.token }}
