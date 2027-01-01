@@ -1,6 +1,6 @@
 # Trending watchlist
 
-Topics in this tool's area. Refreshed 2026-12-30 from `data/trending.json`. Each item has an answer page and a post idea.
+Topics in this tool's area. Refreshed 2027-01-01 from `data/trending.json`. Each item has an answer page and a post idea.
 
 1. WCAG 2.2 checks in front-end code. Answer page: [06-audit-rules-reference.md](../documents/rachnasutra/06-audit-rules-reference.md). Post idea: Which WCAG 2.2 items a static scan can and cannot prove.
 2. Measured text contrast from CSS colour pairs. Answer page: [16-validation-and-benchmarks.md](../documents/rachnasutra/16-validation-and-benchmarks.md). Post idea: Show a measured contrast miss and the fix.
